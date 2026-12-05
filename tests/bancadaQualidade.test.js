@@ -181,4 +181,19 @@ describe('Etapa 1 — Qualidade da Bancada, Parser e Leitura do Texto Integral',
       );
     }
   });
+
+  it('garante checklist prático acionável (sem fragmentos de 1–2 palavras) e parâmetros detalhados nos blocos', async () => {
+    const curso = await carregarCursoNormalizado('instalacao-hvac');
+    const cad0103 = parseAulaParaBancadaCad(curso.todasAulasMap.get('01-03'));
+    for (const no of cad0103.nos) {
+      for (const item of no.destaquesPraticos) {
+        assert.ok(
+          item.length >= 24,
+          `01-03 bloco "${no.titulo}" não deve ter item de checklist fragmentado: "${item}"`
+        );
+      }
+    }
+    const blk08 = cad0103.nos.find((n) => n.titulo.includes('Conformidade'));
+    assert.equal(blk08?.notaSimon?.perfilId, 'conformidade_regulatoria');
+  });
 });

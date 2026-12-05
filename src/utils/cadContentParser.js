@@ -98,41 +98,55 @@ export function extrairGrandezasFisicas(textoPlano, limite = 8) {
 }
 
 /**
- * Extrai destaques práticos (itens de lista ou termos em `<strong>`) de um fragmento HTML
- * para criar botões/pílulas de leitura rápida na bancada.
+ * Extrai destaques práticos (itens de lista `<li>` ou sentenças completas com `<strong>`)
+ * para compor um checklist acionável na bancada — evitando fragmentos soltos de 1–2 palavras.
  */
 function extrairDestaquesPraticos(html, textoPlano) {
   const destaques = [];
   if (!html) return destaques;
 
-  // 1. Tenta extrair itens <li> curtos ou cabeçalhos internos
+  const adicionarUnico = (frase) => {
+    const limpa = String(frase || '').replace(/\s+/g, ' ').trim();
+    if (limpa.length < 24 || limpa.length > 240) return;
+    const chave = limpa.toLowerCase();
+    if (!destaques.some((d) => d.toLowerCase() === chave || d.toLowerCase().includes(chave.slice(0, 36)))) {
+      destaques.push(limpa);
+    }
+  };
+
+  // 1. Prioriza itens <li> (listas de passos, critérios e checklists reais)
   const liRegex = /<li[^>]*>([\s\S]*?)<\/li>/gi;
   let match;
   while ((match = liRegex.exec(html)) !== null && destaques.length < 5) {
-    const txt = extrairTextoPlano(match[1]);
-    if (txt.length > 12 && txt.length <= 180) {
-      destaques.push(txt);
-    }
+    adicionarUnico(extrairTextoPlano(match[1]));
   }
 
-  // 2. Se não houver <li> suficientes, extrai sentenças com `<strong>`
-  if (destaques.length < 3) {
-    const strongRegex = /<strong[^>]*>([\s\S]*?)<\/strong>/gi;
-    while ((match = strongRegex.exec(html)) !== null && destaques.length < 5) {
-      const termo = extrairTextoPlano(match[1]).replace(/:$/, '');
-      if (termo.length > 3 && termo.length <= 70 && !destaques.some((d) => d.includes(termo))) {
-        destaques.push(termo);
+  // 2. Complementa com sentenças completas de <p> que contenham <strong> (termos técnicos enfatizados)
+  if (destaques.length < 4) {
+    const pRegex = /<p[^>]*>([\s\S]*?)<\/p>/gi;
+    while ((match = pRegex.exec(html)) !== null && destaques.length < 5) {
+      if (!/<strong\b/i.test(match[1])) continue;
+      const textoP = extrairTextoPlano(match[1]);
+      const sentencas = textoP
+        .split(/(?<=[.!?])\s+/)
+        .map((s) => s.trim())
+        .filter((s) => s.length >= 30 && s.length <= 220);
+      for (const s of sentencas) {
+        if (destaques.length >= 5) break;
+        adicionarUnico(s);
       }
     }
   }
 
-  // 3. Fallback para as primeiras frases do texto plano
+  // 3. Fallback para as primeiras frases completas do texto plano
   if (destaques.length === 0 && textoPlano) {
     const frases = textoPlano
       .split(/(?<=[.!?])\s+/)
       .map((f) => f.trim())
-      .filter((f) => f.length > 20 && f.length < 180);
-    destaques.push(...frases.slice(0, 3));
+      .filter((f) => f.length >= 28 && f.length <= 220);
+    for (const f of frases.slice(0, 4)) {
+      adicionarUnico(f);
+    }
   }
 
   return destaques;
@@ -583,6 +597,7 @@ export function parseAulaParaBancadaCad(aula, roteiro = null) {
       htmlOriginal: fonteHtmlBruta,
       textoPlano,
       textoPlanoLower: textoPlano.toLowerCase(),
+      grandezasDetalhadas: extrairGrandezasDetalhadas(textoPlano, 8),
       grandezas: extrairGrandezasFisicas(textoPlano, 8),
       destaquesPraticos: extrairDestaquesPraticos(fonteHtmlBruta, textoPlano),
       subNos: extrairSubNosDeBloco(fonteHtmlBruta, tituloBase, 2),
@@ -607,6 +622,7 @@ export function parseAulaParaBancadaCad(aula, roteiro = null) {
         htmlOriginal: preambulo,
         textoPlano: preambuloTexto,
         textoPlanoLower: preambuloTexto.toLowerCase(),
+        grandezasDetalhadas: extrairGrandezasDetalhadas(preambuloTexto, 6),
         grandezas: extrairGrandezasFisicas(preambuloTexto, 6),
         destaquesPraticos: extrairDestaquesPraticos(preambulo, preambuloTexto),
         subNos: extrairSubNosDeBloco(preambulo, tituloPreambulo, nivelBloco),
@@ -632,6 +648,7 @@ export function parseAulaParaBancadaCad(aula, roteiro = null) {
         htmlOriginal: htmlSecao,
         textoPlano,
         textoPlanoLower: textoPlano.toLowerCase(),
+        grandezasDetalhadas: extrairGrandezasDetalhadas(textoPlano, 8),
         grandezas: extrairGrandezasFisicas(textoPlano, 8),
         destaquesPraticos: extrairDestaquesPraticos(htmlSecao, textoPlano),
         subNos: extrairSubNosDeBloco(htmlSecao, tituloLimpo, nivelBloco),

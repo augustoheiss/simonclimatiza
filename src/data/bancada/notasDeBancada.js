@@ -475,15 +475,29 @@ const PERFIS_BANCADA_SIMON = [
   {
     id: 'seguranca_nr_epi',
     regex:
-      /\b(?:epi|nr-?10|nr-?35|loto|bloqueio\s+e\s+etiquetagem|asfixia|cilindro|risco\s+fatal|choque\s+el[eé]trico|arco\s+el[eé]trico|seguran[cç]a\s+do\s+trabalho|escada|trabalho\s+em\s+altura)\w*/gi,
+      /\b(?:epi|nr-?10|nr-?35|loto|bloqueio\s+e\s+etiquetagem|asfixia|cilindro|risco\s+fatal|choque\s+el[eé]trico|arco\s+el[eé]trico|seguran[cç]a\s+do\s+trabalho|seguran[cç]a\s+ativa|mitiga[cç][aã]o|rds|spark-?proof|rosca\s+reversa|roscas\s+esquerdas|escada|trabalho\s+em\s+altura)\w*/gi,
     nota: {
-      tag: 'SEGURANÇA DE CAMPO (LOTO & EPI)',
+      tag: 'SEGURANÇA DE CAMPO (LOTO, A2L & EPI)',
       falaSimon:
-        'Nenhuma pressa de cliente ou obra atrasada vale um choque em 380V, uma queimadura criogênica ou uma queda de escada. Profissional de verdade volta pra casa inteiro todo santo dia.',
+        'Nenhuma pressa de cliente ou obra atrasada vale um choque em 380V, uma faísca perto de fluido A2L ou uma queda de escada. Profissional de verdade usa ferramenta certificada, trava LOTO e volta pra casa inteiro todo santo dia.',
       filosofia:
-        'Coragem técnica não é trabalhar energizado sem EPI — é ter firmeza para parar a obra até a condição estar 100% segura.',
+        'Coragem técnica não é trabalhar sem proteção — é ter firmeza para parar a obra até a condição estar 100% segura.',
       acaoPratica:
-        'Aplique bloqueio/etiquetagem (LOTO), teste ausência de tensão no multímetro e use EPI adequado antes de tocar em qualquer circuito.',
+        'Aplique LOTO, teste ausência de tensão, use EPI adequado e ferramentas Spark-Proof certificadas em fluidos A2L.',
+    },
+  },
+  {
+    id: 'conformidade_regulatoria',
+    regex:
+      /\b(?:epa|section\s+608|f-?gas|conformidade\s+regulat[oó]ria|protocolo\s+de\s+montreal|kigali|aim\s*act|recolhimento|recolhedora|ventila[cç][aã]o\s+proibida|ibama|diretivas\s+internacionais|licenciamento)\w*/gi,
+    nota: {
+      tag: 'CONFORMIDADE AMBIENTAL & RECOLHIMENTO',
+      falaSimon:
+        'Soltar fluido refrigerante no ar ("dar uma aliviadinha") não é mais só errado — é crime ambiental e atestado de amadorismo na frente de qualquer cliente corporativo! Recolhedora, cilindro próprio e registro de massa abrem as portas dos melhores contratos.',
+      filosofia:
+        'O técnico de elite cuida da máquina do cliente e da atmosfera que todos nós respiramos com o mesmo rigor.',
+      acaoPratica:
+        'Recolha 100% do refrigerante em cilindro homologado na balança e registre cada grama recuperada ou carregada no laudo.',
     },
   },
   {

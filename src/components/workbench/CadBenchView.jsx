@@ -365,11 +365,11 @@ export default function CadBenchView({
                 </h2>
 
                 <p
-                  className={`text-sm leading-relaxed ${
+                  className={`text-[14.5px] leading-relaxed ${
                     isLightMode ? 'text-[#556873]' : 'text-slate-200'
                   }`}
                 >
-                  “{filosofiaReal?.principio || noAtivo.notaSimon?.falaSimon}”
+                  “{noAtivo.notaSimon?.falaSimon}”
                 </p>
 
                 <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -388,8 +388,8 @@ export default function CadBenchView({
                       <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Sabedoria de ofício</span>
                     </div>
-                    <p className="text-[13px] leading-relaxed">
-                      {noAtivo.notaSimon?.filosofia}
+                    <p className="text-[13.5px] leading-relaxed">
+                      {filosofiaReal?.principio || noAtivo.notaSimon?.filosofia}
                     </p>
                   </div>
 
@@ -523,35 +523,50 @@ export default function CadBenchView({
                 </div>
 
                 {(noAtivo.grandezas?.length > 0 ? noAtivo.grandezas : grandezasGerais).length > 0 ? (
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                    {(noAtivo.grandezas?.length > 0
-                      ? noAtivo.grandezas
-                      : grandezasGerais.slice(0, 6)
-                    ).map((grandeza, gIdx) => (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {(noAtivo.grandezasDetalhadas?.length > 0
+                      ? noAtivo.grandezasDetalhadas
+                      : (noAtivo.grandezas?.length > 0
+                          ? noAtivo.grandezas
+                          : grandezasGerais.slice(0, 6)
+                        ).map((valor) => ({ valor, contexto: '' }))
+                    ).map((item, gIdx) => (
                       <button
                         key={gIdx}
                         type="button"
                         onClick={() => setLenteAtiva('detalhado')}
+                        title={item.contexto || item.valor}
                         className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                           isLightMode
                             ? 'bg-[#f2f6f8] hover:bg-white border-[#d3dde3] hover:border-[#176788]'
                             : 'bg-slate-950 hover:bg-sky-950/40 border-slate-800 hover:border-sky-500/40'
                         }`}
                       >
-                        <span
-                          className={`block text-xs ${
-                            isLightMode ? 'text-[#556873]' : 'text-slate-400'
-                          }`}
-                        >
-                          Valor #{String(gIdx + 1).padStart(2, '0')}
-                        </span>
-                        <span
-                          className={`text-sm cad-valor-medido font-bold ${
-                            isLightMode ? 'text-[#12303f]' : 'text-emerald-300'
-                          }`}
-                        >
-                          {grandeza}
-                        </span>
+                        <div className="flex items-center justify-between gap-2">
+                          <span
+                            className={`text-xs font-semibold ${
+                              isLightMode ? 'text-[#556873]' : 'text-slate-400'
+                            }`}
+                          >
+                            Medida #{String(gIdx + 1).padStart(2, '0')}
+                          </span>
+                          <span
+                            className={`text-sm cad-valor-medido font-bold ${
+                              isLightMode ? 'text-[#12303f]' : 'text-emerald-300'
+                            }`}
+                          >
+                            {item.valor}
+                          </span>
+                        </div>
+                        {item.contexto && (
+                          <span
+                            className={`block mt-1 text-xs leading-snug line-clamp-2 ${
+                              isLightMode ? 'text-[#556873]' : 'text-slate-300'
+                            }`}
+                          >
+                            {item.contexto}
+                          </span>
+                        )}
                       </button>
                     ))}
                   </div>

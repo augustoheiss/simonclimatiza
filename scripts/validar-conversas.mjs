@@ -10,15 +10,18 @@ import { cursoInstalacaoHVAC } from '../src/data/cursoInstalacaoHVAC.js';
 import { cursoManutencaoHVAC } from '../src/data/cursoManutencaoHVAC.js';
 import { cursoTVRProCO380V } from '../src/data/cursoTVRProCO380V.js';
 import { cursoVRF, cursoTVRPro } from '../src/data/treinamentos.js';
-import { ELENCO } from '../src/components/conversa/elenco.js';
+import { ELENCO, CENARIOS, EMOCOES_LABEL } from '../src/components/conversa/elenco.js';
 import { MANIFESTO_CONVERSAS } from '../src/data/conversas/manifesto.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 const CONVERSAS_DIR = path.join(ROOT_DIR, 'src', 'data', 'conversas');
+const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
 
 const ELENCO_KEYS = new Set(Object.keys(ELENCO));
+const CENARIOS_KEYS = new Set(Object.keys(CENARIOS));
+const EMOCOES_KEYS = new Set(Object.keys(EMOCOES_LABEL));
 const KEBAB_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const HTML_TAG_REGEX = /<\/?[a-z][\s\S]*?>/i;
 const MOJIBAKE_REGEX = /\uFFFD|Ã§|Ã£|Ã¡|Ã©|Ã­|Ã³|Ãº|Ãª|Ã´|Ã€|Ã‰|Ã“/;
@@ -186,6 +189,16 @@ async function executarValidacao() {
   const publicadosEncontrados = new Set();
   const todosArquivosMap = new Set();
 
+  // 0. Valida existência física dos avatares configurados em ELENCO
+  for (const [key, personagem] of Object.entries(ELENCO)) {
+    if (personagem.avatar) {
+      const avatarPath = path.join(PUBLIC_DIR, personagem.avatar.replace(/^\//, ''));
+      if (!fs.existsSync(avatarPath)) {
+        erros.push(`[elenco.js] Avatar ausente em public/: "${personagem.avatar}" (personagem "${key}").`);
+      }
+    }
+  }
+
   for (const info of arquivos) {
     const chaveEsperada = `${info.cursoPasta}/${info.aulaArquivo}`;
     todosArquivosMap.add(chaveEsperada);
@@ -225,6 +238,15 @@ async function executarValidacao() {
     if (!['rascunho', 'revisado', 'publicado'].includes(roteiro.status)) {
       erros.push(`[${relPath}] status inválido: "${roteiro.status}".`);
     }
+    if (roteiro.cenario && !CENARIOS_KEYS.has(roteiro.cenario)) {
+      erros.push(`[${relPath}] cenario "${roteiro.cenario}" não está registrado em CENARIOS (elenco.js).`);
+    }
+
+    const validarEmocao = (emocao, contexto) => {
+      if (emocao && !EMOCOES_KEYS.has(emocao)) {
+        erros.push(`[${relPath} -> ${contexto}] emocao "${emocao}" não está mapeada em EMOCOES_LABEL (elenco.js).`);
+      }
+    };
 
     // 4. Regra G-Publicação
     if (roteiro.status === 'publicado') {
@@ -382,6 +404,7 @@ async function executarValidacao() {
           if (!ELENCO_KEYS.has(beat.quem)) {
             erros.push(`[${relPath} -> ${ctx}] Personagem inválido: "${beat.quem}".`);
           }
+          validarEmocao(beat.emocao, `${ctx}.emocao`);
           validarTexto(beat.texto, `${ctx}.texto`, beat.fonte);
           break;
 
@@ -401,6 +424,7 @@ async function executarValidacao() {
                   if (!ELENCO_KEYS.has(falaR.quem)) {
                     erros.push(`[${relPath} -> ${opCtx}.reacao[${r}]] Personagem inválido: "${falaR.quem}".`);
                   }
+                  validarEmocao(falaR.emocao, `${opCtx}.reacao[${r}].emocao`);
                   validarTexto(
                     falaR.texto,
                     `${opCtx}.reacao[${r}]`,
@@ -435,6 +459,7 @@ async function executarValidacao() {
                   if (!ELENCO_KEYS.has(falaF.quem)) {
                     erros.push(`[${relPath} -> ${opCtx}.feedback[${f}]] Personagem inválido: "${falaF.quem}".`);
                   }
+                  validarEmocao(falaF.emocao, `${opCtx}.feedback[${f}].emocao`);
                   validarTexto(
                     falaF.texto,
                     `${opCtx}.feedback[${f}]`,
@@ -460,6 +485,7 @@ async function executarValidacao() {
               if (!ELENCO_KEYS.has(falaE.quem)) {
                 erros.push(`[${relPath} -> ${ctx}.explicacao[${e}]] Personagem inválido: "${falaE.quem}".`);
               }
+              validarEmocao(falaE.emocao, `${ctx}.explicacao[${e}].emocao`);
               validarTexto(falaE.texto, `${ctx}.explicacao[${e}]`, falaE.fonte || beat.fonte);
             }
           }
@@ -476,6 +502,7 @@ async function executarValidacao() {
               if (!ELENCO_KEYS.has(falaC.quem)) {
                 erros.push(`[${relPath} -> ${ctx}.falas[${c}]] Personagem inválido: "${falaC.quem}".`);
               }
+              validarEmocao(falaC.emocao, `${ctx}.falas[${c}].emocao`);
               validarTexto(falaC.texto, `${ctx}.falas[${c}]`, falaC.fonte || beat.fonte);
             }
           }
@@ -495,6 +522,7 @@ async function executarValidacao() {
               if (!ELENCO_KEYS.has(falaF.quem)) {
                 erros.push(`[${relPath} -> ${ctx}.falas[${f}]] Personagem inválido: "${falaF.quem}".`);
               }
+              validarEmocao(falaF.emocao, `${ctx}.falas[${f}].emocao`);
               validarTexto(falaF.texto, `${ctx}.falas[${f}]`, falaF.fonte || beat.fonte);
             }
           } else if (beat.texto) {
@@ -552,6 +580,12 @@ async function executarValidacao() {
 
         case 'inspecao': {
           validarTexto(beat.enunciado, `${ctx}.enunciado`, beat.fonte);
+          if (beat.imagem) {
+            const imgAbs = path.join(PUBLIC_DIR, beat.imagem.replace(/^\//, ''));
+            if (!fs.existsSync(imgAbs)) {
+              erros.push(`[${relPath} -> ${ctx}.imagem] Imagem não encontrada em public/: "${beat.imagem}".`);
+            }
+          }
           const listaPontos = beat.pontos || beat.opcoes;
           if (!Array.isArray(listaPontos) || listaPontos.length < 2) {
             erros.push(`[${relPath} -> ${ctx}] "inspecao" exige pelo menos 2 itens em "pontos".`);

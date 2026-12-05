@@ -141,9 +141,9 @@ describe('Fase 4 — invariantes de tipografia, acessibilidade e contrato da Aca
     }
   });
 
-  it('garante altura fluida mobile (min-h-dvh) no wrapper de AcademiaCatalogo e ocultação do FloatingWhatsApp na rota CAD', () => {
+  it('garante altura fluida (min-h-dvh) no wrapper de AcademiaCatalogo e ocultação do FloatingWhatsApp no player da Academia', () => {
     const catalogo = ler('src/pages/AcademiaCatalogo.jsx');
-    assert.match(catalogo, /min-h-dvh lg:h-dvh/);
+    assert.match(catalogo, /min-h-dvh/);
 
     const app = ler('src/App.jsx');
     assert.match(app, /!isCadWorkspaceRoute\s*&&\s*<FloatingWhatsApp\s*\/>/);

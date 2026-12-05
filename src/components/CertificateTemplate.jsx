@@ -1,9 +1,7 @@
 import React from 'react';
 import { QRCodeSVG } from 'qrcode.react';
-import fundoCertificado from '../assets/fundo-certificado.png';
+import fundoCertificado from '../assets/fundo-certificado.webp';
 import logoPng from '../assets/logo.png';
-import assinaturaMarcia from '../assets/assinatura-marcia.png';
-import assinaturaSimon from '../assets/assinatura-simon.png';
 
 /**
  * CertificateTemplate — Renders a full A4-landscape certificate.
@@ -258,22 +256,23 @@ const CertificateTemplate = React.forwardRef(function CertificateTemplate(
           width: '80%',
         }}
       >
-        {/* Signature 1 — Marcia */}
+        {/* Signature 1 — Marcia (fonte caligráfica conforme diretriz LGPD) */}
         <div style={{ textAlign: 'center', flex: '1', position: 'relative' }}>
-          <img
-            src={assinaturaMarcia}
-            alt="Assinatura Marcia Souza"
-            crossOrigin="anonymous"
+          <div
+            aria-hidden="true"
             style={{
-              width: '160px',
-              height: 'auto',
-              objectFit: 'contain',
-              display: 'block',
-              margin: '0 auto -10px auto',
+              fontFamily: "'Great Vibes', 'Playfair Display', Georgia, cursive",
+              fontSize: '40px',
+              lineHeight: '1.1',
+              color: '#12303f',
+              margin: '0 auto -4px auto',
               position: 'relative',
               zIndex: 2,
+              userSelect: 'none',
             }}
-          />
+          >
+            {nomeDiretora}
+          </div>
           <div
             style={{
               width: '200px',
@@ -298,22 +297,23 @@ const CertificateTemplate = React.forwardRef(function CertificateTemplate(
           </p>
         </div>
 
-        {/* Signature 2 — Simon */}
+        {/* Signature 2 — Simon (fonte caligráfica conforme diretriz LGPD) */}
         <div style={{ textAlign: 'center', flex: '1', position: 'relative' }}>
-          <img
-            src={assinaturaSimon}
-            alt="Assinatura Simon Souza"
-            crossOrigin="anonymous"
+          <div
+            aria-hidden="true"
             style={{
-              width: '160px',
-              height: 'auto',
-              objectFit: 'contain',
-              display: 'block',
-              margin: '0 auto -10px auto',
+              fontFamily: "'Great Vibes', 'Playfair Display', Georgia, cursive",
+              fontSize: '40px',
+              lineHeight: '1.1',
+              color: '#12303f',
+              margin: '0 auto -4px auto',
               position: 'relative',
               zIndex: 2,
+              userSelect: 'none',
             }}
-          />
+          >
+            {nomeInstrutor}
+          </div>
           <div
             style={{
               width: '200px',

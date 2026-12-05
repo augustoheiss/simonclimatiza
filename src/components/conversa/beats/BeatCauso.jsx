@@ -5,23 +5,48 @@ import { AlertOctagon } from 'lucide-react';
 
 /**
  * BeatCauso — Momento "Causo de Obra" (o preço real do erro / Zé Gambiarra).
- * Destaca um caso concreto de campo para fixar as consequências físicas ou financeiras.
+ * Suporta tema claro ("Laudo de Campo") e escuro ("Oficina Noturna").
  */
-export default function BeatCauso({ beat }) {
+export default function BeatCauso({ beat, isLightMode = true, modoApresentacao = false }) {
   return (
     <section
       aria-label={`Causo de Obra: ${beat.titulo}`}
-      className="my-5 rounded-2xl border border-amber-500/35 bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/25 p-5 shadow-md"
+      className={`my-5 rounded-2xl border p-5 shadow-sm ${
+        isLightMode
+          ? 'border-amber-300 bg-gradient-to-br from-amber-50/70 via-white to-orange-50/40'
+          : 'border-amber-500/35 bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/25 shadow-md'
+      }`}
     >
-      <div className="flex items-center gap-2.5 mb-3 pb-2.5 border-b border-amber-500/20">
-        <div className="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-500/40 flex items-center justify-center flex-shrink-0">
-          <AlertOctagon className="w-4 h-4 text-amber-400" aria-hidden="true" />
+      <div
+        className={`flex items-center gap-2.5 mb-3 pb-2.5 border-b ${
+          isLightMode ? 'border-amber-200' : 'border-amber-500/20'
+        }`}
+      >
+        <div
+          className={`w-8 h-8 rounded-lg border flex items-center justify-center flex-shrink-0 ${
+            isLightMode
+              ? 'bg-amber-100 border-amber-300'
+              : 'bg-amber-500/15 border-amber-400/40'
+          }`}
+        >
+          <AlertOctagon
+            className={`w-4 h-4 ${isLightMode ? 'text-[#b8430a]' : 'text-amber-400'}`}
+            aria-hidden="true"
+          />
         </div>
         <div className="min-w-0">
-          <span className="block text-xs font-extrabold text-amber-300">
+          <span
+            className={`block text-xs font-extrabold ${
+              isLightMode ? 'text-[#b8430a]' : 'text-amber-300'
+            }`}
+          >
             Causo de obra &bull; O preço do atalho
           </span>
-          <h4 className="text-sm sm:text-base font-extrabold text-white">
+          <h4
+            className={`font-serif-laudo font-bold ${
+              modoApresentacao ? 'text-lg sm:text-xl' : 'text-sm sm:text-base'
+            } ${isLightMode ? 'text-[#12303f]' : 'text-white'}`}
+          >
             {beat.titulo}
           </h4>
         </div>
@@ -36,6 +61,8 @@ export default function BeatCauso({ beat }) {
             texto={fala.texto}
             fonte={fala.fonte || beat.fonte}
             compacto
+            isLightMode={isLightMode}
+            modoApresentacao={modoApresentacao}
           />
         ))}
       </div>

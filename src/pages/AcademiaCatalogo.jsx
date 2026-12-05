@@ -1,819 +1,737 @@
 // src/pages/AcademiaCatalogo.jsx
-// Estação "AutoCAD" de Treinamentos, Módulos e Aulas da Academia Simon (100dvh Zero-Scroll).
-// Tema: Cristal Glacial & Prancheta do Certificado (claro, técnico e elegante).
-// Interatividade: Protocolo Sekundo / AutoCAD Interativo (inspeciona cada botão e pede confirmação).
+// Vitrine Editorial de Marketing + Central do Aluno da Academia Simon.
+// Tema unificado: "Laudo de Campo" (mesma linguagem visual da Home, rolagem natural, foco em conversão e clareza).
+// Zero importação estática dos ~2,5 MB de cursos: usa metadados leves de `catalogoCursosMeta.js`.
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
+  Play,
+  Coffee,
+  Award,
+  ArrowRight,
+  Lock,
+  Unlock,
+  CheckCircle2,
+  Sparkles,
+  KeyRound,
+  AlertCircle,
+  X,
+  LogOut,
   Flame,
   Wrench,
-  Coffee,
-  Play,
-  Layers,
-  Award,
-  CheckCircle2,
-  ArrowRight,
-  Home,
-  Cpu,
-  ListOrdered,
-  LogOut,
-  ExternalLink,
+  BookOpen,
 } from 'lucide-react';
-import { listarTodosCursosNormalizados } from '../utils/courseAdapter';
-import { parseAulaParaBancadaCad } from '../utils/cadContentParser';
-import useProgress from '../hooks/useProgress';
 import {
-  SimonActionGate,
-  SimonDirectModeToggle,
-} from '../components/ui/SimonActionGate';
-import { useSimonActionGate } from '../hooks/useSimonActionGate';
-import certBg from '../assets/fundo-textura-leve.webp';
+  CATALOGO_CURSOS_META,
+  DEGUSTACAO_GRATIS,
+} from '../data/catalogoCursosMeta';
+import { ELENCO } from '../components/conversa/elenco';
+import useProgress from '../hooks/useProgress';
+import { useModalFocusTrap } from '../hooks/useModalFocusTrap';
+import {
+  isAcademiaAutenticada,
+  autenticarAcademia,
+  desautenticarAcademia,
+} from '../utils/academiaAuth';
 
-const TODOS_CURSOS = listarTodosCursosNormalizados();
+const CENAS_ANTES_DEPOIS = [
+  {
+    antesTitulo: 'Adivinhar no olhômetro',
+    antesTexto:
+      'Pressão de sucção baixa? O amador corre pra botija completar gás, zera o superaquecimento e devolve líquido direto no compressor.',
+    depoisTitulo: 'Ler sinais vitais com física',
+    depoisTexto:
+      'Você cruza pressão, saturação, superaquecimento e sub-resfriamento no guardanapo — e separa falta de gás de entupimento em 2 minutos.',
+  },
+  {
+    antesTitulo: 'Brigar por preço lavando filtro',
+    antesTexto:
+      'Tenta vender "limpeza preventiva" pro síndico e perde orçamento pra quem cobra metade fazendo serviço meia-boca.',
+    depoisTitulo: 'Vender retorno financeiro (TCO)',
+    depoisTexto:
+      'Mostra que 88% do custo está na operação e 1,07 mm de sujeira derruba 21% da eficiência. Você deixa de ser despesa e vira consultor.',
+  },
+  {
+    antesTitulo: 'Travar diante de alarme 380V',
+    antesTexto:
+      'VRF piscando E2, xH0 ou P4 no telhado e o trocador de peças sai condenando placa cara sem testar barramento nem termistor.',
+    depoisTitulo: 'Diagnosticar causa raiz com método',
+    depoisTexto:
+      'Mede 120 Ω na malha P-Q-E, testa diodos do IPM a frio, confirma menos de 10 Vcc nos capacitores e resolve na primeira visita.',
+  },
+];
+
+const TURMA_BALCAO = [
+  {
+    id: 'simon',
+    frase:
+      '“Frio não existe e mágica não emite ART. O que você esconde atrás do forro hoje é o código de erro que te acorda no domingo.”',
+  },
+  {
+    id: 'bia',
+    frase:
+      '“A Segunda Lei da Termodinâmica não aceita parcelamento no Pix. Eu trago a norma, a unidade e a conta que convence o diretor financeiro.”',
+  },
+  {
+    id: 'juninho',
+    frase:
+      '“Eu faço a pergunta que todo mundo tem vergonha de fazer na frente do cliente — e erro no balcão pra você não errar na escada.”',
+  },
+  {
+    id: 'marta',
+    frase:
+      '“Forno sem vedação queima pão e queima lucro. Aqui no balcão eu ajudo vocês a transformar capricho técnico em negócio saudável.”',
+  },
+];
 
 export default function AcademiaCatalogo() {
   const navigate = useNavigate();
-  const { isAulaConcluida, getProgressoCurso } = useProgress();
+  const { getProgressoCurso } = useProgress();
 
-  // Estados de seleção estilo AutoCAD: Curso -> Modo/Módulo -> Aula -> Lente de Inspeção
-  const [cursoIdx, setCursoIdx] = useState(0);
-  const [modoTrilha, setModoTrilha] = useState('pratica'); // 'pratica' (Física->Instalação) | 'original'
-  const [grupoIdx, setGrupoIdx] = useState(0);
-  const [aulaSelecionadaId, setAulaSelecionadaId] = useState(null);
-  const [funcaoPreview, setFuncaoPreview] = useState('resumo'); // 'resumo' | 'blocos' | 'video' | 'slides'
-  const [slidePreviewIdx, setSlidePreviewIdx] = useState(0);
+  const [isVip, setIsVip] = useState(() => isAcademiaAutenticada());
+  const [modalVipAberto, setModalVipAberto] = useState(false);
+  const [rotaDesejada, setRotaDesejada] = useState(null);
+  const [codigo, setCodigo] = useState('');
+  const [erroCodigo, setErroCodigo] = useState('');
 
-  const {
-    pendingAction,
-    requestAction,
-    confirmAction,
-    cancelAction,
-    directMode,
-    setDirectMode,
-  } = useSimonActionGate();
+  const modalRef = useRef(null);
+  const inputCodigoRef = useRef(null);
 
-  const cursoAtual = TODOS_CURSOS[cursoIdx] || TODOS_CURSOS[0];
-
-  const gruposCurso = useMemo(
-    () =>
-      modoTrilha === 'pratica' && cursoAtual.trilhasPraticas?.length > 0
-        ? cursoAtual.trilhasPraticas
-        : cursoAtual.modulosOriginais || [],
-    [cursoAtual, modoTrilha]
+  useModalFocusTrap(
+    modalVipAberto,
+    modalRef,
+    () => {
+      setModalVipAberto(false);
+      setErroCodigo('');
+    },
+    inputCodigoRef
   );
 
-  const grupoAtual = gruposCurso[grupoIdx] || gruposCurso[0] || null;
-  const aulasDoGrupo = useMemo(() => grupoAtual?.aulas || [], [grupoAtual]);
+  const resumoProgresso = CATALOGO_CURSOS_META.map((curso) => ({
+    curso,
+    progresso: getProgressoCurso(curso.id, curso.totalAulasCertificaveis),
+  }));
 
-  const aulaAtiva = useMemo(() => {
-    if (aulaSelecionadaId) {
-      const achou = aulasDoGrupo.find((a) => a.idStr === String(aulaSelecionadaId));
-      if (achou) return achou;
+  const totalConcluidasGeral = resumoProgresso.reduce((acc, item) => acc + item.progresso.count, 0);
+  const totalCertificaveisGeral = resumoProgresso.reduce(
+    (acc, item) => acc + item.progresso.total,
+    0
+  );
+  const percentualGeral =
+    totalCertificaveisGeral > 0
+      ? Math.round((totalConcluidasGeral / totalCertificaveisGeral) * 100)
+      : 0;
+
+  // Curso sugerido para "Continuar estudando" (primeiro com progresso em andamento, ou Instalação)
+  const cursoEmAndamento =
+    resumoProgresso.find((r) => r.progresso.count > 0 && !r.progresso.completo)?.curso ||
+    CATALOGO_CURSOS_META[0];
+
+  function abrirModalVip(rotaDestino = null) {
+    setRotaDesejada(rotaDestino);
+    setErroCodigo('');
+    setCodigo('');
+    setModalVipAberto(true);
+  }
+
+  function handleDesbloquearVip(e) {
+    e.preventDefault();
+    if (autenticarAcademia(codigo)) {
+      setIsVip(true);
+      setModalVipAberto(false);
+      setErroCodigo('');
+      setCodigo('');
+      if (rotaDesejada) {
+        const destino = rotaDesejada;
+        setRotaDesejada(null);
+        navigate(destino);
+      }
+    } else {
+      setErroCodigo('Código inválido. Confirme sua credencial VIP com a equipe da Simon.');
+      setCodigo('');
     }
-    return aulasDoGrupo[0] || cursoAtual.primeiraAulaPratica || cursoAtual.todasAulas[0];
-  }, [aulasDoGrupo, aulaSelecionadaId, cursoAtual]);
+  }
 
-  const dadosCadAula = useMemo(() => parseAulaParaBancadaCad(aulaAtiva), [aulaAtiva]);
+  function handleBloquearAcesso() {
+    desautenticarAcademia();
+    setIsVip(false);
+  }
 
-  const totalCertificaveis = cursoAtual.todasAulas.filter(
-    (a) => String(a.id) !== 'apresentacao'
-  ).length;
-  const progressoCurso = getProgressoCurso(cursoAtual.id, totalCertificaveis);
-
-  const selecionarCurso = (idx) => {
-    const c = TODOS_CURSOS[idx];
-    requestAction({
-      isAlreadyActive: idx === cursoIdx,
-      code: c.codigoCad || `CRS-0${idx + 1}`,
-      category: 'PASSO 1 · Seleção de Treinamento Técnico',
-      title: c.nomeCurto,
-      subtitle: `${c.todasAulas.length} Aulas e Módulos Práticos`,
-      description:
-        c.descricao ||
-        `Carrega na bancada todos os módulos, aulas práticas, vídeos e simuladores do treinamento ${c.nomeCurto}.`,
-      highlights: [
-        `${c.todasAulas.length} Aulas Técnicas Estruturadas`,
-        'Árvore de Módulos (Física ➔ Prática ou Por Módulo)',
-        'Simuladores de Conversa (Papo de Balcão) e Quiz',
-        'Certificação Oficial com Validação por QR Code',
-      ],
-      confirmLabel: `Carregar ${c.nomeCurto}`,
-      badgeColor: 'sky',
-      onConfirm: () => {
-        setCursoIdx(idx);
-        setGrupoIdx(0);
-        setAulaSelecionadaId(null);
-        setSlidePreviewIdx(0);
-      },
-    });
-  };
-
-  const selecionarGrupo = (idx) => {
-    const g = gruposCurso[idx];
-    requestAction({
-      isAlreadyActive: idx === grupoIdx,
-      code: g?.codigo || `MOD-0${idx + 1}`,
-      category: `PASSO 2 · Módulo de ${cursoAtual.nomeCurto}`,
-      title: g?.titulo || 'Módulo Técnico',
-      description: `Exibe as ${g?.aulas?.length || 0} aulas pertencentes a esta camada/módulo para inspeção na coluna central.`,
-      highlights: (g?.aulas || []).slice(0, 4).map((a) => a.titulo),
-      confirmLabel: `Abrir Módulo ${g?.codigo || ''}`,
-      badgeColor: 'emerald',
-      onConfirm: () => {
-        setGrupoIdx(idx);
-        setAulaSelecionadaId(null);
-        setSlidePreviewIdx(0);
-      },
-    });
-  };
-
-  const selecionarAula = (aula, funcaoOpcional) => {
-    requestAction({
-      isAlreadyActive: aula.idStr === aulaAtiva?.idStr && !funcaoOpcional,
-      code: `AULA-${String(aula.id).toUpperCase()}`,
-      category: `PASSO 3 · Seleção de Aula (${cursoAtual.nomeCurto})`,
-      title: aula.titulo,
-      description:
-        'Carrega na prancheta à direita a Visão Prática do Professor Simon, grandezas físicas, blocos de conteúdo, slides e vídeo desta aula.',
-      highlights: [
-        'Visão Prática & Filosofia de Oficina do Simon',
-        'Blocos Técnicos Estruturados e Grandezas Físicas',
-        aula.possuiConversa
-          ? 'Possui Simulador Interativo "Papo de Balcão"'
-          : 'Acesso Direto ao CAD Workbench em Tela Cheia',
-      ],
-      confirmLabel: `Carregar Aula ${String(aula.id).toUpperCase()}`,
-      badgeColor: 'sky',
-      onConfirm: () => {
-        setAulaSelecionadaId(aula.idStr);
-        setSlidePreviewIdx(0);
-        if (funcaoOpcional) setFuncaoPreview(funcaoOpcional);
-        if (typeof window !== 'undefined' && window.innerWidth < 1024) {
-          requestAnimationFrame(() => {
-            document
-              .getElementById('catalogo-preview-aula')
-              ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          });
-        }
-      },
-    });
-  };
-
-  const abrirNoWorkbench = (aula, view = 'bancada') => {
-    const viewLabels = {
-      bancada: 'Bancada Prática (F2)',
-      raiox: 'Raio-X 100% Detalhado (F3)',
-      conversa: 'Simulador Papo de Balcão (F6)',
-    };
-    requestAction({
-      code: `WB-${view.toUpperCase()}`,
-      category: 'Estação CAD Workbench em Tela Cheia',
-      title: `${aula.titulo}`,
-      subtitle: `Modo de abertura: ${viewLabels[view] || view}`,
-      description:
-        'Abre a estação de trabalho completa com as ferramentas F1 a F6, inspetor lateral de grandezas físicas e controle de conclusão da aula.',
-      highlights: [
-        'Ferramentas F1 (Vídeo/Slides), F2 (Bancada), F3 (Raio-X)',
-        'Ferramentas F4 (Diagrama), F5 (Quiz) e F6 (Papo de Balcão)',
-        'Registro automático de progresso para o certificado',
-      ],
-      confirmLabel: 'Confirmar e abrir bancada',
-      badgeColor: 'emerald',
-      onConfirm: () => {
-        navigate(`${cursoAtual.rotaUrl}?aula=${encodeURIComponent(aula.id)}&view=${view}`);
-      },
-    });
-  };
-
-  function handleLogoutVip() {
-    localStorage.removeItem('simon_academia_auth');
-    navigate('/');
+  function handleAbrirCurso(curso, modo = 'aula') {
+    const destino = `${curso.rotaUrl}?aula=${encodeURIComponent(curso.primeiraAulaId)}&view=${modo}`;
+    if (isVip || curso.possuiDegustacao) {
+      navigate(destino);
+    } else {
+      abrirModalVip(destino);
+    }
   }
 
   return (
-    <div className="min-h-dvh lg:h-dvh w-full lg:overflow-hidden flex flex-col bg-gradient-to-b from-sky-50/70 via-white to-sky-50/50 text-slate-900 select-none sm:select-text font-sans">
-      {/* Modal Sekundo / AutoCAD Interativo de Inspeção e Confirmação */}
-      <SimonActionGate
-        action={pendingAction}
-        onConfirm={confirmAction}
-        onCancel={cancelAction}
-        directMode={directMode}
-        onToggleDirectMode={setDirectMode}
-      />
-
-      {/* ── 1. RIBBON SUPERIOR DA ACADEMIA SIMON (TEMA CRISTAL GLACIAL DO CERTIFICADO) ── */}
-      <header className="relative flex-shrink-0 px-3 sm:px-5 py-2.5 bg-white/95 border-b-2 border-sky-200 flex flex-wrap items-center justify-between gap-2 z-40 shadow-2xs overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-[0.12] pointer-events-none bg-cover bg-center"
-          style={{ backgroundImage: `url(${certBg})` }}
-        />
-
-        <div className="relative z-10 flex items-center gap-3 min-w-0">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-extrabold text-[#1a3a5c] hover:text-[#0284c7] transition-colors shadow-2xs flex-shrink-0"
-          >
-            <Home className="w-3.5 h-3.5 text-[#0284c7]" />
-            <span>Início B2B</span>
-          </Link>
-
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-md text-xs font-bold bg-sky-100 text-[#0369a1] border border-sky-300">
-                Academia Simon &bull; Catálogo
+    <div className="tema-laudo min-h-dvh w-full bg-papel text-tinta">
+      {/* ── 1. HERO DE APRESENTAÇÃO DE MARKETING (ABOVE THE FOLD) ── */}
+      <section className="bg-laudo border-b border-filete" aria-labelledby="academia-hero-titulo">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 lg:py-16 grid gap-10 lg:grid-cols-[1.15fr_0.85fr] items-center">
+          <div>
+            <div className="flex flex-wrap items-center gap-2 mb-4">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-papel text-refrigerante-escuro border border-filete">
+                <Flame className="w-3.5 h-3.5 text-alerta-escuro" aria-hidden="true" />
+                Academia Simon · Formação Prática em HVAC-R
               </span>
-              <span className="hidden md:inline text-xs font-semibold text-slate-600">
-                Progresso em {cursoAtual.nomeCurto}: {progressoCurso.count}/{progressoCurso.total} (
-                {progressoCurso.percentual}%)
-              </span>
+              {isVip && (
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                  <Unlock className="w-3.5 h-3.5" aria-hidden="true" />
+                  Acesso VIP liberado
+                </span>
+              )}
             </div>
-            <h1 className="text-sm sm:text-base font-extrabold text-[#1a3a5c] truncate mt-0.5">
-              Central de treinamentos, módulos e aulas
+
+            <h1
+              id="academia-hero-titulo"
+              className="text-4xl sm:text-5xl text-tinta leading-[1.1] tracking-tight"
+            >
+              Ar-condicionado sem misticismo. Física no manifold, humor no balcão e laudo na mão.
             </h1>
-          </div>
-        </div>
 
-        <div className="relative z-10 flex items-center gap-2 flex-wrap">
-          <SimonDirectModeToggle
-            directMode={directMode}
-            setDirectMode={setDirectMode}
-          />
+            <p className="mt-5 text-lg text-aco-escuro max-w-xl leading-relaxed">
+              Esqueça apostilas sonolentas. Aqui você aprende instalação, manutenção, placas Inverter e sistemas VRF/380V em conversas reais de oficina, simuladores de campo e tabelas prontas para subir na escada.
+            </p>
 
-          <Link
-            to="/certificados"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-extrabold transition-all shadow-2xs"
-          >
-            <Award className="w-3.5 h-3.5 text-amber-700" />
-            <span>Certificados</span>
-          </Link>
-
-          <button
-            type="button"
-            onClick={() => abrirNoWorkbench(aulaAtiva, 'bancada')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#0369a1] hover:bg-[#0284c7] text-white text-xs font-extrabold shadow-md shadow-sky-600/20 cursor-pointer"
-          >
-            <Wrench className="w-3.5 h-3.5" />
-            <span>Abrir aula na bancada</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
-
-          <button
-            type="button"
-            onClick={handleLogoutVip}
-            aria-label="Bloquear acesso e voltar ao início"
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white hover:bg-red-50 border border-sky-200 hover:border-red-300 text-slate-700 hover:text-red-700 text-xs font-bold transition-colors cursor-pointer"
-            title="Bloquear acesso à Academia e voltar ao início"
-          >
-            <LogOut className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Bloquear acesso</span>
-          </button>
-        </div>
-      </header>
-
-      {/* ── 2. CORPO EM 3 PAINÉIS (TEMA CLARO PRANCHETA DO CERTIFICADO) ── */}
-      <div className="flex-1 min-h-0 flex flex-col lg:flex-row lg:overflow-hidden bg-white">
-        {/* ════════════════════════════════════════════════════════════════════
-            PAINEL 1 (ESQUERDA): PASSO 1 (TREINAMENTOS) + PASSO 2 (MÓDULOS)
-        ════════════════════════════════════════════════════════════════════ */}
-        <aside className="w-full lg:w-[330px] xl:w-[360px] flex-shrink-0 bg-sky-50/70 border-b lg:border-b-0 lg:border-r-2 border-sky-200 p-3 flex flex-col gap-3 lg:h-full lg:overflow-y-auto">
-          {/* PASSO 1: Seletor dos Treinamentos */}
-          <div>
-            <div className="flex items-center justify-between mb-1.5">
-              <span className="text-xs font-bold text-[#0369a1]">
-                Passo 1 &bull; Escolha o treinamento ({TODOS_CURSOS.length})
-              </span>
-            </div>
-            <div className="grid grid-cols-1 gap-1.5">
-              {TODOS_CURSOS.map((c, idx) => {
-                const ativo = idx === cursoIdx;
-                const totCert = c.todasAulas.filter((a) => String(a.id) !== 'apresentacao').length;
-                const prog = getProgressoCurso(c.id, totCert);
-
-                return (
+            {/* CTAs principais */}
+            <div className="mt-8 flex flex-col sm:flex-row flex-wrap gap-3">
+              {isVip ? (
+                <>
                   <button
-                    key={c.id}
                     type="button"
-                    onClick={() => selecionarCurso(idx)}
-                    className={`w-full text-left p-2.5 rounded-xl border-2 transition-all cursor-pointer flex items-center justify-between gap-2 ${
-                      ativo
-                        ? 'bg-white border-[#0284c7] text-[#1a3a5c] shadow-sm ring-2 ring-sky-300/40'
-                        : 'bg-white/80 hover:bg-white border-sky-200 text-slate-700 hover:border-sky-300'
-                    }`}
+                    onClick={() => handleAbrirCurso(cursoEmAndamento, 'aula')}
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-refrigerante-escuro hover:bg-tinta text-white font-semibold px-6 py-3.5 text-sm transition-colors cursor-pointer"
                   >
-                    <div className="min-w-0">
-                      <span className="text-xs font-bold text-[#0369a1] block">
-                        {c.codigoCad}
-                      </span>
-                      <span className="text-[13px] font-extrabold truncate block text-[#1a3a5c]">
-                        {c.nomeCurto}
-                      </span>
-                    </div>
-                    <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-sky-50 text-[#0369a1] border border-sky-200 flex-shrink-0">
-                      {c.todasAulas.length} aulas &bull; {prog.percentual}%
+                    <Play className="w-4 h-4" aria-hidden="true" />
+                    <span>
+                      {totalConcluidasGeral > 0
+                        ? `Continuar: ${cursoEmAndamento.nomeCurto}`
+                        : `Começar por ${cursoEmAndamento.nomeCurto}`}
                     </span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </button>
-                );
-              })}
+
+                  <Link
+                    to="/certificados"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-filete bg-papel hover:bg-white text-tinta font-semibold px-5 py-3.5 text-sm transition-colors"
+                  >
+                    <Award className="w-4 h-4 text-alerta-escuro" aria-hidden="true" />
+                    <span>Meus Certificados ({percentualGeral}%)</span>
+                  </Link>
+
+                  <button
+                    type="button"
+                    onClick={handleBloquearAcesso}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-filete bg-laudo hover:bg-red-50 hover:border-red-200 text-aco-escuro hover:text-red-700 font-semibold px-4 py-3.5 text-xs transition-colors cursor-pointer"
+                    title="Bloquear acesso VIP neste navegador"
+                  >
+                    <LogOut className="w-4 h-4" aria-hidden="true" />
+                    <span>Bloquear acesso</span>
+                  </button>
+                </>
+              ) : (
+                <>
+                  <Link
+                    to={DEGUSTACAO_GRATIS.rotaUrl}
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-refrigerante-escuro hover:bg-tinta text-white font-semibold px-6 py-3.5 text-sm transition-colors shadow-sm"
+                  >
+                    <Coffee className="w-4 h-4" aria-hidden="true" />
+                    <span>Fazer Aula 01-01 grátis agora</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </Link>
+
+                  <button
+                    type="button"
+                    onClick={() => abrirModalVip(null)}
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-aco-escuro/40 bg-laudo hover:bg-papel text-tinta font-semibold px-6 py-3.5 text-sm transition-colors cursor-pointer"
+                  >
+                    <KeyRound className="w-4 h-4 text-refrigerante-escuro" aria-hidden="true" />
+                    <span>Já tenho código VIP</span>
+                  </button>
+                </>
+              )}
             </div>
+
+            {!isVip && (
+              <p className="mt-4 text-xs text-aco-escuro flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-alerta-escuro shrink-0" aria-hidden="true" />
+                <span>
+                  Test-drive aberto sem senha: experimente a{' '}
+                  <strong>{DEGUSTACAO_GRATIS.titulo}</strong> com simulador de manifold, filosofia e bancada completa.
+                </span>
+              </p>
+            )}
           </div>
 
-          {/* PASSO 2: Alternador Trilha Prática do Simon (Física -> Instalação) vs Ordem de Módulos */}
+          {/* Card visual com foto real do Simon lecionando no SENAI */}
+          <div className="space-y-4">
+            <figure className="rounded-2xl overflow-hidden border border-filete bg-papel shadow-md">
+              <img
+                src="/images/instagram/extra-01-DaF5qtFxPZB.jpg"
+                alt="Professor Simon Souza em laboratório didático de climatização no SENAI Suíço-Brasileira"
+                width="900"
+                height="600"
+                className="w-full h-72 sm:h-80 object-cover object-top"
+              />
+              <figcaption className="p-4 bg-laudo border-t border-filete flex items-center justify-between gap-3">
+                <div>
+                  <p className="text-sm font-semibold text-tinta">
+                    Prof. Simon Souza · 21 anos de obra e docência SENAI
+                  </p>
+                  <p className="text-xs text-aco-escuro mt-0.5">
+                    O mesmo método usado em Chillers, VRF Daikin/Trane e contratos PMOC em São Paulo.
+                  </p>
+                </div>
+                <span className="valor-medido text-sm font-semibold px-2.5 py-1 rounded-lg bg-papel border border-filete text-refrigerante-escuro shrink-0">
+                  436 µm
+                </span>
+              </figcaption>
+            </figure>
+
+            {/* Barra de progresso do aluno VIP (quando autenticado) */}
+            {isVip && (
+              <div className="rounded-xl border border-filete bg-papel p-4 flex items-center justify-between gap-4">
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center justify-between text-xs font-semibold text-tinta mb-1.5">
+                    <span>Seu progresso geral na Academia</span>
+                    <span className="valor-medido text-refrigerante-escuro">
+                      {totalConcluidasGeral}/{totalCertificaveisGeral} aulas ({percentualGeral}%)
+                    </span>
+                  </div>
+                  <div className="h-2 rounded-full bg-white border border-filete overflow-hidden">
+                    <div
+                      className="h-full bg-refrigerante-escuro rounded-full transition-all duration-300"
+                      style={{ width: `${percentualGeral}%` }}
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* ── 2. FAIXA DE NÚMEROS-HERÓI (BIG STATS) ── */}
+      <section className="bg-tinta text-white" aria-label="Números da Academia Simon">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-2 lg:grid-cols-4 gap-6">
           <div>
-            <div className="flex items-center justify-between mb-1.5">
-              <span className="text-xs font-bold text-emerald-800">
-                Passo 2 &bull; Trilha e módulos do curso
-              </span>
-            </div>
-            <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-white border border-sky-200 mb-2 shadow-2xs">
-              <button
-                type="button"
-                onClick={() => {
-                  setModoTrilha('pratica');
-                  setGrupoIdx(0);
-                }}
-                className={`py-1.5 px-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1 cursor-pointer transition-colors ${
-                  modoTrilha === 'pratica'
-                    ? 'bg-[#0369a1] text-white shadow-2xs'
-                    : 'text-slate-700 hover:text-[#1a3a5c] hover:bg-sky-50'
-                }`}
-              >
-                <Flame className="w-3.5 h-3.5 flex-shrink-0" />
-                <span>Da física à prática</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setModoTrilha('original');
-                  setGrupoIdx(0);
-                }}
-                className={`py-1.5 px-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1 cursor-pointer transition-colors ${
-                  modoTrilha === 'original'
-                    ? 'bg-[#0369a1] text-white shadow-2xs'
-                    : 'text-slate-700 hover:text-[#1a3a5c] hover:bg-sky-50'
-                }`}
-              >
-                <ListOrdered className="w-3.5 h-3.5 flex-shrink-0" />
-                <span>Por módulo</span>
-              </button>
-            </div>
-
-            {/* Botões das Camadas / Módulos do Curso */}
-            <div className="space-y-1.5">
-              {gruposCurso.map((g, idx) => {
-                const ativo = idx === grupoIdx;
-                return (
-                  <button
-                    key={g.id}
-                    type="button"
-                    onClick={() => selecionarGrupo(idx)}
-                    className={`w-full text-left p-2.5 rounded-xl border-2 transition-all cursor-pointer ${
-                      ativo
-                        ? 'bg-emerald-50/90 border-emerald-500 text-[#1a3a5c] shadow-2xs'
-                        : 'bg-white/80 hover:bg-white border-sky-200 text-slate-700 hover:border-sky-300'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="font-bold text-emerald-800">{g.codigo}</span>
-                      <span className="text-slate-600 font-semibold">{g.aulas?.length || 0} aulas</span>
-                    </div>
-                    <p className="text-[13px] font-extrabold mt-0.5 leading-snug line-clamp-2 text-[#1a3a5c]">
-                      {g.titulo}
-                    </p>
-                  </button>
-                );
-              })}
-            </div>
+            <p className="valor-medido text-3xl sm:text-4xl font-semibold text-sky-300">5</p>
+            <p className="text-xs sm:text-sm text-slate-200 mt-1">
+              Cursos completos de instalação, manutenção e VRF 380V
+            </p>
           </div>
-        </aside>
+          <div>
+            <p className="valor-medido text-3xl sm:text-4xl font-semibold text-amber-300">79</p>
+            <p className="text-xs sm:text-sm text-slate-200 mt-1">
+              Roteiros interativos “Papo de Balcão” com desafios de campo
+            </p>
+          </div>
+          <div>
+            <p className="valor-medido text-3xl sm:text-4xl font-semibold text-emerald-300">170h</p>
+            <p className="text-xs sm:text-sm text-slate-200 mt-1">
+              De carga horária certificável com validação por QR Code
+            </p>
+          </div>
+          <div>
+            <p className="valor-medido text-3xl sm:text-4xl font-semibold text-white">3 modos</p>
+            <p className="text-xs sm:text-sm text-slate-200 mt-1">
+              Aula Viva, Bancada de Campo e Apostila + Modo TV de sala
+            </p>
+          </div>
+        </div>
+      </section>
 
-        {/* ════════════════════════════════════════════════════════════════════
-            PAINEL 2 (CENTRO): PASSO 3 (BOTÕES DE AULAS DO MÓDULO ATIVO)
-        ════════════════════════════════════════════════════════════════════ */}
-        <div className="w-full lg:w-[310px] xl:w-[340px] flex-shrink-0 bg-sky-50/35 border-b lg:border-b-0 lg:border-r-2 border-sky-200 p-3 flex flex-col gap-2 lg:h-full lg:overflow-y-auto">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-bold text-[#1a3a5c]">
-              Passo 3 &bull; Escolha a aula ({aulasDoGrupo.length})
+      {/* ── 3. O ANTES E O DEPOIS (FRAMEWORK BAB APLICADO AO TÉCNICO) ── */}
+      <section className="py-14 lg:py-16 border-b border-filete bg-papel" aria-labelledby="bab-titulo">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="max-w-2xl mb-10">
+            <span className="text-xs font-semibold uppercase tracking-wider text-refrigerante-escuro">
+              Por que este curso é diferente
             </span>
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-[#0369a1]">
-                {grupoAtual?.codigo}
-              </span>
-              <a
-                href="#catalogo-preview-aula"
-                className="lg:hidden text-xs font-bold text-[#0369a1] underline"
-              >
-                Ir para prévia ↓
-              </a>
-            </div>
+            <h2 id="bab-titulo" className="mt-2 text-3xl sm:text-4xl text-tinta">
+              Do “trocador de peça no chute” ao especialista que assina o laudo.
+            </h2>
+            <p className="mt-3 text-base text-aco-escuro">
+              Cada aula começa no incêndio real da obra — com humor seco, física no guardanapo e a ferramenta certa na mão.
+            </p>
           </div>
 
-          <div className="space-y-2">
-            {aulasDoGrupo.map((a) => {
-              const ativa = a.idStr === aulaAtiva?.idStr;
-              const concluida = isAulaConcluida(cursoAtual.id, a.id);
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {CENAS_ANTES_DEPOIS.map((cena, idx) => (
+              <article
+                key={idx}
+                className="rounded-2xl border border-filete bg-laudo p-6 flex flex-col justify-between gap-5 shadow-2xs"
+              >
+                <div>
+                  <span className="inline-block text-xs font-semibold px-2.5 py-1 rounded-md bg-amber-50 text-amber-900 border border-amber-200 mb-3">
+                    Antes · Na rua
+                  </span>
+                  <h3 className="text-lg text-tinta mb-2">{cena.antesTitulo}</h3>
+                  <p className="text-sm text-aco-escuro leading-relaxed">{cena.antesTexto}</p>
+                </div>
 
+                <div className="pt-4 border-t border-filete">
+                  <span className="inline-block text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-900 border border-emerald-200 mb-2.5">
+                    Depois · Padrão Simon
+                  </span>
+                  <h4 className="text-base font-bold text-tinta mb-1.5">{cena.depoisTitulo}</h4>
+                  <p className="text-sm text-aco-escuro leading-relaxed">{cena.depoisTexto}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── 4. OS 5 CURSOS EM CARDS EDITORIAIS (ESTILO APRESENTAÇÃO DE MARKETING) ── */}
+      <section
+        id="cursos"
+        className="py-14 lg:py-16 border-b border-filete bg-laudo"
+        aria-labelledby="catalogo-cursos-titulo"
+      >
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div className="max-w-2xl">
+              <span className="text-xs font-semibold uppercase tracking-wider text-refrigerante-escuro">
+                Trilhas da Academia
+              </span>
+              <h2 id="catalogo-cursos-titulo" className="mt-2 text-3xl sm:text-4xl text-tinta">
+                Escolha sua próxima bancada de treinamento
+              </h2>
+              <p className="mt-2 text-base text-aco-escuro">
+                Todos os cursos combinam Aula Viva interativa, tabelas técnicas de campo, videoaulas, slides e certificado com QR Code.
+              </p>
+            </div>
+
+            {!isVip && (
+              <button
+                type="button"
+                onClick={() => abrirModalVip(null)}
+                className="inline-flex items-center gap-2 self-start md:self-auto px-4 py-2.5 rounded-xl border border-filete bg-papel hover:bg-white text-xs font-bold text-refrigerante-escuro cursor-pointer"
+              >
+                <KeyRound className="w-4 h-4" aria-hidden="true" />
+                <span>Desbloquear catálogo completo (VIP)</span>
+              </button>
+            )}
+          </div>
+
+          <div className="space-y-6">
+            {resumoProgresso.map(({ curso, progresso }) => {
+              const liberado = isVip || curso.possuiDegustacao;
               return (
-                <div
-                  key={a.idStr}
-                  className={`rounded-xl border-2 p-2.5 transition-all ${
-                    ativa
-                      ? 'bg-white border-[#0284c7] shadow-md ring-2 ring-sky-300/40'
-                      : concluida
-                      ? 'bg-emerald-50/60 border-emerald-300'
-                      : 'bg-white/90 hover:bg-white border-sky-200 hover:border-sky-300'
-                  }`}
+                <article
+                  key={curso.id}
+                  className="rounded-2xl border border-filete bg-papel/50 hover:bg-papel/80 transition-colors overflow-hidden shadow-2xs"
                 >
-                  <button
-                    type="button"
-                    onClick={() => selecionarAula(a)}
-                    className="w-full text-left cursor-pointer"
-                  >
-                    <div className="flex items-center justify-between gap-1 mb-1">
-                      <span className="text-xs font-bold text-[#0369a1]">
-                        Aula {String(a.id).toUpperCase()}
-                      </span>
-                      <div className="flex items-center gap-1.5">
-                        {concluida && (
-                          <CheckCircle2
-                            aria-label="Aula concluída"
-                            className="w-4 h-4 text-emerald-700"
-                          />
-                        )}
-                        {a.possuiConversa && (
-                          <span className="text-xs font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300">
-                            Papo de balcão
+                  <div className="grid grid-cols-1 lg:grid-cols-[320px_1fr] items-stretch">
+                    {/* Foto real de obra + Big Stat sobreposto limpo */}
+                    <div className="relative bg-tinta min-h-[220px] lg:min-h-full flex flex-col justify-between overflow-hidden">
+                      <img
+                        src={curso.fotoCapa}
+                        alt={curso.fotoAlt}
+                        loading="lazy"
+                        className="absolute inset-0 w-full h-full object-cover opacity-55"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-tinta via-tinta/70 to-tinta/30" />
+
+                      <div className="relative z-10 p-4 flex items-center justify-between gap-2">
+                        <span className="px-2.5 py-1 rounded-md text-xs font-semibold bg-white/15 backdrop-blur-xs text-white border border-white/25">
+                          {curso.badge}
+                        </span>
+                        <span className="valor-medido text-xs font-semibold text-sky-200">
+                          {curso.cargaHoraria} · {curso.totalAulas} aulas
+                        </span>
+                      </div>
+
+                      <div className="relative z-10 p-5 pt-10">
+                        <p className="valor-medido text-3xl sm:text-4xl font-semibold text-white">
+                          {curso.bigStat.valor}
+                        </p>
+                        <p className="text-xs text-slate-200 mt-1 leading-snug">
+                          {curso.bigStat.rotulo}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Corpo editorial do curso */}
+                    <div className="p-6 sm:p-7 flex flex-col justify-between gap-5 bg-laudo">
+                      <div>
+                        <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                          <span className="text-xs font-bold text-refrigerante-escuro">
+                            {curso.codigoCad}
                           </span>
+                          {isVip ? (
+                            <span className="valor-medido text-xs font-semibold px-2.5 py-1 rounded-md bg-papel border border-filete text-tinta">
+                              Progresso: {progresso.count}/{progresso.total} ({progresso.percentual}%)
+                            </span>
+                          ) : curso.possuiDegustacao ? (
+                            <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200">
+                              <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                              Aula 01-01 aberta sem senha
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-md bg-papel text-aco-escuro border border-filete">
+                              <Lock className="w-3.5 h-3.5" aria-hidden="true" />
+                              Acesso VIP
+                            </span>
+                          )}
+                        </div>
+
+                        <h3 className="text-2xl text-tinta leading-snug">{curso.titulo}</h3>
+                        <p className="mt-2 text-sm text-aco-escuro leading-relaxed">
+                          “{curso.filosofiaCurso}”
+                        </p>
+
+                        <ul className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                          {curso.destaques.map((item, i) => (
+                            <li
+                              key={i}
+                              className="rounded-xl bg-papel border border-filete px-3 py-2.5 text-xs text-tinta flex items-start gap-2 leading-relaxed"
+                            >
+                              <CheckCircle2
+                                className="w-4 h-4 text-refrigerante-escuro shrink-0 mt-0.5"
+                                aria-hidden="true"
+                              />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      {/* Ações do curso */}
+                      <div className="pt-4 border-t border-filete flex flex-wrap items-center justify-between gap-3">
+                        <div className="flex flex-wrap items-center gap-2.5">
+                          <button
+                            type="button"
+                            onClick={() => handleAbrirCurso(curso, 'aula')}
+                            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-refrigerante-escuro hover:bg-tinta text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                          >
+                            {liberado ? (
+                              <>
+                                <Coffee className="w-4 h-4" aria-hidden="true" />
+                                <span>
+                                  {!isVip && curso.possuiDegustacao
+                                    ? 'Testar Aula 01-01 grátis'
+                                    : progresso.count > 0
+                                    ? 'Continuar na Aula Viva'
+                                    : 'Entrar na Aula Viva'}
+                                </span>
+                                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                              </>
+                            ) : (
+                              <>
+                                <Lock className="w-4 h-4" aria-hidden="true" />
+                                <span>Desbloquear com código VIP</span>
+                              </>
+                            )}
+                          </button>
+
+                          {isVip && (
+                            <>
+                              <button
+                                type="button"
+                                onClick={() => handleAbrirCurso(curso, 'bancada')}
+                                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-filete bg-papel hover:bg-white text-tinta text-xs font-semibold transition-colors cursor-pointer"
+                              >
+                                <Wrench className="w-3.5 h-3.5 text-refrigerante-escuro" aria-hidden="true" />
+                                <span>Bancada</span>
+                              </button>
+
+                              <button
+                                type="button"
+                                onClick={() => handleAbrirCurso(curso, 'midia')}
+                                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-filete bg-papel hover:bg-white text-tinta text-xs font-semibold transition-colors cursor-pointer"
+                              >
+                                <BookOpen className="w-3.5 h-3.5 text-refrigerante-escuro" aria-hidden="true" />
+                                <span>Mídia e Apostila</span>
+                              </button>
+                            </>
+                          )}
+                        </div>
+
+                        {isVip && progresso.completo && (
+                          <Link
+                            to={`/academia/certificado/${curso.certificadoId}`}
+                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950 text-xs font-bold transition-colors"
+                          >
+                            <Award className="w-4 h-4" aria-hidden="true" />
+                            <span>Emitir certificado</span>
+                          </Link>
                         )}
                       </div>
                     </div>
-                    <h3 className="text-[13px] font-extrabold text-[#1a3a5c] leading-snug">
-                      {a.titulo.replace(/^Aula \d+[\s\-:]+/i, '')}
-                    </h3>
-                  </button>
-
-                  {/* Botões de Ação Direta na Aula */}
-                  <div className="mt-2 pt-2 border-t border-sky-100 flex flex-wrap gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => abrirNoWorkbench(a, 'bancada')}
-                      className="flex-1 py-1.5 px-2.5 rounded-lg bg-[#0369a1] hover:bg-[#0284c7] text-white font-bold text-xs flex items-center justify-center gap-1 cursor-pointer shadow-2xs"
-                    >
-                      <Wrench className="w-3.5 h-3.5" />
-                      <span>Abrir bancada</span>
-                    </button>
-                    {a.possuiConversa && (
-                      <button
-                        type="button"
-                        onClick={() => abrirNoWorkbench(a, 'conversa')}
-                        className="flex-1 py-1.5 px-2.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-bold text-xs flex items-center justify-center gap-1 cursor-pointer"
-                      >
-                        <Coffee className="w-3.5 h-3.5" />
-                        <span>Papo</span>
-                      </button>
-                    )}
                   </div>
-                </div>
+                </article>
               );
             })}
           </div>
         </div>
+      </section>
 
-        {/* ════════════════════════════════════════════════════════════════════
-            PAINEL 3 (DIREITA): PASSO 4 (INSPECIONADOR / PREVIEW INTERATIVO DA AULA)
-        ════════════════════════════════════════════════════════════════════ */}
-        <section
-          id="catalogo-preview-aula"
-          aria-label="Prévia da aula selecionada"
-          className="flex-1 min-w-0 lg:h-full flex flex-col lg:overflow-hidden bg-gradient-to-b from-sky-50/40 via-white to-sky-50/30"
-        >
-          {aulaAtiva && (
-            <>
-              {/* Barra Superior do Preview da Aula */}
-              <div className="flex-shrink-0 p-3.5 bg-white border-b border-sky-200 flex flex-wrap items-center justify-between gap-2">
-                <div className="min-w-0">
-                  <span className="text-xs font-bold text-[#0369a1] block">
-                    Passo 4 &bull; Prévia da aula ({cursoAtual.nomeCurto} &bull; Aula{' '}
-                    {String(aulaAtiva.id).toUpperCase()})
-                  </span>
-                  <h2 className="text-sm md:text-base font-extrabold text-[#1a3a5c] truncate">
-                    {aulaAtiva.titulo}
-                  </h2>
-                </div>
+      {/* ── 5. CONHEÇA A TURMA DO BALCÃO (FILOSOFIA, HUMOR E DIDÁTICA) ── */}
+      <section className="py-14 lg:py-16 bg-papel" aria-labelledby="turma-balcao-titulo">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="max-w-2xl mb-10">
+            <span className="text-xs font-semibold uppercase tracking-wider text-refrigerante-escuro">
+              Didática que não dá sono
+            </span>
+            <h2 id="turma-balcao-titulo" className="mt-2 text-3xl sm:text-4xl text-tinta">
+              Aprenda no balcão da padaria antes de subir na escada
+            </h2>
+            <p className="mt-3 text-base text-aco-escuro">
+              Inspirada nos diálogos de Galileu, cada aula coloca quatro personalidades reais para debater física, humor de obra e filosofia prática — sem jamais abrir mão da norma e dos números oficiais.
+            </p>
+          </div>
 
-                <button
-                  type="button"
-                  onClick={() => abrirNoWorkbench(aulaAtiva, 'bancada')}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0369a1] hover:bg-[#0284c7] text-white font-extrabold text-xs shadow-md shadow-sky-600/20 cursor-pointer flex-shrink-0"
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {TURMA_BALCAO.map(({ id, frase }) => {
+              const p = ELENCO[id];
+              return (
+                <div
+                  key={id}
+                  className="rounded-2xl border border-filete bg-laudo p-5 flex flex-col gap-3.5 shadow-2xs"
                 >
-                  <Wrench className="w-3.5 h-3.5" />
-                  <span>Abrir na bancada completa</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </button>
-              </div>
-
-              {/* Botões de Função da Aula (Sem Rolar a Página) */}
-              <div className="flex-shrink-0 px-3.5 py-2 bg-sky-50/80 border-b border-sky-200 flex flex-wrap items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() =>
-                    requestAction({
-                      isAlreadyActive: funcaoPreview === 'resumo',
-                      code: 'PRV-SIMON',
-                      category: 'PASSO 4 · Lente de Inspeção da Aula',
-                      title: 'Visão Prática & Filosofia de Oficina do Simon',
-                      description:
-                        'Exibe a fala direta do Professor Simon, a filosofia de bancada, grandezas físicas e o mapa de blocos técnicos desta aula.',
-                      highlights: [
-                        'Conselho Prático de Campo do Professor Simon',
-                        'Grandezas Físicas e Parâmetros de Medição',
-                        'Atalhos para os Blocos Técnicos da Aula',
-                      ],
-                      confirmLabel: 'Exibir Visão Prática',
-                      onConfirm: () => setFuncaoPreview('resumo'),
-                    })
-                  }
-                  className={`px-3 py-1.5 rounded-lg text-xs font-extrabold border transition-all cursor-pointer flex items-center gap-1.5 ${
-                    funcaoPreview === 'resumo'
-                      ? 'bg-[#0369a1] text-white border-[#1a3a5c] shadow-xs'
-                      : 'bg-white text-[#1a3a5c] border-sky-200 hover:bg-sky-50'
-                  }`}
-                >
-                  <Flame className="w-3.5 h-3.5" />
-                  <span>Visão Prática do Simon</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    requestAction({
-                      isAlreadyActive: funcaoPreview === 'blocos',
-                      code: 'PRV-BLC',
-                      category: 'PASSO 4 · Lente de Inspeção da Aula',
-                      title: `Botões de Conteúdo (${dadosCadAula.nos.length} Blocos Técnicos)`,
-                      description:
-                        'Lista todos os blocos técnicos e sub-camadas que compõem esta aula para abertura direta na Bancada Prática ou no Raio-X.',
-                      highlights: dadosCadAula.nos
-                        .slice(0, 4)
-                        .map((n) => `${n.codigoCad}: ${n.titulo}`),
-                      confirmLabel: 'Exibir Blocos Técnicos',
-                      onConfirm: () => setFuncaoPreview('blocos'),
-                    })
-                  }
-                  className={`px-3 py-1.5 rounded-lg text-xs font-extrabold border transition-all cursor-pointer flex items-center gap-1.5 ${
-                    funcaoPreview === 'blocos'
-                      ? 'bg-[#0369a1] text-white border-[#1a3a5c] shadow-xs'
-                      : 'bg-white text-[#1a3a5c] border-sky-200 hover:bg-sky-50'
-                  }`}
-                >
-                  <Cpu className="w-3.5 h-3.5" />
-                  <span>Botões de Conteúdo ({dadosCadAula.nos.length} Blocos)</span>
-                </button>
-
-                {aulaAtiva.videoUrl && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      requestAction({
-                        isAlreadyActive: funcaoPreview === 'video',
-                        code: 'PRV-VID',
-                        category: 'PASSO 4 · Multimídia da Aula',
-                        title: `Assistir Vídeo da Aula: ${aulaAtiva.titulo}`,
-                        description:
-                          'Carrega o player de vídeo técnico diretamente nesta prancheta sem sair do catálogo.',
-                        highlights: ['Reprodução de Vídeo Integrada'],
-                        confirmLabel: 'Confirmar e Abrir Vídeo',
-                        badgeColor: 'amber',
-                        onConfirm: () => setFuncaoPreview('video'),
-                      })
-                    }
-                    className={`px-3 py-1.5 rounded-lg text-xs font-extrabold border transition-all cursor-pointer flex items-center gap-1.5 ${
-                      funcaoPreview === 'video'
-                        ? 'bg-[#0369a1] text-white border-[#1a3a5c] shadow-xs'
-                        : 'bg-white text-[#1a3a5c] border-sky-200 hover:bg-sky-50'
-                    }`}
-                  >
-                    <Play className="w-3.5 h-3.5" />
-                    <span>Assistir Vídeo Aqui</span>
-                  </button>
-                )}
-
-                {aulaAtiva.slides?.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      requestAction({
-                        isAlreadyActive: funcaoPreview === 'slides',
-                        code: 'PRV-SLD',
-                        category: 'PASSO 4 · Pranchas Visuais',
-                        title: `Inspecionar Slides (${aulaAtiva.slides.length} Lâminas)`,
-                        description:
-                          'Abre o visualizador de lâminas e diagramas técnicos desta aula.',
-                        highlights: [`Total de ${aulaAtiva.slides.length} slides técnicos`],
-                        confirmLabel: 'Confirmar e Ver Slides',
-                        badgeColor: 'indigo',
-                        onConfirm: () => setFuncaoPreview('slides'),
-                      })
-                    }
-                    className={`px-3 py-1.5 rounded-lg text-xs font-extrabold border transition-all cursor-pointer flex items-center gap-1.5 ${
-                      funcaoPreview === 'slides'
-                        ? 'bg-[#0369a1] text-white border-[#1a3a5c] shadow-xs'
-                        : 'bg-white text-[#1a3a5c] border-sky-200 hover:bg-sky-50'
-                    }`}
-                  >
-                    <Layers className="w-3.5 h-3.5" />
-                    <span>Slides ({aulaAtiva.slides.length})</span>
-                  </button>
-                )}
-
-                {aulaAtiva.possuiConversa && (
-                  <button
-                    type="button"
-                    onClick={() => abrirNoWorkbench(aulaAtiva, 'conversa')}
-                    className="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 transition-all cursor-pointer flex items-center gap-1.5"
-                  >
-                    <Coffee className="w-3.5 h-3.5" />
-                    <span>Iniciar Papo de Balcão →</span>
-                  </button>
-                )}
-              </div>
-
-              {/* Conteúdo da Função Ativa na Tela */}
-              <div className="lg:flex-1 lg:min-h-0 lg:overflow-y-auto p-4 space-y-4">
-                {funcaoPreview === 'resumo' && (
-                  <div className="space-y-4">
-                    {/* Card Filosofia Prática do Simon para a Aula (Tema Claro Certificado) */}
-                    <div className="rounded-2xl border-2 border-sky-200 bg-white p-5 shadow-sm">
-                      <div className="flex flex-wrap items-center gap-2 mb-2">
-                        <span className="px-2.5 py-0.5 rounded-md text-xs font-bold bg-sky-100 text-[#0369a1] border border-sky-300">
-                          {dadosCadAula.nos[0]?.notaSimon?.tag || 'Física e prática de bancada'}
-                        </span>
-                        <span className="text-xs font-extrabold text-[#1a3a5c]">
-                          Papo sincero do Professor Simon
-                        </span>
-                      </div>
-                      <p className="text-sm text-slate-700 font-medium leading-relaxed mb-3">
-                        “{dadosCadAula.nos[0]?.notaSimon?.falaSimon}”
-                      </p>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-                        <div className="rounded-xl bg-amber-50/90 border border-amber-200 p-3">
-                          <span className="block text-xs font-bold text-amber-800 mb-1">
-                            Filosofia de oficina
-                          </span>
-                          <p className="text-[13px] text-slate-700 font-medium">
-                            {dadosCadAula.nos[0]?.notaSimon?.filosofia}
-                          </p>
-                        </div>
-                        <div className="rounded-xl bg-emerald-50/90 border border-emerald-200 p-3">
-                          <span className="block text-xs font-bold text-emerald-800 mb-1">
-                            Ação prática na ferramenta
-                          </span>
-                          <p className="text-[13px] text-slate-700 font-medium">
-                            {dadosCadAula.nos[0]?.notaSimon?.acaoPratica}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Grandezas Físicas da Aula */}
-                    {dadosCadAula.grandezasGerais.length > 0 && (
-                      <div className="rounded-2xl border-2 border-sky-200 bg-white p-4 shadow-2xs">
-                        <span className="block text-xs font-bold text-[#0369a1] mb-2">
-                          Grandezas e parâmetros físicos desta aula:
-                        </span>
-                        <div className="flex flex-wrap gap-2">
-                          {dadosCadAula.grandezasGerais.map((g, i) => (
-                            <span
-                              key={i}
-                              className="px-2.5 py-1 rounded-lg bg-sky-50 border border-sky-200 cad-valor-medido text-xs font-extrabold text-[#1a3a5c]"
-                            >
-                              {g}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Matriz dos Botões de Tópicos que compõem a aula */}
-                    <div className="rounded-2xl border-2 border-sky-200 bg-white p-4 shadow-2xs">
-                      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                        <span className="text-xs font-extrabold text-[#1a3a5c]">
-                          Blocos técnicos desta aula ({dadosCadAula.nos.length}):
-                        </span>
-                        <span className="text-xs text-slate-600 font-semibold">
-                          Clique em qualquer bloco para abrir na bancada
-                        </span>
-                      </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        {dadosCadAula.nos.map((no) => (
-                          <button
-                            key={no.id}
-                            type="button"
-                            onClick={() => abrirNoWorkbench(aulaAtiva, 'bancada')}
-                            className="p-3 rounded-xl bg-sky-50/70 hover:bg-sky-100/80 border border-sky-200 hover:border-[#0284c7] text-left transition-all cursor-pointer flex items-center justify-between gap-2 group"
-                          >
-                            <div className="min-w-0">
-                              <span className="text-xs font-bold text-[#0369a1] block">
-                                {no.codigoCad}
-                              </span>
-                              <span className="text-[13px] font-extrabold text-[#1a3a5c] truncate block">
-                                {no.titulo}
-                              </span>
-                            </div>
-                            <ArrowRight className="w-4 h-4 text-[#0284c7] group-hover:translate-x-0.5 transition-transform flex-shrink-0" />
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {funcaoPreview === 'blocos' && (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    {dadosCadAula.nos.map((no) => (
-                      <div
-                        key={no.id}
-                        className="rounded-xl border-2 border-sky-200 bg-white p-4 flex flex-col justify-between gap-3 shadow-xs"
-                      >
-                        <div>
-                          <div className="flex items-center justify-between gap-2 mb-1">
-                            <span className="text-xs font-bold text-[#0369a1]">
-                              {no.codigoCad} &bull; {no.subNos.length} seção(ões)
-                            </span>
-                            <span className="text-xs font-bold text-emerald-700">
-                              {no.notaSimon?.tag}
-                            </span>
-                          </div>
-                          <h3 className="text-sm font-extrabold text-[#1a3a5c] mb-1.5">
-                            {no.titulo}
-                          </h3>
-                          <p className="text-[13px] text-slate-600 leading-relaxed mb-2">
-                            “{no.notaSimon?.falaSimon}”
-                          </p>
-                        </div>
-                        <div className="flex items-center gap-2 pt-2 border-t border-sky-100">
-                          <button
-                            type="button"
-                            onClick={() => abrirNoWorkbench(aulaAtiva, 'bancada')}
-                            className="flex-1 py-1.5 px-3 rounded-lg bg-[#0369a1] hover:bg-[#0284c7] text-white font-bold text-xs cursor-pointer"
-                          >
-                            Ver na bancada prática
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => abrirNoWorkbench(aulaAtiva, 'raiox')}
-                            className="flex-1 py-1.5 px-3 rounded-lg bg-sky-50 hover:bg-sky-100 text-[#1a3a5c] border border-sky-200 font-bold text-xs cursor-pointer"
-                          >
-                            Ver detalhado
-                          </button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                {funcaoPreview === 'video' && aulaAtiva.videoUrl && (
-                  <div className="max-w-3xl mx-auto aspect-video rounded-2xl overflow-hidden border-2 border-sky-300 bg-black shadow-xl">
-                    <iframe
-                      src={aulaAtiva.videoUrl}
-                      title={`Vídeo: ${aulaAtiva.titulo}`}
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                      className="w-full h-full"
-                    />
-                  </div>
-                )}
-
-                {funcaoPreview === 'slides' && aulaAtiva.slides?.length > 0 && (
-                  <div className="flex flex-col items-center gap-3">
+                  <div className="flex items-center gap-3">
                     <img
-                      src={aulaAtiva.slides[slidePreviewIdx]}
-                      alt={`Slide ${slidePreviewIdx + 1}`}
-                      className="max-h-[calc(100dvh-260px)] w-auto object-contain rounded-xl border-2 border-sky-200 shadow-lg bg-white"
+                      src={p.avatar}
+                      alt={p.descricaoAcessivel}
+                      width="48"
+                      height="48"
+                      loading="lazy"
+                      className="w-12 h-12 rounded-full border border-filete object-cover shrink-0"
                     />
-                    <div className="flex flex-wrap justify-center gap-1">
-                      {aulaAtiva.slides.map((_, i) => (
-                        <button
-                          key={i}
-                          type="button"
-                          onClick={() => setSlidePreviewIdx(i)}
-                          className={`px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer border ${
-                            i === slidePreviewIdx
-                              ? 'bg-[#0369a1] text-white border-[#1a3a5c]'
-                              : 'bg-white text-slate-600 border-sky-200 hover:bg-sky-50'
-                          }`}
-                        >
-                          {i + 1}
-                        </button>
-                      ))}
+                    <div className="min-w-0">
+                      <p className="text-sm font-bold text-tinta truncate">{p.nome}</p>
+                      <p className="text-xs text-aco-escuro truncate">{p.papel}</p>
                     </div>
                   </div>
+                  <p className="text-sm text-aco-escuro leading-relaxed">{frase}</p>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* CTA final de fechamento */}
+          <div className="mt-10 rounded-2xl bg-tinta text-white p-7 sm:p-9 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="max-w-xl">
+              <h3 className="text-2xl sm:text-3xl text-white">
+                Pronto para testar o método sem compromisso?
+              </h3>
+              <p className="mt-2 text-sm text-slate-200 leading-relaxed">
+                Abra agora a Aula 01-01 em modo interativo, faça o cálculo no manifold e veja como a física da refrigeração fica cristalina quando explicada com humor e rigor.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <Link
+                to={DEGUSTACAO_GRATIS.rotaUrl}
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-sky-50 text-tinta font-bold text-sm transition-colors"
+              >
+                <Play className="w-4 h-4 text-refrigerante-escuro" aria-hidden="true" />
+                <span>Abrir Aula 01-01 agora</span>
+              </Link>
+              {!isVip && (
+                <button
+                  type="button"
+                  onClick={() => abrirModalVip(null)}
+                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl border border-white/30 hover:bg-white/10 text-white font-semibold text-sm transition-colors cursor-pointer"
+                >
+                  <KeyRound className="w-4 h-4" aria-hidden="true" />
+                  <span>Código VIP</span>
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── MODAL DE CREDENCIAL VIP (ACESSÍVEL COM FOCUS TRAP) ── */}
+      {modalVipAberto && (
+        <div
+          className="fixed inset-0 z-50 bg-tinta/60 backdrop-blur-xs flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modal-vip-titulo"
+          onClick={() => setModalVipAberto(false)}
+        >
+          <div
+            ref={modalRef}
+            tabIndex={-1}
+            className="w-full max-w-md rounded-2xl bg-laudo border border-filete shadow-2xl overflow-hidden focus:outline-none"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-6 py-4 bg-papel border-b border-filete flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <KeyRound className="w-4 h-4 text-refrigerante-escuro" aria-hidden="true" />
+                <h2 id="modal-vip-titulo" className="text-lg text-tinta">
+                  Entrar na Academia VIP
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setModalVipAberto(false)}
+                aria-label="Fechar janela de acesso VIP"
+                className="w-9 h-9 rounded-lg border border-filete bg-laudo hover:bg-papel text-aco-escuro flex items-center justify-center cursor-pointer"
+              >
+                <X className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            <form onSubmit={handleDesbloquearVip} className="p-6 space-y-4">
+              <p className="text-sm text-aco-escuro leading-relaxed">
+                Digite sua credencial de aluno para liberar todas as 79 aulas, bancadas técnicas e emissão de certificados.
+              </p>
+
+              <div>
+                <label htmlFor="modal-codigo-vip" className="block text-xs font-bold text-tinta mb-1.5">
+                  Código VIP do aluno
+                </label>
+                <input
+                  ref={inputCodigoRef}
+                  id="modal-codigo-vip"
+                  type="password"
+                  value={codigo}
+                  onChange={(e) => {
+                    setCodigo(e.target.value);
+                    if (erroCodigo) setErroCodigo('');
+                  }}
+                  placeholder="Digite seu código VIP…"
+                  autoComplete="off"
+                  className="w-full rounded-xl border border-filete bg-laudo px-4 py-3 text-sm font-semibold text-tinta focus:outline-none focus:ring-2 focus:ring-refrigerante/40 focus:border-refrigerante-escuro"
+                />
+                {erroCodigo && (
+                  <p role="alert" className="mt-2 text-xs text-red-700 font-medium flex items-start gap-1.5">
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>{erroCodigo}</span>
+                  </p>
                 )}
               </div>
-            </>
-          )}
-        </section>
-      </div>
+
+              <button
+                type="submit"
+                disabled={!codigo.trim()}
+                className="w-full py-3 rounded-xl bg-refrigerante-escuro hover:bg-tinta text-white font-semibold text-sm transition-colors cursor-pointer disabled:opacity-45"
+              >
+                Desbloquear todos os cursos
+              </button>
+
+              <div className="pt-3 border-t border-filete flex items-center justify-between gap-2 text-xs">
+                <span className="text-aco-escuro">Quer testar primeiro?</span>
+                <Link
+                  to={DEGUSTACAO_GRATIS.rotaUrl}
+                  onClick={() => setModalVipAberto(false)}
+                  className="font-bold text-refrigerante-escuro hover:text-tinta"
+                >
+                  Abrir Aula 01-01 grátis →
+                </Link>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

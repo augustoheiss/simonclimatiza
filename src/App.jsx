@@ -32,18 +32,15 @@ function AppShell() {
   const location = useLocation();
   const path = location.pathname;
 
-  // Rotas da área de treinamento: catálogo permite rolagem em telas menores; bancada opera em 100dvh.
-  const isCatalogoRoute = path === '/academia';
+  // A Vitrine da Academia (`/academia`) opera como página editorial rolável com SiteHeader/SiteFooter.
+  // Apenas as rotas internas do Player de Aulas operam em modo imersivo 100dvh (sem FloatingWhatsApp).
   const isCadWorkspaceRoute =
-    isCatalogoRoute ||
     path.startsWith('/academia/treinamento-') ||
     (path.startsWith('/academia/') && !path.startsWith('/academia/certificado/'));
 
-  const wrapperClass = isCatalogoRoute
-    ? 'min-h-dvh lg:h-dvh w-full lg:overflow-hidden flex flex-col font-sans bg-white selection:bg-sky-500 selection:text-white'
-    : isCadWorkspaceRoute
-    ? 'h-dvh w-screen overflow-hidden flex flex-col font-sans bg-white selection:bg-sky-500 selection:text-white'
-    : 'min-h-screen bg-white flex flex-col font-sans selection:bg-sky-500 selection:text-white';
+  const wrapperClass = isCadWorkspaceRoute
+    ? 'h-dvh w-screen overflow-hidden flex flex-col font-sans bg-papel selection:bg-refrigerante selection:text-white'
+    : 'min-h-screen bg-papel flex flex-col font-sans selection:bg-refrigerante selection:text-white';
 
   return (
     <div className={wrapperClass}>
@@ -55,13 +52,55 @@ function AppShell() {
             <Route path="/" element={<Home />} />
             <Route path="/servicos" element={<Servicos />} />
             <Route path="/contato" element={<Contato />} />
-            <Route path="/academia" element={<ProtecaoAcademia><AcademiaCatalogo /></ProtecaoAcademia>} />
-            <Route path="/academia/treinamento-hvac" element={<ProtecaoAcademia><TreinamentoHVAC /></ProtecaoAcademia>} />
-            <Route path="/academia/treinamento-manutencao-hvac" element={<ProtecaoAcademia><TreinamentoManutencao /></ProtecaoAcademia>} />
-            <Route path="/academia/treinamento-tvr-pro-co" element={<ProtecaoAcademia><TreinamentoTVRProCO /></ProtecaoAcademia>} />
-            <Route path="/academia/certificado/:cursoId" element={<ProtecaoAcademia><Certificados /></ProtecaoAcademia>} />
-            <Route path="/academia/:id" element={<ProtecaoAcademia><AcademiaPlayer /></ProtecaoAcademia>} />
-            <Route path="/certificados" element={<ProtecaoAcademia><Certificados /></ProtecaoAcademia>} />
+            <Route path="/academia" element={<AcademiaCatalogo />} />
+            <Route
+              path="/academia/treinamento-hvac"
+              element={
+                <ProtecaoAcademia permitirDegustacao>
+                  <TreinamentoHVAC />
+                </ProtecaoAcademia>
+              }
+            />
+            <Route
+              path="/academia/treinamento-manutencao-hvac"
+              element={
+                <ProtecaoAcademia>
+                  <TreinamentoManutencao />
+                </ProtecaoAcademia>
+              }
+            />
+            <Route
+              path="/academia/treinamento-tvr-pro-co"
+              element={
+                <ProtecaoAcademia>
+                  <TreinamentoTVRProCO />
+                </ProtecaoAcademia>
+              }
+            />
+            <Route
+              path="/academia/certificado/:cursoId"
+              element={
+                <ProtecaoAcademia>
+                  <Certificados />
+                </ProtecaoAcademia>
+              }
+            />
+            <Route
+              path="/academia/:id"
+              element={
+                <ProtecaoAcademia>
+                  <AcademiaPlayer />
+                </ProtecaoAcademia>
+              }
+            />
+            <Route
+              path="/certificados"
+              element={
+                <ProtecaoAcademia>
+                  <Certificados />
+                </ProtecaoAcademia>
+              }
+            />
             <Route path="/validar" element={<Validar />} />
             <Route path="/termos" element={<Termos />} />
           </Routes>
@@ -70,7 +109,7 @@ function AppShell() {
 
       {!isCadWorkspaceRoute && <SiteFooter />}
 
-      {/* Na vitrine pública e certificados; oculto na Academia/Bancada para não cobrir controles. */}
+      {/* Na vitrine pública e certificados; oculto no Player da Academia para não cobrir controles. */}
       {!isCadWorkspaceRoute && <FloatingWhatsApp />}
     </div>
   );

@@ -1,6 +1,7 @@
 // src/components/workbench/CadInspectorDock.jsx
-// Painel Inspetor Direito (Estilo AutoCAD Properties / Engineering Prancheta)
-// Tema: Cristal Glacial & Prancheta do Certificado (claro por padrão, com suporte a modo escuro).
+// Painel de Tabelas, Alertas de Campo e Grandezas Físicas da Aula.
+// Tema unificado: "Laudo de Campo" (claro) e "Oficina Noturna" (escuro).
+// Corrige o botão expandir/reduzir que antes travava sem modal no useSimonActionGate.
 
 import React, { useState } from 'react';
 import DOMPurify from 'dompurify';
@@ -16,9 +17,8 @@ import {
   Flame,
   Wrench,
 } from 'lucide-react';
-import { useSimonActionGate } from '../../hooks/useSimonActionGate';
 
-function SafeTableHTML({ html }) {
+function SafeTableHTML({ html, isLightMode }) {
   if (!html) return null;
   const clean = DOMPurify.sanitize(html, {
     FORCE_BODY: true,
@@ -27,7 +27,9 @@ function SafeTableHTML({ html }) {
   });
   return (
     <div
-      className="prose-custom max-w-none text-xs md:text-sm text-slate-900 overflow-x-auto"
+      className={`prose-custom max-w-none text-xs md:text-sm overflow-x-auto ${
+        isLightMode ? 'text-[#12303f]' : 'cad-dark-prose text-slate-200'
+      }`}
       dangerouslySetInnerHTML={{ __html: clean }}
     />
   );
@@ -43,7 +45,6 @@ export default function CadInspectorDock({
   isLightMode = true,
 }) {
   const { tabelas = [], infoboxes = [], grandezasGerais = [] } = dadosCad || {};
-  const { requestAction } = useSimonActionGate();
   const [indiceTabela, setIndiceTabela] = useState(0);
   const [indiceInfobox, setIndiceInfobox] = useState(0);
   const [expandido, setExpandido] = useState(false);
@@ -55,7 +56,6 @@ export default function CadInspectorDock({
     setIndiceInfobox(0);
   }
 
-  // Ajusta aba se a atual estiver vazia
   const abaEfetiva =
     abaAtiva === 'tabelas' && tabelas.length === 0
       ? infoboxes.length > 0
@@ -80,31 +80,31 @@ export default function CadInspectorDock({
           : 'w-full md:w-[370px] lg:w-[420px]'
       } ${
         isLightMode
-          ? 'bg-sky-50/50 border-l-2 border-sky-200 text-slate-900'
+          ? 'bg-[#f2f6f8] border-l border-[#d3dde3] text-[#12303f]'
           : 'bg-slate-900/95 border-l border-slate-800 text-slate-100'
       }`}
     >
-      {/* ── Cabeçalho do Inspetor CAD ── */}
+      {/* ── Cabeçalho do Inspetor ── */}
       <div
-        className={`flex-shrink-0 px-3 py-2 border-b flex items-center justify-between gap-2 ${
-          isLightMode ? 'bg-white border-sky-200' : 'bg-slate-950 border-slate-800'
+        className={`flex-shrink-0 px-3.5 py-2.5 border-b flex items-center justify-between gap-2 ${
+          isLightMode ? 'bg-white border-[#d3dde3]' : 'bg-slate-950 border-slate-800'
         }`}
       >
-        <div className="flex flex-wrap items-center gap-1">
+        <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
             onClick={() => onChangeAba?.('tabelas')}
             className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
               abaEfetiva === 'tabelas'
                 ? isLightMode
-                  ? 'bg-[#0369a1] text-white shadow-2xs'
-                  : 'bg-sky-500 text-slate-950 shadow-sm'
+                  ? 'bg-[#176788] text-white'
+                  : 'bg-sky-500 text-slate-950'
                 : isLightMode
-                ? 'text-[#1a3a5c] hover:bg-sky-50'
+                ? 'text-[#12303f] hover:bg-[#f2f6f8]'
                 : 'text-slate-300 hover:bg-slate-800 hover:text-white'
             }`}
           >
-            <Table2 className="w-3.5 h-3.5" />
+            <Table2 className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Tabelas ({tabelas.length})</span>
           </button>
 
@@ -114,15 +114,15 @@ export default function CadInspectorDock({
             className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
               abaEfetiva === 'infobox'
                 ? isLightMode
-                  ? 'bg-[#0369a1] text-white shadow-2xs'
-                  : 'bg-emerald-500 text-slate-950 shadow-sm'
+                  ? 'bg-emerald-800 text-white'
+                  : 'bg-emerald-500 text-slate-950'
                 : isLightMode
-                ? 'text-[#1a3a5c] hover:bg-sky-50'
+                ? 'text-[#12303f] hover:bg-[#f2f6f8]'
                 : 'text-slate-300 hover:bg-slate-800 hover:text-white'
             }`}
           >
-            <Info className="w-3.5 h-3.5" />
-            <span>Info campo ({infoboxes.length})</span>
+            <Info className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Alertas ({infoboxes.length})</span>
           </button>
 
           <button
@@ -131,14 +131,14 @@ export default function CadInspectorDock({
             className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
               abaEfetiva === 'telemetria'
                 ? isLightMode
-                  ? 'bg-[#0369a1] text-white shadow-2xs'
-                  : 'bg-amber-400 text-slate-950 shadow-sm'
+                  ? 'bg-[#b8430a] text-white'
+                  : 'bg-amber-400 text-slate-950'
                 : isLightMode
-                ? 'text-[#1a3a5c] hover:bg-sky-50'
+                ? 'text-[#12303f] hover:bg-[#f2f6f8]'
                 : 'text-slate-300 hover:bg-slate-800 hover:text-white'
             }`}
           >
-            <Gauge className="w-3.5 h-3.5" />
+            <Gauge className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Medidas ({grandezasGerais.length})</span>
           </button>
         </div>
@@ -147,31 +147,14 @@ export default function CadInspectorDock({
           <div className="flex items-center gap-1">
             <button
               type="button"
-              onClick={() =>
-                requestAction({
-                  id: `dock-resize-${expandido ? 'compact' : 'expand'}`,
-                  code: 'Largura',
-                  title: expandido ? 'Reduzir largura do inspetor' : 'Expandir largura do inspetor',
-                  category: 'Painel lateral',
-                  summary: expandido
-                    ? 'Retorna o painel inspetor lateral para a largura padrão (420px), liberando mais área na bancada central.'
-                    : 'Amplia a largura do painel inspetor lateral (620px) para leitura confortável de tabelas largas de engenharia.',
-                  bullets: [
-                    expandido ? 'Largura alvo: 420px (padrão)' : 'Largura alvo: 620px (expandido)',
-                    'Mantém a bancada central ativa simultaneamente',
-                  ],
-                  confirmLabel: expandido ? 'Confirmar redução' : 'Confirmar expansão',
-                  iconOnly: true,
-                  onConfirm: () => setExpandido((v) => !v),
-                })
-              }
-              aria-label={expandido ? 'Reduzir largura do inspetor' : 'Expandir largura do inspetor'}
+              onClick={() => setExpandido((v) => !v)}
+              aria-label={expandido ? 'Reduzir largura do painel' : 'Expandir largura do painel'}
               className={`p-1.5 rounded-lg cursor-pointer hidden md:inline-flex ${
                 isLightMode
-                  ? 'hover:bg-sky-50 text-slate-600 hover:text-[#1a3a5c]'
+                  ? 'hover:bg-[#f2f6f8] text-[#556873] hover:text-[#12303f]'
                   : 'hover:bg-slate-800 text-slate-300 hover:text-white'
               }`}
-              title={expandido ? 'Reduzir largura do Dock' : 'Expandir largura do Dock'}
+              title={expandido ? 'Reduzir largura do painel' : 'Expandir largura do painel'}
             >
               {expandido ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
             </button>
@@ -179,13 +162,13 @@ export default function CadInspectorDock({
               <button
                 type="button"
                 onClick={onCloseDock}
-                aria-label="Fechar painel inspetor"
+                aria-label="Fechar painel de tabelas"
                 className={`p-1.5 rounded-lg cursor-pointer ${
                   isLightMode
-                    ? 'hover:bg-red-50 text-slate-600 hover:text-red-700'
+                    ? 'hover:bg-red-50 text-[#556873] hover:text-red-700'
                     : 'hover:bg-red-500/20 text-slate-300 hover:text-red-300'
                 }`}
-                title="Fechar painel inspetor"
+                title="Fechar painel de tabelas"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -194,14 +177,12 @@ export default function CadInspectorDock({
         )}
       </div>
 
-      {/* ── Corpo do Inspetor ── */}
-      <div className="flex-1 min-h-0 overflow-y-auto p-3.5 space-y-3">
-        {/* ABA 1: TABELAS & PARÂMETROS */}
+      {/* ── Corpo ── */}
+      <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-3">
         {abaEfetiva === 'tabelas' && (
           <>
             {tabelas.length > 0 && tabelaAtual ? (
               <div className="space-y-3">
-                {/* Botões de seleção de tabela se houver mais de uma */}
                 {tabelas.length > 1 && (
                   <div className="flex flex-wrap items-center gap-1.5">
                     {tabelas.map((t, idx) => (
@@ -209,24 +190,43 @@ export default function CadInspectorDock({
                         key={t.id}
                         type="button"
                         onClick={() => setIndiceTabela(idx)}
+                        title={t.titulo}
                         className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
                           idx === indiceTabela
-                            ? 'bg-[#0369a1] text-white border-[#1a3a5c]'
+                            ? isLightMode
+                              ? 'bg-[#176788] text-white border-[#12303f]'
+                              : 'bg-sky-500 text-slate-950 border-sky-400'
                             : isLightMode
-                            ? 'bg-white text-[#1a3a5c] border-sky-200 hover:bg-sky-50'
+                            ? 'bg-white text-[#12303f] border-[#d3dde3] hover:bg-[#f2f6f8]'
                             : 'bg-slate-950 text-slate-200 border-slate-800 hover:border-slate-700'
                         }`}
                       >
-                        {t.codigo}: {t.titulo.slice(0, 28)}
+                        {t.codigo}: {t.titulo.length > 30 ? `${t.titulo.slice(0, 28)}…` : t.titulo}
                       </button>
                     ))}
                   </div>
                 )}
 
-                <div className="rounded-xl border-2 border-sky-200 bg-white p-4 shadow-xs">
-                  <div className="flex items-center justify-between gap-2 mb-2 pb-2 border-b border-sky-200">
-                    <span className="text-xs font-bold text-[#0369a1] bg-sky-100 border border-sky-300 px-2 py-0.5 rounded">
-                      {tabelaAtual.codigo} &bull; Prancha técnica
+                <div
+                  className={`rounded-xl border p-4 shadow-2xs ${
+                    isLightMode
+                      ? 'border-[#d3dde3] bg-white'
+                      : 'border-slate-800 bg-slate-950'
+                  }`}
+                >
+                  <div
+                    className={`flex items-center justify-between gap-2 mb-3 pb-2 border-b ${
+                      isLightMode ? 'border-[#d3dde3]' : 'border-slate-800'
+                    }`}
+                  >
+                    <span
+                      className={`text-xs font-bold px-2 py-0.5 rounded border ${
+                        isLightMode
+                          ? 'text-[#176788] bg-[#f2f6f8] border-[#d3dde3]'
+                          : 'text-sky-300 bg-sky-500/15 border-sky-500/30'
+                      }`}
+                    >
+                      {tabelaAtual.codigo} &bull; Tabela técnica de campo
                     </span>
                     {tabelas.length > 1 && (
                       <div className="flex items-center gap-1">
@@ -235,11 +235,19 @@ export default function CadInspectorDock({
                           disabled={indiceTabela === 0}
                           onClick={() => setIndiceTabela((i) => Math.max(0, i - 1))}
                           aria-label="Tabela anterior"
-                          className="p-1.5 rounded bg-sky-50 border border-sky-200 text-[#1a3a5c] disabled:opacity-35 cursor-pointer"
+                          className={`p-1.5 rounded border disabled:opacity-35 cursor-pointer ${
+                            isLightMode
+                              ? 'bg-[#f2f6f8] border-[#d3dde3] text-[#12303f]'
+                              : 'bg-slate-900 border-slate-700 text-slate-200'
+                          }`}
                         >
                           <ChevronLeft className="w-3.5 h-3.5" />
                         </button>
-                        <span className="text-xs font-bold text-slate-600">
+                        <span
+                          className={`valor-medido text-xs font-bold px-1 ${
+                            isLightMode ? 'text-[#556873]' : 'text-slate-300'
+                          }`}
+                        >
                           {indiceTabela + 1}/{tabelas.length}
                         </span>
                         <button
@@ -247,34 +255,37 @@ export default function CadInspectorDock({
                           disabled={indiceTabela >= tabelas.length - 1}
                           onClick={() => setIndiceTabela((i) => Math.min(tabelas.length - 1, i + 1))}
                           aria-label="Próxima tabela"
-                          className="p-1.5 rounded bg-sky-50 border border-sky-200 text-[#1a3a5c] disabled:opacity-35 cursor-pointer"
+                          className={`p-1.5 rounded border disabled:opacity-35 cursor-pointer ${
+                            isLightMode
+                              ? 'bg-[#f2f6f8] border-[#d3dde3] text-[#12303f]'
+                              : 'bg-slate-900 border-slate-700 text-slate-200'
+                          }`}
                         >
                           <ChevronRight className="w-3.5 h-3.5" />
                         </button>
                       </div>
                     )}
                   </div>
-                  <SafeTableHTML html={tabelaAtual.html} />
+                  <SafeTableHTML html={tabelaAtual.html} isLightMode={isLightMode} />
                 </div>
               </div>
             ) : (
               <div
-                className={`rounded-xl border-2 p-6 text-center ${
+                className={`rounded-xl border p-6 text-center ${
                   isLightMode
-                    ? 'bg-white border-sky-200 text-slate-600'
+                    ? 'bg-white border-[#d3dde3] text-[#556873]'
                     : 'bg-slate-950/60 border-slate-800 text-slate-300'
                 }`}
               >
-                <Table2 className="w-8 h-8 mx-auto mb-2 text-[#0284c7]" />
-                <p className="text-[13px] font-bold">
-                  Os parâmetros numéricos desta aula estão integrados diretamente nos botões da Bancada Prática e na aba Medidas.
+                <Table2 className="w-8 h-8 mx-auto mb-2 text-[#176788]" />
+                <p className="text-[13px] font-semibold">
+                  Os parâmetros numéricos desta aula estão disponíveis na aba Medidas e na Apostila Completa.
                 </p>
               </div>
             )}
           </>
         )}
 
-        {/* ABA 2: INFOBOX DE CAMPO */}
         {abaEfetiva === 'infobox' && (
           <>
             {infoboxes.length > 0 && infoboxAtual ? (
@@ -286,92 +297,108 @@ export default function CadInspectorDock({
                         key={inf.id}
                         type="button"
                         onClick={() => setIndiceInfobox(idx)}
+                        title={inf.titulo}
                         className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
                           idx === indiceInfobox
-                            ? 'bg-emerald-700 text-white border-emerald-900'
+                            ? 'bg-emerald-800 text-white border-emerald-950'
                             : isLightMode
-                            ? 'bg-white text-[#1a3a5c] border-sky-200 hover:bg-sky-50'
+                            ? 'bg-white text-[#12303f] border-[#d3dde3] hover:bg-[#f2f6f8]'
                             : 'bg-slate-950 text-slate-200 border-slate-800'
                         }`}
                       >
-                        {inf.codigo}: {inf.titulo.slice(0, 26)}
+                        {inf.codigo}: {inf.titulo.length > 26 ? `${inf.titulo.slice(0, 24)}…` : inf.titulo}
                       </button>
                     ))}
                   </div>
                 )}
 
-                <div className="rounded-xl border-2 border-emerald-200 bg-white p-4 shadow-xs">
-                  <div className="flex items-center justify-between gap-2 mb-2 pb-2 border-b border-emerald-200">
-                    <span className="text-xs font-bold text-emerald-800 bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded">
-                      {infoboxAtual.codigo} &bull; Diretriz de campo
+                <div
+                  className={`rounded-xl border p-4 shadow-2xs ${
+                    isLightMode
+                      ? 'border-emerald-300 bg-white'
+                      : 'border-emerald-500/30 bg-slate-950'
+                  }`}
+                >
+                  <div
+                    className={`flex items-center justify-between gap-2 mb-3 pb-2 border-b ${
+                      isLightMode ? 'border-emerald-200' : 'border-slate-800'
+                    }`}
+                  >
+                    <span
+                      className={`text-xs font-bold px-2 py-0.5 rounded border ${
+                        isLightMode
+                          ? 'text-emerald-900 bg-emerald-50 border-emerald-200'
+                          : 'text-emerald-300 bg-emerald-500/15 border-emerald-500/30'
+                      }`}
+                    >
+                      {infoboxAtual.codigo} &bull; Alerta e diretriz de campo
                     </span>
                   </div>
-                  <SafeTableHTML html={infoboxAtual.html} />
+                  <SafeTableHTML html={infoboxAtual.html} isLightMode={isLightMode} />
                 </div>
               </div>
             ) : (
               <div
-                className={`rounded-xl border-2 p-6 text-center ${
+                className={`rounded-xl border p-6 text-center ${
                   isLightMode
-                    ? 'bg-white border-sky-200 text-slate-600'
+                    ? 'bg-white border-[#d3dde3] text-[#556873]'
                     : 'bg-slate-950/60 border-slate-800 text-slate-300'
                 }`}
               >
-                <Info className="w-8 h-8 mx-auto mb-2 text-[#0284c7]" />
-                <p className="text-[13px] font-bold">
-                  Consulte as notas diretas de bancada do Professor Simon no painel central.
+                <Info className="w-8 h-8 mx-auto mb-2 text-[#176788]" />
+                <p className="text-[13px] font-semibold">
+                  Todos os alertas de segurança desta aula estão integrados no Papo de Balcão e na Apostila.
                 </p>
               </div>
             )}
           </>
         )}
 
-        {/* ABA 3: TELEMETRIA & GRANDEZAS DA AULA */}
         {abaEfetiva === 'telemetria' && (
           <div className="space-y-3">
             <div
-              className={`rounded-xl border-2 p-3.5 ${
-                isLightMode ? 'bg-white border-sky-200 shadow-2xs' : 'bg-slate-950 border-slate-800'
+              className={`rounded-xl border p-4 ${
+                isLightMode ? 'bg-white border-[#d3dde3]' : 'bg-slate-950 border-slate-800'
               }`}
             >
               <div className="flex items-center gap-2 mb-2">
-                <Flame className="w-4 h-4 text-amber-500" />
+                <Flame className="w-4 h-4 text-[#b8430a]" />
                 <span
                   className={`text-xs font-extrabold ${
-                    isLightMode ? 'text-[#1a3a5c]' : 'text-amber-300'
+                    isLightMode ? 'text-[#12303f]' : 'text-amber-300'
                   }`}
                 >
-                  Grandezas críticas desta aula
+                  Grandezas medidas nesta aula
                 </span>
               </div>
               <p
-                className={`text-[13px] mb-3 font-medium ${
-                  isLightMode ? 'text-slate-600' : 'text-slate-300'
+                className={`text-[13px] mb-3 ${
+                  isLightMode ? 'text-[#556873]' : 'text-slate-300'
                 }`}
               >
-                Valores nominais, limites de pressão, temperatura, torque e elétrica extraídos diretamente da especificação da aula:
+                Valores nominais, faixas de pressão, temperatura, torque e elétrica extraídos diretamente da apostila:
               </p>
               {grandezasGerais.length > 0 ? (
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {grandezasGerais.map((g, i) => (
                     <div
                       key={i}
                       className={`p-2.5 rounded-lg border ${
                         isLightMode
-                          ? 'bg-sky-50/70 border-sky-200'
+                          ? 'bg-[#f2f6f8] border-[#d3dde3]'
                           : 'bg-slate-900 border-slate-800'
                       }`}
                     >
                       <span
                         className={`block text-xs font-semibold ${
-                          isLightMode ? 'text-slate-600' : 'text-slate-300'
+                          isLightMode ? 'text-[#556873]' : 'text-slate-400'
                         }`}
                       >
                         Parâmetro #{String(i + 1).padStart(2, '0')}
                       </span>
                       <span
-                        className={`text-xs cad-valor-medido font-black ${
-                          isLightMode ? 'text-[#0369a1]' : 'text-emerald-300'
+                        className={`text-sm cad-valor-medido font-bold ${
+                          isLightMode ? 'text-[#12303f]' : 'text-emerald-300'
                         }`}
                       >
                         {g}
@@ -380,36 +407,34 @@ export default function CadInspectorDock({
                   ))}
                 </div>
               ) : (
-                <p
-                  className={`text-[13px] ${
-                    isLightMode ? 'text-slate-600' : 'text-slate-300'
-                  }`}
-                >
+                <p className={`text-[13px] ${isLightMode ? 'text-[#556873]' : 'text-slate-300'}`}>
                   Nenhuma grandeza numérica isolada nesta aula.
                 </p>
               )}
             </div>
 
             <div
-              className={`rounded-xl border-2 p-3.5 ${
-                isLightMode ? 'bg-sky-50 border-sky-200' : 'bg-sky-950/30 border-sky-500/30'
+              className={`rounded-xl border p-4 ${
+                isLightMode
+                  ? 'bg-white border-[#bfd7e4]'
+                  : 'bg-sky-950/30 border-sky-500/30'
               }`}
             >
               <div className="flex items-center gap-2 mb-1.5">
                 <Wrench
-                  className={`w-4 h-4 ${isLightMode ? 'text-[#0284c7]' : 'text-sky-400'}`}
+                  className={`w-4 h-4 ${isLightMode ? 'text-[#176788]' : 'text-sky-400'}`}
                 />
                 <span
                   className={`text-xs font-extrabold ${
-                    isLightMode ? 'text-[#1a3a5c]' : 'text-sky-300'
+                    isLightMode ? 'text-[#12303f]' : 'text-sky-300'
                   }`}
                 >
                   Regra de bancada do Simon
                 </span>
               </div>
               <p
-                className={`text-[13px] leading-relaxed font-medium ${
-                  isLightMode ? 'text-slate-700' : 'text-slate-200'
+                className={`text-[13px] leading-relaxed ${
+                  isLightMode ? 'text-[#556873]' : 'text-slate-200'
                 }`}
               >
                 Nunca decore um número solto sem entender qual fenômeno físico o governa. Se a pressão mudou, pergunte primeiro o que aconteceu com a temperatura e com o fluxo de massa!

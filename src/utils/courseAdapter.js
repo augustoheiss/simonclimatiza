@@ -1,12 +1,7 @@
 // src/utils/courseAdapter.js
-// Adaptador Universal dos 5 Treinamentos da Simon Climatização para o "Simon AutoCAD Workbench".
-// Unifica estruturas de dados heterogêneas (modulos/aulas, partes/topicos, aulas diretas) e
-// organiza a Trilha Pedagógica "Física na Veia -> Prática Imediata de Instalação/Bancada".
+// Adaptador Universal dos 5 Treinamentos da Simon Climatização com code-splitting dinâmico por curso.
+// Carrega sob demanda apenas o curso aberto pelo aluno (evitando baixar ~2,5 MB no catálogo).
 
-import { cursoInstalacaoHVAC } from '../data/cursoInstalacaoHVAC.js';
-import { cursoManutencaoHVAC } from '../data/cursoManutencaoHVAC.js';
-import { cursoTVRProCO380V } from '../data/cursoTVRProCO380V.js';
-import { cursoVRF, cursoTVRPro } from '../data/treinamentos.js';
 import { NOTAS_CURSOS_CAD } from '../data/bancada/notasDeBancada.js';
 import { temConversa } from '../data/conversas/manifesto.js';
 
@@ -33,6 +28,22 @@ const INSTALACAO_SLIDE_MAP = {
   '07-02': { folder: 'modulo07/modulo07-02', count: 15, ext: 'png' },
   apresentacao: { folder: 'aula01-apresentacao', count: 15, ext: 'jpg' },
 };
+
+const ALIAS_MAP = {
+  'instalacao-hvac-completo': 'instalacao-hvac',
+  'instalacao-hvac': 'instalacao-hvac',
+  'manutencao-hvac-completo': 'manutencao-hvac',
+  'manutencao-hvac': 'manutencao-hvac',
+  'tvr-pro-co-380v': 'tvr-pro-co-380v',
+  sistemavrf: 'sistemavrf',
+  tvrpro: 'tvrpro',
+};
+
+const CACHE_CURSOS = new Map();
+
+export function resolverCursoId(cursoIdInput) {
+  return ALIAS_MAP[cursoIdInput] || 'instalacao-hvac';
+}
 
 export function getYouTubeEmbedUrl(url) {
   if (!url || typeof url !== 'string') return null;
@@ -129,7 +140,7 @@ function montarTrilhasPraticas(cursoId, todasAulasMap) {
     }
     return {
       id: trilha.id,
-      codigo: trilha.codigo || `LAYER 0${idx + 1}`,
+      codigo: trilha.codigo || `ETAPA 0${idx + 1}`,
       titulo: trilha.titulo,
       descricao: trilha.descricao,
       cor: trilha.cor || meta.corPrimaria,
@@ -137,7 +148,6 @@ function montarTrilhasPraticas(cursoId, todasAulasMap) {
     };
   });
 
-  // Garantia de Invariante: Nenhuma aula fica de fora da trilha prática
   const restantes = [];
   for (const [chave, aulaObj] of todasAulasMap.entries()) {
     if (!usadas.has(chave)) {
@@ -151,23 +161,13 @@ function montarTrilhasPraticas(cursoId, todasAulasMap) {
   return trilhas;
 }
 
-export function obterCursoNormalizado(cursoIdInput) {
-  const aliasMap = {
-    'instalacao-hvac-completo': 'instalacao-hvac',
-    'instalacao-hvac': 'instalacao-hvac',
-    'manutencao-hvac-completo': 'manutencao-hvac',
-    'manutencao-hvac': 'manutencao-hvac',
-    'tvr-pro-co-380v': 'tvr-pro-co-380v',
-    sistemavrf: 'sistemavrf',
-    tvrpro: 'tvrpro',
-  };
-
-  const cursoId = aliasMap[cursoIdInput] || 'instalacao-hvac';
+function montarCursoNormalizado(cursoId, dadosBrutos) {
   const metaCad = NOTAS_CURSOS_CAD[cursoId] || NOTAS_CURSOS_CAD['instalacao-hvac'];
   const todasAulasMap = new Map();
   const modulosOriginais = [];
 
   if (cursoId === 'instalacao-hvac') {
+    const cursoInstalacaoHVAC = dadosBrutos;
     if (cursoInstalacaoHVAC.apresentacao) {
       const modApres = {
         id: 'mod-00',
@@ -196,7 +196,6 @@ export function obterCursoNormalizado(cursoIdInput) {
     }
 
     const trilhasPraticas = montarTrilhasPraticas(cursoId, todasAulasMap);
-    // Na trilha prática do Simon, a primeira aula aberta por padrão é a 01-01 (Física do Ciclo na Prática)
     const primeiraAulaPratica = todasAulasMap.get('01-01') || [...todasAulasMap.values()][0];
 
     return {
@@ -206,7 +205,9 @@ export function obterCursoNormalizado(cursoIdInput) {
       codigoCad: metaCad.codigoCad,
       nomeCurto: metaCad.nomeCurto,
       titulo: cursoInstalacaoHVAC.titulo || 'Treinamento Completo de Instalação HVAC',
-      subtitulo: cursoInstalacaoHVAC.subtitulo || 'Física Aplicada, Maestria do Cobre, Brasagem N₂, Vácuo Profundo e Comissionamento',
+      subtitulo:
+        cursoInstalacaoHVAC.subtitulo ||
+        'Física Aplicada, Maestria do Cobre, Brasagem N₂, Vácuo Profundo e Comissionamento',
       corPrimaria: metaCad.corPrimaria,
       corSecundaria: metaCad.corSecundaria,
       filosofiaCurso: metaCad.filosofiaCurso,
@@ -221,6 +222,7 @@ export function obterCursoNormalizado(cursoIdInput) {
   }
 
   if (cursoId === 'manutencao-hvac') {
+    const cursoManutencaoHVAC = dadosBrutos;
     if (cursoManutencaoHVAC.apresentacao) {
       const modApres = {
         id: 'mod-00',
@@ -249,7 +251,8 @@ export function obterCursoNormalizado(cursoIdInput) {
     }
 
     const trilhasPraticas = montarTrilhasPraticas(cursoId, todasAulasMap);
-    const primeiraAulaPratica = todasAulasMap.get('m02-01') || todasAulasMap.get('m01-01') || [...todasAulasMap.values()][0];
+    const primeiraAulaPratica =
+      todasAulasMap.get('m02-01') || todasAulasMap.get('m01-01') || [...todasAulasMap.values()][0];
 
     return {
       id: 'manutencao-hvac',
@@ -258,7 +261,9 @@ export function obterCursoNormalizado(cursoIdInput) {
       codigoCad: metaCad.codigoCad,
       nomeCurto: metaCad.nomeCurto,
       titulo: cursoManutencaoHVAC.titulo || 'Treinamento Avançado de Manutenção & Diagnóstico HVAC',
-      subtitulo: cursoManutencaoHVAC.subtitulo || 'Sinais Vitais, Diagrama P-H, PMOC, Preditiva e Contratos Recorrentes',
+      subtitulo:
+        cursoManutencaoHVAC.subtitulo ||
+        'Sinais Vitais, Diagrama P-H, PMOC, Preditiva e Contratos Recorrentes',
       corPrimaria: metaCad.corPrimaria,
       corSecundaria: metaCad.corSecundaria,
       filosofiaCurso: metaCad.filosofiaCurso,
@@ -273,6 +278,7 @@ export function obterCursoNormalizado(cursoIdInput) {
   }
 
   if (cursoId === 'tvr-pro-co-380v') {
+    const cursoTVRProCO380V = dadosBrutos;
     for (const parte of cursoTVRProCO380V.partes || []) {
       const modInfo = {
         id: `parte-${parte.id}`,
@@ -289,7 +295,8 @@ export function obterCursoNormalizado(cursoIdInput) {
     }
 
     const trilhasPraticas = montarTrilhasPraticas(cursoId, todasAulasMap);
-    const primeiraAulaPratica = todasAulasMap.get('02-01') || todasAulasMap.get('01-01') || [...todasAulasMap.values()][0];
+    const primeiraAulaPratica =
+      todasAulasMap.get('02-01') || todasAulasMap.get('01-01') || [...todasAulasMap.values()][0];
 
     return {
       id: 'tvr-pro-co-380v',
@@ -298,7 +305,9 @@ export function obterCursoNormalizado(cursoIdInput) {
       codigoCad: metaCad.codigoCad,
       nomeCurto: metaCad.nomeCurto,
       titulo: cursoTVRProCO380V.titulo || 'TVR Pro CO 380V — Diagnóstico e Service Manual Avançado',
-      subtitulo: cursoTVRProCO380V.subtitulo || 'Anatomia VRF, Field Settings, PCB, IPM/Retificador e 75+ Códigos de Erro',
+      subtitulo:
+        cursoTVRProCO380V.subtitulo ||
+        'Anatomia VRF, Field Settings, PCB, IPM/Retificador e 75+ Códigos de Erro',
       corPrimaria: metaCad.corPrimaria,
       corSecundaria: metaCad.corSecundaria,
       filosofiaCurso: metaCad.filosofiaCurso,
@@ -313,7 +322,7 @@ export function obterCursoNormalizado(cursoIdInput) {
   }
 
   // Cursos `sistemavrf` e `tvrpro`
-  const fonteBruta = cursoId === 'tvrpro' ? cursoTVRPro : cursoVRF;
+  const fonteBruta = dadosBrutos;
   const modUnico = {
     id: 'mod-vrf-01',
     codigo: 'GRADE OFICIAL',
@@ -329,8 +338,7 @@ export function obterCursoNormalizado(cursoIdInput) {
   modulosOriginais.push({ ...modUnico, aulas: aulasNorm });
 
   const trilhasPraticas = montarTrilhasPraticas(cursoId, todasAulasMap);
-  const primeiraAulaPratica =
-    trilhasPraticas[0]?.aulas[0] || aulasNorm[0] || null;
+  const primeiraAulaPratica = trilhasPraticas[0]?.aulas[0] || aulasNorm[0] || null;
 
   return {
     id: cursoId,
@@ -353,12 +361,34 @@ export function obterCursoNormalizado(cursoIdInput) {
   };
 }
 
-export function listarTodosCursosNormalizados() {
-  return [
-    obterCursoNormalizado('instalacao-hvac'),
-    obterCursoNormalizado('manutencao-hvac'),
-    obterCursoNormalizado('tvr-pro-co-380v'),
-    obterCursoNormalizado('sistemavrf'),
-    obterCursoNormalizado('tvrpro'),
-  ];
+/**
+ * Carrega dinamicamente (code-splitting) e normaliza um único curso sob demanda.
+ */
+export async function carregarCursoNormalizado(cursoIdInput) {
+  const cursoId = resolverCursoId(cursoIdInput);
+  if (CACHE_CURSOS.has(cursoId)) {
+    return CACHE_CURSOS.get(cursoId);
+  }
+
+  let dadosBrutos;
+  if (cursoId === 'instalacao-hvac') {
+    const mod = await import('../data/cursoInstalacaoHVAC.js');
+    dadosBrutos = mod.cursoInstalacaoHVAC;
+  } else if (cursoId === 'manutencao-hvac') {
+    const mod = await import('../data/cursoManutencaoHVAC.js');
+    dadosBrutos = mod.cursoManutencaoHVAC;
+  } else if (cursoId === 'tvr-pro-co-380v') {
+    const mod = await import('../data/cursoTVRProCO380V.js');
+    dadosBrutos = mod.cursoTVRProCO380V;
+  } else if (cursoId === 'tvrpro') {
+    const mod = await import('../data/treinamentos.js');
+    dadosBrutos = mod.cursoTVRPro;
+  } else {
+    const mod = await import('../data/treinamentos.js');
+    dadosBrutos = mod.cursoVRF;
+  }
+
+  const normalizado = montarCursoNormalizado(cursoId, dadosBrutos);
+  CACHE_CURSOS.set(cursoId, normalizado);
+  return normalizado;
 }

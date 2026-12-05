@@ -196,4 +196,28 @@ describe('Etapa 1 — Qualidade da Bancada, Parser e Leitura do Texto Integral',
     const blk08 = cad0103.nos.find((n) => n.titulo.includes('Conformidade'));
     assert.equal(blk08?.notaSimon?.perfilId, 'conformidade_regulatoria');
   });
+
+  it('corrige caixas vazias residuais em Alertas (decomporInfoboxCampo), sinal negativo em grandezas e sub-pílulas de callouts', async () => {
+    const vrf = await carregarCursoNormalizado('sistemavrf');
+    const cadVrf1 = parseAulaParaBancadaCad(vrf.todasAulasMap.get('1'));
+    assert.equal(cadVrf1.infoboxes.length, 2);
+    for (const inf of cadVrf1.infoboxes) {
+      // Cada alerta deve conter exatamente 1 caixa infobox fechada (sem <div> vazio residual no rodapé)
+      const aberturas = (inf.html.match(/<div\b[^>]*infobox/gi) || []).length;
+      const fechamentos = (inf.html.match(/<\/div>/gi) || []).length;
+      assert.equal(aberturas, 1, `VRF/1 ${inf.codigo} deve ter 1 infobox balanceado`);
+      assert.equal(fechamentos, 1, `VRF/1 ${inf.codigo} deve fechar o infobox corretamente`);
+    }
+    // Bloco 1 não deve criar sub-pílula separada arrancando o <h4> de dentro de .infobox-cafe
+    assert.equal(
+      cadVrf1.nos[0].subNos.some((s) => s.titulo.includes('Papo de Bancada')),
+      false
+    );
+
+    // Preserva sinal negativo e deduplica 0,6 HP vs 0.6 HP
+    const g = extrairGrandezasFisicas('Evapora a (-6,7°C) ou -0,1 MPa com 0,6 HP e 0.6 HP.', 8);
+    assert.ok(g.includes('-6,7°C'), `Deve preservar sinal negativo (-6,7°C), obteve ${JSON.stringify(g)}`);
+    assert.ok(g.includes('-0,1 MPa'));
+    assert.equal(g.filter((x) => /0[.,]6 HP/i.test(x)).length, 1);
+  });
 });

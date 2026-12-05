@@ -8,12 +8,12 @@ import { gerarNotaBancadaParaNo } from '../data/bancada/notasDeBancada.js';
 
 // Unidades case-sensitive (A, V, W, K) separadas das case-insensitive para impedir falsos positivos
 // como "3 a 5 anos", "1.1 A gestão..." ou "R-410A" virarem "Ampères".
-const NUM_FAIXA = String.raw`\d+(?:[.,]\d+)?(?:\s*(?:a|até|-|–)\s*\d+(?:[.,]\d+)?)?`;
+const NUM_FAIXA = String.raw`(?:(?<=[\s(\[])-|^-)?\d+(?:[.,]\d+)?(?:\s*(?:a|até|-|–)\s*-?\d+(?:[.,]\d+)?)?`;
 const UNIDADES_MULTI =
   '°C|°F|psig|PSIG|PSI|psi|PSIA|psia|bar|BAR|kPa|KPA|MPa|MPA|mmHg|Vcc|VCC|Vca|VCA|VAC|VDC|mA|HP|hp|kW|KW|BTU\\/lb|BTU\\/h|Btu\\/h|BTU|TR|µm|μm|mícrons|microns|%|mm²|mm|cm|m³\\/h|m³|m\\/s|CFM|cfm|FPM|SCFH|L\\/min|ppm|PPM|UFC\\/m³|MΩ|kΩ|Ω|Hz|HZ|kHz|RPM|rpm|N·m|Nm|ft·lbs|kgf·cm|cSt';
 const UNIDADES_SINGLE_CASE = 'A|V|W|K';
 const REGEX_GRANDEZAS = new RegExp(
-  `(?:R\\$\\s*\\d+(?:[.,]\\d+)*|(?<![Rr]-?)(?:\\b${NUM_FAIXA}\\s*(?:${UNIDADES_MULTI})\\b|\\b${NUM_FAIXA}(?:${UNIDADES_SINGLE_CASE})\\b|\\b${NUM_FAIXA}\\s+(?:V|W|K)\\b|\\b${NUM_FAIXA}\\s+A\\b(?!\\s+[a-zà-ú]{2,})))`,
+  `(?:R\\$\\s*\\d+(?:[.,]\\d+)*|(?<![Rr]-?)(?:(?<![A-Za-z0-9À-ú])${NUM_FAIXA}\\s*(?:${UNIDADES_MULTI})\\b|(?<![A-Za-z0-9À-ú])${NUM_FAIXA}(?:${UNIDADES_SINGLE_CASE})\\b|(?<![A-Za-z0-9À-ú])${NUM_FAIXA}\\s+(?:V|W|K)\\b|(?<![A-Za-z0-9À-ú])${NUM_FAIXA}\\s+A\\b(?!\\s+[a-zà-ú]{2,})))`,
   'g'
 );
 
@@ -53,8 +53,8 @@ export function extrairGrandezasDetalhadas(textoPlano, limite = 8) {
     // Bloqueia numeração de tópico seguida de artigo/sigla isolada (ex.: "1.1 A" ou "2.3 V")
     // e dígitos zero de código de modelo espaçado (ex.: "0 0 0 A A")
     if (/^\d+\.\d+\s+[AVWK]$/.test(limpo) || /^0\s+[AVWK]$/.test(limpo)) continue;
-    // Evita porcentagem solta "0%" ou número de 1 dígito + letra solta quando parece índice
-    const chave = limpo.toLowerCase();
+    // Normaliza vírgula/ponto na chave de deduplicação para não duplicar "0,6 HP" e "0.6 HP"
+    const chave = limpo.toLowerCase().replace(/,/g, '.');
     if (!vistos.has(chave) && limpo.length >= 2) {
       vistos.add(chave);
       resultados.push({
@@ -163,7 +163,12 @@ function extrairSubNosDeBloco(htmlBloco, tituloBloco, nivelCabecalhoBloco = 2) {
     nivelCabecalhoBloco >= 3
       ? /<h(4)[^>]*>([\s\S]*?)<\/h\1>/gi
       : /<h([34])[^>]*>([\s\S]*?)<\/h\1>/gi;
-  const matches = [...htmlBloco.matchAll(regexSub)];
+  // Ignora <h4> que vivem dentro de callouts (.infobox-*) para não arrancar o título da caixa estilizada
+  const matches = [...htmlBloco.matchAll(regexSub)].filter((m) => {
+    if (m[1] !== '4') return true;
+    const antes = htmlBloco.slice(Math.max(0, m.index - 120), m.index);
+    return !/<div[^>]*class="[^"]*infobox[^"]*"[^>]*>\s*$/i.test(antes);
+  });
 
   if (matches.length === 0) {
     return [
@@ -337,11 +342,34 @@ export function decomporTabelasHtml(tabelasHtml) {
 }
 
 /**
- * Decompõe `infobox_campo` em cartões táticos de bancada.
+ * Decompõe `infobox_campo` em cartões táticos de bancada sem deixar tags `<div class="infobox-...">`
+ * abertas/vazias no rodapé de cartões vizinhos.
  */
 export function decomporInfoboxCampo(infoboxHtml) {
   if (!infoboxHtml || typeof infoboxHtml !== 'string' || !infoboxHtml.trim()) {
     return [];
+  }
+
+  // 1. Prioriza blocos `<div class="...infobox...">...</div>` completos (preserva o container estilizado inteiro)
+  const regexDivInfobox = /<div\b[^>]*class="[^"]*infobox[^"]*"[^>]*>[\s\S]*?<\/div>/gi;
+  const divMatches = [...infoboxHtml.matchAll(regexDivInfobox)];
+  if (divMatches.length > 0) {
+    return divMatches
+      .map((m, i) => {
+        const htmlBloco = m[0].trim();
+        const headingMatch = htmlBloco.match(/<h[234][^>]*>([\s\S]*?)<\/h[234]>/i);
+        const titulo = headingMatch
+          ? extrairTextoPlano(headingMatch[1])
+          : `Diretriz de Campo ${i + 1}`;
+        return {
+          id: `info-${String(i + 1).padStart(2, '0')}`,
+          codigo: `FLD-${String(i + 1).padStart(2, '0')}`,
+          titulo,
+          html: htmlBloco,
+          grandezas: extrairGrandezasFisicas(extrairTextoPlano(htmlBloco), 6),
+        };
+      })
+      .filter((c) => extrairTextoPlano(c.html).length >= 20);
   }
 
   const regexHeading = /<h([234])[^>]*>([\s\S]*?)<\/h\1>/gi;

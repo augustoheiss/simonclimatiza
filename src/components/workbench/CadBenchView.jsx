@@ -32,9 +32,15 @@ import BeatInspecaoVisual from '../conversa/beats/BeatInspecaoVisual';
 import BeatSaideira from '../conversa/beats/BeatSaideira';
 import { useHorizontalOverflow } from '../../hooks/useHorizontalOverflow';
 
+function normalizarMarkdownResidual(html) {
+  if (!html || typeof html !== 'string') return '';
+  // Converte eventual **negrito** residual de apostilas legadas sem alterar tags/estilos
+  return html.replace(/\*\*([^*\n<]{2,120})\*\*/g, '<strong>$1</strong>');
+}
+
 function SafeCadHTML({ html, isLightMode, cursoId }) {
   if (!html) return null;
-  const clean = DOMPurify.sanitize(html, {
+  const clean = DOMPurify.sanitize(normalizarMarkdownResidual(html), {
     FORCE_BODY: true,
     ADD_TAGS: ['style', 'input', 'label'],
     ADD_ATTR: ['checked', 'name', 'id', 'for', 'class', 'style', 'type', 'disabled', 'value'],
@@ -66,6 +72,7 @@ export default function CadBenchView({
     tabelas = [],
     infoboxes = [],
     grandezasGerais = [],
+    grandezasDetalhadas = [],
     htmlAulaCompleta = '',
     filosofiasAula = [],
     causosAula = [],
@@ -526,6 +533,8 @@ export default function CadBenchView({
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {(noAtivo.grandezasDetalhadas?.length > 0
                       ? noAtivo.grandezasDetalhadas
+                      : grandezasDetalhadas.length > 0
+                      ? grandezasDetalhadas.slice(0, 6)
                       : (noAtivo.grandezas?.length > 0
                           ? noAtivo.grandezas
                           : grandezasGerais.slice(0, 6)

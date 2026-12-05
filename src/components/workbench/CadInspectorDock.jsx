@@ -20,7 +20,8 @@ import {
 
 function SafeTableHTML({ html, isLightMode, cursoId }) {
   if (!html) return null;
-  const clean = DOMPurify.sanitize(html, {
+  const htmlLimpo = String(html).replace(/\*\*([^*\n<]{2,120})\*\*/g, '<strong>$1</strong>');
+  const clean = DOMPurify.sanitize(htmlLimpo, {
     FORCE_BODY: true,
     ADD_TAGS: ['style', 'input', 'label'],
     ADD_ATTR: ['checked', 'name', 'id', 'for', 'class', 'style', 'type', 'disabled', 'value'],

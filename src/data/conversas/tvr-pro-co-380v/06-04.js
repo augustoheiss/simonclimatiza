@@ -1,66 +1,61 @@
 // src/data/conversas/tvr-pro-co-380v/06-04.js
-// Roteiro "Papo de Balcão" — Curso TVR Pro CO 380V · Tópico 06-04
-// Todos os dados numéricos possuem âncora literal verificada por `npm run validar:conversas`.
+// Roteiro C.A.F.É. v2 — Curso TVR Pro CO 380V · Tópico 06-04 (GRANDE FINAL DOS 5 CURSOS!)
+// RS-485 & Ground Loops, IPM/Retificador Modo Diodo & Megger, Riser 1500 FPM & P-traps, Vácuo 500µ & Copper Plating + Richard Feynman.
 
-const F_TERM = {
+const F_RS485 = {
   campo: 'conteudo_html',
-  trecho: 'Terminação: dois resistores de 120Ω (extremidades). Resistência total P↔Q (OFF) = ≈60Ω (paralelo).',
+  trecho:
+    'Terminação: dois resistores de 120Ω (extremidades). Resistência total P↔Q (OFF) = ≈60Ω (paralelo). EMI — Interferência Eletromagnética Separação mínima paralelo: 5-30 cm Cruzamento: exclusivamente a 90° Conduto compartilhado: PROIBIDO',
 };
-const F_SEP_CM = {
-  campo: 'conteudo_html',
-  trecho: 'Separação mínima paralelo: 5-30 cm',
+const F_GLOOP = {
+  campo: 'infobox_campo',
+  trecho:
+    'Em E0/E2, a causa mais comum NÃO é cabo rompido — é ground loop pelo aterramento do shield nas duas pontas. Solução: aterrar shield apenas na ODU master, flutuando nas IDUs. Confirme: R(P↔Q) = ≈60Ω',
 };
-const F_VP_VQ = {
+const F_DC_15 = {
   campo: 'conteudo_html',
-  trecho: 'V(P) ref. E e V(Q) ref. E = 2,5-2,7V DC (Midea)',
-};
-const F_GND = {
-  campo: 'conteudo_html',
-  trecho: '2V = ground loop severo',
-};
-const F_CAP_LETAL = {
-  campo: 'conteudo_html',
-  trecho: 'PERIGO LETAL: Capacitores armazenam 450-650V DC com sistema desligado.',
-};
-const F_RES_10K = {
-  campo: 'conteudo_html',
-  trecho: 'Nunca curto direto P-N — usar resistor 10kΩ/10W se necessário',
+  trecho:
+    'PERIGO LETAL: Capacitores armazenam 450-650V DC com sistema desligado. Desligar disjuntor da alimentação trifásica Aguardar mínimo 15 minutos',
 };
 const F_DIODO = {
-  campo: 'conteudo_html',
-  trecho: 'Forward bias saudável = 0,35-0,70V | Reverse = OL | Curto = 0V (bip)',
+  campo: 'infobox_campo',
+  trecho:
+    'Antes de substituir IPM ou retificador, teste com multímetro em modo diodo (NÃO Ohms!). Forward = 0,35-0,70V; Reverso = OL. Se 0V → curto → substituir. Se OL em forward → aberto → substituir. Desconectar U/V/W do compressor antes!',
 };
-const F_PN_FWD = {
-  campo: 'conteudo_html',
-  trecho: 'DC Bus Interno: P→N forward = 0,7-1,2V (2 FWDs série) | Reverso = OL',
+const F_IPM_TAB = {
+  campo: 'tabelas_html',
+  trecho:
+    'Diodo mode — forward 0,35-0,70V IPM e retificador Diodo mode — reverse OL IPM e retificador DC bus IPM P→N 0,7-1,2V 2 FWDs em série',
 };
 const F_MEGGER = {
   campo: 'tabelas_html',
-  trecho: 'Isolação (Megger 500V) > 100 MΩ Cada fase ↔ chassis',
-};
-const F_ISOL_MIN = {
-  campo: 'tabelas_html',
-  trecho: 'Isolação mín aceitável ≥ 100 kΩ Abaixo → substituir',
+  trecho:
+    'Isolação (Megger 500V) > 100 MΩ Cada fase ↔ chassis Isolação mín aceitável ≥ 100 kΩ Abaixo → substituir',
 };
 const F_RISER = {
   campo: 'conteudo_html',
-  trecho: 'Riser vertical (sucção): velocidade mínima ≥ 1.500 FPM (7,62 m/s)',
+  trecho:
+    'Riser vertical (sucção): velocidade mínima ≥ 1.500 FPM (7,62 m/s) P-trap na base de cada riser vertical de sucção: Obrigatório P-trap intermediário: a cada 10 metros de altura vertical',
+};
+const F_OIL_124 = {
+  campo: 'infobox_campo',
+  trecho:
+    'P-trap ausente em riser vertical causa oil logging silencioso. Óleo migra para evaporadores, compressor opera sem lubrificação → P4→H6→carbonização→falha mecânica. Oil return automático (124 Hz) não substitui P-traps. Velocidade mín: 1.500 FPM.',
 };
 const F_VACUO = {
   campo: 'conteudo_html',
-  trecho: 'Vácuo mínimo: 500 microns (0,5 mmHg)',
+  trecho:
+    'A causa #1 de falha prematura de compressor VRF é evacuação inadequada. Vácuo mínimo: 500 microns (0,5 mmHg) Holding test: manter 30 min sem subir',
 };
-const F_HF = {
+const F_QUIM = {
   campo: 'conteudo_html',
-  trecho: 'Pathway B — PVE/FV50S: R410A decompõe > 250°C → HF (ácido fluorídrico) + CO₂.',
+  trecho:
+    'Pathway B — PVE/FV50S: R410A decompõe > 250°C → HF (ácido fluorídrico) + CO₂. PVE resiste à hidrólise, mas o refrigerante decompõe.',
 };
-const F_CU = {
+const F_COPPER = {
   campo: 'conteudo_html',
-  trecho: 'Cu²⁺/Cu⁰ = +0,34V (mais nobre, catódico)',
-};
-const F_FE = {
-  campo: 'conteudo_html',
-  trecho: 'Fe²⁺/Fe⁰ = −0,44V (menos nobre, anódico)',
+  trecho:
+    'Copper Plating — Reação Galvânica Reação: Cu²⁺ + Fe⁰ → Cu⁰ (deposita no aço) + Fe²⁺ (dissolve) Cu²⁺/Cu⁰ = +0,34V (mais nobre, catódico) Fe²⁺/Fe⁰ = −0,44V (menos nobre, anódico) ΔG negativo = reação espontânea, sem corrente externa',
 };
 
 export default {
@@ -69,261 +64,204 @@ export default {
   aulaId: '06-04',
   status: 'publicado',
   revisao: {
-    tecnica: 'Simon Souza — Revisão Técnica Integral',
-    data: '2026-10-14',
+    tecnica: 'Simon Souza — Padrão C.A.F.É. v2',
+    data: '2026-12-05',
   },
   cenario: 'resenha-pos-obra',
   duracaoMin: 13,
   beats: [
-    // ── 1. CHEGADA ──────────────────────────────────────────────────────────
+    // ── 1. CONFLITO (IN MEDIA RES) ──────────────────────────────────────────
     {
       id: 'cena-1',
       tipo: 'cena',
-      texto: 'Sábado, 11h30. Resenha de encerramento na oficina com multímetro True-RMS, megôhmetro e vacuômetro digital sobre a bancada.',
+      texto:
+        'Sexta, 17h30 na mesa de despedida do curso. Um compressor scroll aberto no meio da bancada: rolamentos e espirais cobertos por uma película acobreada brilhante. Juninho olha fascinado: "Nossa, que bonito — esse scroll veio banhado a cobre de fábrica?!"',
     },
     {
       id: 'fala-1',
       tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'curioso',
-      texto: 'Simon, na aula 06-01 vimos que um resistor terminador do barramento RS-485 mede **120Ω**. Mas quando o barramento inteiro está montado com os dois terminadores nas pontas, quanto dá entre P e Q desligado?',
-      fonte: F_TERM,
+      quem: 'simon',
+      emocao: 'ironico',
+      texto:
+        'Banhado a tragédia de obra, meu caro! Isso é **Copper Plating** — a sentença de morte química que nasce quando alguém pula o vácuo mínimo de **500 microns** (**0,5 mmHg**) por 30 minutos!',
+      fonte: [F_COPPER, F_VACUO],
     },
     {
       id: 'fala-2',
       tipo: 'fala',
-      quem: 'simon',
-      emocao: 'animado',
-      texto: 'Agora você entrou na engenharia de campo avançada, Ju! Dois resistores de **120Ω** em paralelo nas duas extremidades do cabo dão resistência equivalente total P↔Q = **≈60Ω**!',
-      fonte: F_TERM,
+      quem: 'juninho',
+      emocao: 'assustado',
+      texto:
+        'Peraí, mas o óleo `FV50S` (PVE) não resiste à hidrólise diferente do POE? Como é que nasceu ácido aí dentro?!',
+      fonte: F_QUIM,
     },
     {
       id: 'fala-3',
       tipo: 'fala',
       quem: 'bia',
-      emocao: 'animado',
-      texto: 'Se medir **120Ω** com o barramento todo conectado, falta 1 resistor na outra ponta! E com o sistema ligado, V(P) e V(Q) para E batem **2,5-2,7V** DC e diferença de terra > **2V** indica ground loop severo!',
-      fonte: [F_TERM, F_VP_VQ, F_GND],
+      emocao: 'didatico',
+      texto:
+        'O PVE resiste à hidrólise, MAS ar/umidade sobem a temperatura de descarga pela Lei de Dalton — e acima de **250°C** o próprio R410A sofre pirólise e gera ácido fluorídrico (`HF`)! O ácido rói o cobre e deposita ele no aço dos scrolls!',
+      fonte: [F_QUIM, F_COPPER],
+    },
+    {
+      id: 'fala-4',
+      tipo: 'fala',
+      quem: 'simon',
+      emocao: 'confiante',
+      texto:
+        'Chegamos na aula faixa-preta da Academia! Hoje fechamos as 4 colunas do diagnóstico avançado: RS-485 sem ground loop, IPM/retificador no modo diodo, risers com P-trap a **1.500 FPM** e química do vácuo.',
+      fonte: [F_GLOOP, F_DIODO, F_RISER, F_VACUO],
+    },
+    {
+      id: 'fala-5',
+      tipo: 'fala',
+      quem: 'juninho',
+      emocao: 'curioso',
+      texto:
+        'Começando pelo RS-485: semana passada eu aterrei a malha do cabo blindado na condensadora E em todas as evaporadoras pra ficar "super seguro" — e o erro `E2` piorou! Por quê?',
+      fonte: F_GLOOP,
     },
 
     // ── 2. APOSTA ───────────────────────────────────────────────────────────
     {
       id: 'aposta-1',
       tipo: 'escolha',
-      pergunta: 'Você vai fazer o teste estático de diodos no módulo IGBT/IPM do compressor (onde os capacitores armazenam 450-650V DC). Qual procedimento de segurança é obrigatório antes de encostar as pontas de prova?',
-      fonte: [F_CAP_LETAL, F_RES_10K],
+      pergunta:
+        'No barramento RS-485 (`P-Q-E`), qual combinação de aterramento da malha (shield) e medição com o sistema OFF (`P↔Q`) comprova uma rede livre de **ground loop** e com terminação dupla sadia?',
+      fonte: [F_RS485, F_GLOOP],
       opcoes: [
         {
           id: 'a',
-          texto: 'Desligar LOTO, aguardar a descarga dos 450-650V DC dos capacitores e nunca dar curto direto P-N (usar resistor 10kΩ/10W se necessário).',
+          texto:
+            'Shield aterrado APENAS na ODU master (flutuando nas IDUs — Single-Ended) e resistência total P↔Q ≈ 60Ω (dois resistores de 120Ω em paralelo).',
           ideal: true,
           reacao: [
             {
-              quem: 'simon',
+              quem: 'bia',
               emocao: 'animado',
-              texto: 'Procedimento padrão ouro! Capacitores guardam **450-650V** DC; aguarde a descarga segura e jamais feche curto com chave de fenda (use resistor **10kΩ**/10W)!',
-              fonte: [F_CAP_LETAL, F_RES_10K],
+              texto:
+                'Faixa preta! Aterrar nas duas pontas cria **ground loop** (corrente parasita destruindo o sinal). Single-ended só na ODU master + dois terminadores de **120Ω** = **60Ω** limpos!',
+              fonte: [F_RS485, F_GLOOP],
             },
           ],
         },
         {
           id: 'b',
-          texto: 'Encostar uma chave de fenda direto entre P e N para descarregar no estalo.',
+          texto: 'Shield aterrado em todas as pontas e resistência P↔Q = 0Ω para máxima blindagem.',
           reacao: [
             {
-              quem: 'bia',
+              quem: 'simon',
               emocao: 'alerta',
-              texto: 'Proibido! Curto direto nos **450-650V** DC derrete a trilha e danifica os capacitores. Use resistor de **10kΩ**/10W.',
-              fonte: [F_CAP_LETAL, F_RES_10K],
+              texto:
+                'Receita perfeita pra gerar `E0`/`E2` eterno! Aterrar nas duas pontas gera ground loop, e `0Ω` entre P e Q é curto fechado — o normal com duas pontas de **120Ω** é ≈**60Ω**!',
+              fonte: [F_RS485, F_GLOOP],
             },
           ],
         },
         {
           id: 'c',
-          texto: 'Testar na escala de diodo com a máquina energizada.',
+          texto: 'Passar o cabo P-Q-E dentro do mesmo eletroduto da força trifásica para economizar tubo.',
           reacao: [
             {
-              quem: 'simon',
-              emocao: 'alerta',
-              texto: 'Risco letal! Com **450-650V** DC no barramento, você explode o multímetro. Desligue tudo e aguarde a descarga completa.',
-              fonte: F_CAP_LETAL,
+              quem: 'bia',
+              emocao: 'ironico',
+              texto:
+                'Conduto compartilhado é PROIBIDO! Mínimo **5-30 cm** de separação em paralelo e cruzamento somente a 90°!',
+              fonte: F_RS485,
             },
           ],
         },
       ],
     },
 
-    // ── 3. PAPO RETO ────────────────────────────────────────────────────────
-    {
-      id: 'fala-4',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'neutro',
-      texto: 'Com o barramento descarregado e cabos soltos, fazemos as 5 fases do teste de diodo no módulo inverter: em polarização direta (forward bias), cada diodo saudável dá **0,35-0,70V**, reverso dá `OL` e curto dá **0V** (bip)!',
-      fonte: F_DIODO,
-    },
-    {
-      id: 'fala-5',
-      tipo: 'fala',
-      quem: 'bia',
-      emocao: 'neutro',
-      texto: 'Na Fase 5 (DC Bus interno P→N), como há 2 diodos em série, o forward saudável mede **0,7-1,2V** e o reverso dá `OL`. Já no compressor, o Megger em **500V** exige isolação > **100 MΩ** (mínimo aceitável ≥ **100 kΩ**)!',
-      fonte: [F_PN_FWD, F_MEGGER, F_ISOL_MIN],
-    },
+    // ── 3. IPM, MEGGER & RISERS NO GUARDANAPO ───────────────────────────────
     {
       id: 'fala-6',
       tipo: 'fala',
       quem: 'simon',
-      emocao: 'serio',
-      texto: 'Agora olha a física do retorno de óleo nas prumadas verticais (risers de sucção): para o gás arrastar o óleo parede acima sem escorrer, a velocidade mínima precisa ser ≥ **1.500 FPM** (7,62 m/s), com sifão P-trap a cada 10 metros!',
-      fonte: F_RISER,
+      emocao: 'alerta',
+      texto:
+        'Coluna 2 — Eletrônica de potência: pra testar IPM (8 medições) e Retificador Ponte (12 medições), desligue o trifásico, aguarde **15 minutos** (**450-650V** DC!), desconecte `U/V/W` e use **MODO DIODO** (NUNCA Ohms)!',
+      fonte: [F_DC_15, F_DIODO],
     },
     {
       id: 'fala-7',
       tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'curioso',
-      texto: 'E por que o manual bate tanto na tecla do vácuo mínimo de **500 microns** (**0,5 mmHg**) mesmo o óleo do TVR Pro CO sendo PVE (`FV50S`) que não hidrolisa como o POE?',
-      fonte: F_VACUO,
+      quem: 'bia',
+      emocao: 'didatico',
+      texto:
+        'No modo diodo: sentido direto (forward) saudável marca **0,35-0,70V** (`P→N` no IPM marca **0,7-1,2V**), reverso marca `OL`. Deu **0V** (bip) = curto; deu `OL` no direto = aberto! E no Megger **500V**, isolação sadia passa de **100 MΩ** (abaixo de **100 kΩ**, troque)!',
+      fonte: [F_DIODO, F_IPM_TAB, F_MEGGER],
     },
     {
       id: 'fala-8',
       tipo: 'fala',
-      quem: 'bia',
-      emocao: 'alerta',
-      texto: 'Porque existe o Pathway B da degradação química! Mesmo no óleo PVE (`FV50S`), pontos quentes > **250°C** decompõem o R410A gerando ácido fluorídrico (`HF`), que reage com a água residual!',
-      fonte: F_HF,
+      quem: 'juninho',
+      emocao: 'curioso',
+      texto:
+        'E na Coluna 3 (tubulação vertical), se o sistema tem Oil Return automático acelerando o compressor a 124 Hz, ainda preciso mesmo fazer P-trap (sifão) no riser de sucção?',
+      fonte: F_OIL_124,
     },
     {
       id: 'fala-9',
       tipo: 'fala',
       quem: 'simon',
-      emocao: 'alerta',
-      texto: 'Esse ácido ataca o cobre e cria o copper plating eletroquímico: o cobre (`Cu²⁺/Cu⁰` = +**0,34V**) se deposita sobre o ferro do eixo (`Fe²⁺/Fe⁰` = −**0,44V**), comendo as folgas micrométricas do scroll até travar o rotor!',
-      fonte: [F_CU, F_FE],
-    },
-    {
-      id: 'fala-9b',
-      tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'surpreso',
-      texto: 'Quer dizer que a reação entre o íon de cobre e o aço do eixo acontece sozinha, sem nem precisar de corrente elétrica externa?',
-    },
-    {
-      id: 'fala-9c',
-      tipo: 'fala',
-      quem: 'bia',
-      emocao: 'animado',
-      texto: 'Exatamente! Como o potencial do cobre (+**0,34V**) é mais nobre que o do ferro (−**0,44V**), a deposição galvânica é espontânea!',
-      fonte: [F_CU, F_FE],
+      emocao: 'serio',
+      texto:
+        'PRECISA! O Oil Return automático (124 Hz) ajuda, mas NÃO substitui P-trap na base nem sifão intermediário a cada 10 metros! Sem P-trap e velocidade mínima de **1.500 FPM**, o óleo escorre de volta e gera **oil logging** silencioso até `P4→H6`!',
+      fonte: [F_RISER, F_OIL_124],
     },
 
-    // ── 4. CAUSO DE OBRA ────────────────────────────────────────────────────
+    // ── 4. INSPEÇÃO VISUAL & CÁLCULO PRÁTICO ────────────────────────────────
     {
-      id: 'causo-1',
-      tipo: 'causo',
-      titulo: 'O Vácuo "No Ouvido" que Virou Copper Plating e Erro xL5',
-      fonte: [F_VACUO, F_CU, F_FE],
-      falas: [
+      id: 'insp-1',
+      tipo: 'inspecao',
+      titulo: 'Inspeção das 4 Colunas — RS-485, Tubulação, IPM e Química',
+      imagem: '/images/academia/trane-tvrpro-co/parte-06/topico06-04/infografico.jpg',
+      enunciado:
+        'Olha o pôster completo das 4 colunas do diagnóstico avançado. Você testa um IPM (com `U/V/W` desconectado e barramento descarregado) em modo diodo e encontra **0V** (bip contínuo) entre `P` e `U`, além de Megger **500V** marcando **100 MΩ** no compressor. Qual o diagnóstico?',
+      fonte: [F_DIODO, F_MEGGER, F_DC_15],
+      pontos: [
         {
-          quem: 'simon',
-          emocao: 'serio',
-          texto: 'Fomos fazer perícia num compressor que travou com erro `xL5` (rotor bloqueado) com menos de um ano de uso. Na instalação, o montador fez vácuo "pelo barulho da bomba", sem vacuômetro para garantir os **500 microns** (**0,5 mmHg**).',
-          fonte: F_VACUO,
-        },
-        {
-          quem: 'juninho',
-          emocao: 'surpreso',
-          texto: 'E quando vocês serraram a carcaça do compressor queimado, o que tinha lá dentro?',
-        },
-        {
-          quem: 'simon',
-          emocao: 'alerta',
-          texto: 'O eixo de aço (`Fe²⁺/Fe⁰` = −**0,44V**) e as espirais do scroll estavam cor-de-rosa, cobertos por cobre depositado (`Cu²⁺/Cu⁰` = +**0,34V**)! As folgas originais sumiram e o scroll engripou!',
-          fonte: [F_CU, F_FE],
-        },
-        {
-          quem: 'bia',
-          emocao: 'serio',
-          texto: 'A física e a química não perdoam atalho: vácuo abaixo de **500 microns** (**0,5 mmHg**) com teste de estanqueidade não é burocracia, é sobrevivência mecânica!',
-          fonte: F_VACUO,
-        },
-      ],
-    },
-
-    // ── 5. MITO OU VERDADE ──────────────────────────────────────────────────
-    {
-      id: 'mito-1',
-      tipo: 'mitoVerdade',
-      afirmacao: 'Com todo o barramento RS-485 conectado e o sistema desligado, os dois resistores terminadores de 120Ω nas extremidades resultam em uma resistência total P↔Q de aproximadamente 60Ω em paralelo.',
-      verdade: true,
-      fonte: F_TERM,
-      explicacao: [
-        {
-          quem: 'simon',
-          emocao: 'animado',
-          texto: 'Verdade! Dois resistores de **120Ω** em paralelo resultam em P↔Q = **≈60Ω**. Se medir **120Ω**, um dos terminadores está desconectado ou com cabo rompido.',
-          fonte: F_TERM,
-        },
-      ],
-    },
-    {
-      id: 'mito-2',
-      tipo: 'mitoVerdade',
-      afirmacao: 'Como o óleo PVE (FV50S) não sofre hidrólise ácida de ésteres, sistemas TVR Pro CO dispensam o vácuo de 500 microns (0,5 mmHg).',
-      verdade: false,
-      fonte: [F_VACUO, F_HF],
-      explicacao: [
-        {
-          quem: 'bia',
-          emocao: 'alerta',
-          texto: 'Mito! O vácuo de **500 microns** (**0,5 mmHg**) continua obrigatório: acima de **250°C** o R410A gera `HF`, que com umidade provoca copper plating e destrói o scroll.',
-          fonte: [F_VACUO, F_HF],
-        },
-      ],
-    },
-
-    // ── 6. DESAFIO DO BALCÃO + INTERAÇÃO ────────────────────────────────────
-    {
-      id: 'desafio-1',
-      tipo: 'quiz',
-      enunciado: 'No teste estático da ponte IGBT/IPM e no teste de isolação do compressor com Megger (500V), quais são os valores que indicam componentes saudáveis?',
-      fonte: [F_DIODO, F_PN_FWD, F_MEGGER, F_ISOL_MIN],
-      opcoes: [
-        {
-          id: 'a',
-          texto: 'Diodo forward = 0,35-0,70V (P→N = 0,7-1,2V), reverse = OL, e isolação no Megger 500V > 100 MΩ.',
+          id: 'p1',
+          rotulo: 'IPM em curto no braço U (0V em vez de 0,35-0,70V) com compressor isolado (> 100 MΩ): substituir módulo inversor',
           correta: true,
           feedback: [
             {
               quem: 'simon',
               emocao: 'animado',
-              texto: 'Mestre do diagnóstico! Diodo individual **0,35-0,70V**, barramento P→N **0,7-1,2V** e Megger **500V** > **100 MΩ**!',
-              fonte: [F_DIODO, F_PN_FWD, F_MEGGER],
+              texto:
+                'Cirurgia perfeita! **0V** no modo diodo condena o IPM em curto (sadio é **0,35-0,70V** direto / `OL` reverso), enquanto o Megger > **100 MΩ** prova que o compressor está isolado!',
+              fonte: [F_DIODO, F_MEGGER],
             },
           ],
         },
         {
-          id: 'b',
-          texto: 'Diodo forward = 0V (bip nos dois sentidos) e isolação abaixo de 100 kΩ.',
+          id: 'p2',
+          rotulo: 'Compressor queimado à massa e IPM saudável — trocar apenas o compressor',
+          correta: false,
           feedback: [
             {
               quem: 'bia',
               emocao: 'alerta',
-              texto: '**0V** (bip) no diodo é IGBT em curto, e isolação abaixo de **100 kΩ** condena o compressor!',
-              fonte: [F_DIODO, F_ISOL_MIN],
+              texto:
+                'Inverteu o laudo! Megger > **100 MΩ** indica isolação ótima no compressor; quem está em curto (**0V** no modo diodo) é o IPM!',
+              fonte: [F_DIODO, F_MEGGER],
             },
           ],
         },
         {
-          id: 'c',
-          texto: 'Diodo forward = 500V e isolação = 60Ω.',
+          id: 'p3',
+          rotulo: 'Testar novamente na escala de Ohms com o sistema ligado em 450-650V DC para confirmar',
+          correta: false,
           feedback: [
             {
               quem: 'simon',
-              emocao: 'serio',
-              texto: '**500V** é a tensão de teste do Megger (> **100 MΩ**) e **60Ω** é a resistência do barramento RS-485.',
-              fonte: [F_MEGGER, F_TERM],
+              emocao: 'alerta',
+              texto:
+                'NUNCA teste semicondutor em Ohms nem com **450-650V** DC energizado! Desligue, aguarde 15 minutos, confirme `V(P,N)` zerado e use modo diodo!',
+              fonte: [F_DC_15, F_DIODO],
             },
           ],
         },
@@ -332,74 +270,206 @@ export default {
     {
       id: 'calc-1',
       tipo: 'calculadora',
-      titulo: 'Resistência Equivalente do Barramento RS-485 (P↔Q)',
-      enunciado: 'Um barramento RS-485 possui dois resistores de terminação de 120Ω instalados em paralelo (um na ODU master e outro na última IDU). Qual é a resistência total equivalente em Ω medida entre P e Q com o sistema desligado?',
-      formula: 'R_eq = 120Ω / 2',
-      unidade: 'Ω',
-      respostaCorreta: 60,
-      tolerancia: 2,
-      opcoesRapidas: [30, 60, 120, 240],
+      titulo: 'Conta de Química — A Micropilha Galvânica do Copper Plating',
+      formula: 'ΔE° = E°(Cu²⁺/Cu⁰) − E°(Fe²⁺/Fe⁰)',
+      enunciado:
+        'Na reação galvânica espontânea do Copper Plating dentro do scroll, o cobre tem potencial catódico de **+0,34V** e o ferro do aço tem potencial anódico de **−0,44V**. Qual a força eletromotriz (diferença de potencial em volts) dessa pilha destrutiva (`0,34 − (−0,44)`)?',
+      unidade: 'V',
+      respostaCorreta: 0.78,
+      tolerancia: 0.02,
       leituras: [
-        { rotulo: 'Terminador 1 (ODU Master)', valor: '120Ω' },
-        { rotulo: 'Terminador 2 (Última IDU)', valor: '120Ω' },
+        { rotulo: 'Potencial Cu²⁺/Cu⁰ (cátodo)', valor: '+0,34 V' },
+        { rotulo: 'Potencial Fe²⁺/Fe⁰ (ânodo)', valor: '−0,44 V' },
+        { rotulo: 'Consequência no scroll', valor: 'Cu deposita no aço (ΔG < 0)' },
       ],
-      fonte: F_TERM,
+      opcoesRapidas: [0.1, 0.34, 0.78, 1.2],
+      fonte: F_COPPER,
       explicacaoSucesso: [
         {
           quem: 'bia',
           emocao: 'animado',
-          texto: 'Cálculo impecável! Dois resistores de **120Ω** em paralelo resultam em **≈60Ω** entre P e Q.',
-          fonte: F_TERM,
+          texto:
+            'Química de pós-graduação no balcão! `0,34 − (−0,44)` = 0,78 volts de pilha espontânea trabalhando sem fio nenhum dentro do compressor — tudo porque alguém pulou o vácuo de **500 microns**!',
+          fonte: [F_COPPER, F_VACUO],
         },
       ],
       explicacaoErro: [
         {
           quem: 'simon',
-          emocao: 'alerta',
-          texto: 'Dois resistores iguais de **120Ω** em paralelo dividem o valor por 2: a resistência total P↔Q é **≈60Ω**.',
-          fonte: F_TERM,
+          emocao: 'bem-humorado',
+          texto:
+            'Cuidado com o sinal negativo do ferro! `(+0,34) − (−0,44)` vira soma: `0,34 + 0,44` = 0,78 volts espontâneos depositando cobre nos mancais!',
+          fonte: F_COPPER,
         },
       ],
     },
 
-    // ── 7. FILOSOFIA DE BALCÃO ──────────────────────────────────────────────
+    // ── 5. CAUSO DE OBRA & MITOS ────────────────────────────────────────────
+    {
+      id: 'causo-1',
+      tipo: 'causo',
+      titulo: 'O Prédio Novo que Trocou Três Placas Antes de Soltar Um Fio de Malha',
+      fonte: [F_GLOOP, F_RS485],
+      falas: [
+        {
+          quem: 'simon',
+          emocao: 'bem-humorado',
+          texto:
+            'Num prédio corporativo novo, o erro `E2` derrubava andares aleatórios toda tarde. A instaladora já tinha trocado três placas principais e jurou que o lote da fábrica estava amaldiçoado.',
+        },
+        {
+          quem: 'juninho',
+          emocao: 'rindo',
+          texto:
+            'Deixa eu adivinhar: aterraram o shield do cabo blindado na condensadora E em todas as 24 evaporadoras!',
+        },
+        {
+          quem: 'simon',
+          emocao: 'animado',
+          texto:
+            'Bingo! Criaram uma antena gigante de **ground loop** entre terras de andares diferentes. Soltamos o shield em todas as IDUs (deixando aterrado só na ODU master), confirmamos ≈**60Ω** entre P e Q — nunca mais deu um único `E2`!',
+          fonte: [F_GLOOP, F_RS485],
+        },
+        {
+          quem: 'marta',
+          emocao: 'animado',
+          texto:
+            'Três placas caras trocadas à toa por um fiozinho sobrando na ponta errada! Isso merece café por conta da casa pra comemorar o fim do curso!',
+        },
+      ],
+    },
+    {
+      id: 'mito-1',
+      tipo: 'mitoVerdade',
+      afirmacao:
+        'Como o óleo FV50S (PVE) resiste à hidrólise, o vácuo abaixo de 500 microns deixa de ser obrigatório no TVR Pro CO.',
+      verdade: false,
+      fonte: [F_VACUO, F_QUIM, F_COPPER],
+      explicacao: [
+        {
+          quem: 'bia',
+          emocao: 'alerta',
+          texto:
+            'Mito fatal! Sem vácuo mínimo de **500 microns** (**0,5 mmHg**) estável por 30 min, ar e umidade elevam a descarga acima de **250°C**, decompõem o R410A em `HF` e geram Copper Plating!',
+          fonte: [F_VACUO, F_QUIM, F_COPPER],
+        },
+      ],
+    },
+    {
+      id: 'mito-2',
+      tipo: 'mitoVerdade',
+      afirmacao:
+        'O modo automático de Oil Return (124 Hz) elimina a necessidade de instalar P-traps na base e a cada 10 metros nos risers verticais de sucção.',
+      verdade: false,
+      fonte: [F_RISER, F_OIL_124],
+      explicacao: [
+        {
+          quem: 'simon',
+          emocao: 'serio',
+          texto:
+            'Mito clássico de obra apressada! O surge de 124 Hz NÃO substitui P-traps — sem sifão na base e a cada 10m (e ≥ **1.500 FPM**), o oil logging destrói o compressor em meses!',
+          fonte: [F_RISER, F_OIL_124],
+        },
+      ],
+    },
+
+    // ── 6. FILOSOFIA DE BALCÃO (RICHARD FEYNMAN) ────────────────────────────
     {
       id: 'filo-1',
       tipo: 'filosofia',
-      titulo: 'A Ciência que Sustenta a Chave de Boca',
-      principio: 'Princípio de Ofício: O técnico completo une a mão calejada da obra ao rigor da física, da elétrica e da química.',
+      titulo: 'Richard Feynman no Encerramento: A Natureza Não Pode Ser Enganada',
+      principio:
+        'Para uma engenharia de sucesso, a realidade tem de prevalecer sobre o discurso — quem entende os primeiros princípios da física e da química resolve qualquer máquina no mundo.',
       falas: [
         {
           quem: 'marta',
           emocao: 'filosofico',
-          texto: 'Depois de tantos anos de balcão, aprendi uma coisa: quem sabe o "como" trabalha todo dia; quem entende o "porquê" resolve o que ninguém mais consegue.',
+          texto:
+            'Você pode colocar a placa mais bonita na vitrine, mas quem julga o café é a água quente passando pelo pó na pressão certa. A realidade sempre tem a última palavra.',
         },
         {
           quem: 'simon',
           emocao: 'filosofico',
-          texto: 'Essa frase fecha o nosso curso com chave de ouro, Dona Marta. Dos **60Ω** do RS-485 aos **500 microns** que evitam o copper plating, entender o porquê é a nossa assinatura de excelência!',
-          fonte: [F_TERM, F_VACUO],
+          texto:
+            'Richard Feynman fechou o relatório da Challenger com a frase que todo técnico deveria tatuar na maleta: "A natureza não pode ser enganada." Ground loop, modo diodo (**0,35-0,70V**), **1.500 FPM** e **500 microns** não ligam pra pressa de entrega — e agora vocês dominam os quatro!',
+          fonte: [F_DIODO, F_RISER, F_VACUO],
         },
       ],
     },
 
-    // ── 8. SAIDEIRA ─────────────────────────────────────────────────────────
+    // ── 7. QUIZ FINAL ───────────────────────────────────────────────────────
+    {
+      id: 'desafio-1',
+      tipo: 'quiz',
+      enunciado:
+        'Desafio Faixa-Preta — qual resposta acerta os 4 pilares do diagnóstico avançado VRF?',
+      fonte: [F_GLOOP, F_DIODO, F_MEGGER, F_RISER, F_VACUO],
+      opcoes: [
+        {
+          id: 'a',
+          texto:
+            'RS-485: shield só na ODU (R ≈ 60Ω) | IPM: modo diodo 0,35–0,70V / OL e Megger > 100 MΩ | Riser: ≥ 1.500 FPM + P-trap base e cada 10m | Vácuo: 500 microns estável 30 min.',
+          correta: true,
+          feedback: [
+            {
+              quem: 'simon',
+              emocao: 'animado',
+              texto:
+                'FORMADO FAIXA-PRETA! **60Ω** + single-ended, diodo **0,35-0,70V** + Megger > **100 MΩ**, riser ≥ **1.500 FPM** + P-traps e vácuo **500 microns** (30 min)! Você fechou o TVR Pro CO com maestria!',
+              fonte: [F_GLOOP, F_DIODO, F_MEGGER, F_RISER, F_VACUO],
+            },
+          ],
+        },
+        {
+          id: 'b',
+          texto:
+            'RS-485: shield aterrado nas duas pontas | IPM: testar em Ohms com energia ligada | Riser: sem P-trap | Vácuo: basta 5 minutos de bomba.',
+          feedback: [
+            {
+              quem: 'bia',
+              emocao: 'rindo',
+              texto:
+                'Essa opção é o manual completo de como destruir um VRF em uma semana! Revisa single-ended (≈**60Ω**), modo diodo (**0,35-0,70V**), **1.500 FPM** + P-traps e **500 microns** por 30 min!',
+              fonte: [F_GLOOP, F_DIODO, F_RISER, F_VACUO],
+            },
+          ],
+        },
+        {
+          id: 'c',
+          texto:
+            'RS-485: 120Ω total | IPM: 0V em modo diodo é saudável | Riser: só precisa de 124 Hz no Oil Return | Vácuo: PVE dispensa vacuômetro.',
+          feedback: [
+            {
+              quem: 'simon',
+              emocao: 'alerta',
+              texto:
+                'Dois terminadores de **120Ω** em paralelo dão ≈**60Ω**, **0V** no diodo é curto, 124 Hz não substitui P-trap e sem **500 microns** o R410A decompõe > **250°C**!',
+              fonte: [F_RS485, F_DIODO, F_OIL_124, F_VACUO, F_QUIM],
+            },
+          ],
+        },
+      ],
+    },
+
+    // ── 8. REFERÊNCIA & SAIDEIRA ────────────────────────────────────────────
     {
       id: 'ref-1',
       tipo: 'referencia',
-      texto: 'Quer guardar o protocolo completo de 5 fases do IGBT/IPM e a matriz eletroquímica do copper plating? Confira a aba **Tabelas & Parâmetros**.',
+      texto:
+        'Quer a ficha completa de referência rápida (RS-485, 12 medições do retificador, 8 do IPM, Megger, risers e química do R410A)? Abre **Tabelas**.',
       alvo: { aba: 'tabelas' },
     },
     {
       id: 'saideira',
       tipo: 'saideira',
       pontos: [
-        '**Diagnóstico RS-485:** 2 terminadores de **120Ω** em paralelo = **≈60Ω** (OFF); V(P)/V(Q) ref. E = **2,5-2,7V** DC; ground loop > **2V** severo; separação mínima **5-30 cm**.',
-        '**Protocolo IGBT/IPM e Megger:** capacitores guardam **450-650V** DC (usar resistor **10kΩ**/10W); diodo forward = **0,35-0,70V** (P→N = **0,7-1,2V**); Megger **500V** > **100 MΩ** (mínimo ≥ **100 kΩ**).',
-        '**Física e Química do Sistema:** riser vertical ≥ **1.500 FPM**; vácuo mínimo **500 microns** (**0,5 mmHg**) para evitar decomposição > **250°C** (`HF`) e copper plating (+**0,34V** vs −**0,44V**).',
+        '**RS-485 & EMI:** daisy-chain, dois resistores **120Ω** (total ≈**60Ω**), separação **5-30 cm** da força e shield single-ended só na ODU master (zero ground loop).',
+        '**IPM & Isolação:** aguarde 15 min (**450-650V** DC), solte `U/V/W`, modo diodo (**0,35-0,70V** forward / `OL` reverso) e Megger **500V** > **100 MΩ** (mín. ≥ **100 kΩ**).',
+        '**Tubulação & Química:** riser ≥ **1.500 FPM** + P-trap base e cada 10m; vácuo **500 microns** (**0,5 mmHg**) por 30 min evita pirólise > **250°C** (`HF`) e Copper Plating (`+0,34V` / `−0,44V`).',
       ],
-      proxima: 'Parabéns por concluir todas as 16 aulas do TVR Pro CO! Agora enfrente os Desafios da Rodada (Boss Quizzes) de cada Parte!',
-      fonte: [F_TERM, F_VP_VQ, F_GND, F_SEP_CM, F_CAP_LETAL, F_RES_10K, F_DIODO, F_PN_FWD, F_MEGGER, F_ISOL_MIN, F_RISER, F_VACUO, F_HF, F_CU, F_FE],
+      proxima:
+        'Parabéns pela jornada completa no Trane TVR Pro CO! Hora de encarar o Desafio de Módulo e carimbar seu domínio de campo!',
+      fonte: [F_RS485, F_GLOOP, F_DC_15, F_DIODO, F_MEGGER, F_RISER, F_VACUO, F_QUIM, F_COPPER],
     },
   ],
 };

@@ -1,30 +1,61 @@
 // src/data/conversas/tvr-pro-co-380v/01-02.js
-// Roteiro "Papo de Balcão" — Curso TVR Pro CO 380V · Tópico 01-02
-// Todos os dados numéricos possuem âncora literal verificada por `npm run validar:conversas`.
+// Roteiro C.A.F.É. v2 — Curso TVR Pro CO 380V · Tópico 01-02
+// Decodificação da Nomenclatura (15/13 dígitos), Posição 9 (H vs E), Posição 13 (0 vs C) e Champollion.
 
+const F_IDU_EX = {
+  campo: 'conteudo_html',
+  trecho:
+    'O modelo de uma unidade interna padrão segue o formato de 15 caracteres alfanuméricos. O manual utiliza o exemplo: 4 T V E 0 0 0 7 E F 0 0 0 A A',
+};
 const F_IDU_CAP = {
   campo: 'conteudo_html',
-  trecho: 'Posições 7-8 → "07" — Capacidade (Btu/h × 1000): O valor deve ser lido como o número formado pelos dígitos 7 e 8, multiplicado por 1.000. No exemplo, "07" = 7.000 Btu/h.',
+  trecho:
+    'No exemplo, "07" = 7.000 Btu/h. Posição 9 → "E" — Plataforma de Controle: TVR Ultra. O dígito "E" indica a plataforma TVR Ultra. Já o dígito "F" indica a plataforma TVR Pro CO. Posição 10 → "F" — Tensão / Frequência: 380V, 50-60Hz, 1 Fase (1P).',
 };
-const F_IDU_VOLT = {
+const F_HRV_EX = {
   campo: 'conteudo_html',
-  trecho: 'Posição 10 → "F" — Tensão / Frequência: 380V, 50-60Hz, 1 Fase (1P).',
+  trecho:
+    'Os ventiladores de recuperação de calor (Heat Recovery Ventilator) da série AC utilizam um formato de 13 caracteres alfanuméricos: T E R V 0 1 2 0 A B 0 A A',
 };
-const F_FA_CFM = {
+const F_HRV_CAP = {
   campo: 'conteudo_html',
-  trecho: 'Posições 6-7 → "12" — Capacidade (CFM): A vazão de ar nominal. No exemplo, "12" corresponde a 1200 CFM.',
+  trecho:
+    'Posições 6-7 → "12" — Capacidade (CFM): A vazão de ar nominal. No exemplo, "12" corresponde a 1200 CFM.',
 };
-const F_ODU_CAP = {
+const F_ODU_EX = {
   campo: 'conteudo_html',
-  trecho: 'Posições 7-8 → "77" — Capacidade (Btu/h × 1000): No exemplo, "77" = 77.000 Btu/h (8HP). Para modelos de maior capacidade, como o 30HP: "290" ocupa as posições 6-7-8, pois o campo se expande.',
+  trecho:
+    'Posição 4 → "Y" — Tipo de Produto: Cooling Only (Apenas Refrigeração). O código "Y" identifica que esta unidade opera exclusivamente no modo de refrigeração, sem bomba de calor (heat pump) reversível.',
 };
-const F_ODU_CORR = {
+const F_ODU_77 = {
   campo: 'conteudo_html',
-  trecho: 'Posição 13 → "0" — Acabamento / Tratamento: 0 = Standard (acabamento padrão) ou C = Corrosion treatment (tratamento anticorrosivo).',
+  trecho:
+    'Posições 7-8 → "77" — Capacidade (Btu/h × 1000): No exemplo, "77" = 77.000 Btu/h (8HP). Para modelos de maior capacidade, como o 30HP: "290" ocupa as posições 6-7-8, pois o campo se expande.',
 };
-const F_ODU_290 = {
+const F_POS9 = {
+  campo: 'infobox_campo',
+  trecho:
+    'Se o código for "H" → use este manual (TVR Pro CO). Se for "E" → o equipamento pertence à família TVR Ultra e exige um manual de serviço completamente diferente.',
+};
+const F_POS13 = {
+  campo: 'infobox_campo',
+  trecho:
+    'verifique se a posição 13 da nomenclatura é "C" (Corrosion treatment). Equipamentos sem tratamento anticorrosivo (código "0") instalados em ambientes agressivos sofrerão degradação acelerada das aletas do condensador',
+};
+const F_DUPLA = {
+  campo: 'infobox_campo',
+  trecho:
+    'Os códigos Q1, Q2, Q4C, Q4, T1, T2, G, DL, F (Tópico 1.1) são usados em tabelas de capacidade e diagramas de projeto. Os códigos E, G, B, C, D, A, W, S/N/U, F são usados na nomenclatura do modelo.',
+};
+const F_EX2 = {
   campo: 'conteudo_html',
-  trecho: 'Posições 6-7-8 (290) — Capacidade: 290.000 Btu/h (30HP)',
+  trecho:
+    'Exemplo 2: Decodificando 4TVY0077HE0C0AA Posições 1-4 (4TVY) — R-410A / Trane / VRF / Cooling Only Posições 5-8 (0077) — 77.000 Btu/h (8HP) Posição 9 (H) — TVR Pro CO Posição 10 (E) — 380V / 50-60Hz / 1P Posição 13 (C) — Tratamento anticorrosivo',
+};
+const F_EX1 = {
+  campo: 'conteudo_html',
+  trecho:
+    'Exemplo 1: Decodificando 4TVY0290HE000AA',
 };
 
 export default {
@@ -33,247 +64,203 @@ export default {
   aulaId: '01-02',
   status: 'publicado',
   revisao: {
-    tecnica: 'Simon Souza — Revisão Técnica Integral',
-    data: '2026-10-14',
+    tecnica: 'Simon Souza — Padrão C.A.F.É. v2',
+    data: '2026-12-05',
   },
-  cenario: 'bancada-oficina',
-  duracaoMin: 11,
+  cenario: 'casa-de-maquinas',
+  duracaoMin: 10,
   beats: [
-    // ── 1. CHEGADA ──────────────────────────────────────────────────────────
+    // ── 1. CONFLITO (IN MEDIA RES) ──────────────────────────────────────────
     {
       id: 'cena-1',
       tipo: 'cena',
-      texto: 'Quinta, 7h30. Na bancada da oficina, Juninho segura três etiquetas de plaqueta de identificação e parece tentar decifrar um código secreto.',
+      texto:
+        'Terça, 9h10 numa cobertura de hotel no litoral. Duas condensadoras Trane quase gêmeas lado a lado. Juninho já sacou a chave de fenda pra configurar os DIP switches pelo manual do TVR Pro CO — mas a placa tem cara diferente.',
     },
     {
       id: 'fala-1',
       tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'surpreso',
-      texto: 'Simon, olha esses códigos: `4TVN1007CF000AA`, `4TVF01277F000AA` e `4TVY0290HE000AA`. Tudo tem 15 posições, mas os números mudam de lugar!',
+      quem: 'simon',
+      emocao: 'alerta',
+      texto:
+        'Tira a mão desse DIP switch, soldado! Antes de encostar numa chave, lê a posição 9 da etiqueta: ali tá `H` ou tá `E`?',
+      fonte: F_POS9,
     },
     {
       id: 'fala-2',
       tipo: 'fala',
-      quem: 'simon',
-      emocao: 'bem-humorado',
-      texto: 'Calma, Ju! Plaqueta da Trane não é bilhete de loteria. Cada uma das 15 posições tem endereço certo: refrigerante, família, capacidade, tensão e até proteção anticorrosiva.',
-      fonte: F_ODU_CORR,
+      quem: 'juninho',
+      emocao: 'assustado',
+      texto:
+        'Opa... na máquina da esquerda tá `H`, mas nessa da direita tá `E`! Achei que fosse tudo a mesma família VRF da Trane!',
+      fonte: F_POS9,
     },
     {
       id: 'fala-3',
       tipo: 'fala',
       quem: 'bia',
-      emocao: 'animado',
-      texto: 'Começa pelo dígito 1: o `4` no início crava refrigerante **R-410A**. Já as posições 2-3-4 separam quem é quem: `TVN` é interna padrão, `TVF` é Ar Novo e `TVY` é externa!',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'Posição 1 → "4" — Tipo de Refrigerante: R-410A.',
-      },
+      emocao: 'ironico',
+      texto:
+        'Quase configurou um TVR Ultra (`E`) com receita de TVR Pro CO (`H`)! São irmãos de sobrenome, mas de plataformas e manuais totalmente diferentes — mexer errado aí dá estrago caro.',
+      fonte: F_POS9,
+    },
+    {
+      id: 'fala-4',
+      tipo: 'fala',
+      quem: 'juninho',
+      emocao: 'bem-humorado',
+      texto:
+        'Aquele monte de letra `4TVY0290HE000AA` parece senha de Wi-Fi de banco. Dá mesmo pra ler isso de cabeça em dez segundos?',
+      fonte: F_EX1,
+    },
+    {
+      id: 'fala-5',
+      tipo: 'fala',
+      quem: 'simon',
+      emocao: 'confiante',
+      texto:
+        'Dá e salva tua pele! A etiqueta de 15 dígitos (ou 13 no `HRV`) é o DNA inteiro da máquina: gás, marca, tipo, potência, plataforma, tensão e até se ela aguenta maresia.',
+      fonte: [F_IDU_EX, F_HRV_EX, F_POS13],
     },
 
     // ── 2. APOSTA ───────────────────────────────────────────────────────────
     {
       id: 'aposta-1',
       tipo: 'escolha',
-      pergunta: 'Chegou no caminhão a unidade interna `4TVF01277F000AA` (Ar Novo). O instalador pergunta o que significam o "12" nas posições 6-7 e o "77" nas posições 8-9:',
-      fonte: [F_FA_CFM, F_ODU_CAP],
+      pergunta:
+        'Você bate o olho na etiqueta `4TVY0077HE0C0AA` num prédio à beira-mar. O que denunciam as letras `Y` (pos. 4), `H` (pos. 9) e `C` (pos. 13)?',
+      fonte: [F_ODU_EX, F_POS9, F_POS13, F_EX2],
       opcoes: [
         {
           id: 'a',
-          texto: 'Posições 6-7 ("12") indicam 1200 CFM de vazão; posições 8-9 ("77") indicam 77.000 Btu/h.',
+          texto:
+            'Cooling Only (só frio), plataforma TVR Pro CO e acabamento com tratamento anticorrosivo.',
           ideal: true,
           reacao: [
             {
               quem: 'simon',
               emocao: 'animado',
-              texto: 'Na mosca! Na família `TVF` de Ar Novo, a plaqueta traz dupla capacidade: **1200 CFM** nas posições 6-7 e **77.000 Btu/h** logo ao lado!',
-              fonte: [F_FA_CFM, F_ODU_CAP],
+              texto:
+                'Cirúrgico! `Y` = Cooling Only (sem bomba de calor), `H` = TVR Pro CO (este manual) e `C` na posição 13 = tratamento anticorrosivo pra enfrentar a maresia!',
+              fonte: [F_ODU_EX, F_POS9, F_POS13, F_EX2],
             },
           ],
         },
         {
           id: 'b',
-          texto: 'Significa 127.700 Btu/h de capacidade térmica total.',
+          texto: 'Heat Pump reversível, plataforma TVR Ultra e acabamento padrão.',
           reacao: [
             {
               quem: 'bia',
               emocao: 'alerta',
-              texto: 'Cuidado! Na unidade `TVF`, os campos são separados: `"12"` é a vazão nominal de **1200 CFM** e `"77"` é a capacidade térmica.',
-              fonte: F_FA_CFM,
+              texto:
+                'Inverteu tudo! `Y` é Cooling Only (só frio), `H` é TVR Pro CO (Ultra seria `E`) e `C` é tratamento anticorrosivo (padrão seria `0`).',
+              fonte: [F_ODU_EX, F_POS9, F_POS13],
             },
           ],
         },
         {
           id: 'c',
-          texto: 'Significa versão de placa 12 e ano de fabricação 77.',
+          texto: 'Código de lote da fábrica sem impacto na manutenção de campo.',
           reacao: [
             {
               quem: 'simon',
-              emocao: 'risada',
-              texto: 'Ano 77 foi boa, Ju! Na linha `TVF`, `"12"` é **1200 CFM** de ar externo renovado.',
-              fonte: F_FA_CFM,
+              emocao: 'ironico',
+              texto:
+                'Quem trata posição 9 e 13 como "lote" descobre o erro quando a placa trava ou as aletas viram farofa de sal!',
+              fonte: [F_POS9, F_POS13],
             },
           ],
         },
       ],
     },
 
-    // ── 3. PAPO RETO ────────────────────────────────────────────────────────
-    {
-      id: 'fala-4',
-      tipo: 'fala',
-      quem: 'bia',
-      emocao: 'neutro',
-      texto: 'Na unidade interna padrão `4TVN1007CF000AA`, a posição 5 (`"1"`) indica Somente Frio (Cooling Only), e a posição 10 (`"F"`) indica **380V**, 50-60Hz.',
-      fonte: F_IDU_VOLT,
-    },
-    {
-      id: 'fala-5',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'serio',
-      texto: 'E olha as posições 7-8 da interna: `"07"` multiplica por 1.000 e vira **7.000 Btu/h**. Já a posição 9 traz o estilo construtivo: `C` é Cassete, `D` é Duto e `W` é Hi-Wall.',
-      fonte: F_IDU_CAP,
-    },
+    // ── 3. DNA DA ETIQUETA NO GUARDANAPO ────────────────────────────────────
     {
       id: 'fala-6',
       tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'pensativo',
-      texto: 'Mas Simon, e na condensadora `4TVY0077HE000AA` comparada com a `4TVY0290HE000AA`? Como um número de três dígitos cabe onde antes só cabiam dois?',
+      quem: 'bia',
+      emocao: 'didatico',
+      texto:
+        'Decorou a cabeça do código `4TVY`? `4` = R-410A, `T` = Trane, `V` = VRF, `Y` = Cooling Only. Nas posições 5 a 8 mora a potência em mil Btu/h: `0077` = **8HP**, `0290` = **30HP**.',
+      fonte: [F_ODU_77, F_EX2],
     },
     {
       id: 'fala-7',
       tipo: 'fala',
-      quem: 'bia',
-      emocao: 'animado',
-      texto: 'É o campo elástico da posição 6! Na unidade de **8HP** (`"77"` = **77.000 Btu/h**), a posição 6 fica em `"0"` como reserva.',
-      fonte: F_ODU_CAP,
+      quem: 'simon',
+      emocao: 'alerta',
+      texto:
+        'Agora a pegadinha que derruba veterano: nas internas, a posição 4 usa outra letra! O `G` da tabela (Hi-Wall) vira `W` na etiqueta, o `Q4` vira `C`, o `T2` vira `D`, o `T1` vira `A` e o `Q1` vira `E`!',
+      fonte: F_DUPLA,
     },
     {
       id: 'fala-8',
       tipo: 'fala',
-      quem: 'simon',
-      emocao: 'alerta',
-      texto: 'Quando passa de cem mil Btu/h — como no módulo de **30HP** — o campo se expande para as posições 6-7-8: `"290"` = **290.000 Btu/h** (**30HP**)!',
-      fonte: [F_ODU_CAP, F_ODU_290],
+      quem: 'juninho',
+      emocao: 'rindo',
+      texto:
+        'Uau, quem inventou duas siglas pro mesmo equipamento devia amar palavra cruzada! E na posição 9 da evaporadora também é `H`?',
     },
     {
       id: 'fala-9',
       tipo: 'fala',
       quem: 'bia',
-      emocao: 'serio',
-      texto: 'E nunca ignore a posição 13 da condensadora: `"0"` é Standard (padrão) e `"C"` é Corrosion treatment (tratamento anticorrosivo para orla marítima).',
-      fonte: F_ODU_CORR,
+      emocao: 'confiante',
+      texto:
+        'Boa pergunta! Na externa, TVR Pro CO é `H`; na evaporadora, TVR Pro CO é `F` (e `E` segue sendo TVR Ultra). Já o `HRV` tem só 13 dígitos (`TERV0120AB0AA`), onde `12` indica **1200 CFM**.',
+      fonte: [F_IDU_CAP, F_HRV_EX, F_HRV_CAP, F_POS9],
     },
 
-    // ── 4. CAUSO DE OBRA ────────────────────────────────────────────────────
+    // ── 4. INSPEÇÃO VISUAL & CÁLCULO PRÁTICO ────────────────────────────────
     {
-      id: 'causo-1',
-      tipo: 'causo',
-      titulo: 'A Condensadora de Praia com Dígito 0 na Posição 13',
-      fonte: F_ODU_CORR,
-      falas: [
+      id: 'insp-1',
+      tipo: 'inspecao',
+      titulo: 'Inspeção da Etiqueta — DNA da ODU TVR Pro CO',
+      imagem: '/images/academia/trane-tvrpro-co/parte-01/topico01-02/infografico.jpg',
+      enunciado:
+        'Analisa o guia visual de decodificação da condensadora. Qual leitura aponta a verificação nº 1 obrigatória antes de abrir qualquer painel ou manual?',
+      fonte: [F_POS9, F_POS13, F_DUPLA],
+      pontos: [
         {
-          quem: 'simon',
-          emocao: 'serio',
-          texto: 'Hotel de frente pro mar no litoral. O projeto exigia condensadoras com tratamento anticorrosivo (`"C"` na posição 13 da plaqueta).',
-          fonte: F_ODU_CORR,
-        },
-        {
-          quem: 'juninho',
-          emocao: 'surpreso',
-          texto: 'Deixa eu adivinhar: subiram a máquina pro telhado sem conferir a posição 13?',
-        },
-        {
-          quem: 'simon',
-          emocao: 'alerta',
-          texto: 'Pior: receberam `4TVY0290HE000AA` com `"0"` (Standard) na posição 13 em vez de `"C"`. Em maresia pesada, serpentina sem proteção começa a esfarelar rápido!',
-          fonte: F_ODU_CORR,
-        },
-        {
-          quem: 'bia',
-          emocao: 'serio',
-          texto: 'Bastavam 10 segundos no recebimento conferindo a posição 13 da plaqueta antes de içar o equipamento no guindaste.',
-          fonte: F_ODU_CORR,
-        },
-      ],
-    },
-
-    // ── 5. MITO OU VERDADE ──────────────────────────────────────────────────
-    {
-      id: 'mito-1',
-      tipo: 'mitoVerdade',
-      afirmacao: 'Na condensadora 4TVY0290HE000AA, os dígitos "290" ocupam as posições 6-7-8 porque o campo de capacidade se expande para representar 290.000 Btu/h (30HP).',
-      verdade: true,
-      fonte: [F_ODU_CAP, F_ODU_290],
-      explicacao: [
-        {
-          quem: 'bia',
-          emocao: 'animado',
-          texto: 'Verdade! Nos modelos menores como **8HP** (`"77"` = **77.000 Btu/h**), a posição 6 é `"0"`. Nos maiores como **30HP**, `"290"` ocupa as posições 6-7-8 (**290.000 Btu/h**).',
-          fonte: [F_ODU_CAP, F_ODU_290],
-        },
-      ],
-    },
-    {
-      id: 'mito-2',
-      tipo: 'mitoVerdade',
-      afirmacao: 'Na unidade externa TVR Pro CO, o caractere "0" na posição 13 indica que a serpentina recebeu tratamento especial anticorrosivo para maresia.',
-      verdade: false,
-      fonte: F_ODU_CORR,
-      explicacao: [
-        {
-          quem: 'simon',
-          emocao: 'alerta',
-          texto: 'Mito! Na posição 13, `"0"` é Standard (acabamento padrão). Para tratamento anticorrosivo (Corrosion treatment), a posição 13 precisa ser `"C"`.',
-          fonte: F_ODU_CORR,
-        },
-      ],
-    },
-
-    // ── 6. DESAFIO DO BALCÃO + INTERAÇÃO ────────────────────────────────────
-    {
-      id: 'desafio-1',
-      tipo: 'quiz',
-      enunciado: 'Ao inspecionar a plaqueta de uma condensadora `4TVY0077HE000AA`, qual é a capacidade nominal indicada pelos dígitos "77" nas posições 7-8?',
-      fonte: F_ODU_CAP,
-      opcoes: [
-        {
-          id: 'a',
-          texto: '77.000 Btu/h (correspondente ao módulo de 8HP).',
+          id: 'p1',
+          rotulo: 'Posição 9 em vermelho: H confirma TVR Pro CO; E exige manual do TVR Ultra',
           correta: true,
           feedback: [
             {
               quem: 'simon',
               emocao: 'animado',
-              texto: 'Exato! Multiplica `"77"` por 1.000 e você tem **77.000 Btu/h**, que é o nosso módulo de **8HP**.',
-              fonte: F_ODU_CAP,
+              texto:
+                'Regra de ouro cravada! Posição 9 = `H` confirma TVR Pro CO; se der `E`, fecha este manual e abre o do TVR Ultra imediatamente.',
+              fonte: F_POS9,
             },
           ],
         },
         {
-          id: 'b',
-          texto: '7.000 Btu/h (correspondente a uma unidade interna pequena).',
+          id: 'p2',
+          rotulo: 'Posição 13 igual a 0 significa proteção máxima contra maresia litorânea',
+          correta: false,
           feedback: [
             {
               quem: 'bia',
               emocao: 'alerta',
-              texto: '**7.000 Btu/h** seria o código `"07"` numa unidade interna `4TVN`. `"77"` na condensadora vale **77.000 Btu/h** (**8HP**)!',
-              fonte: [F_IDU_CAP, F_ODU_CAP],
+              texto:
+                'É o oposto! `0` é acabamento padrão; tratamento anticorrosivo para ambiente costeiro ou industrial é a letra `C` na posição 13.',
+              fonte: F_POS13,
             },
           ],
         },
         {
-          id: 'c',
-          texto: '290.000 Btu/h (correspondente ao módulo de 30HP).',
+          id: 'p3',
+          rotulo: 'Na posição 4 da interna, a letra G significa Hi-Wall igual na tabela',
+          correta: false,
           feedback: [
             {
               quem: 'simon',
-              emocao: 'serio',
-              texto: '**290.000 Btu/h** (**30HP**) é o modelo `4TVY0290HE000AA`, com `"290"` nas posições 6-7-8.',
-              fonte: F_ODU_290,
+              emocao: 'ironico',
+              texto:
+                'Caiu na dupla convenção! Na etiqueta, `W` é Hi-Wall (`G` na tabela), enquanto `G` na etiqueta é Cassete 2 vias (`Q2`).',
+              fonte: F_DUPLA,
             },
           ],
         },
@@ -282,121 +269,208 @@ export default {
     {
       id: 'calc-1',
       tipo: 'calculadora',
-      titulo: 'Decodificando a Capacidade da Condensadora 30HP',
-      enunciado: 'A plaqueta da condensadora de 30HP traz os dígitos "290" nas posições 6-7-8 (capacidade em Btu/h × 1000). Qual é a capacidade nominal total em Btu/h dessa unidade?',
-      formula: 'Capacidade (Btu/h) = Código (290) × 1000',
-      unidade: 'Btu/h',
-      respostaCorreta: 290000,
-      tolerancia: 100,
-      opcoesRapidas: [77000, 120000, 290000, 380000],
+      titulo: 'Conta de Etiqueta — Quantas Internas Cabem na Condensadora?',
+      formula: 'Qtd = Capacidade ODU (Btu/h) ÷ Capacidade IDU (Btu/h)',
+      enunciado:
+        'Você decodificou na etiqueta uma condensadora `4TVY0077HE0C0AA` (**77.000** Btu/h) e evaporadoras `4TVE0007EF000AA` (**7.000** Btu/h cada). Para fechar exatos 100% nominais, quantas evaporadoras iguais equivalem a essa condensadora?',
+      unidade: 'unidades',
+      respostaCorreta: 11,
+      tolerancia: 0.1,
       leituras: [
-        { rotulo: 'Dígitos nas posições 6-7-8', valor: '290' },
-        { rotulo: 'Classe de potência', valor: '30HP' },
+        { rotulo: 'ODU (pos. 7-8 = "77")', valor: '77.000 Btu/h (8HP)' },
+        { rotulo: 'IDU (pos. 7-8 = "07")', valor: '7.000 Btu/h' },
+        { rotulo: 'Relação alvo', valor: '100% nominal' },
       ],
-      fonte: F_ODU_290,
+      opcoesRapidas: [7, 8, 11, 14],
+      fonte: [F_ODU_77, F_IDU_CAP],
       explicacaoSucesso: [
         {
           quem: 'bia',
           emocao: 'animado',
-          texto: 'Conta certeira! `"290"` multiplicado por 1.000 entrega **290.000 Btu/h** (**30HP**).',
-          fonte: F_ODU_290,
+          texto:
+            'Direto da etiqueta pro bolso! `77` mil dividido por `7` mil dá 11 evaporadoras exatas — sem precisar abrir catálogo nenhum na escada.',
+          fonte: [F_ODU_77, F_IDU_CAP],
         },
       ],
       explicacaoErro: [
         {
           quem: 'simon',
-          emocao: 'alerta',
-          texto: 'Multiplica os dígitos `"290"` das posições 6-7-8 por 1.000: o resultado é **290.000 Btu/h** (**30HP**).',
-          fonte: F_ODU_290,
+          emocao: 'bem-humorado',
+          texto:
+            'Olha os dígitos 7 e 8 de cada código: `"77"` vale `77.000` e `"07"` vale `7.000`. Divide 77 por 7 e chega em 11 unidades!',
+          fonte: [F_ODU_77, F_IDU_CAP],
+        },
+      ],
+    },
+
+    // ── 5. CAUSO DE OBRA & MITOS ────────────────────────────────────────────
+    {
+      id: 'causo-1',
+      tipo: 'causo',
+      titulo: 'A Condensadora de Praia Sem a Letra "C" que Durou Dois Verões',
+      fonte: [F_POS13, F_EX2],
+      falas: [
+        {
+          quem: 'simon',
+          emocao: 'serio',
+          texto:
+            'Fui chamado num hotel frente ao mar onde a condensadora de **8HP** estava desarmando por alta pressão com menos de dois anos. Quando tirei a grade, as aletas esfarelavam só de encostar o dedo.',
+          fonte: [F_POS13, F_EX2],
+        },
+        {
+          quem: 'juninho',
+          emocao: 'surpreso',
+          texto:
+            'Dois anos e já virou pó? Mas condensadora Trane não aguenta litoral?',
+        },
+        {
+          quem: 'simon',
+          emocao: 'ironico',
+          texto:
+            'Aguenta quando o projeto pede a posição 13 com `C` de Corrosion treatment! A que instalaram lá tinha `0` (acabamento padrão) pra baratear o pedido.',
+          fonte: F_POS13,
+        },
+        {
+          quem: 'bia',
+          emocao: 'aprovando',
+          texto:
+            'Uma única letra na etiqueta decidiu se a serpentina ia durar quinze anos ou dois verões. Conferir a posição 13 no recebimento custa cinco segundos.',
+          fonte: F_POS13,
         },
       ],
     },
     {
-      id: 'insp-1',
-      tipo: 'inspecao',
-      titulo: 'Conferência de Recebimento na Plaqueta',
-      enunciado: 'Uma obra no litoral exige condensadora de 30HP (290.000 Btu/h) com proteção anticorrosiva na posição 13. Qual ponto de verificação confirma o tratamento anticorrosivo?',
-      fonte: [F_ODU_290, F_ODU_CORR, F_IDU_VOLT],
-      pontos: [
+      id: 'mito-1',
+      tipo: 'mitoVerdade',
+      afirmacao:
+        'Se a posição 9 da condensadora Trane mostrar a letra "E", posso usar o mesmo manual de DIP switches do TVR Pro CO.',
+      verdade: false,
+      fonte: F_POS9,
+      explicacao: [
         {
-          id: 'p1',
-          rotulo: 'Posição 13 = "C" (Corrosion treatment — tratamento anticorrosivo)',
+          quem: 'bia',
+          emocao: 'alerta',
+          texto:
+            'Mito perigosíssimo! `E` na posição 9 é família TVR Ultra (manual separado). Só usa este manual quando a posição 9 da externa é `H`.',
+          fonte: F_POS9,
+        },
+      ],
+    },
+    {
+      id: 'mito-2',
+      tipo: 'mitoVerdade',
+      afirmacao:
+        'A letra "Y" na posição 4 da condensadora (4TVY...) confirma que ela é Cooling Only, operando apenas em refrigeração.',
+      verdade: true,
+      fonte: F_ODU_EX,
+      explicacao: [
+        {
+          quem: 'simon',
+          emocao: 'aprovando',
+          texto:
+            'Verdade! `Y` significa Cooling Only — só refrigeração, sem bomba de calor reversível. Evita perder horas procurando válvula de 4 vias onde não existe!',
+          fonte: F_ODU_EX,
+        },
+      ],
+    },
+
+    // ── 6. FILOSOFIA DE BALCÃO (CHAMPOLLION) ────────────────────────────────
+    {
+      id: 'filo-1',
+      tipo: 'filosofia',
+      titulo: 'Champollion na Casa de Máquinas: A Pedra de Roseta da Etiqueta',
+      principio:
+        'Quem não lê o nome exato do equipamento trabalha às cegas — uma letra ignorada na etiqueta custa um dia inteiro de diagnóstico errado.',
+      falas: [
+        {
+          quem: 'marta',
+          emocao: 'filosofico',
+          texto:
+            'Na padaria, sal e açúcar parecem idênticos no pote branco. Quem não lê o rótulo antes de jogar na massa só descobre o estrago quando o cliente morde o bolo.',
+        },
+        {
+          quem: 'simon',
+          emocao: 'filosofico',
+          texto:
+            'Champollion decifrou os hieróglifos porque prestou atenção em cada símbolo da Pedra de Roseta. Na casa de máquinas, a placa de identificação é a nossa Pedra de Roseta: `H` ou `E`, `0` ou `C` contam toda a história antes da primeira ferramenta.',
+          fonte: [F_POS9, F_POS13],
+        },
+      ],
+    },
+
+    // ── 7. QUIZ FINAL ───────────────────────────────────────────────────────
+    {
+      id: 'desafio-1',
+      tipo: 'quiz',
+      enunciado:
+        'Você recebe na obra uma etiqueta `4TVY0077HE0C0AA` e um `TERV0120AB0AA`. Qual tradução técnica está 100% correta?',
+      fonte: [F_EX2, F_HRV_EX, F_HRV_CAP],
+      opcoes: [
+        {
+          id: 'a',
+          texto:
+            'ODU R-410A, Cooling Only, 8HP (77.000 Btu/h), TVR Pro CO (H), 380V com tratamento anticorrosivo (C) + HRV de 1200 CFM.',
           correta: true,
           feedback: [
             {
               quem: 'simon',
               emocao: 'animado',
-              texto: 'Olho de águia! O `"C"` na posição 13 confirma o tratamento anticorrosivo de fábrica.',
-              fonte: F_ODU_CORR,
+              texto:
+                'Fluente em Trane! **8HP** Cooling Only TVR Pro CO **380V** com proteção anticorrosiva `C`, mais o HRV de 13 dígitos com vazão nominal de **1200 CFM**.',
+              fonte: [F_EX2, F_HRV_EX, F_HRV_CAP],
             },
           ],
         },
         {
-          id: 'p2',
-          rotulo: 'Posição 13 = "0" (Standard — acabamento padrão)',
-          correta: false,
+          id: 'b',
+          texto:
+            'ODU TVR Ultra de 77HP sem tratamento anticorrosivo + evaporadora Hi-Wall de 12.000 Btu/h.',
           feedback: [
             {
               quem: 'bia',
-              emocao: 'alerta',
-              texto: 'Posição 13 em `"0"` é acabamento Standard — reprovado para especificação anticorrosiva!',
-              fonte: F_ODU_CORR,
+              emocao: 'rindo',
+              texto:
+                '77HP num gabinete só ia precisar de guindaste de porto! `0077` é `77.000` Btu/h (**8HP**), `H` é TVR Pro CO, `C` é anticorrosivo e `TERV0120...` é HRV de **1200 CFM**.',
+              fonte: [F_EX2, F_HRV_CAP],
             },
           ],
         },
         {
-          id: 'p3',
-          rotulo: 'Posição 10 = "F" (380V, 50-60Hz)',
-          correta: false,
+          id: 'c',
+          texto:
+            'ODU bomba de calor de 8HP TVR Pro CO padrão + HRV de 120 CFM.',
           feedback: [
             {
               quem: 'simon',
-              emocao: 'neutro',
-              texto: 'A posição 10 informa tensão (**380V**, 50-60Hz), não o acabamento anticorrosivo da posição 13.',
-              fonte: [F_IDU_VOLT, F_ODU_CORR],
+              emocao: 'serio',
+              texto:
+                'Quase! `Y` é Cooling Only (só frio), `C` na posição 13 é anticorrosivo (não padrão), e `12` no HRV corresponde a **1200 CFM**!',
+              fonte: [F_EX2, F_HRV_CAP],
             },
           ],
         },
       ],
     },
 
-    // ── 7. FILOSOFIA DE BALCÃO ──────────────────────────────────────────────
-    {
-      id: 'filo-1',
-      tipo: 'filosofia',
-      titulo: 'Ler a Plaqueta Antes de Subir no Guindaste',
-      principio: 'Princípio de Ofício: Conferir 15 caracteres no chão economiza um guindaste inteiro no telhado.',
-      falas: [
-        {
-          quem: 'marta',
-          emocao: 'filosofico',
-          texto: 'Aqui na padaria eu leio o rótulo do saco de farinha na porta do caminhão. Depois que despejou na masseira, não adianta reclamar do fornecedor.',
-        },
-        {
-          quem: 'simon',
-          emocao: 'filosofico',
-          texto: 'Mesma coisa na obra, Dona Marta. Técnico profissional audita cada dígito da plaqueta no térreo antes de autorizar o içamento.',
-        },
-      ],
-    },
-
-    // ── 8. SAIDEIRA ─────────────────────────────────────────────────────────
+    // ── 8. REFERÊNCIA & SAIDEIRA ────────────────────────────────────────────
     {
       id: 'ref-1',
       tipo: 'referencia',
-      texto: 'Quer revisar posição por posição das 3 famílias (`4TVN`, `4TVF` e `4TVY`)? Consulte a aba **Tabelas & Parâmetros**.',
+      texto:
+        'Precisa conferir posição por posição das 3 nomenclaturas (Interna, HRV e Externa) e a tabela de dupla convenção? Abre **Tabelas**.',
       alvo: { aba: 'tabelas' },
     },
     {
       id: 'saideira',
       tipo: 'saideira',
       pontos: [
-        '**Famílias nas posições 2-3-4:** `TVN` = Interna padrão (ex.: `"07"` = **7.000 Btu/h**), `TVF` = Ar Novo, `TVY` = Externa.',
-        '**Dupla capacidade no Ar Novo (`TVF`):** posições 6-7 trazem a vazão (**1200 CFM**) e posições 8-9 a capacidade térmica.',
-        '**Campo elástico e anticorrosão na Externa (`TVY`):** de `"77"` (**77.000 Btu/h**, **8HP**) até `"290"` nas posições 6-7-8 (**290.000 Btu/h**, **30HP**), e posição 13 `"C"` para Corrosion treatment.',
+        '**Posição 9 (regra de ouro):** na externa, `H` = TVR Pro CO e `E` = TVR Ultra; na interna, `F` = TVR Pro CO e `E` = TVR Ultra.',
+        '**Posição 4 & 13 na ODU:** `Y` confirma Cooling Only (só refrigeração); `C` na posição 13 confirma tratamento anticorrosivo (`0` = padrão).',
+        '**Dupla convenção e HRV:** interna usa letras diferentes da tabela (`W`=`G`, `C`=`Q4`/`DL`, `D`=`T2`, `A`=`T1`); `HRV` tem 13 dígitos e vazão em CFM (`12` = **1200 CFM**).',
       ],
-      proxima: 'Na Parte 2 (Tópico 02-01) vamos abrir o gabinete externo e mapear todos os componentes físicos dos 3 chassis!',
-      fonte: [F_IDU_CAP, F_FA_CFM, F_ODU_CAP, F_ODU_290, F_ODU_CORR],
+      proxima:
+        'No Tópico 02-01 vamos abrir o gabinete e mapear os 13 componentes internos nas 3 classes de chassi — com inspeção de cima para baixo!',
+      fonte: [F_POS9, F_ODU_EX, F_POS13, F_DUPLA, F_HRV_CAP],
     },
   ],
 };

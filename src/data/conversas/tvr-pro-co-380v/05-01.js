@@ -1,50 +1,56 @@
 // src/data/conversas/tvr-pro-co-380v/05-01.js
-// Roteiro "Papo de Balcão" — Curso TVR Pro CO 380V · Tópico 05-01
-// Todos os dados numéricos possuem âncora literal verificada por `npm run validar:conversas`.
+// Roteiro C.A.F.É. v2 — Curso TVR Pro CO 380V · Tópico 05-01
+// Main PCB: Caixa 2 Camadas, Portas CN, Capacitores 485-645V DC, SW3-SW6, Menus n26/n27/n31, System Check e Galileu Galilei.
 
-const F_SENS = {
+const F_CAIXA = {
   campo: 'conteudo_html',
-  trecho: 'Portas de Sensores (0-5V DC)',
+  trecho:
+    'Chassi 8-16HP Top layer: Main PCB + Filter board + Power supply terminals + 2× Inductor Bottom layer: 1× Inverter module + Reactor + 1× Fan module Chassi 18-30HP Top layer: Main PCB + Filter board + Power supply terminals + 2× Inductor Bottom layer: 2× Inverter module + 2× Reactor + 2× Fan module',
 };
-const F_COMM = {
+const F_PORTAS_SENS = {
   campo: 'conteudo_html',
-  trecho: 'Portas de Comunicação (2.5-2.7V DC)',
+  trecho:
+    'Portas de Sensores (0-5V DC) CN19: Low pressure switch (pressostato de baixa) — 0V ou 5V DC CN4: Sensor temperatura topo compressor A — 0-5V DC CN5: Sensor temperatura tubo descarga / compressor B top — 0-5V DC CN3: Sensor temperatura módulo inverter A — 0-5V DC CN13: Sensor temperatura módulo inverter B — 0-5V DC CN17: Sensor de alta pressão — 0-5V DC CN1: Sensor temp. ambiente (T4) + temp. trocador de calor — 0-5V DC',
 };
-const F_CN70 = {
+const F_PORTAS_COM = {
   campo: 'conteudo_html',
-  trecho: 'CN70: Drive da EXVA — 0V ou 12V DC',
-};
-const F_CN41 = {
-  campo: 'conteudo_html',
-  trecho: 'CN41/CN43/CN46: Drive das válvulas solenoides (SV2, SV4, SV7) — 0V ou 220V AC',
+  trecho:
+    'Portas de Comunicação (2.5-2.7V DC) CN22-CN23: Comunicação com outras unidades externas (master-slave) CN26: Comunicação com placa de drive do compressor CN27: Comunicação com placa de drive do fan CN9: Comunicação USB Portas de Drive/Controle CN70: Drive da EXVA — 0V ou 12V DC CN82: Controle do relé para placa de filtro AC — 0V ou 12V DC CN41/CN43/CN46: Drive das válvulas solenoides (SV2, SV4, SV7) — 0V ou 220V AC',
 };
 const F_CN30 = {
+  campo: 'infobox_campo',
+  trecho:
+    'NUNCA desconectar CN30 com o sistema energizado. Desligar o disjuntor e aguardar 5 minutos (descarga dos capacitores do módulo inverter) antes de manipular. A tensão nos capacitores pode atingir 485-645V DC mesmo após desligar o disjuntor.',
+};
+const F_BOTOES = {
   campo: 'conteudo_html',
-  trecho: 'CN30: Entrada de alimentação principal — 220V AC ou 380V AC',
+  trecho:
+    'SW3 (UP): Navegação anterior/próximo no menu SW4 (DOWN): Navegação no menu. Fora do menu: System Check (exibir parâmetros) SW5 (MENU): Pressão longa 5 segundos para entrar no menu. Pressão curta para sair SW6 (OK): Confirmar seleção',
+};
+const F_N27 = {
+  campo: 'infobox_campo',
+  trecho:
+    'O modo n27 é usado EXCLUSIVAMENTE durante manutenção para vácuo ou pressurização. Abre todas as solenoides e EXVs ao máximo. Display mostra "R006". NÃO ativar durante operação normal — inundará os compressores com líquido. Auto-exit: 8 horas.',
 };
 const F_N26 = {
-  campo: 'conteudo_html',
-  trecho: 'n26 — Backup run: Apenas dual compressor (18-30HP). Se 1 falhar, outro opera até 4 dias',
-};
-const F_N41 = {
-  campo: 'conteudo_html',
-  trecho: '7 níveis de limitação de capacidade: n41 (100%), n42 (90%), n43 (80%), n44 (70%), n45 (60%), n46 (50%), n47 (40%).',
-};
-const F_DSP1 = {
-  campo: 'conteudo_html',
-  trecho: 'DSP1=1: Unit capacity (0=8HP a C=30HP)',
-};
-const F_TAB_8_16 = {
-  campo: 'tabelas_html',
-  trecho: '8-16HP Main PCB + Filter + Terminals + 2× Inductor 1× Inverter + 1× Reactor + 1× Fan module',
-};
-const F_TAB_18_30 = {
-  campo: 'tabelas_html',
-  trecho: '18-30HP Main PCB + Filter + Terminals + 2× Inductor 2× Inverter + 2× Reactor + 2× Fan module',
-};
-const F_CAP_DC = {
   campo: 'infobox_campo',
-  trecho: 'A tensão nos capacitores pode atingir 485-645V DC mesmo após desligar o disjuntor.',
+  trecho:
+    'O modo n26 permite que um compressor funcione quando o outro falhou. Opera por no máximo 4 dias e depois para automaticamente. É solução de emergência temporária. Disponível apenas em modelos 18-30HP. Programar reparo dentro de 4 dias.',
+};
+const F_MENUS = {
+  campo: 'conteudo_html',
+  trecho:
+    'n14 — Debug mode: Apenas Master. Todas as IDU em modo cooling n16 — Maintenance mode: Apenas Master. Não verifica nº de IDUs. Auto-exit: 60 min n26 — Backup run: Apenas dual compressor (18-30HP). Se 1 falhar, outro opera até 4 dias n27 — Vacuum mode: Manutenção. Display "R006". Todas as solenoides abrem, EXVs ao máximo. Auto-exit: 8 horas n31 — History error codes: 10 erros mais recentes',
+};
+const F_SYSCHECK = {
+  campo: 'conteudo_html',
+  trecho:
+    'DSP1=13: Temperatura ambiente T4 (°C) DSP1=14/15: Temp. descarga compressor A/B (°C) DSP1=16/17: Temp. heatsink inverter A/B (°C) DSP1=21: Posição EXVA (steps = valor × 4) DSP1=22: Pressão de descarga Pc (MPa = display × 0.1) DSP1=37: Quantidade de refrigerante (0=normal a 5=critically insufficient)',
+};
+const F_SYSCHECK_INFO = {
+  campo: 'infobox_campo',
+  trecho:
+    'Pressionar SW4 fora do menu exibe 40+ parâmetros. Mais úteis: DSP1=13 (T4 temp. ambiente), DSP1=14/15 (temp. descarga A/B), DSP1=21 (EXVA position), DSP1=22 (Pc pressão), DSP1=37 (refrigerante), DSP1=40 (último erro). Operar no mínimo 1 hora antes de usar para leituras estáveis.',
 };
 
 export default {
@@ -53,348 +59,415 @@ export default {
   aulaId: '05-01',
   status: 'publicado',
   revisao: {
-    tecnica: 'Simon Souza — Revisão Técnica Integral',
-    data: '2026-10-14',
+    tecnica: 'Simon Souza — Padrão C.A.F.É. v2',
+    data: '2026-12-05',
   },
-  cenario: 'bancada-oficina',
+  cenario: 'casa-de-maquinas',
   duracaoMin: 12,
   beats: [
-    // ── 1. CHEGADA ──────────────────────────────────────────────────────────
+    // ── 1. CONFLITO (IN MEDIA RES) ──────────────────────────────────────────
     {
       id: 'cena-1',
       tipo: 'cena',
-      texto: 'Terça, 8h00. A tampa da caixa elétrica da condensadora está aberta na bancada, revelando a Main PCB no andar superior e os módulos de potência no andar inferior.',
+      texto:
+        'Terça, 14h00 numa condensadora de **18-30HP**. Juninho desligou o disjuntor há dez segundos e já meteu o dedo no conector `CN30` da placa principal pra puxar fora — enquanto pergunta qual menu força o vácuo.',
+      fonte: F_CAIXA,
     },
     {
       id: 'fala-1',
       tipo: 'fala',
       quem: 'simon',
       emocao: 'alerta',
-      texto: 'Mão no bolso antes de chegar perto da caixa elétrica, Ju! A tensão nos capacitores eletrolíticos pode atingir **485-645V** DC mesmo após desligar o disjuntor!',
-      fonte: F_CAP_DC,
+      texto:
+        'Para tudo e solta o `CN30`! Disjuntor desligado há dez segundos NÃO zera a caixa: os capacitores do inverter ainda seguram de **485-645V** DC! Espera no mínimo 5 minutos e mede antes de encostar!',
+      fonte: F_CN30,
     },
     {
       id: 'fala-2',
       tipo: 'fala',
-      quem: 'bia',
-      emocao: 'serio',
-      texto: 'Repara na arquitetura de dois andares: na camada superior fica a Main PCB; na inferior ficam os módulos inverter, reatores e fan modules (1 conjunto em **8-16HP**, 2 conjuntos em **18-30HP**).',
-      fonte: [F_TAB_8_16, F_TAB_18_30],
+      quem: 'juninho',
+      emocao: 'assustado',
+      texto:
+        'Caramba, **485-645V** DC com o disjuntor no chão?! Essa quase foi por um triz! E por que a caixa tem dois andares de placa?',
+      fonte: F_CN30,
     },
     {
       id: 'fala-3',
       tipo: 'fala',
+      quem: 'bia',
+      emocao: 'didatico',
+      texto:
+        'Arquitetura limpa em duas camadas: no andar de cima (Top layer) fica o cérebro — Main PCB, placa de filtro e bornes; no de baixo (Bottom layer) fica a força — 1 inverter/reator/fan no **8-16HP**, ou 2 de cada no **18-30HP**!',
+      fonte: F_CAIXA,
+    },
+    {
+      id: 'fala-4',
+      tipo: 'fala',
+      quem: 'simon',
+      emocao: 'confiante',
+      texto:
+        'E antes de sacar ferramenta ou plugar manifold, a Main PCB tem um raio-X embutido nos 4 botões (`SW3` UP, `SW4` DOWN, `SW5` MENU 5s e `SW6` OK): o **System Check** lê mais de 40 parâmetros ao vivo!',
+      fonte: [F_BOTOES, F_SYSCHECK_INFO],
+    },
+    {
+      id: 'fala-5',
+      tipo: 'fala',
       quem: 'juninho',
-      emocao: 'surpreso',
-      texto: 'E na Main PCB tem conector pra todo lado (`CN30`, `CN41`, `CN70`) e quatro botões (`SW3`, `SW4`, `SW5`, `SW6`) do lado do display!',
+      emocao: 'curioso',
+      texto:
+        'Peraí: além do System Check, eu vi um tal de modo `n27` (Vacuum mode) no menu. Dá pra ligar ele com o sistema cheio de gás só pra ver as solenoides clicando?',
+      fonte: F_N27,
     },
 
     // ── 2. APOSTA ───────────────────────────────────────────────────────────
     {
       id: 'aposta-1',
       tipo: 'escolha',
-      pergunta: 'Sexta-feira, 17h, num hospital com uma condensadora de 30HP (dual compressor, 18-30HP). Um dos dois compressores trava. Qual função do menu da Main PCB salva o fim de semana do hospital?',
-      fonte: [F_N26, F_DSP1],
+      pergunta:
+        'O que acontece se você ativar o menu `n27` (`Vacuum mode`, display `R006`) durante a operação normal com refrigerante no circuito?',
+      fonte: F_N27,
       opcoes: [
         {
           id: 'a',
-          texto: 'Ativar a função n26 (Backup run), exclusiva para unidades dual compressor (18-30HP), permitindo que o compressor bom opere por até 4 dias.',
+          texto:
+            'Ele abre TODAS as solenoides e EXVs no máximo — em operação normal, inunda os compressores com líquido! Uso exclusivo em manutenção de vácuo/pressurização.',
           ideal: true,
           reacao: [
             {
               quem: 'simon',
               emocao: 'animado',
-              texto: 'Herói do plantão! A função `n26` (Backup run) em unidades de **18-30HP** isola o compressor avariado e mantém o outro operando por até 4 dias até a peça chegar!',
-              fonte: F_N26,
+              texto:
+                'Salvou o compressor! `n27` (`R006`, auto-exit 8h) existe SÓ pra vácuo ou pressurização — nunca pra "brincar" com a máquina operando carregada!',
+              fonte: F_N27,
             },
           ],
         },
         {
           id: 'b',
-          texto: 'Ligar o compressor travado direto na chave contatora sem passar pelo inverter.',
+          texto: 'Ele fecha todas as válvulas e entra em modo econômico por 60 minutos.',
           reacao: [
             {
               quem: 'bia',
               emocao: 'alerta',
-              texto: 'Compressor inverter DC nunca pode ser ligado direto na rede! O recurso oficial de fábrica é o menu `n26` (até 4 dias em **18-30HP**).',
-              fonte: F_N26,
+              texto:
+                'Faz exatamente o oposto! `n27` abre solenoides e EXVs no máximo (por até 8 horas) — só serve pra evacuação/pressurização de linha!',
+              fonte: F_N27,
             },
           ],
         },
         {
           id: 'c',
-          texto: 'Ativar a função n26 em uma condensadora de 8HP (single compressor).',
+          texto: 'Ele ativa o compressor reserva por 4 dias enquanto você busca peça.',
           reacao: [
             {
               quem: 'simon',
-              emocao: 'serio',
-              texto: 'Se só tem 1 compressor (**8-16HP**), não tem quem faça backup! O `n26` é exclusivo para dual compressor (**18-30HP**).',
-              fonte: [F_TAB_8_16, F_N26],
+              emocao: 'bem-humorado',
+              texto:
+                'Quem faz operação de emergência com 1 compressor por até 4 dias (nos **18-30HP**) é o `n26` (Backup run)! O `n27` é Vacuum mode!',
+              fonte: [F_N26, F_N27],
             },
           ],
         },
       ],
     },
 
-    // ── 3. PAPO RETO ────────────────────────────────────────────────────────
-    {
-      id: 'fala-4',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'neutro',
-      texto: 'Vamos dominar as tensões das portas da Main PCB com o multímetro: as portas de sensores trabalham em **0-5V** DC, e as portas de comunicação RS-485 em **2.5-2.7V** DC.',
-      fonte: [F_SENS, F_COMM],
-    },
-    {
-      id: 'fala-5',
-      tipo: 'fala',
-      quem: 'bia',
-      emocao: 'neutro',
-      texto: 'Nas saídas de acionamento: a `CN70` alimenta o motor de passo da `EXVA` com **0V** ou **12V** DC, enquanto `CN41`/`CN43`/`CN46` acionam as solenoides `SV2`, `SV4` e `SV7` com **0V** ou **220V** AC!',
-      fonte: [F_CN70, F_CN41],
-    },
+    // ── 3. PORTAS CN & MENUS NO GUARDANAPO ──────────────────────────────────
     {
       id: 'fala-6',
       tipo: 'fala',
-      quem: 'simon',
-      emocao: 'neutro',
-      texto: 'Já a `CN30` recebe a alimentação principal da placa (**220V** AC ou **380V** AC). Sabendo essas tensões, você testa se a placa mandou comando ou se a bobina queimou!',
-      fonte: F_CN30,
+      quem: 'bia',
+      emocao: 'didatico',
+      texto:
+        'Decora a escada de tensões nas portas `CN` pra nunca errar a escala do multímetro: sensores (`CN1`/`CN3`/`CN4`/`CN5`/`CN13`/`CN17`/`CN19`) trabalham em **0-5V** DC; comunicação (`CN22`/`23`/`26`/`27`) em **2.5-2.7V** DC.',
+      fonte: [F_PORTAS_SENS, F_PORTAS_COM],
     },
     {
       id: 'fala-7',
       tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'curioso',
-      texto: 'E aqueles códigos `n11` até `n47` que a gente navega nos botões `SW4` (Menu) e `SW5` (OK)?',
+      quem: 'simon',
+      emocao: 'confiante',
+      texto:
+        'Subindo a tensão: `EXVA` (`CN70`) e relé AC (`CN82`) usam **0V** ou **12V** DC; já as bobinas das solenoides `SV2`/`SV4`/`SV7` (`CN41`/`43`/`46`) puxam **220V** AC! Olho vivo com a ponteira!',
+      fonte: F_PORTAS_COM,
     },
     {
       id: 'fala-8',
       tipo: 'fala',
-      quem: 'bia',
+      quem: 'juninho',
       emocao: 'animado',
-      texto: 'O Grupo 1 é manutenção: `n11` (snow Proofing), `n12` (auto vacumm/evacuação com todas as válvulas abertas!), `n13` (refrigerant charging), `n14` (check/autoteste) e `n16` (pump down).',
+      texto:
+        'Aquele `n26` (Backup run) é genial: se quebrar um compressor numa clínica sexta à noite, o outro segura o hospitalzinho por até 4 dias enquanto a gente programa a troca!',
+      fonte: F_N26,
     },
     {
       id: 'fala-9',
       tipo: 'fala',
-      quem: 'simon',
-      emocao: 'animado',
-      texto: 'E o Grupo 4 limita a potência máxima para gestão de demanda elétrica em 7 níveis: `n41` (**100%**), `n42` (**90%**), `n43` (**80%**), `n44` (**70%**), `n45` (**60%**), `n46` (**50%**) e `n47` (**40%**)!',
-      fonte: F_N41,
-    },
-    {
-      id: 'fala-9b',
-      tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'animado',
-      texto: 'E o botão `SW3` (UP) / `SW6` (DOWN) no modo Spot Check mostra os parâmetros em tempo real nos displays `DSP1` e `DSP2`!',
-    },
-    {
-      id: 'fala-9c',
-      tipo: 'fala',
       quem: 'bia',
-      emocao: 'neutro',
-      texto: 'Isso mesmo! São 37 parâmetros de consulta rápida, desde a capacidade configurada até temperaturas, abertura de EXVA, corrente e histórico de erros.',
+      emocao: 'didatico',
+      texto:
+        'Só nos dual compressor (**18-30HP**), por até 4 dias! Pra ver os 10 últimos erros use `n31`; fora do menu (após 1h rodando), `SW4` abre o System Check: `DSP1=13` (`T4`), `14/15` (descarga), `21` (`EXVA`), `22` (`Pc`), `37` (carga) e `40` (erro)!',
+      fonte: [F_N26, F_MENUS, F_SYSCHECK_INFO],
     },
 
-    // ── 4. CAUSO DE OBRA ────────────────────────────────────────────────────
+    // ── 4. INSPEÇÃO VISUAL & CÁLCULO PRÁTICO ────────────────────────────────
     {
-      id: 'causo-1',
-      tipo: 'causo',
-      titulo: 'O Vácuo sem n12 que Deixou Ar Preso Antes da EXVA',
-      fonte: [F_CN70, F_DSP1],
-      falas: [
+      id: 'insp-1',
+      tipo: 'inspecao',
+      titulo: 'Inspeção da Caixa Elétrica — Camadas e Tensões das Portas CN',
+      imagem: '/images/academia/trane-tvrpro-co/parte-05/topico05-01/infografico.jpg',
+      enunciado:
+        'Olha o guia de layout em duas camadas e testes de tensão das portas. Você precisa conferir se a Main PCB está mandando comando pra bobina da `SV2` (`CN41`) e pro motor de passo da `EXVA` (`CN70`). Quais tensões você espera medir?',
+      fonte: [F_PORTAS_COM, F_PORTAS_SENS, F_CN30],
+      pontos: [
         {
-          quem: 'simon',
-          emocao: 'serio',
-          texto: 'Num retrofit de uma condensadora de **30HP**, a equipe trocou um trecho de linha, engatou a bomba de vácuo com a máquina desligada e não ativou o menu `n12` (auto vacumm).',
-          fonte: F_DSP1,
+          id: 'p1',
+          rotulo: 'CN41 (solenoides): 0V ou 220V AC | CN70 (EXVA): 0V ou 12V DC',
+          correta: true,
+          feedback: [
+            {
+              quem: 'simon',
+              emocao: 'animado',
+              texto:
+                'Multímetro na escala certa! Solenoides (`CN41`/`43`/`46`) operam em **0V** ou **220V** AC, enquanto o drive da `EXVA` (`CN70`) usa **0V** ou **12V** DC!',
+              fonte: F_PORTAS_COM,
+            },
+          ],
         },
         {
-          quem: 'juninho',
-          emocao: 'surpreso',
-          texto: 'E as válvulas internas estavam fechadas bloqueando um trecho do circuito, Simon?',
+          id: 'p2',
+          rotulo: 'Ambas operam em 0-5V DC igual aos sensores de temperatura CN1/CN4',
+          correta: false,
+          feedback: [
+            {
+              quem: 'bia',
+              emocao: 'alerta',
+              texto:
+                'Cuidado! **0-5V** DC é só pra sensores (`CN1`, `CN4`, `CN17`...). `CN70` é **12V** DC e `CN41`/`43`/`46` carregam **220V** AC!',
+              fonte: [F_PORTAS_SENS, F_PORTAS_COM],
+            },
+          ],
         },
         {
-          quem: 'simon',
-          emocao: 'alerta',
-          texto: 'Exato! Sem o `n12`, a placa não mandou os **12V** DC na `CN70` nem abriu as solenoides em **220V** AC. Ficou umidade presa debaixo das válvulas fechadas!',
-          fonte: [F_CN70, F_CN41],
+          id: 'p3',
+          rotulo: 'Ambas recebem 485-645V DC direto dos capacitores do inverter',
+          correta: false,
+          feedback: [
+            {
+              quem: 'simon',
+              emocao: 'ironico',
+              texto:
+                '**485-645V** DC é a tensão letal do barramento nos capacitores e alimentação IPM! `CN70` usa **12V** DC e solenoides usam **220V** AC.',
+              fonte: [F_CN30, F_PORTAS_COM],
+            },
+          ],
         },
+      ],
+    },
+    {
+      id: 'calc-1',
+      tipo: 'calculadora',
+      titulo: 'Conta do System Check — Traduzindo DSP1=21 (EXVA) pra Steps Reais',
+      formula: 'EXVA (steps) = Valor no DSP2 × 4',
+      enunciado:
+        'Com a máquina rodando há mais de 1 hora, você aperta `SW4` (DOWN) e vai até o parâmetro `DSP1 = 21` (posição da `EXVA`). O display `DSP2` mostra o número **120**. Pela regra do manual (`steps = valor × 4`), quantos **steps** reais a `EXVA` está aberta?',
+      unidade: 'steps',
+      respostaCorreta: 480,
+      tolerancia: 1,
+      leituras: [
+        { rotulo: 'Parâmetro System Check', valor: 'DSP1 = 21 (EXVA)' },
+        { rotulo: 'Leitura exibida em DSP2', valor: '120' },
+        { rotulo: 'Fator de conversão', valor: 'steps = valor × 4' },
+      ],
+      opcoesRapidas: [120, 240, 480, 1200],
+      fonte: F_SYSCHECK,
+      explicacaoSucesso: [
         {
           quem: 'bia',
           emocao: 'animado',
-          texto: 'Quando ativamos o `n12` pelo botão `SW4`/`SW5`, todas as EXVs e solenoides abriram e a bomba puxou o gás incondensável que estava escondido!',
+          texto:
+            'Tradutor oficial de display! `120 × 4` = 480 steps (olha a assinatura clássica de Oil Return aí!). E no `DSP1 = 22` (`Pc`), o valor multiplicado por `0.1` dá os megapascais direto!',
+          fonte: F_SYSCHECK,
+        },
+      ],
+      explicacaoErro: [
+        {
+          quem: 'simon',
+          emocao: 'bem-humorado',
+          texto:
+            'No `DSP1 = 21`, o valor do display vem dividido por 4 pra caber nos dígitos: multiplica `120 × 4` e chega em 480 steps!',
+          fonte: F_SYSCHECK,
         },
       ],
     },
 
-    // ── 5. MITO OU VERDADE ──────────────────────────────────────────────────
+    // ── 5. CAUSO DE OBRA & MITOS ────────────────────────────────────────────
+    {
+      id: 'causo-1',
+      tipo: 'causo',
+      titulo: 'O Chiller de Emergência Salvo Pelo Menu n26 na Sexta às 19h',
+      fonte: [F_N26, F_MENUS],
+      falas: [
+        {
+          quem: 'simon',
+          emocao: 'confiante',
+          texto:
+            'Sexta-feira às 19h num laboratório médico com condensadora **18-30HP** (dual compressor): o Compressor B travou e o cliente entrou em pânico porque tinha exames sensíveis no fim de semana.',
+          fonte: F_N26,
+        },
+        {
+          quem: 'juninho',
+          emocao: 'curioso',
+          texto:
+            'E vocês conseguiram um compressor novo de sexta pra sábado de madrugada?!',
+        },
+        {
+          quem: 'simon',
+          emocao: 'bem-humorado',
+          texto:
+            'Não precisou fazer milagre! Como era modelo **18-30HP** dual compressor, segurei `SW5` por 5s, entrei no `n26` (Backup run) e liberei o Compressor A pra segurar o laboratório até segunda-feira!',
+          fonte: [F_N26, F_BOTOES],
+        },
+        {
+          quem: 'bia',
+          emocao: 'aprovando',
+          texto:
+            'Lembrando sempre da regra de ouro do `n26`: ele é tampão de emergência por no máximo 4 dias — segunda cedo já estávamos lá com o compressor novo e o óleo certo.',
+          fonte: F_N26,
+        },
+      ],
+    },
     {
       id: 'mito-1',
       tipo: 'mitoVerdade',
-      afirmacao: 'As portas CN41, CN43 e CN46 acionam as válvulas solenoides SV2, SV4 e SV7 com tensão de 220V AC (quando ligadas), enquanto a porta CN70 aciona a EXVA com 12V DC.',
+      afirmacao:
+        'Para consultar o System Check com mais de 40 parâmetros em tempo real, basta pressionar SW4 (DOWN) fora do menu após 1 hora de operação.',
       verdade: true,
-      fonte: [F_CN70, F_CN41],
+      fonte: [F_BOTOES, F_SYSCHECK_INFO],
       explicacao: [
         {
-          quem: 'bia',
-          emocao: 'animado',
-          texto: 'Verdade! Solenoides (`CN41`/`CN43`/`CN46`) operam em **0V** ou **220V** AC; já o motor de passo da `EXVA` (`CN70`) opera em **0V** ou **12V** DC.',
-          fonte: [F_CN70, F_CN41],
+          quem: 'simon',
+          emocao: 'aprovando',
+          texto:
+            'Verdade! `SW4` fora do menu abre o System Check (`DSP1=13`, `14/15`, `21`, `22`, `37`, `40`...) — espere pelo menos 1 hora rodando para leituras estáveis.',
+          fonte: F_SYSCHECK_INFO,
         },
       ],
     },
     {
       id: 'mito-2',
       tipo: 'mitoVerdade',
-      afirmacao: 'A função n26 (Backup run) permite que um compressor avariado em uma unidade single de 8HP continue rodando por 30 dias sem parar.',
+      afirmacao:
+        'Depois de desligar o disjuntor principal, posso desconectar CN30 imediatamente sem risco de choque nos capacitores.',
       verdade: false,
-      fonte: [F_DSP1, F_N26],
+      fonte: F_CN30,
       explicacao: [
         {
-          quem: 'simon',
+          quem: 'bia',
           emocao: 'alerta',
-          texto: 'Mito! O `n26` funciona apenas em unidades dual compressor (**18-30HP**), não em **8HP**, e permite que o compressor saudável opere por até 4 dias.',
-          fonte: [F_DSP1, F_N26],
+          texto:
+            'Mito mortal! Os capacitores podem manter **485-645V** DC após o disjuntor cair — aguarde no mínimo 5 minutos e confirme ausência de tensão!',
+          fonte: F_CN30,
         },
       ],
     },
 
-    // ── 6. DESAFIO DO BALCÃO + INTERAÇÃO ────────────────────────────────────
+    // ── 6. FILOSOFIA DE BALCÃO (GALILEU GALILEI) ────────────────────────────
+    {
+      id: 'filo-1',
+      tipo: 'filosofia',
+      titulo: 'Galileu na Main PCB: Medir Antes de Opinar Encerra o Achismo',
+      principio:
+        'Quem olha para os instrumentos reais enxerga em segundos o que o palpite não adivinha em horas — o diagnóstico nasce da leitura, não da aposta.',
+      falas: [
+        {
+          quem: 'marta',
+          emocao: 'filosofico',
+          texto:
+            'Antigamente a gente testava a temperatura do forno jogando farinha na assadeira. Hoje eu olho o termômetro digital e nunca mais perdi um pão de queijo.',
+        },
+        {
+          quem: 'simon',
+          emocao: 'filosofico',
+          texto:
+            'Galileu mudou a ciência quando apontou a luneta pro céu e preferiu medir em vez de chutar. Na Main PCB, o `System Check` (`SW4`) é a nossa luneta: `T4`, descarga, `EXVA`, `Pc` e nível de gás na tela sem desmontar um parafuso.',
+          fonte: F_SYSCHECK_INFO,
+        },
+      ],
+    },
+
+    // ── 7. QUIZ FINAL ───────────────────────────────────────────────────────
     {
       id: 'desafio-1',
       tipo: 'quiz',
-      enunciado: 'Um cliente precisa limitar o consumo elétrico da condensadora para exatamente 60% da capacidade máxima via menu da Main PCB. Qual código do Grupo 4 deve ser selecionado?',
-      fonte: F_N41,
+      enunciado:
+        'Qual conjunto de recursos da Main PCB está 100% correto para diagnóstico e segurança?',
+      fonte: [F_CN30, F_N26, F_N27, F_MENUS, F_SYSCHECK_INFO, F_PORTAS_COM],
       opcoes: [
         {
           id: 'a',
-          texto: 'Código n45 (60% de capacidade máxima).',
+          texto:
+            'Aguardar 5 min após desligar (capacitores 485-645V DC); n26 = Backup run até 4 dias (18-30HP); n27 = Vacuum mode (R006, só manutenção); n31 = 10 últimos erros; SW4 = System Check.',
           correta: true,
           feedback: [
             {
               quem: 'simon',
               emocao: 'animado',
-              texto: 'Exato! Pela tabela do Grupo 4: `n41` (**100%**), `n42` (**90%**), `n43` (**80%**), `n44` (**70%**), `n45` (**60%**), `n46` (**50%**) e `n47` (**40%**).',
-              fonte: F_N41,
+              texto:
+                'Domínio completo da Main PCB! 5 min contra **485-645V** DC, `n26` (4 dias em **18-30HP**), `n27` (`R006` só manutenção), `n31` (10 erros) e `SW4` pro System Check!',
+              fonte: [F_CN30, F_N26, F_N27, F_MENUS, F_SYSCHECK_INFO],
             },
           ],
         },
         {
           id: 'b',
-          texto: 'Código n41 (100% de capacidade máxima).',
+          texto:
+            'n27 pode ser ativado com o sistema operando normal para resfriar mais rápido, e n26 funciona em modelos 8-16HP.',
           feedback: [
             {
               quem: 'bia',
               emocao: 'alerta',
-              texto: '`n41` libera **100%** da capacidade. Para **60%**, o código correto é `n45`.',
-              fonte: F_N41,
+              texto:
+                'Dois riscos graves! `n27` inunda o compressor em operação normal, e `n26` (Backup run) só existe em dual compressor (**18-30HP**)!',
+              fonte: [F_N27, F_N26],
             },
           ],
         },
         {
           id: 'c',
-          texto: 'Código n47 (40% de capacidade máxima).',
+          texto:
+            'As portas de sensores CN1/CN4 trabalham em 220V AC e o System Check só abre segurando SW3 por 5 segundos.',
           feedback: [
             {
               quem: 'simon',
               emocao: 'serio',
-              texto: '`n47` derruba para **40%**. Para **60%**, use o `n45`.',
-              fonte: F_N41,
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: 'insp-1',
-      tipo: 'inspecao',
-      titulo: 'Diagnóstico de Tensões nas Portas da Main PCB',
-      enunciado: 'A válvula solenoide SV2 não abre mesmo quando a descarga sobe além do limite térmico. Qual medição na porta CN41/CN43/CN46 da Main PCB confirma que a placa ESTÁ enviando comando de abertura?',
-      fonte: [F_CN41, F_CN70, F_SENS],
-      pontos: [
-        {
-          id: 'p1',
-          rotulo: 'Presença de 220V AC na porta CN41/CN43/CN46 correspondente (bobina da solenoide interrompida)',
-          correta: true,
-          feedback: [
-            {
-              quem: 'bia',
-              emocao: 'animado',
-              texto: 'Diagnóstico certeiro! Se a Main PCB entrega **220V** AC na porta e a solenoide não atraca, o defeito está no chicote ou na bobina da válvula.',
-              fonte: F_CN41,
-            },
-          ],
-        },
-        {
-          id: 'p2',
-          rotulo: 'Presença de 12V DC na porta CN70',
-          correta: false,
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'neutro',
-              texto: 'A `CN70` (**0V** ou **12V** DC) é o drive da válvula `EXVA`, não das solenoides.',
-              fonte: F_CN70,
-            },
-          ],
-        },
-        {
-          id: 'p3',
-          rotulo: 'Presença de 0-5V DC nas portas de sensores',
-          correta: false,
-          feedback: [
-            {
-              quem: 'bia',
-              emocao: 'alerta',
-              texto: '**0-5V** DC é a faixa dos sensores NTC/transdutores; as solenoides são acionadas em **220V** AC nas portas `CN41`/`CN43`/`CN46`.',
-              fonte: [F_SENS, F_CN41],
+              texto:
+                'Sensores rodam em **0-5V** DC (**220V** AC são as solenoides `CN41`/`43`/`46`), menu entra em `SW5` (5s) e System Check abre no `SW4` (DOWN) fora do menu!',
+              fonte: [F_PORTAS_SENS, F_PORTAS_COM, F_BOTOES],
             },
           ],
         },
       ],
     },
 
-    // ── 7. FILOSOFIA DE BALCÃO ──────────────────────────────────────────────
-    {
-      id: 'filo-1',
-      tipo: 'filosofia',
-      titulo: 'Medir a Porta Antes de Condenar a Placa',
-      principio: 'Princípio de Ofício: Placa eletrônica só se condena com o multímetro na porta e a tabela de tensões na mão.',
-      falas: [
-        {
-          quem: 'marta',
-          emocao: 'filosofico',
-          texto: 'Quando a lâmpada do balcão apaga, eu testo primeiro se queimou o bocal ou o interruptor antes de mandar quebrar o teto.',
-        },
-        {
-          quem: 'simon',
-          emocao: 'filosofico',
-          texto: 'E no VRF tem gente que condena uma Main PCB caríssima sem medir se saem os **220V** AC na `CN41` ou os **12V** DC na `CN70`, Dona Marta!',
-          fonte: [F_CN41, F_CN70],
-        },
-      ],
-    },
-
-    // ── 8. SAIDEIRA ─────────────────────────────────────────────────────────
+    // ── 8. REFERÊNCIA & SAIDEIRA ────────────────────────────────────────────
     {
       id: 'ref-1',
       tipo: 'referencia',
-      texto: 'Quer o mapa completo das portas CN, menus `n11`-`n47` e códigos do Spot Check (`DSP1`/`DSP2`)? Abra a aba **Tabelas & Parâmetros**.',
+      texto:
+        'Quer a tabela completa de botões (`SW3–SW6`), menus (`n14–n47`), interpretação de carga (`DSP1=37`) e camadas da caixa? Abre **Tabelas**.',
       alvo: { aba: 'tabelas' },
     },
     {
       id: 'saideira',
       tipo: 'saideira',
       pontos: [
-        '**Tensões nas portas da Main PCB:** Sensores = **0-5V** DC; Comunicação = **2.5-2.7V** DC; `CN70` (`EXVA`) = **0V** ou **12V** DC; `CN41`/`CN43`/`CN46` (Solenoides) = **0V** ou **220V** AC.',
-        '**Menus que salvam a obra:** `n12` (auto vacumm), `n16` (pump down), `n26` (backup run por até 4 dias em **18-30HP**) e `n41` (**100%**) a `n47` (**40%**).',
-        '**Perigo letal:** os capacitores armazenam **485-645V** DC mesmo após desligar o disjuntor.',
+        '**Segurança e camadas:** Top layer (controle) vs Bottom layer (força); desligue o disjuntor e aguarde 5 min antes de mexer no `CN30` (**485-645V** DC nos capacitores).',
+        '**Tensões das portas:** sensores **0-5V** DC, comunicação **2.5-2.7V** DC, `EXVA` **0/12V** DC, solenoides **0/220V** AC.',
+        '**Menus e raio-X:** `SW5` (5s) entra no menu (`n26` Backup 4 dias **18-30HP**, `n27` Vacuum `R006` só manutenção, `n31` 10 erros); `SW4` fora do menu abre o System Check (`DSP1=21` ×4, `DSP1=22` ×0.1).',
       ],
-      proxima: 'No Tópico 05-02 vamos descer para o andar inferior da caixa elétrica: Módulo Inverter do Compressor e Placa do Ventilador (Fan Module)!',
-      fonte: [F_SENS, F_COMM, F_CN70, F_CN41, F_N26, F_N41, F_CAP_DC],
+      proxima:
+        'No Tópico 05-02 descemos pra camada inferior da caixa elétrica: módulo inverter, módulo fan, dial switches S7/SW1 e leitura de LEDs!',
+      fonte: [F_CAIXA, F_CN30, F_PORTAS_SENS, F_PORTAS_COM, F_BOTOES, F_N26, F_N27, F_MENUS, F_SYSCHECK],
     },
   ],
 };

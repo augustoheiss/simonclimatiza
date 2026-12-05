@@ -1,66 +1,63 @@
 // src/data/conversas/tvr-pro-co-380v/03-03.js
-// Roteiro "Papo de Balcão" — Curso TVR Pro CO 380V · Tópico 03-03
-// Todos os dados numéricos possuem âncora literal verificada por `npm run validar:conversas`.
+// Roteiro C.A.F.É. v2 — Curso TVR Pro CO 380V · Tópico 03-03
+// Protection Control: P1, P2→H5, SV2+P4→H6, LNB53/LNB65 (xH4), PL→C7 e Modelo do Queijo Suíço (James Reason).
 
-const F_PC_ACT = {
-  campo: 'conteudo_html',
-  trecho: 'Limiar de atuação: Pc > 4.4 MPa',
-};
-const F_PC_REC = {
+const F_P1_TAB = {
   campo: 'tabelas_html',
-  trecho: '3.2 MPa',
+  trecho: 'P1 Alta Pressão Pc > 4.4 MPa < 3.2 MPa',
 };
-const F_PC_HIST = {
+const F_P2_REC = {
   campo: 'conteudo_html',
-  trecho: 'Histerese: 1.2 MPa (4.4 - 3.2)',
+  trecho: 'Limiar de recuperação: Pe > 0.15 MPa Histerese: 0.10 MPa',
 };
-const F_PE_ACT = {
+const F_H5_TAB = {
   campo: 'tabelas_html',
-  trecho: '0.05 MPa',
+  trecho: 'H5 P2 (Low pressure) 3 ocorrências 60 minutos Reinício manual (reset/disjuntor)',
 };
-const F_PE_REC = {
-  campo: 'conteudo_html',
-  trecho: 'Limiar de recuperação: Pe > 0.15 MPa',
-};
-const F_PE_HIST = {
-  campo: 'conteudo_html',
-  trecho: 'Histerese: 0.10 MPa',
-};
-const F_DESC_100 = {
-  campo: 'conteudo_html',
-  trecho: 'Temp. descarga > 100°C → SV2 abre (injeta líquido)',
-};
-const F_DESC_90 = {
+const F_P4_TAB = {
   campo: 'tabelas_html',
-  trecho: '90°C Fechada Operando Normal',
+  trecho: 'P4 Temp. Descarga Td > 120°C < 90°C → H6 (3× em 100 min)',
 };
-const F_DESC_120 = {
+const F_PL_TAB = {
+  campo: 'tabelas_html',
+  trecho: 'PL Temp. Inverter Tf > 79°C < 65°C → C7 (3× em 100 min)',
+};
+const F_INV_N1 = {
+  campo: 'tabelas_html',
+  trecho: 'Nível 1 Tf > 74°C Saída do compressor reduzida Tf < 71°C',
+};
+const F_INV_N2 = {
+  campo: 'tabelas_html',
+  trecho: 'Nível 2 Tf > 79°C Compressor para — Erro PL Tf < 65°C',
+};
+const F_INV_N3 = {
+  campo: 'tabelas_html',
+  trecho: 'Nível 3 PL 3× em 100 min Erro crítico C7 — reinício manual',
+};
+const F_LATCH = {
+  campo: 'infobox_campo',
+  trecho:
+    'Os erros críticos H5 (baixa pressão repetida), H6 (superaquecimento repetido) e C7 (inverter superaquecido repetido) são "latching errors" — o sistema trava e NÃO retorna automaticamente. É necessário desligar o disjuntor principal, aguardar 30 segundos, e religar. Antes de fazer o reset, o técnico DEVE investigar a causa raiz',
+};
+const F_P2_INFO = {
+  campo: 'infobox_campo',
+  trecho:
+    'O erro P2 (Pe < 0.05 MPa) frequentemente indica falta de refrigerante. Antes de fazer reset: (1) Conectar o manifold nas stop valves (9/10), (2) Verificar a pressão de sucção real, (3) Se a pressão é zero ou muito baixa → verificar vazamento antes de recarregar.',
+};
+const F_CAMADAS = {
+  campo: 'infobox_campo',
+  trecho:
+    'A proteção por temperatura de descarga tem duas camadas: a SV2 atua primeiro (a 100°C) tentando corrigir automaticamente. Se não funcionar, o compressor desliga a 120°C. Se o técnico observa que a SV2 abre mas a temperatura não cai, a SV2 está funcionando corretamente — o problema é a montante (falta de refrigerante, condensador sujo, ventilador parado).',
+};
+const F_CORRENTE = {
+  campo: 'infobox_campo',
+  trecho:
+    'O código xH4(xL0) indica sobrecorrente. Para verificar, o técnico precisa saber o modelo: LNB53 (limite 48.5A) ou LNB65 (limite 59A). O modelo está na etiqueta do compressor dentro do gabinete.',
+};
+const F_P1_HIST = {
   campo: 'conteudo_html',
-  trecho: 'Temp. descarga > 120°C → Compressor desliga → Erro P4',
-};
-const F_LNB53 = {
-  campo: 'conteudo_html',
-  trecho: 'LNB53: Current_max = 48.5 A',
-};
-const F_LNB65 = {
-  campo: 'conteudo_html',
-  trecho: 'LNB65: Current_max = 59 A',
-};
-const F_TF_N1 = {
-  campo: 'tabelas_html',
-  trecho: 'Nível 1 Tf > 74°C Saída do compressor reduzida Tf',
-};
-const F_TF_71 = {
-  campo: 'tabelas_html',
-  trecho: '71°C Nível 2',
-};
-const F_TF_N2 = {
-  campo: 'tabelas_html',
-  trecho: 'Nível 2 Tf > 79°C Compressor para — Erro PL Tf',
-};
-const F_TF_65 = {
-  campo: 'tabelas_html',
-  trecho: '65°C Nível 3',
+  trecho:
+    'Limiar de atuação: Pc > 4.4 MPa Código de erro: P1 Ação: Compressores param Limiar de recuperação: Pc Histerese: 1.2 MPa (4.4 - 3.2)',
 };
 
 export default {
@@ -69,254 +66,203 @@ export default {
   aulaId: '03-03',
   status: 'publicado',
   revisao: {
-    tecnica: 'Simon Souza — Revisão Técnica Integral',
-    data: '2026-10-14',
+    tecnica: 'Simon Souza — Padrão C.A.F.É. v2',
+    data: '2026-12-05',
   },
   cenario: 'casa-de-maquinas',
   duracaoMin: 12,
   beats: [
-    // ── 1. CHEGADA ──────────────────────────────────────────────────────────
+    // ── 1. CONFLITO (IN MEDIA RES) ──────────────────────────────────────────
     {
       id: 'cena-1',
       tipo: 'cena',
-      texto: 'Sexta, 8h30. Sol rachando na laje técnica. O display da condensadora mostra histórico de proteção e Juninho está com o caderno aberto.',
+      texto:
+        'Quarta, 13h50 no telhado. O display crava `H5` travado. O zelador chega todo orgulhoso com a mão na alavanca do disjuntor: "Relaxa, rapaz, deu `P2` duas vezes hoje e eu já sei resetar — terceira vez que eu baixo e subo!"',
+      fonte: F_LATCH,
     },
     {
       id: 'fala-1',
       tipo: 'fala',
-      quem: 'juninho',
+      quem: 'simon',
       emocao: 'alerta',
-      texto: 'Simon, o cliente falou que a máquina reduziu a potência sozinha antes de dar código `PL` ontem à tarde. A placa pensa em dois estágios antes de desarmar?',
+      texto:
+        'Segura esse disjuntor, seu Carlos! `H5` significa que o erro `P2` (baixa pressão abaixo de **0.05 MPa**) já bateu 3 vezes em 60 minutos — resetar sem medir pressão é rodar compressor seco até fundir!',
+      fonte: [F_P2_INFO, F_H5_TAB],
     },
     {
       id: 'fala-2',
       tipo: 'fala',
-      quem: 'simon',
-      emocao: 'animado',
-      texto: 'Exatamente, Ju! O Bloco 4 (Protection Control) tem 6 escudos eletrônicos, e quase todos tentam salvar a operação reduzindo carga antes de cortar o compressor!',
+      quem: 'juninho',
+      emocao: 'curioso',
+      texto:
+        'Opa, então existe uma escadinha entre erro que volta sozinho e erro que tranca a máquina de vez?',
     },
     {
       id: 'fala-3',
       tipo: 'fala',
       quem: 'bia',
-      emocao: 'neutro',
-      texto: 'Olha o caso do módulo inverter (`Tf`): no Nível 1, se `Tf` passa de **74°C**, a placa reduz a frequência e recupera abaixo de **71°C** (histerese de 3 graus).',
-      fonte: [F_TF_N1, F_TF_71],
+      emocao: 'didatico',
+      texto:
+        'Exato! Os primários (`P1`, `P2`, `P4`, `PL`) são auto-recuperáveis. Mas se repetirem 3 vezes na janela crítica, viram "latching errors" (`H5`, `H6`, `C7`) — só voltam com reset manual de 30s após corrigir a causa raiz!',
+      fonte: F_LATCH,
+    },
+    {
+      id: 'fala-4',
+      tipo: 'fala',
+      quem: 'simon',
+      emocao: 'confiante',
+      texto:
+        'Anota o trio de travamento: `P2` 3× em 60 min vira `H5`; `P4` (descarga > **120°C**) 3× em 100 min vira `H6`; `PL` (dissipador do inverter > **79°C**) 3× em 100 min vira `C7`!',
+      fonte: [F_H5_TAB, F_P4_TAB, F_PL_TAB],
+    },
+    {
+      id: 'fala-5',
+      tipo: 'fala',
+      quem: 'juninho',
+      emocao: 'pensativo',
+      texto:
+        'E quando dá `H6` (descarga passando de **120°C**), se eu ouvir a `SV2` abrindo aos **100°C**, isso quer dizer que a `SV2` tá quebrada e eu troco ela logo?',
+      fonte: F_CAMADAS,
     },
 
     // ── 2. APOSTA ───────────────────────────────────────────────────────────
     {
       id: 'aposta-1',
       tipo: 'escolha',
-      pergunta: 'Se a ventilação do dissipador do inverter estiver obstruída e a temperatura do módulo (Tf) continuar subindo além do Nível 1 (74°C), em qual temperatura o compressor para com erro PL e quando ele recupera?',
-      fonte: [F_TF_N1, F_TF_71, F_TF_N2, F_TF_65, F_DESC_120],
+      pergunta:
+        'A descarga passa de **100°C**, você confirma que a `SV2` abriu e injetou líquido, mas mesmo assim a temperatura continua subindo até **120°C** e desarma `P4`. Onde está o defeito?',
+      fonte: F_CAMADAS,
       opcoes: [
         {
           id: 'a',
-          texto: 'Para com erro PL quando Tf > 79°C e só recupera quando Tf < 65°C (histerese de 14 graus).',
+          texto:
+            'A SV2 está cumprindo o papel dela — a causa está a montante (falta de gás, condensador sujo ou ventilador parado).',
           ideal: true,
           reacao: [
             {
               quem: 'simon',
               emocao: 'animado',
-              texto: 'Cravou os dois estágios! Nível 1 reduz em **74°C**; Nível 2 desarma com erro `PL` acima de **79°C** e exige esfriar abaixo de **65°C** (histerese de 14 graus)!',
-              fonte: [F_TF_N1, F_TF_N2, F_TF_65],
+              texto:
+                'Raciocínio limpo! A `SV2` é a Camada 1 (**100°C**) tentando apagar o fogo; se não deu conta e chegou em **120°C** (`P4`), trocar a `SV2` boa não resolve — resolva falta de gás, sujeira ou ventilador!',
+              fonte: F_CAMADAS,
             },
           ],
         },
         {
           id: 'b',
-          texto: 'Só desarma quando Tf passa de 120°C.',
+          texto: 'A SV2 está defeituosa e deve ser trocada imediatamente antes de olhar o resto.',
           reacao: [
             {
               quem: 'bia',
-              emocao: 'alerta',
-              texto: '**120°C** é o corte da temperatura de descarga do compressor (erro `P4`), não do módulo inverter! O módulo para com `PL` acima de **79°C**.',
-              fonte: [F_DESC_120, F_TF_N2],
+              emocao: 'ironico',
+              texto:
+                'É igual demitir o bombeiro porque a casa pegou fogo demais! Se a `SV2` abriu aos **100°C** e não segurou até **120°C**, o incêndio vem de antes dela (gás, condensador ou fan).',
+              fonte: F_CAMADAS,
             },
           ],
         },
         {
           id: 'c',
-          texto: 'Desarma em 79°C e religa logo em seguida sem esperar esfriar.',
+          texto: 'O sensor de descarga está lendo errado e basta fazer reset no disjuntor.',
           reacao: [
             {
               quem: 'simon',
-              emocao: 'serio',
-              texto: 'Sem histerese o IGBT queimaria! Ele para acima de **79°C** e só libera abaixo de **65°C** (histerese de 14 graus).',
-              fonte: [F_TF_N2, F_TF_65],
+              emocao: 'alerta',
+              texto:
+                'Resetar `P4` sem checar causa raiz empurra a máquina pra `H6` (3× em 100 min) e frita o compressor!',
+              fonte: [F_P4_TAB, F_LATCH],
             },
           ],
         },
       ],
     },
 
-    // ── 3. PAPO RETO ────────────────────────────────────────────────────────
-    {
-      id: 'fala-4',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'serio',
-      texto: 'Agora anota os limites de pressão: na Alta Pressão (`Pc`), o corte atua quando `Pc` > **4.4 MPa** e só recupera quando `Pc` < **3.2 MPa** (histerese de **1.2 MPa**).',
-      fonte: [F_PC_ACT, F_PC_REC, F_PC_HIST],
-    },
-    {
-      id: 'fala-5',
-      tipo: 'fala',
-      quem: 'bia',
-      emocao: 'neutro',
-      texto: 'Na Baixa Pressão (`Pe`), a proteção atua se a sucção cair abaixo de `Pe` < **0.05 MPa**, e recupera somente acima de `Pe` > **0.15 MPa** (histerese de **0.10 MPa**).',
-      fonte: [F_PE_ACT, F_PE_REC, F_PE_HIST],
-    },
+    // ── 3. LIMIARES & CORRENTE NO GUARDANAPO ────────────────────────────────
     {
       id: 'fala-6',
       tipo: 'fala',
-      quem: 'simon',
-      emocao: 'alerta',
-      texto: 'Na Temperatura de Descarga, temos dois degraus: passou de **100°C**, abre a `SV2` (e fecha abaixo de **90°C**); passou de **120°C**, desliga o compressor e crava erro `P4`!',
-      fonte: [F_DESC_100, F_DESC_90, F_DESC_120],
-    },
-    {
-      id: 'fala-6b',
-      tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'surpreso',
-      texto: 'E se o erro primário como `P2`, `P4` ou `PL` acontecer 3 vezes seguidas?',
-    },
-    {
-      id: 'fala-6c',
-      tipo: 'fala',
       quem: 'bia',
-      emocao: 'alerta',
-      texto: 'Aí sobe de nível para erro crítico com reinício manual obrigatório: `P2` vira `H5`, `P4` vira `H6` e `PL` vira `C7`!',
+      emocao: 'didatico',
+      texto:
+        'Olha os dois extremos de pressão: `P1` (alta) desarma acima de **4.4 MPa** e só volta abaixo de **3.2 MPa** (histerese de **1.2 MPa**). `P2` (baixa) desarma abaixo de **0.05 MPa** e volta acima de **0.15 MPa**.',
+      fonte: [F_P1_TAB, F_P1_HIST, F_P2_INFO, F_P2_REC],
     },
     {
       id: 'fala-7',
       tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'curioso',
-      texto: 'E a proteção de corrente elétrica e defasagem de fases nos compressores `LNB53` e `LNB65`?',
+      quem: 'simon',
+      emocao: 'confiante',
+      texto:
+        'No lado elétrico, o código `xH4(xL0)` acusa sobrecorrente — mas antes de cravar diagnóstico, leia a etiqueta do compressor! `LNB53` tem teto de **48.5A**; `LNB65` aguenta até **59A**.',
+      fonte: F_CORRENTE,
     },
     {
       id: 'fala-8',
       tipo: 'fala',
-      quem: 'bia',
-      emocao: 'animado',
-      texto: 'Cada modelo de compressor tem seu teto `Current_max`: no compressor `LNB53` o limite é **48.5 A**, e no compressor maior `LNB65` o limite é **59 A**!',
-      fonte: [F_LNB53, F_LNB65],
+      quem: 'juninho',
+      emocao: 'curioso',
+      texto:
+        'E o módulo inverter também tem proteção em etapas igual a descarga, ou já desliga de uma vez no `PL`?',
     },
     {
       id: 'fala-9',
       tipo: 'fala',
-      quem: 'simon',
-      emocao: 'serio',
-      texto: 'Além disso, na partida o sistema monitora perda ou inversão das três fases antes de liberar rampa de potência, protegendo o inversor contra subtensão severa.',
+      quem: 'bia',
+      emocao: 'didatico',
+      texto:
+        'Três degraus perfeitos no dissipador (`Tf`): Nível 1 (> **74°C**) só reduz a saída (recupera < **71°C**); Nível 2 (> **79°C**) para o compressor com `PL` (recupera < **65°C**); 3 `PL` em 100 min = `C7` travado!',
+      fonte: [F_INV_N1, F_INV_N2, F_INV_N3],
     },
 
-    // ── 4. CAUSO DE OBRA ────────────────────────────────────────────────────
+    // ── 4. INSPEÇÃO VISUAL & CÁLCULO PRÁTICO ────────────────────────────────
     {
-      id: 'causo-1',
-      tipo: 'causo',
-      titulo: 'O Dissipador Empoeirado e o Mistério do Erro PL às 15h',
-      fonte: [F_TF_N1, F_TF_N2, F_TF_65],
-      falas: [
+      id: 'insp-1',
+      tipo: 'inspecao',
+      titulo: 'Inspeção dos Escudos de Proteção — Limiares e Escalonamento',
+      imagem: '/images/academia/trane-tvrpro-co/parte-03/topico03-03/infografico.jpg',
+      enunciado:
+        'Olha o guia de proteções do TVR Pro CO. Você mede com alicate amperímetro uma corrente acima de **48.5A**, mas abaixo de **59A**, num compressor que disparou `1H4`. Qual verificação decide o diagnóstico?',
+      fonte: [F_CORRENTE, F_P2_INFO],
+      pontos: [
         {
-          quem: 'simon',
-          emocao: 'serio',
-          texto: 'Num prédio ao lado de uma avenida em obras, a condensadora perdia rendimento às 14h e parava com código `PL` às 15h todos os dias.',
-        },
-        {
-          quem: 'juninho',
-          emocao: 'curioso',
-          texto: 'Às 14h era o Nível 1 entrando em ação, Simon?',
-        },
-        {
-          quem: 'simon',
-          emocao: 'animado',
-          texto: 'Exato! Às 14h a temperatura `Tf` do módulo passava de **74°C** e capava a frequência. Às 15h batia **79°C** e desarmava por `PL` até esfriar abaixo de **65°C**!',
-          fonte: [F_TF_N1, F_TF_N2, F_TF_65],
-        },
-        {
-          quem: 'bia',
-          emocao: 'alerta',
-          texto: 'Abrimos a caixa elétrica e o dissipador de alumínio do módulo inverter estava rebocado de pó de cimento! Limpamos o dissipador e `Tf` voltou a rodar fresquinho.',
-        },
-      ],
-    },
-
-    // ── 5. MITO OU VERDADE ──────────────────────────────────────────────────
-    {
-      id: 'mito-1',
-      tipo: 'mitoVerdade',
-      afirmacao: 'Quando a temperatura de descarga ultrapassa 100°C, o compressor desliga imediatamente e apresenta o código de erro P4.',
-      verdade: false,
-      fonte: [F_DESC_100, F_DESC_120],
-      explicacao: [
-        {
-          quem: 'bia',
-          emocao: 'alerta',
-          texto: 'Mito! Acima de **100°C** quem entra em ação é a solenoide `SV2` injetando líquido. O desligamento com erro `P4` só ocorre se a descarga ultrapassar **120°C**!',
-          fonte: [F_DESC_100, F_DESC_120],
-        },
-      ],
-    },
-    {
-      id: 'mito-2',
-      tipo: 'mitoVerdade',
-      afirmacao: 'A proteção de alta pressão atua quando Pc > 4.4 MPa e só permite recuperação quando Pc cai abaixo de 3.2 MPa (histerese de 1.2 MPa).',
-      verdade: true,
-      fonte: [F_PC_ACT, F_PC_REC, F_PC_HIST],
-      explicacao: [
-        {
-          quem: 'simon',
-          emocao: 'animado',
-          texto: 'Verdade! Corte em `Pc` > **4.4 MPa** e recuperação em `Pc` < **3.2 MPa**, garantindo histerese de **1.2 MPa**.',
-          fonte: [F_PC_ACT, F_PC_REC, F_PC_HIST],
-        },
-      ],
-    },
-
-    // ── 6. DESAFIO DO BALCÃO + INTERAÇÃO ────────────────────────────────────
-    {
-      id: 'desafio-1',
-      tipo: 'quiz',
-      enunciado: 'Quais são os limites máximos de corrente (Current_max) para proteção de sobrecorrente nos compressores LNB53 e LNB65, respectivamente?',
-      fonte: [F_LNB53, F_LNB65],
-      opcoes: [
-        {
-          id: 'a',
-          texto: 'LNB53: Current_max = 48.5 A | LNB65: Current_max = 59 A.',
+          id: 'p1',
+          rotulo: 'Checar etiqueta do compressor: se for LNB53 (limite 48.5A) é sobrecorrente real; se for LNB65 (59A), suspeitar de sensor de corrente descalibrado',
           correta: true,
           feedback: [
             {
               quem: 'simon',
               emocao: 'animado',
-              texto: 'Na mosca! `LNB53` corta em **48.5 A** e `LNB65` corta em **59 A**.',
-              fonte: [F_LNB53, F_LNB65],
+              texto:
+                'Cirurgia pura! **48.5A** no `LNB53` vs **59A** no `LNB65` mudam tudo: se o alicate lê abaixo do teto do modelo real, a pista vira calibração do sensor de corrente da placa!',
+              fonte: F_CORRENTE,
             },
           ],
         },
         {
-          id: 'b',
-          texto: 'Ambos têm limite fixo de 48.5 A.',
+          id: 'p2',
+          rotulo: 'Ignorar o modelo do compressor porque todos os TVR Pro CO desarmam no mesmo limite de 48.5A',
+          correta: false,
           feedback: [
             {
               quem: 'bia',
               emocao: 'alerta',
-              texto: '**48.5 A** é o limite do `LNB53`. O `LNB65`, de maior deslocamento, tem `Current_max` = **59 A**.',
-              fonte: [F_LNB53, F_LNB65],
+              texto:
+                'Cada modelo tem seu teto! `LNB53` limita em **48.5A** e `LNB65` em **59A** — conferir a etiqueta dentro do gabinete é obrigatório.',
+              fonte: F_CORRENTE,
             },
           ],
         },
         {
-          id: 'c',
-          texto: 'LNB53 corta em 59 A e LNB65 corta em 48.5 A.',
+          id: 'p3',
+          rotulo: 'Desligar o disjuntor por 30s sem olhar manifold nem etiqueta, pois H5 e xH4 são só bug de software',
+          correta: false,
           feedback: [
             {
               quem: 'simon',
               emocao: 'serio',
-              texto: 'Invertido! O `LNB53` tem limite de **48.5 A** e o `LNB65` tem limite de **59 A**.',
-              fonte: [F_LNB53, F_LNB65],
+              texto:
+                'Reset cego é o caminho mais curto pra condenar compressor! Sempre valide a grandeza física (manifold, termômetro ou alicate) antes de religar.',
+              fonte: [F_LATCH, F_P2_INFO],
             },
           ],
         },
@@ -325,73 +271,208 @@ export default {
     {
       id: 'calc-1',
       tipo: 'calculadora',
-      titulo: 'Histerese da Proteção de Alta Pressão (Pc)',
-      enunciado: 'A proteção de alta pressão atua em Pc > 4.4 MPa e recupera em Pc < 3.2 MPa. Qual é a histerese de pressão em MPa entre o desarme e a recuperação?',
-      formula: 'Histerese = 4.4 MPa - 3.2 MPa',
-      unidade: 'MPa',
-      respostaCorreta: 1.2,
-      tolerancia: 0.05,
-      opcoesRapidas: [0.1, 0.8, 1.2, 3.2],
+      titulo: 'Conta de Proteção — Banda de Resfriamento do Inverter (PL)',
+      formula: 'Histerese PL = Tf_disparo − Tf_recuperacao',
+      enunciado:
+        'No Nível 2 de proteção do módulo inverter, o compressor desliga com erro `PL` quando o dissipador passa de **79°C** e só libera a recuperação automática abaixo de **65°C**. Quantos graus Celsius o dissipador precisa esfriar pra liberar o retorno?',
+      unidade: '°C',
+      respostaCorreta: 14,
+      tolerancia: 0.2,
       leituras: [
-        { rotulo: 'Pressão de atuação (corte)', valor: '4.4 MPa' },
-        { rotulo: 'Pressão de recuperação', valor: '3.2 MPa' },
+        { rotulo: 'Gatilho de parada (PL)', valor: 'Tf > 79°C' },
+        { rotulo: 'Limiar de recuperação', valor: 'Tf < 65°C' },
+        { rotulo: 'Escalation (3× em 100 min)', valor: 'Erro crítico C7' },
       ],
-      fonte: [F_PC_ACT, F_PC_REC, F_PC_HIST],
+      opcoesRapidas: [3, 10, 14, 30],
+      fonte: F_INV_N2,
       explicacaoSucesso: [
         {
           quem: 'bia',
           emocao: 'animado',
-          texto: 'Exato! **1.2 MPa** de histerese (**4.4 MPa** menos **3.2 MPa**).',
-          fonte: [F_PC_ACT, F_PC_REC, F_PC_HIST],
+          texto:
+            'Acertou! De **79°C** até **65°C** são 14 graus de folga térmica — garantindo que o dissipador realmente resfriou (limpo e ventilado) antes de tentar partir de novo.',
+          fonte: F_INV_N2,
         },
       ],
       explicacaoErro: [
         {
           quem: 'simon',
-          emocao: 'alerta',
-          texto: 'Subtraia **3.2 MPa** de **4.4 MPa**: a histerese é de **1.2 MPa**.',
-          fonte: [F_PC_ACT, F_PC_REC, F_PC_HIST],
+          emocao: 'bem-humorado',
+          texto:
+            'Pega os dois números do Nível 2 (`PL`): desarma em **79°C** e só volta abaixo de **65°C**. A diferença é 14 graus!',
+          fonte: F_INV_N2,
         },
       ],
     },
 
-    // ── 7. FILOSOFIA DE BALCÃO ──────────────────────────────────────────────
+    // ── 5. CAUSO DE OBRA & MITOS ────────────────────────────────────────────
+    {
+      id: 'causo-1',
+      tipo: 'causo',
+      titulo: 'O Reset de Segunda a Sexta que Custou um Compressor Inteiro',
+      fonte: [F_LATCH, F_P2_INFO],
+      falas: [
+        {
+          quem: 'simon',
+          emocao: 'serio',
+          texto:
+            'Numa loja de rua, o display começou a travar em `H5` toda semana. Em vez de chamar técnico com manifold, o gerente descobriu que desligar o disjuntor por 30 segundos apagava o erro por umas horas.',
+          fonte: F_LATCH,
+        },
+        {
+          quem: 'juninho',
+          emocao: 'assustado',
+          texto:
+            'Não me diga que ele ficou resetando `H5` com vazamento de gás na linha?!',
+        },
+        {
+          quem: 'simon',
+          emocao: 'ironico',
+          texto:
+            'Durante um mês inteiro! Cada reset forçava o compressor a rodar quase sem gás (abaixo de **0.05 MPa**), sem retorno de óleo e sem resfriamento do motor. Quando me chamaram, o compressor já estava travado!',
+          fonte: F_P2_INFO,
+        },
+        {
+          quem: 'bia',
+          emocao: 'aprovando',
+          texto:
+            'Bastava plugar o manifold nas stop valves 9/10 no primeiro `P2`, achar o vazamento numa porca flare e a história teria custado um reparo simples.',
+          fonte: F_P2_INFO,
+        },
+      ],
+    },
+    {
+      id: 'mito-1',
+      tipo: 'mitoVerdade',
+      afirmacao:
+        'Erros críticos como H5, H6 e C7 são "latching errors" que nunca voltam sozinhos: exigem investigação da causa raiz e reset manual (disjuntor desligado por 30 segundos).',
+      verdade: true,
+      fonte: F_LATCH,
+      explicacao: [
+        {
+          quem: 'simon',
+          emocao: 'aprovando',
+          texto:
+            'Verdade! `H5`, `H6` e `C7` travam de propósito pra obrigar um técnico humano a olhar a máquina antes de religar!',
+          fonte: F_LATCH,
+        },
+      ],
+    },
+    {
+      id: 'mito-2',
+      tipo: 'mitoVerdade',
+      afirmacao:
+        'Quando o dissipador do inverter passa de 74°C (ainda abaixo de 79°C), a máquina já dispara o erro crítico C7 e exige reset manual.',
+      verdade: false,
+      fonte: [F_INV_N1, F_INV_N2, F_INV_N3],
+      explicacao: [
+        {
+          quem: 'bia',
+          emocao: 'didatico',
+          texto:
+            'Mito! Acima de **74°C** (Nível 1) ela só reduz a saída; `PL` só dispara > **79°C**; e `C7` só trava se `PL` ocorrer 3× em 100 minutos!',
+          fonte: [F_INV_N1, F_INV_N2, F_INV_N3],
+        },
+      ],
+    },
+
+    // ── 6. FILOSOFIA DE BALCÃO (JAMES REASON) ───────────────────────────────
     {
       id: 'filo-1',
       tipo: 'filosofia',
-      titulo: 'Proteção Não É Inimiga, É Aviso de Amigo',
-      principio: 'Princípio de Ofício: Jamais burle um sensor de proteção; ele é o único freio antes da perda total do compressor.',
+      titulo: 'James Reason e o Queijo Suíço: Proteção Não Existe Pra Ser Bypasseada',
+      principio:
+        'Quando múltiplas camadas de proteção falham em sequência até o travamento final, desligar e religar sem corrigir a causa é perfurar o último escudo.',
       falas: [
         {
           quem: 'marta',
           emocao: 'filosofico',
-          texto: 'Quando o disjuntor do forno cai, eu não amarro a alavanca com arame; eu chamo quem descubra por que esquentou.',
+          texto:
+            'Se a panela de pressão apitou, o pino subiu e a borracha de segurança ainda saltou, ninguém amarra a tampa com arame pra continuar cozinhando — você desliga o fogo e vê o que entupiu!',
         },
         {
           quem: 'simon',
           emocao: 'filosofico',
-          texto: 'Quem dera todo mundo pensasse assim, Dona Marta! Código de proteção é a máquina pedindo socorro antes de quebrar.',
+          texto:
+            'O psicólogo industrial James Reason chamava isso de modelo do Queijo Suíço: `SV2` (**100°C**) → `P4` (**120°C**) → `H6` (3× em 100 min) são fatias de defesa em série. Quem reseta sem achar a causa raiz está alinhando os furos pro desastre passar!',
+          fonte: [F_CAMADAS, F_P4_TAB],
         },
       ],
     },
 
-    // ── 8. SAIDEIRA ─────────────────────────────────────────────────────────
+    // ── 7. QUIZ FINAL ───────────────────────────────────────────────────────
+    {
+      id: 'desafio-1',
+      tipo: 'quiz',
+      enunciado:
+        'Qual mapeamento entre erro primário e erro crítico (latching) está 100% correto na matriz do TVR Pro CO?',
+      fonte: [F_P1_TAB, F_P2_INFO, F_H5_TAB, F_P4_TAB, F_PL_TAB],
+      opcoes: [
+        {
+          id: 'a',
+          texto:
+            'P2 (< 0.05 MPa) 3× em 60 min → H5 | P4 (> 120°C) 3× em 100 min → H6 | PL (> 79°C) 3× em 100 min → C7.',
+          correta: true,
+          feedback: [
+            {
+              quem: 'simon',
+              emocao: 'animado',
+              texto:
+                'Matriz na ponta da língua! `P2` (< **0.05 MPa**) → `H5` (60 min), `P4` (> **120°C**) → `H6` (100 min) e `PL` (> **79°C**) → `C7` (100 min)!',
+              fonte: [F_P2_INFO, F_H5_TAB, F_P4_TAB, F_PL_TAB],
+            },
+          ],
+        },
+        {
+          id: 'b',
+          texto:
+            'P1 (> 4.4 MPa) → H5 | P2 (< 0.05 MPa) → H6 | P4 (> 120°C) → C7.',
+          feedback: [
+            {
+              quem: 'bia',
+              emocao: 'bem-humorado',
+              texto:
+                'Deslocou uma casa pra baixo! `P1` (> **4.4 MPa**) não escala pra `H5`; é `P2` → `H5`, `P4` → `H6` e `PL` → `C7`!',
+              fonte: [F_P1_TAB, F_H5_TAB, F_P4_TAB, F_PL_TAB],
+            },
+          ],
+        },
+        {
+          id: 'c',
+          texto:
+            'H5, H6 e C7 escalam após 10 ocorrências em 24 horas e recuperam automaticamente.',
+          feedback: [
+            {
+              quem: 'simon',
+              emocao: 'alerta',
+              texto:
+                'São 3 ocorrências em 60 min (`H5`) ou 100 min (`H6`/`C7`) — e NENHUM dos três recupera sozinho; todos exigem reset manual após reparo!',
+              fonte: [F_H5_TAB, F_P4_TAB, F_PL_TAB, F_LATCH],
+            },
+          ],
+        },
+      ],
+    },
+
+    // ── 8. REFERÊNCIA & SAIDEIRA ────────────────────────────────────────────
     {
       id: 'ref-1',
       tipo: 'referencia',
-      texto: 'Quer todas as curvas de atuação e histerese das 6 proteções lado a lado? Abra a aba **Tabelas & Parâmetros**.',
+      texto:
+        'Quer a Tabela Mestra de todas as proteções, janelas de escalonamento e limites `LNB53`/`LNB65` no bolso? Abre **Tabelas**.',
       alvo: { aba: 'tabelas' },
     },
     {
       id: 'saideira',
       tipo: 'saideira',
       pontos: [
-        '**Pressões:** Alta Pressão corta em `Pc` > **4.4 MPa** (recupera < **3.2 MPa**, histerese **1.2 MPa**); Baixa Pressão corta em `Pe` < **0.05 MPa** (recupera > **0.15 MPa**, histerese **0.10 MPa**).',
-        '**Descarga e Corrente:** descarga > **100°C** abre `SV2` (< **90°C** fecha) e > **120°C** desarma com `P4`; corrente máxima `LNB53` = **48.5 A** e `LNB65` = **59 A**.',
-        '**Módulo Inverter (Tf):** Nível 1 reduz frequência em `Tf` > **74°C** (recupera < **71°C**, histerese 3 graus); Nível 2 para com erro `PL` em `Tf` > **79°C** (recupera < **65°C**, histerese 14 graus).',
+        '**Pressões:** `P1` (> **4.4 MPa** / recupera < **3.2 MPa**) e `P2` (< **0.05 MPa** / recupera > **0.15 MPa**, 3× em 60 min → `H5`).',
+        '**Térmicas:** descarga tem 2 camadas (`SV2` **100°C** → `P4` > **120°C** → `H6`); inverter tem 3 níveis (> **74°C** reduz → > **79°C** `PL` → `C7`).',
+        '**Corrente e travamento:** `xH4(xL0)` depende do compressor (`LNB53` **48.5A** / `LNB65` **59A**); `H5`/`H6`/`C7` exigem causa raiz resolvida + 30s no disjuntor.',
       ],
-      proxima: 'No Tópico 03-04 vamos fechar a Parte 3 estudando os Controles Especiais: Duty Cycling e o ciclo automático de Oil Return!',
-      fonte: [F_PC_ACT, F_PC_REC, F_PC_HIST, F_PE_ACT, F_PE_REC, F_PE_HIST, F_DESC_100, F_DESC_90, F_DESC_120, F_LNB53, F_LNB65, F_TF_N1, F_TF_71, F_TF_N2, F_TF_65],
+      proxima:
+        'No Tópico 03-04 fechamos a Parte 3 com Controle Especial: Duty Cycling entre módulos e tudo sobre o famoso código d0 no display!',
+      fonte: [F_P1_TAB, F_P2_INFO, F_P2_REC, F_CAMADAS, F_P4_TAB, F_INV_N1, F_INV_N2, F_CORRENTE, F_LATCH],
     },
   ],
 };

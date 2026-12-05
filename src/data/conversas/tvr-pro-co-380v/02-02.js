@@ -1,38 +1,51 @@
 // src/data/conversas/tvr-pro-co-380v/02-02.js
-// Roteiro "Papo de Balcão" — Curso TVR Pro CO 380V · Tópico 02-02
-// Todos os dados numéricos possuem âncora literal verificada por `npm run validar:conversas`.
+// Roteiro C.A.F.É. v2 — Curso TVR Pro CO 380V · Tópico 02-02
+// Diagramas de Tubulação, T3/T4/EXVA, SV2/SV4/SV7, Oil Separator 99%, Low Pressure Switch 10 min e William Harvey.
 
-const F_SV2_ABRE = {
+const F_SV2 = {
   campo: 'conteudo_html',
-  trecho: 'Condição de abertura: Temperatura de descarga do compressor ultrapassa 100°C',
+  trecho:
+    'SV2 — Liquid Injection Valve Condição de abertura: Temperatura de descarga do compressor ultrapassa 100°C Ação: Abre e injeta refrigerante líquido na sucção para resfriar o compressor Condição de fechamento: Temperatura de descarga cai abaixo de 90°C Histerese: 10°C (abre a 100°C, fecha a 90°C)',
 };
-const F_SV2_FECHA = {
-  campo: 'conteudo_html',
-  trecho: 'Condição de fechamento: Temperatura de descarga cai abaixo de 90°C',
-};
-const F_SV2_HIST = {
-  campo: 'conteudo_html',
-  trecho: 'Histerese: 10°C (abre a 100°C, fecha a 90°C)',
+const F_SV2_INFO = {
+  campo: 'infobox_campo',
+  trecho:
+    'Se a temperatura de descarga ultrapassa 100°C e a SV2 não abrir (bobina queimada, fiação rompida), o compressor continuará superaquecendo até atingir o limite de proteção térmica interna (OLP — Overload Protector)',
 };
 const F_SV4 = {
   campo: 'conteudo_html',
-  trecho: 'Condição de primeira abertura: Compressor em operação por 200 segundos (3 min 20 s)',
+  trecho:
+    'SV4 — Oil Return Valve Condição de primeira abertura: Compressor em operação por 200 segundos (3 min 20 s) Ciclo de reabertura: Fecha após a abertura, e reabre a cada 20 minutos por 3 minutos Ciclo resumido: 200s após partida → abre → fecha → 600s fechada → 3 min aberta → repete',
 };
-const F_SEP = {
-  campo: 'conteudo_html',
-  trecho: 'Eficiência de separação: até 99%',
+const F_SV4_INFO = {
+  campo: 'infobox_campo',
+  trecho:
+    'A SV4 não é uma válvula que fica permanentemente aberta. Ela opera em ciclos: abre 200 segundos após a partida do compressor, depois fecha, e reabre por 3 minutos a cada 20 minutos. Se o técnico verificar a SV4 e ela estiver fechada, isso é normal — ela pode estar no intervalo de 600 segundos entre ciclos.',
 };
-const F_DIAG_A = {
+const F_SV7 = {
   campo: 'conteudo_html',
-  trecho: 'Diagrama de Tubulação — Classe A (8-16HP)',
+  trecho:
+    'SV7 — Pressure Valve / Bypass Condição de abertura 1: Temperatura do ar interior está próxima do setpoint Objetivo 1: Evitar short cycling (ligações/desligamentos frequentes do compressor) Condição de abertura 2: Grau de superaquecimento (superheat) insuficiente na linha de sucção Objetivo 2: Evitar golpe de líquido (liquid hammer) no compressor',
 };
-const F_DIAG_B = {
-  campo: 'conteudo_html',
-  trecho: 'Diagrama de Tubulação — Classe B (18-22HP)',
+const F_T3_T4 = {
+  campo: 'tabelas_html',
+  trecho:
+    'T3 Heat exchanger temp. sensor Mede temp. na saída do condensador → cálculo de subresfriamento T4 Outdoor ambient temp. sensor Mede temp. do ar externo → ajuste de velocidade do ventilador EXVA Main Electronic Expansion Valve EXV principal — modulação de capacidade por motor de passo',
 };
-const F_DIAG_C = {
-  campo: 'conteudo_html',
-  trecho: 'Diagrama de Tubulação — Classe C (24-30HP)',
+const F_OILSEP = {
+  campo: 'infobox_campo',
+  trecho:
+    'O separador de óleo do TVR Pro CO tem eficiência de até 99%. Se o sistema apresenta retorno de óleo visível no visor de líquido (sight glass) da tubulação principal ou nas evaporadoras, o problema provavelmente NÃO é o separador, mas sim: (a) carga excessiva de óleo no sistema, (b) conexões com diâmetro inadequado reduzindo a velocidade do refrigerante, ou (c) tubulação sem inclinação adequada (mínimo de 1% de declive em trechos horizontais).',
+};
+const F_LPS = {
+  campo: 'infobox_campo',
+  trecho:
+    'Quando o pressostato de baixa (item 12) desliga o compressor, ele NÃO reinicia imediatamente. O sistema impõe um tempo de espera fixo de 10 minutos. Se o técnico está tentando restartar o sistema após uma falha de baixa pressão e o compressor não liga, NÃO é necessariamente uma falha adicional — é o timer de 10 minutos em contagem.',
+};
+const F_CORES = {
+  campo: 'tabelas_html',
+  trecho:
+    'Linha grossa (vermelha) Gás de alta temp., alta pressão Descarga → Oil separator → Condensador Linha média (rosa) Líquido de alta temp., alta pressão Saída do condensador → EXVA → Stop valve (9) Linha fina (azul) Gás/mistura de baixa temp., baixa pressão Stop valve (10) → Acumulador → Sucção',
 };
 
 export default {
@@ -41,255 +54,201 @@ export default {
   aulaId: '02-02',
   status: 'publicado',
   revisao: {
-    tecnica: 'Simon Souza — Revisão Técnica Integral',
-    data: '2026-10-14',
+    tecnica: 'Simon Souza — Padrão C.A.F.É. v2',
+    data: '2026-12-05',
   },
   cenario: 'bancada-oficina',
-  duracaoMin: 12,
+  duracaoMin: 11,
   beats: [
-    // ── 1. CHEGADA ──────────────────────────────────────────────────────────
+    // ── 1. CONFLITO (IN MEDIA RES) ──────────────────────────────────────────
     {
       id: 'cena-1',
       tipo: 'cena',
-      texto: 'Segunda, 7h40. Simon espalha na bancada os diagramas de tubulação P&ID das Classes A (8-16HP), B (18-22HP) e C (24-30HP) com canetas marca-texto.',
-      fonte: [F_DIAG_A, F_DIAG_B, F_DIAG_C],
+      texto:
+        'Quinta, 10h30 na bancada da oficina. Juninho chega bufando da obra com um orçamento na mão: "Simon, o compressor não religou depois de um alarme de baixa pressão e a SV4 tá fechada. Já cotei compressor e solenoide novos!"',
     },
     {
       id: 'fala-1',
       tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'surpreso',
-      texto: 'Simon, tem três solenoides diferentes nesse diagrama — `SV2`, `SV4` e `SV7` — mais um trocador de placas chamado subcooler e quatro sensores `T3`, `T4`, `T6A` e `T6B`!',
+      quem: 'simon',
+      emocao: 'ironico',
+      texto:
+        'Calma aí, comprador compulsivo! Quanto tempo você esperou depois que o pressostato de baixa (item 12) desarmou o compressor? Três minutinhos no relógio?',
+      fonte: F_LPS,
     },
     {
       id: 'fala-2',
       tipo: 'fala',
-      quem: 'simon',
-      emocao: 'animado',
-      texto: 'Esse diagrama é o mapa do tesouro, Ju! Quem entende o que cada solenoide e cada sensor faz aqui resolve diagnóstico sem trocar peça no chute.',
+      quem: 'juninho',
+      emocao: 'assustado',
+      texto:
+        'Ué, uns quatro minutos! E botei a mão na linha da `SV4` de retorno de óleo — tava fria e fechada. Pensei que tinha travado tudo!',
+      fonte: F_SV4_INFO,
     },
     {
       id: 'fala-3',
       tipo: 'fala',
       quem: 'bia',
-      emocao: 'neutro',
-      texto: 'Começando pelos sensores da condensadora: `T3` mede a tubulação do condensador, `T4` mede o ar externo ambiente, e `T6A`/`T6B` vigiam a entrada e a saída do subcooler!',
+      emocao: 'rindo',
+      texto:
+        'A máquina tá perfeitamente obediente e você quase mandou ela pro ferro-velho! O pressostato de baixa tem espera fixa de 10 minutos (não configurável), e a `SV4` trabalha em ciclos — ela passa 600 segundos fechada entre aberturas!',
+      fonte: [F_LPS, F_SV4_INFO],
+    },
+    {
+      id: 'fala-4',
+      tipo: 'fala',
+      quem: 'simon',
+      emocao: 'didatico',
+      texto:
+        'Quando a gente sai do layout físico pro diagrama de tubulação (Piping Diagram), entram em cena os sensores e válvulas que mantêm o compressor vivo: `T3`, `T4`, `EXVA` e o trio de solenoides `SV2`, `SV4` e `SV7`.',
+      fonte: [F_T3_T4, F_SV2, F_SV4, F_SV7],
+    },
+    {
+      id: 'fala-5',
+      tipo: 'fala',
+      quem: 'juninho',
+      emocao: 'curioso',
+      texto:
+        'Beleza, confesso o gatilho rápido! Me traduz quem faz o quê nesse trio `SV2`, `SV4` e `SV7` pra eu nunca mais condenar válvula sã.',
     },
 
     // ── 2. APOSTA ───────────────────────────────────────────────────────────
     {
       id: 'aposta-1',
       tipo: 'escolha',
-      pergunta: 'Num dia de calor pesado, a temperatura de descarga do compressor passa de 100°C. Qual solenoide a placa aciona para resfriar o compressor e em qual temperatura ela volta a fechar?',
-      fonte: [F_SV2_ABRE, F_SV2_FECHA, F_SV2_HIST],
+      pergunta:
+        'A descarga do compressor disparou acima de **100°C** num dia escaldante. Qual solenoide age como "bombeiro de emergência" injetando líquido na sucção até a temperatura cair abaixo de **90°C**?',
+      fonte: [F_SV2, F_SV4, F_SV7],
       opcoes: [
         {
           id: 'a',
-          texto: 'Aciona a SV2 (Liquid Injection) acima de 100°C e fecha quando cai abaixo de 90°C (histerese de 10°C).',
+          texto: 'SV2 (Liquid Injection Valve) — abre > 100°C e fecha < 90°C (histerese de 10°C).',
           ideal: true,
           reacao: [
             {
               quem: 'simon',
               emocao: 'animado',
-              texto: 'Cravou! A `SV2` é o bombeiro do compressor: abre acima de **100°C**, injeta líquido na sucção e fecha abaixo de **90°C** (histerese de **10°C**).',
-              fonte: F_SV2_HIST,
+              texto:
+                'Na veia! A `SV2` é a última linha antes do protetor térmico interno (OLP): abre acima de **100°C**, injeta líquido pra resfriar a cabeça do compressor e fecha abaixo de **90°C**.',
+              fonte: [F_SV2, F_SV2_INFO],
             },
           ],
         },
         {
           id: 'b',
-          texto: 'Aciona a SV4 imediatamente para jogar óleo frio na descarga.',
+          texto: 'SV4 (Oil Return Valve) — injeta óleo gelado na descarga.',
           reacao: [
             {
               quem: 'bia',
-              emocao: 'alerta',
-              texto: 'A `SV4` é de retorno de óleo por ciclo de tempo (abre após 200 segundos de operação). Quem resfria descarga acima de **100°C** é a `SV2`!',
-              fonte: [F_SV4, F_SV2_ABRE],
+              emocao: 'bem-humorado',
+              texto:
+                'A `SV4` devolve óleo do separador pro cárter por tempo (200s após partida e depois ciclos temporizados). Quem apaga incêndio térmico acima de **100°C** é a `SV2`!',
+              fonte: [F_SV2, F_SV4],
             },
           ],
         },
         {
           id: 'c',
-          texto: 'Aciona a SV7 e só fecha quando a descarga esfria totalmente.',
+          texto: 'SV7 (Bypass) — joga gás quente direto no ambiente.',
           reacao: [
             {
               quem: 'simon',
-              emocao: 'serio',
-              texto: 'A `SV7` é de bypass de pressão. Quem protege a descarga é a `SV2`: abre a **100°C** e fecha a **90°C** (histerese de **10°C**).',
-              fonte: F_SV2_HIST,
+              emocao: 'ironico',
+              texto:
+                'A `SV7` é bypass interno contra short cycling e golpe de líquido — não resfria descarga! Acima de **100°C** quem entra em ação é a `SV2`.',
+              fonte: [F_SV2, F_SV7],
             },
           ],
         },
       ],
     },
 
-    // ── 3. PAPO RETO ────────────────────────────────────────────────────────
-    {
-      id: 'fala-4',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'serio',
-      texto: 'Olha a função das 3 solenoides: a `SV2` injeta líquido quando a descarga passa de **100°C** e fecha abaixo de **90°C**, evitando chattering graças à histerese de **10°C**.',
-      fonte: [F_SV2_ABRE, F_SV2_FECHA, F_SV2_HIST],
-    },
-    {
-      id: 'fala-5',
-      tipo: 'fala',
-      quem: 'bia',
-      emocao: 'neutro',
-      texto: 'Já a `SV4` é a solenoide de retorno de óleo do separador (que tem eficiência de até **99%**). Ela faz a primeira abertura após 200 segundos (3 min 20 s) de compressor ligado.',
-      fonte: [F_SEP, F_SV4],
-    },
+    // ── 3. DIAGRAMAS & SENSORES NO GUARDANAPO ───────────────────────────────
     {
       id: 'fala-6',
       tipo: 'fala',
-      quem: 'simon',
-      emocao: 'neutro',
-      texto: 'Depois disso, a `SV4` trabalha num ciclo temporizado: fica fechada por 10 minutos, abre por 3 minutos e repete, devolvendo o óleo pro cárter sem derrubar a pressão.',
+      quem: 'bia',
+      emocao: 'didatico',
+      texto:
+        'Os olhos da placa no diagrama: `T3` mede a saída do condensador (cálculo de subresfriamento), `T4` mede o ar externo (velocidade do fan e proteções) e a `EXVA` modula o fluxo principal por motor de passo.',
+      fonte: F_T3_T4,
     },
     {
       id: 'fala-7',
       tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'curioso',
-      texto: 'E a `SV7` junto com aquele trocador de placas (subcooler) e os sensores `T6A` e `T6B`?',
+      quem: 'simon',
+      emocao: 'confiante',
+      texto:
+        'Agora guarda o ritmo das três solenoides: `SV2` protege descarga (**100°C** / **90°C**); `SV4` devolve óleo (abre 200s após partida, depois fecha 600s e reabre 3 min); `SV7` faz bypass contra short cycling e golpe de líquido.',
+      fonte: [F_SV2, F_SV4, F_SV7],
     },
     {
       id: 'fala-8',
       tipo: 'fala',
-      quem: 'bia',
-      emocao: 'animado',
-      texto: 'A `SV7` faz o bypass entre alta e baixa pressão na partida e parada. E o subcooler usa a `EXVA` e a diferença entre `T6B` e `T6A` para sub-resfriar o líquido que vai para as internas!',
-    },
-    {
-      id: 'fala-8b',
-      tipo: 'fala',
       quem: 'juninho',
       emocao: 'pensativo',
-      texto: 'Então o líquido que desce pelo prédio ganha sub-resfriamento extra antes mesmo de sair da condensadora!',
-    },
-    {
-      id: 'fala-8c',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'animado',
-      texto: 'Isso mesmo! Esse sub-resfriamento garante líquido firme sem bolhas de flash gas até nas evaporadoras mais distantes.',
+      texto:
+        'E quando eu vejo óleo sobrando no visor de líquido da linha principal? Isso prova que o separador de óleo (item 4) rasgou por dentro?',
     },
     {
       id: 'fala-9',
       tipo: 'fala',
-      quem: 'simon',
-      emocao: 'alerta',
-      texto: 'Detalhe de ouro entre os chassis: no Classe B (**18-22HP**) os 2 compressores têm igualização de óleo; no Classe C (**24-30HP**) a tubulação é reforçada para a maior vazão de massa.',
-      fonte: [F_DIAG_B, F_DIAG_C],
+      quem: 'bia',
+      emocao: 'serio',
+      texto:
+        'Quase nunca! O separador segura até **99%** do óleo. Óleo passeando no visor costuma ser excesso de carga de óleo, bitola errada derrubando velocidade ou trecho horizontal sem declive mínimo de **1%**!',
+      fonte: F_OILSEP,
     },
 
-    // ── 4. CAUSO DE OBRA ────────────────────────────────────────────────────
+    // ── 4. INSPEÇÃO VISUAL & CÁLCULO PRÁTICO ────────────────────────────────
     {
-      id: 'causo-1',
-      tipo: 'causo',
-      titulo: 'A Solenoide SV2 Travada Fechada no Verão',
-      fonte: F_SV2_HIST,
-      falas: [
+      id: 'insp-1',
+      tipo: 'inspecao',
+      titulo: 'Inspeção do Piping Diagram — Válvulas e Estados do Fluido',
+      imagem: '/images/academia/trane-tvrpro-co/parte-02/topico02-02/infografico.jpg',
+      enunciado:
+        'Olha o diagrama de controle e fluxo frigorígeno. Você ouve um ruído contínuo de passagem na `SV2` o dia inteiro sem nunca fechar. O que isso denuncia?',
+      fonte: [F_SV2, F_SV2_INFO, F_SV7],
+      pontos: [
         {
-          quem: 'simon',
-          emocao: 'serio',
-          texto: 'Prédio comercial no auge do verão. Uma condensadora de **22HP** funcionava 15 minutos e desarmava por alta temperatura de descarga.',
-          fonte: F_DIAG_B,
-        },
-        {
-          quem: 'juninho',
-          emocao: 'curioso',
-          texto: 'Falta de gás ou condensador sujo, Simon?',
-        },
-        {
-          quem: 'simon',
-          emocao: 'alerta',
-          texto: 'Condensador limpo! Mas quando a descarga batia **100°C**, a placa mandava tensão pra `SV2` e o tubo da linha de injeção continuava em temperatura ambiente: a bobina da `SV2` estava aberta!',
-          fonte: F_SV2_HIST,
-        },
-        {
-          quem: 'bia',
-          emocao: 'animado',
-          texto: 'Trocamos a bobina da `SV2`, ela abriu aos **100°C**, baixou a descarga para menos de **90°C** e a máquina nunca mais desarmou!',
-          fonte: F_SV2_HIST,
-        },
-      ],
-    },
-
-    // ── 5. MITO OU VERDADE ──────────────────────────────────────────────────
-    {
-      id: 'mito-1',
-      tipo: 'mitoVerdade',
-      afirmacao: 'A válvula solenoide SV2 abre quando a descarga ultrapassa 100°C e fecha imediatamente sem histerese assim que baixa um único grau.',
-      verdade: false,
-      fonte: F_SV2_HIST,
-      explicacao: [
-        {
-          quem: 'bia',
-          emocao: 'alerta',
-          texto: 'Mito! Sem histerese ela ficaria batendo aberta/fechada sem parar. Ela tem histerese de **10°C**: abre a **100°C** e só fecha abaixo de **90°C**.',
-          fonte: F_SV2_HIST,
-        },
-      ],
-    },
-    {
-      id: 'mito-2',
-      tipo: 'mitoVerdade',
-      afirmacao: 'O separador de óleo das unidades TVR Pro CO retém até 99% do óleo arrastrado na descarga para devolvê-lo aos compressores via SV4.',
-      verdade: true,
-      fonte: F_SEP,
-      explicacao: [
-        {
-          quem: 'simon',
-          emocao: 'animado',
-          texto: 'Verdade! Com eficiência de separação de até **99%**, quase todo o óleo já fica na condensadora e retorna ciclicamente pela `SV4`.',
-          fonte: F_SEP,
-        },
-      ],
-    },
-
-    // ── 6. DESAFIO DO BALCÃO + INTERAÇÃO ────────────────────────────────────
-    {
-      id: 'desafio-1',
-      tipo: 'quiz',
-      enunciado: 'Quanto tempo após a partida do compressor ocorre a primeira abertura da válvula solenoide de retorno de óleo SV4?',
-      fonte: [F_SV4, F_SV2_ABRE],
-      opcoes: [
-        {
-          id: 'a',
-          texto: 'Após 200 segundos (3 min 20 s) de operação do compressor.',
+          id: 'p1',
+          rotulo: 'Superaquecimento crônico do compressor (> 100°C): investigar falta de gás, EXV, sujeira ou ventilador',
           correta: true,
           feedback: [
             {
-              quem: 'bia',
+              quem: 'simon',
               emocao: 'animado',
-              texto: 'Exato! A primeira abertura da `SV4` ocorre após 200 segundos (3 min 20 s) de operação do compressor.',
-              fonte: F_SV4,
+              texto:
+                'Diagnóstico de mestre! A `SV2` só fica aberta acima de **100°C** (fechando abaixo de **90°C**). Se ela nunca fecha, a válvula está tentando salvar um compressor que superaquece por causa a montante!',
+              fonte: F_SV2,
             },
           ],
         },
         {
-          id: 'b',
-          texto: 'No exato segundo em que o compressor dá a partida.',
+          id: 'p2',
+          rotulo: 'Operação normal do ciclo de retorno de óleo de 200 segundos',
+          correta: false,
+          feedback: [
+            {
+              quem: 'bia',
+              emocao: 'alerta',
+              texto:
+                'Quem faz o ciclo de 200 segundos e retorno de óleo é a `SV4`! A `SV2` aberta sem parar é grito de socorro térmico acima de **100°C**.',
+              fonte: [F_SV2, F_SV4],
+            },
+          ],
+        },
+        {
+          id: 'p3',
+          rotulo: 'Modo normal de economia de energia para evitar short cycling',
+          correta: false,
           feedback: [
             {
               quem: 'simon',
-              emocao: 'alerta',
-              texto: 'Na partida a `SV4` fica fechada por 200 segundos (3 min 20 s) para estabilizar a pressão primeiro.',
-              fonte: F_SV4,
-            },
-          ],
-        },
-        {
-          id: 'c',
-          texto: 'Somente quando a temperatura de descarga passa de 100°C.',
-          feedback: [
-            {
-              quem: 'bia',
-              emocao: 'serio',
-              texto: 'Quem abre acima de **100°C** é a `SV2`! A `SV4` abre por tempo: 200 segundos (3 min 20 s) após a partida.',
-              fonte: [F_SV2_ABRE, F_SV4],
+              emocao: 'ironico',
+              texto:
+                'Contra short cycling atua a `SV7` (bypass), não a `SV2`! `SV2` colada aberta significa descarga fervendo acima de **100°C**.',
+              fonte: [F_SV2, F_SV7],
             },
           ],
         },
@@ -298,73 +257,207 @@ export default {
     {
       id: 'calc-1',
       tipo: 'calculadora',
-      titulo: 'Cálculo da Histerese Térmica da SV2',
-      enunciado: 'Sabendo que a válvula solenoide SV2 abre quando a descarga atinge 100°C e fecha quando cai a 90°C, qual é a histerese térmica em °C desse controle?',
-      formula: 'Histerese = T_abertura (100°C) - T_fechamento (90°C)',
-      unidade: '°C',
-      respostaCorreta: 10,
-      tolerancia: 0.5,
-      opcoesRapidas: [5, 10, 15, 20],
+      titulo: 'Cronômetro de Bancada — Do Desarme de Baixa até o 1º Clique da SV4',
+      formula: 'Tempo total (s) = (Espera LPS × 60) + Atraso inicial SV4',
+      enunciado:
+        'O pressostato de baixa (item 12) acabou de desligar o compressor (timer fixo de **10** minutos). Depois que ele religar, a `SV4` ainda espera **200** segundos para fazer a primeira abertura. Quantos **segundos** no total desde o desarme até a `SV4` abrir?',
+      unidade: 's',
+      respostaCorreta: 800,
+      tolerancia: 1,
       leituras: [
-        { rotulo: 'Temperatura de abertura da SV2', valor: '100°C' },
-        { rotulo: 'Temperatura de fechamento da SV2', valor: '90°C' },
+        { rotulo: 'Reinício fixo Low Pressure Switch', valor: '10 min (600 s)' },
+        { rotulo: '1ª abertura da SV4 após partida', valor: '200 s (3 min 20 s)' },
+        { rotulo: 'Objetivo', valor: 'Não condenar peça antes da hora' },
       ],
-      fonte: F_SV2_HIST,
+      opcoesRapidas: [210, 600, 800, 1200],
+      fonte: [F_LPS, F_SV4],
       explicacaoSucesso: [
         {
-          quem: 'simon',
+          quem: 'bia',
           emocao: 'animado',
-          texto: 'Baita! Histerese de **10°C** (abre a **100°C**, fecha a **90°C**), protegendo a solenoide contra ciclagem rápida.',
-          fonte: F_SV2_HIST,
+          texto:
+            'Relógio suíço! `600` segundos do pressostato de baixa + `200` segundos pra `SV4` dar o primeiro pulso = 800 segundos (13 min e 20 s). Paciência técnica economiza peça boa!',
+          fonte: [F_LPS, F_SV4],
         },
       ],
       explicacaoErro: [
         {
-          quem: 'bia',
-          emocao: 'alerta',
-          texto: 'Basta subtrair **90°C** de **100°C**: a histerese da `SV2` é de **10°C**.',
-          fonte: F_SV2_HIST,
+          quem: 'simon',
+          emocao: 'bem-humorado',
+          texto:
+            'Converte os 10 minutos do pressostato em segundos (`10 × 60 = 600`) e soma os 200 segundos da primeira abertura da `SV4`: dá 800 segundos!',
+          fonte: [F_LPS, F_SV4],
         },
       ],
     },
 
-    // ── 7. FILOSOFIA DE BALCÃO ──────────────────────────────────────────────
+    // ── 5. CAUSO DE OBRA & MITOS ────────────────────────────────────────────
+    {
+      id: 'causo-1',
+      tipo: 'causo',
+      titulo: 'A Troca de Três Compressores por Culpa de uma Bobina de SV2 Aberta',
+      fonte: F_SV2_INFO,
+      falas: [
+        {
+          quem: 'simon',
+          emocao: 'serio',
+          texto:
+            'Peguei um histórico de manutenção que dava arrepio: o prédio tinha trocado compressor duas vezes em três anos e já ia pro terceiro. Sempre a mesma queixa — desarme térmico em dia quente.',
+        },
+        {
+          quem: 'juninho',
+          emocao: 'curioso',
+          texto:
+            'Ninguém mediu a descarga nem testou a bobina da `SV2`?',
+        },
+        {
+          quem: 'simon',
+          emocao: 'ironico',
+          texto:
+            'A bobina da `SV2` estava aberta (rompida) desde o primeiro ano! Toda vez que passava de **100°C**, não entrava uma gota de injeção líquida e o compressor apanhava direto no protetor térmico OLP até morrer.',
+          fonte: F_SV2_INFO,
+        },
+        {
+          quem: 'bia',
+          emocao: 'aprovando',
+          texto:
+            'Aplicar tensão na bobina da `SV2` e escutar o clique na preventiva leva dois minutos — e teria poupado uma fortuna em compressores!',
+          fonte: F_SV2_INFO,
+        },
+      ],
+    },
+    {
+      id: 'mito-1',
+      tipo: 'mitoVerdade',
+      afirmacao:
+        'Se a válvula SV4 estiver fechada no momento da inspeção, isso prova defeito imediato e exige troca da bobina.',
+      verdade: false,
+      fonte: F_SV4_INFO,
+      explicacao: [
+        {
+          quem: 'bia',
+          emocao: 'bem-humorado',
+          texto:
+            'Mito! A `SV4` é cíclica: abre 200s após a partida, fecha por 600 segundos e reabre por 3 minutos a cada 20 minutos. Monitore por 25 minutos antes de condenar!',
+          fonte: F_SV4_INFO,
+        },
+      ],
+    },
+    {
+      id: 'mito-2',
+      tipo: 'mitoVerdade',
+      afirmacao:
+        'Nos diagramas de tubulação, linha grossa vermelha indica gás de alta pressão, média rosa indica líquido de alta e fina azul indica baixa pressão.',
+      verdade: true,
+      fonte: F_CORES,
+      explicacao: [
+        {
+          quem: 'simon',
+          emocao: 'aprovando',
+          texto:
+            'Verdade! Vermelha grossa (descarga → condensador), rosa média (condensador → EXVA → stop valve 9) e azul fina (stop valve 10 → acumulador → sucção).',
+          fonte: F_CORES,
+        },
+      ],
+    },
+
+    // ── 6. FILOSOFIA DE BALCÃO (WILLIAM HARVEY) ─────────────────────────────
     {
       id: 'filo-1',
       tipo: 'filosofia',
-      titulo: 'Seguir a Linha Antes de Condenar a Peça',
-      principio: 'Princípio de Ofício: O diagrama de tubulação na tampa vale mais que dez palpites no grupo de mensagens.',
+      titulo: 'William Harvey no Cobre: A Máquina Também Tem Sistema Circulatório',
+      principio:
+        'Sem entender válvulas e temporizações de um circuito fechado, o técnico confunde defesa fisiológica com defeito mecânico.',
       falas: [
         {
           quem: 'marta',
           emocao: 'filosofico',
-          texto: 'Receita boa tem tempo e temperatura pra cada ingrediente. Quem pula etapa tira pão cru por dentro e queimado por fora.',
+          texto:
+            'O médico me explicou que o coração não bate sem pausa — ele precisa do intervalo entre as batidas pra encher de novo. Quem acha que pausa é parada acaba medicando quem tá saudável.',
         },
         {
           quem: 'simon',
           emocao: 'filosofico',
-          texto: 'E no circuito frigorígeno cada solenoide tem seu tempo e sua temperatura, Dona Marta. Ler o diagrama P&ID é respeitar a lógica de quem projetou a máquina.',
+          texto:
+            'William Harvey descobriu em 1628 que o sangue circula em circuito fechado guiado por válvulas. No TVR Pro CO, `SV2` (**100°C**), `SV4` (ciclos de óleo) e `SV7` (bypass) são exatamente essas válvulas: sem ler o ritmo delas, a gente opera o paciente errado.',
+          fonte: [F_SV2, F_SV4, F_SV7],
         },
       ],
     },
 
-    // ── 8. SAIDEIRA ─────────────────────────────────────────────────────────
+    // ── 7. QUIZ FINAL ───────────────────────────────────────────────────────
+    {
+      id: 'desafio-1',
+      tipo: 'quiz',
+      enunciado:
+        'Qual associação entre componente do Piping Diagram e comportamento real está 100% correta?',
+      fonte: [F_SV2, F_SV4_INFO, F_SV7, F_LPS, F_OILSEP],
+      opcoes: [
+        {
+          id: 'a',
+          texto:
+            'SV2 abre > 100°C / fecha < 90°C; SV4 opera em ciclos temporizados; SV7 previne short cycling/golpe de líquido; Pressostato de baixa trava reinício por 10 min.',
+          correta: true,
+          feedback: [
+            {
+              quem: 'simon',
+              emocao: 'animado',
+              texto:
+                'Gabarito limpo! `SV2` (**100°C** / **90°C**), `SV4` cíclica (200s + ciclos), `SV7` bypass de proteção e pressostato de baixa com espera fixa de 10 minutos.',
+              fonte: [F_SV2, F_SV4_INFO, F_SV7, F_LPS],
+            },
+          ],
+        },
+        {
+          id: 'b',
+          texto:
+            'SV2 fica aberta o tempo todo; SV4 só abre se o separador de 99% quebrar; Pressostato de baixa reinicia em 10 segundos.',
+          feedback: [
+            {
+              quem: 'bia',
+              emocao: 'rindo',
+              texto:
+                'Se o pressostato religasse em 10 segundos, o compressor não durava um mês! O reinício é fixo em 10 minutos, `SV2` atua > **100°C** e `SV4` cicla automaticamente.',
+              fonte: [F_SV2, F_SV4_INFO, F_LPS, F_OILSEP],
+            },
+          ],
+        },
+        {
+          id: 'c',
+          texto:
+            'SV7 injeta líquido na sucção > 100°C e T4 mede o subresfriamento na saída do condensador.',
+          feedback: [
+            {
+              quem: 'simon',
+              emocao: 'serio',
+              texto:
+                'Trocou as etiquetas! Quem injeta líquido > **100°C** é `SV2`, e quem mede saída do condensador (subresfriamento) é `T3` (`T4` mede o ar ambiente externo).',
+              fonte: [F_SV2, F_T3_T4],
+            },
+          ],
+        },
+      ],
+    },
+
+    // ── 8. REFERÊNCIA & SAIDEIRA ────────────────────────────────────────────
     {
       id: 'ref-1',
       tipo: 'referencia',
-      texto: 'Quer consultar a tabela completa de sensores (`T3`, `T4`, `T6A`, `T6B`) e solenoides (`SV2`, `SV4`, `SV7`)? Abra a aba **Tabelas & Parâmetros**.',
+      texto:
+        'Quer a matriz completa de sensores (`T3`/`T4`), solenoides (`SV2`/`SV4`/`SV7`) e códigos de cor do diagrama? Abre **Tabelas**.',
       alvo: { aba: 'tabelas' },
     },
     {
       id: 'saideira',
       tipo: 'saideira',
       pontos: [
-        '**SV2 (Liquid Injection):** abre acima de **100°C** na descarga e fecha abaixo de **90°C** (histerese de **10°C**).',
-        '**SV4 (Oil Return):** devolve o óleo do separador (eficiência até **99%**), com primeira abertura após 200 segundos (3 min 20 s).',
-        '**Sensores e Subcooler:** `T3` (condensador), `T4` (ambiente externo) e `T6A`/`T6B` (entrada e saída do subcooler de placas controlado pela `EXVA`).',
+        '**Sensores & EXVA:** `T3` lê saída do condensador (subresfriamento), `T4` lê ar externo (fan) e `EXVA` modula o fluxo principal.',
+        '**Trio de solenoides:** `SV2` resfria descarga (**100°C** abre / **90°C** fecha); `SV4` devolve óleo em ciclos (200s inicial → 600s fechada / 3 min aberta); `SV7` faz bypass contra short cycling e golpe de líquido.',
+        '**Óleo e baixa pressão:** separador retém até **99%** (declive mínimo **1%** nas horizontais) e o pressostato de baixa impõe 10 minutos fixos de espera.',
       ],
-      proxima: 'No Tópico 02-03 vamos acompanhar o fluxo do refrigerante em operação normal e no ciclo de retorno de óleo!',
-      fonte: [F_SV2_HIST, F_SEP, F_SV4],
+      proxima:
+        'No Tópico 02-03 vamos acompanhar a viagem do refrigerante em Cooling e desvendar por que evaporadoras desligadas abrem a EXV durante o Oil Return!',
+      fonte: [F_T3_T4, F_SV2, F_SV4, F_SV7, F_OILSEP, F_LPS],
     },
   ],
 };

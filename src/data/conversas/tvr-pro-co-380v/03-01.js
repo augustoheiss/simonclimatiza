@@ -1,30 +1,51 @@
 // src/data/conversas/tvr-pro-co-380v/03-01.js
-// Roteiro "Papo de Balcão" — Curso TVR Pro CO 380V · Tópico 03-01
-// Todos os dados numéricos possuem âncora literal verificada por `npm run validar:conversas`.
+// Roteiro C.A.F.É. v2 — Curso TVR Pro CO 380V · Tópico 03-01
+// 5 Blocos de Controle, Atraso 12 min / 7 min / 0 min pós-Oil Return, Rampa 1 rps/s, Fan Pc e Gene Kranz.
 
-const F_DELAY_12 = {
-  campo: 'conteudo_html',
-  trecho: 'Atraso inicial (primeira energização): 12 minutos — Permite que a unidade master faça a busca de endereços (address search) de todas as unidades internas no barramento de comunicação.',
+const F_BLOCOS = {
+  campo: 'tabelas_html',
+  trecho:
+    'Os 5 Blocos de Controle do Sistema Bloco Nome Função 1 Stop Operation Condições de parada e permanência em parada 2 Startup Control Sequência de inicialização dos componentes 3 Normal Operation Control Controle em regime permanente 4 Protection Control Monitoramento de limites e acionamento de proteções 5 Special Control Oil return e duty cycling',
 };
-const F_DELAY_7 = {
+const F_STOP = {
   campo: 'conteudo_html',
-  trecho: 'Atraso de reinício: mínimo 7 minutos — Após qualquer parada do compressor (exceto durante oil return). Previne short cycling e permite equalização de pressão.',
+  trecho:
+    'O sistema NÃO reinicia automaticamente em caso de erro grave (H5, H6, C7). 2. System stops (Parada por setpoint): A temperatura configurada foi atingida em todas as unidades internas ativas. Não há erro — reinicia automaticamente quando a temperatura sobe acima do setpoint + histerese.',
 };
-const F_SV2 = {
-  campo: 'conteudo_html',
-  trecho: 'SV2: Controlada pela temperatura de descarga (abre a >100°C',
+const F_12MIN = {
+  campo: 'infobox_campo',
+  trecho:
+    'Quando o sistema TVR Pro CO é energizado pela primeira vez (ou após um reset completo da placa master), os compressores NÃO iniciam por 12 minutos. Isso é comportamento normal — a placa master está fazendo a busca de endereços (address search) para mapear todas as unidades internas conectadas ao barramento.',
 };
-const F_PC_ALTA = {
-  campo: 'conteudo_html',
-  trecho: 'Pc ≥ 2.7 MPa → Velocidade aumenta em 1 step',
+const F_7MIN = {
+  campo: 'infobox_campo',
+  trecho:
+    'Após qualquer parada do compressor (por erro, por setpoint atingido, ou por redução de carga), o sistema impõe um atraso mínimo de 7 minutos antes de religar. Isso é para equalizar a pressão no circuito frigorígeno e evitar partida com alta pressão diferencial, que pode danificar o compressor. A única exceção é o reinício após oil return, que é imediato.',
 };
-const F_PC_BAIXA = {
+const F_RAMPA = {
   campo: 'conteudo_html',
-  trecho: 'Pc ≤ 2.1 MPa → Velocidade diminui em 1 step',
+  trecho:
+    'BP1/BP2 (Inverter compressors): Controlados conforme a demanda de carga. Frequência aumentada em incrementos de 1 step/s (1 rps por segundo).',
+};
+const F_EXVA = {
+  campo: 'infobox_campo',
+  trecho:
+    'A válvula de expansão eletrônica principal (EXVA) opera em um range de 0 steps (totalmente fechada) a 3000 steps (totalmente aberta). Durante a partida, a posição é controlada pela temperatura de descarga.',
+};
+const F_FAN_PC = {
+  campo: 'tabelas_html',
+  trecho:
+    'Limiares de Pressão de Descarga para Controle de Fan Condição Limiar (Pc) Ação no Fan Pressão alta Pc ≥ 2.7 MPa +1 step velocidade Pressão normal 2.1 < Pc < 2.7 MPa Sem alteração Pressão baixa Pc ≤ 2.1 MPa -1 step velocidade',
+};
+const F_FAN_90S = {
+  campo: 'infobox_campo',
+  trecho:
+    'Após a partida do sistema, nos primeiros 90 segundos os ventiladores operam em velocidade fixa. Depois dos 90s, o técnico deve perceber mudanças sutis de velocidade a cada ~10 segundos enquanto o sistema ajusta com base na pressão Pc.',
 };
 const F_TIMELINE = {
-  campo: 'conteudo_html',
-  trecho: 'Para um sistema 18-22HP (Classe B) sendo ligado pela primeira vez:',
+  campo: 'tabelas_html',
+  trecho:
+    'Busca de endereços (primeiro boot) 12 min Master busca todas as IDUs Atraso mínimo de reinício 7 min Após qualquer parada (exceto oil return) SV4 — primeiro open após partida 200 s (3 min 20 s) Timer fixo Fan — velocidade fixa inicial 90 s Antes de entrar em controle por Pc Fan — intervalo de verificação de Pc 10 s Após os 90s iniciais',
 };
 
 export default {
@@ -33,346 +54,409 @@ export default {
   aulaId: '03-01',
   status: 'publicado',
   revisao: {
-    tecnica: 'Simon Souza — Revisão Técnica Integral',
-    data: '2026-10-14',
+    tecnica: 'Simon Souza — Padrão C.A.F.É. v2',
+    data: '2026-12-05',
   },
   cenario: 'casa-de-maquinas',
   duracaoMin: 11,
   beats: [
-    // ── 1. CHEGADA ──────────────────────────────────────────────────────────
+    // ── 1. CONFLITO (IN MEDIA RES) ──────────────────────────────────────────
     {
       id: 'cena-1',
       tipo: 'cena',
-      texto: 'Quarta, 8h00. Primeira energização de um sistema 18-22HP (Classe B). Juninho olha o relógio, olha a condensadora parada e já começa a suar frio.',
-      fonte: F_TIMELINE,
+      texto:
+        'Segunda, 11h00 no startup de um prédio novo. Disjuntor ligado há exatos cinco minutos. Silêncio absoluto na condensadora. O engenheiro da construtora já bate o pé impaciente: "Essa máquina veio queimada da fábrica!"',
     },
     {
       id: 'fala-1',
       tipo: 'fala',
       quem: 'juninho',
-      emocao: 'alerta',
-      texto: 'Simon do céu! Subi o disjuntor há 5 minutos, liguei os controles lá dentro e o compressor não deu nem sinal de vida! Queimou a placa?',
+      emocao: 'assustado',
+      texto:
+        'Simon, o cliente tá me fuzilando com o olhar! Já fazem cinco minutos que subi o disjuntor, tem tensão nos bornes e o compressor nem ronca. Reseto a placa de novo?',
     },
     {
       id: 'fala-2',
       tipo: 'fala',
       quem: 'simon',
-      emocao: 'risada',
-      texto: 'Guarda a chave de fenda no bolso, Ju! Na primeira energização, o TVR Pro CO espera 12 minutos inteiros antes de partir o compressor!',
-      fonte: F_DELAY_12,
+      emocao: 'ironico',
+      texto:
+        'Se você resetar agora, zera o relógio e vai ficar olhando pra cara do engenheiro mais 12 minutos! Na primeira energização, o TVR Pro CO trava a partida por 12 minutos pra fazer a busca de endereços das IDUs!',
+      fonte: F_12MIN,
     },
     {
       id: 'fala-3',
       tipo: 'fala',
       quem: 'bia',
-      emocao: 'animado',
-      texto: 'Esses 12 minutos não são defeito: a placa master está fazendo a busca de endereços (address search) de todas as unidades internas no barramento!',
-      fonte: F_DELAY_12,
+      emocao: 'bem-humorado',
+      texto:
+        'Pior inimigo do comissionamento é o técnico ansioso: cada vez que ele desliga e liga o disjuntor "pra dar um tranco", a placa master começa a chamada escolar do zero!',
+      fonte: F_12MIN,
+    },
+    {
+      id: 'fala-4',
+      tipo: 'fala',
+      quem: 'simon',
+      emocao: 'didatico',
+      texto:
+        'A placa principal trabalha em 5 blocos bem claros: Stop Operation, Startup Control, Normal Operation, Protection Control e Special Control. Todo diagnóstico começa sabendo em qual bloco a máquina está.',
+      fonte: F_BLOCOS,
+    },
+    {
+      id: 'fala-5',
+      tipo: 'fala',
+      quem: 'juninho',
+      emocao: 'curioso',
+      texto:
+        'Beleza, 12 minutos no primeiro boot já entendi. E depois que a máquina já está rodando e para por setpoint, ela também espera 12 minutos pra religar?',
     },
 
     // ── 2. APOSTA ───────────────────────────────────────────────────────────
     {
       id: 'aposta-1',
       tipo: 'escolha',
-      pergunta: 'O sistema já estava rodando, atingiu o setpoint nas salas e desligou o compressor. Dois minutos depois, alguém baixa a temperatura no controle. O que acontece?',
-      fonte: F_DELAY_7,
+      pergunta:
+        'O sistema parou por atingir o setpoint (ou por erro leve). Qual é o atraso mínimo de reinício do compressor e qual a ÚNICA exceção em que ele religa imediatamente?',
+      fonte: F_7MIN,
       opcoes: [
         {
           id: 'a',
-          texto: 'O compressor aguarda o atraso mínimo de 7 minutos para equalizar pressões e evitar short cycling (exceto após oil return).',
+          texto: 'Mínimo de 7 minutos para equalizar pressões — exceção única: reinício após Oil Return (imediato).',
           ideal: true,
           reacao: [
             {
               quem: 'simon',
               emocao: 'animado',
-              texto: 'Exato! O atraso mínimo de reinício é de 7 minutos para equalizar o circuito. A única exceção é após o ciclo de oil return, quando o reinício é imediato!',
-              fonte: F_DELAY_7,
+              texto:
+                'Cravou! 7 minutos de equalização pra não partir contra pressão diferencial alta — e a única exceção sem espera é o reinício logo após Oil Return!',
+              fonte: F_7MIN,
             },
           ],
         },
         {
           id: 'b',
-          texto: 'O compressor parte no mesmo segundo em rotação máxima.',
+          texto: 'Mínimo de 12 minutos em todas as paradas, sem exceção.',
           reacao: [
             {
               quem: 'bia',
-              emocao: 'alerta',
-              texto: 'Partir contra pressão alta arrebentaria o compressor! Por isso existe o atraso mínimo de 7 minutos.',
-              fonte: F_DELAY_7,
+              emocao: 'bem-humorado',
+              texto:
+                '12 minutos é só na primeira energização (ou reset total) para busca de endereços! Nas paradas comuns o mínimo é 7 minutos — e zero espera após Oil Return.',
+              fonte: [F_12MIN, F_7MIN],
             },
           ],
         },
         {
           id: 'c',
-          texto: 'A placa faz outra busca de endereços de 12 minutos a cada parada.',
+          texto: '30 segundos em qualquer parada, desde que o cliente aperte o controle remoto.',
           reacao: [
             {
               quem: 'simon',
-              emocao: 'serio',
-              texto: 'Os 12 minutos são só na primeira energização (boot). Em parada normal, o atraso mínimo de reinício é de 7 minutos.',
-              fonte: [F_DELAY_12, F_DELAY_7],
+              emocao: 'alerta',
+              texto:
+                'Partir compressor em 30 segundos contra pressão alta é atestado de óbito do enrolamento! A placa impõe 7 minutos fixos (só libera imediato após Oil Return).',
+              fonte: F_7MIN,
             },
           ],
         },
       ],
     },
 
-    // ── 3. PAPO RETO ────────────────────────────────────────────────────────
-    {
-      id: 'fala-4',
-      tipo: 'fala',
-      quem: 'bia',
-      emocao: 'neutro',
-      texto: 'Para diagnosticar qualquer falha, pense nos 5 blocos do fluxograma mestre: 1) Stop Operation, 2) Startup Control, 3) Normal Operation, 4) Protection Control e 5) Special Control.',
-    },
-    {
-      id: 'fala-5',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'neutro',
-      texto: 'E no Bloco 1 (Stop Operation), a máquina para por 3 motivos: desligamento anormal (com erro no display), parada normal por setpoint ou redução de carga em multi-módulo.',
-    },
+    // ── 3. SEQUÊNCIA DE PARTIDA NO GUARDANAPO ───────────────────────────────
     {
       id: 'fala-6',
       tipo: 'fala',
       quem: 'bia',
-      emocao: 'animado',
-      texto: 'Quando entra no Bloco 2 (Startup Control), os compressores `BP1`/`BP2` sobem suave em rampa de 1 step/s (1 rps por segundo), e a `EXVA` modula de 0 a 3000 steps.',
+      emocao: 'didatico',
+      texto:
+        'Deu os 12 minutos e chegou o comando "Thermo on"? A coreografia é limpa: `BP1`/`BP2` aceleram em rampa suave de 1 rps por segundo, e a `EXVA` se posiciona (range de 0 a 3000 steps) olhando a descarga.',
+      fonte: [F_12MIN, F_RAMPA, F_EXVA],
     },
     {
       id: 'fala-7',
       tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'curioso',
-      texto: 'E como o ventilador `FAN1`/`FAN2` sabe a velocidade certa logo na partida?',
+      quem: 'simon',
+      emocao: 'confiante',
+      texto:
+        'Olho no ouvido nos ventiladores DC (`FAN1`/`FAN2`): nos primeiros 90 segundos eles rodam em velocidade fixa. Depois dos 90 segundos, a placa checa a pressão de descarga `Pc` a cada 10 segundos!',
+      fonte: F_FAN_90S,
     },
     {
       id: 'fala-8',
       tipo: 'fala',
-      quem: 'simon',
-      emocao: 'serio',
-      texto: 'Nos primeiros 90 segundos o ventilador roda em velocidade fixa. Passados os 90 segundos, a placa lê a pressão de descarga `Pc` a cada 10 segundos!',
+      quem: 'juninho',
+      emocao: 'pensativo',
+      texto:
+        'E qual é o gatilho da pressão `Pc` pra placa acelerar ou frear a hélice do condensador?',
     },
     {
       id: 'fala-9',
       tipo: 'fala',
       quem: 'bia',
-      emocao: 'alerta',
-      texto: 'Olha a janela de pressão `Pc`: se `Pc` ≥ **2.7 MPa**, o ventilador sobe 1 step; se `Pc` ≤ **2.1 MPa**, desce 1 step; entre **2.1 MPa** e **2.7 MPa**, mantém o step!',
-      fonte: [F_PC_ALTA, F_PC_BAIXA],
-    },
-    {
-      id: 'fala-9b',
-      tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'animado',
-      texto: 'Dá até pra ouvir o ventilador mudando de rotação de 10 em 10 segundos depois que passa o primeiro minuto e meio!',
-    },
-    {
-      id: 'fala-9c',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'animado',
-      texto: 'Exatamente, Ju! Ouvir essa mudança após 90 segundos é o teste rápido de campo que confirma que o sensor de alta pressão e o fan estão conversando.',
+      emocao: 'didatico',
+      texto:
+        'Super lógico: `Pc` ≥ **2.7 MPa** sobe +1 step de velocidade pra rejeitar calor; `Pc` ≤ **2.1 MPa** baixa -1 step pra segurar condensação; entre **2.1** e **2.7 MPa** ela não mexe em nada!',
+      fonte: F_FAN_PC,
     },
 
-    // ── 4. CAUSO DE OBRA ────────────────────────────────────────────────────
+    // ── 4. INSPEÇÃO VISUAL & CÁLCULO PRÁTICO ────────────────────────────────
     {
-      id: 'causo-1',
-      tipo: 'causo',
-      titulo: 'O Apressadinho que Resetava o Disjuntor a Cada 10 Minutos',
-      fonte: F_DELAY_12,
-      falas: [
+      id: 'insp-1',
+      tipo: 'inspecao',
+      titulo: 'Inspeção da Sequência de Startup — Cronologia e Limiares',
+      imagem: '/images/academia/trane-tvrpro-co/parte-03/topico03-01/infografico.jpg',
+      enunciado:
+        'Conferindo o guia de partida na tela: o compressor já partiu há 4 minutos, mas o ventilador DC não mudou um milímetro de rotação desde o início. O que suspeitar?',
+      fonte: [F_FAN_90S, F_EXVA, F_STOP],
+      pontos: [
         {
-          quem: 'simon',
-          emocao: 'risada',
-          texto: 'Um instalador me ligou desesperado dizendo que a condensadora de **22HP** estava morta havia uma hora após a entrega elétrica.',
-          fonte: F_TIMELINE,
+          id: 'p1',
+          rotulo: 'Após 90s ele já devia modular a cada ~10s por Pc — checar sensor de alta pressão (3) ou circuito do motor DC',
+          correta: true,
+          feedback: [
+            {
+              quem: 'simon',
+              emocao: 'animado',
+              texto:
+                'Ouvido clínico! Só os primeiros 90 segundos são em rotação fixa; depois de 2 a 3 minutos travado sem modular a cada 10s, investiga o transdutor de alta pressão (3) e o controle do motor DC!',
+              fonte: F_FAN_90S,
+            },
+          ],
         },
         {
-          quem: 'juninho',
-          emocao: 'curioso',
-          texto: 'E o que ele estava fazendo lá no quadro elétrico, Simon?',
+          id: 'p2',
+          rotulo: 'É normal: o ventilador fica em velocidade fixa por 12 minutos inteiros',
+          correta: false,
+          feedback: [
+            {
+              quem: 'bia',
+              emocao: 'alerta',
+              texto:
+                '12 minutos é o atraso de busca de endereços antes da partida! Depois que liga, a velocidade fixa do fan dura só 90 segundos.',
+              fonte: [F_12MIN, F_FAN_90S],
+            },
+          ],
         },
         {
-          quem: 'simon',
-          emocao: 'alerta',
-          texto: 'Toda vez que dava 8 ou 10 minutos e o compressor não partia, ele desligava e religava o disjuntor pra "resetar"! Zerava o cronômetro dos 12 minutos toda vez!',
-          fonte: F_DELAY_12,
+          id: 'p3',
+          rotulo: 'A EXVA travada em 0 steps durante a partida é sinal de operação perfeita',
+          correta: false,
+          feedback: [
+            {
+              quem: 'simon',
+              emocao: 'serio',
+              texto:
+                'Negativo! A `EXVA` tem range de 0 a 3000 steps e modula pela descarga — travada em 0 steps denuncia motor de passo ou placa!',
+              fonte: F_EXVA,
+            },
+          ],
         },
+      ],
+    },
+    {
+      id: 'calc-1',
+      tipo: 'calculadora',
+      titulo: 'Conta de Controle — Banda Morta do Ventilador DC (Pc)',
+      formula: 'Banda Morta = Pc_alta − Pc_baixa',
+      enunciado:
+        'Após os 90 segundos iniciais, o ventilador DC sobe +1 step se `Pc` ≥ **2.7 MPa** e reduz -1 step se `Pc` ≤ **2.1 MPa**. Entre esses dois limites ele mantém a rotação estável. Qual a largura (em MPa) dessa zona neutra?',
+      unidade: 'MPa',
+      respostaCorreta: 0.6,
+      tolerancia: 0.05,
+      leituras: [
+        { rotulo: 'Gatilho aceleração (+1 step)', valor: 'Pc ≥ 2.7 MPa' },
+        { rotulo: 'Gatilho redução (-1 step)', valor: 'Pc ≤ 2.1 MPa' },
+        { rotulo: 'Intervalo de amostragem', valor: 'A cada 10 s (pós-90 s)' },
+      ],
+      opcoesRapidas: [0.3, 0.6, 1.2, 2.7],
+      fonte: [F_FAN_PC, F_TIMELINE],
+      explicacaoSucesso: [
         {
           quem: 'bia',
-          emocao: 'risada',
-          texto: 'Mandamos ele tirar a mão do disjuntor e tomar um café. Deu 12 minutos cravados, terminou o address search e o sistema partiu redondo!',
-          fonte: F_DELAY_12,
+          emocao: 'animado',
+          texto:
+            'Perfeito! Entre **2.1 MPa** e **2.7 MPa** existe uma janela tranquila de 0,6 megapascais onde o ventilador não fica caçando rotação à toa.',
+          fonte: F_FAN_PC,
+        },
+      ],
+      explicacaoErro: [
+        {
+          quem: 'simon',
+          emocao: 'bem-humorado',
+          texto:
+            'Conta de régua: tira **2.1 MPa** de **2.7 MPa** — dá exatamente 0,6 megapascais de banda morta pro motor DC trabalhar sem soluçar!',
+          fonte: F_FAN_PC,
         },
       ],
     },
 
-    // ── 5. MITO OU VERDADE ──────────────────────────────────────────────────
+    // ── 5. CAUSO DE OBRA & MITOS ────────────────────────────────────────────
+    {
+      id: 'causo-1',
+      tipo: 'causo',
+      titulo: 'O Startup de Quatro Horas que Era Só 12 Minutos de Paciência',
+      fonte: F_12MIN,
+      falas: [
+        {
+          quem: 'simon',
+          emocao: 'rindo',
+          texto:
+            'Uma equipe me ligou em pânico dizendo que o VRF novo não partia havia quase quatro horas. Perguntei o que eles estavam fazendo enquanto esperavam.',
+        },
+        {
+          quem: 'juninho',
+          emocao: 'curioso',
+          texto:
+            'Deixa eu adivinhar: a cada dez minutos eles desligavam e religavam o disjuntor geral pra "dar um reset"!',
+        },
+        {
+          quem: 'simon',
+          emocao: 'ironico',
+          texto:
+            'Acertou em cheio! Resetavam a placa master antes de fechar os 12 minutos da busca de endereços. Fizeram a máquina ficar presa no minuto zero a manhã inteira!',
+          fonte: F_12MIN,
+        },
+        {
+          quem: 'bia',
+          emocao: 'aprovando',
+          texto:
+            'Mandei tirar a mão do quadro e ir tomar um café. Doze minutos depois, os compressores subiram redondinhos em rampa de 1 rps por segundo.',
+          fonte: [F_12MIN, F_RAMPA],
+        },
+      ],
+    },
     {
       id: 'mito-1',
       tipo: 'mitoVerdade',
-      afirmacao: 'Após o término de um ciclo automático de oil return, o compressor precisa aguardar obrigatoriamente 7 minutos parado antes de voltar à operação normal.',
+      afirmacao:
+        'Na primeira energização (ou após reset total da placa master), o compressor ficar 12 minutos sem partir é falha grave de placa.',
       verdade: false,
-      fonte: F_DELAY_7,
+      fonte: F_12MIN,
       explicacao: [
         {
           quem: 'simon',
-          emocao: 'animado',
-          texto: 'Mito! O atraso mínimo de 7 minutos se aplica após paradas do compressor, EXCETO durante o oil return, quando a transição de retorno é imediata.',
-          fonte: F_DELAY_7,
+          emocao: 'bem-humorado',
+          texto:
+            'Mito clássico de startup! Esses 12 minutos são a busca obrigatória de endereços das evaporadoras no barramento. Aguarde antes de tocar no disjuntor.',
+          fonte: F_12MIN,
         },
       ],
     },
     {
       id: 'mito-2',
       tipo: 'mitoVerdade',
-      afirmacao: 'Durante a partida, após os 90 segundos iniciais em velocidade fixa, o ventilador DC aumenta 1 step sempre que a pressão Pc for maior ou igual a 2.7 MPa.',
-      verdade: true,
-      fonte: F_PC_ALTA,
+      afirmacao:
+        'Mesmo depois de um erro grave como H5, H6 ou C7, a placa sempre reinicia o sistema sozinha em 7 minutos.',
+      verdade: false,
+      fonte: [F_STOP, F_7MIN],
       explicacao: [
         {
           quem: 'bia',
-          emocao: 'animado',
-          texto: 'Verdade! Com `Pc` ≥ **2.7 MPa** o ventilador sobe 1 step a cada leitura de 10s; com `Pc` ≤ **2.1 MPa** ele reduz 1 step.',
-          fonte: [F_PC_ALTA, F_PC_BAIXA],
+          emocao: 'alerta',
+          texto:
+            'Mito perigoso! Em erros graves (`H5`, `H6`, `C7`), o sistema NÃO reinicia automaticamente — trava esperando investigação da causa raiz e reset manual.',
+          fonte: F_STOP,
         },
       ],
     },
 
-    // ── 6. DESAFIO DO BALCÃO + INTERAÇÃO ────────────────────────────────────
+    // ── 6. FILOSOFIA DE BALCÃO (GENE KRANZ) ─────────────────────────────────
+    {
+      id: 'filo-1',
+      tipo: 'filosofia',
+      titulo: 'Gene Kranz no Comissionamento: A Contagem Regressiva Existe Pra Salvar o Voo',
+      principio:
+        'Temporizadores de partida e equalização não são burocracia da placa — são a engenharia protegendo o equipamento contra a pressa humana.',
+      falas: [
+        {
+          quem: 'marta',
+          emocao: 'filosofico',
+          texto:
+            'Pão francês precisa crescer o tempo dele antes de ir pro forno. Se eu abrir a estufa antes da hora porque a fila tá grande, só vou entregar sola de sapato.',
+        },
+        {
+          quem: 'simon',
+          emocao: 'filosofico',
+          texto:
+            'Gene Kranz, diretor de voo da Apollo, nunca pulava um segundo da contagem regressiva — porque a pressa na rampa destrói o foguete. Os 12 minutos de busca, os 7 de equalização e a rampa de 1 rps/s são o nosso checklist de lançamento.',
+          fonte: [F_12MIN, F_7MIN, F_RAMPA],
+        },
+      ],
+    },
+
+    // ── 7. QUIZ FINAL ───────────────────────────────────────────────────────
     {
       id: 'desafio-1',
       tipo: 'quiz',
-      enunciado: 'Passados os primeiros 90 segundos de partida, o sensor indica pressão de descarga Pc operando entre 2.1 MPa e 2.7 MPa. Qual ação o controle toma na velocidade do ventilador DC?',
-      fonte: [F_PC_ALTA, F_PC_BAIXA],
+      enunciado:
+        'Qual combinação descreve com precisão a sequência de partida (Startup Control) do TVR Pro CO?',
+      fonte: [F_12MIN, F_7MIN, F_FAN_90S, F_FAN_PC, F_RAMPA],
       opcoes: [
         {
           id: 'a',
-          texto: 'Mantém a velocidade inalterada, pois Pc está na faixa normal entre 2.1 MPa e 2.7 MPa.',
+          texto:
+            '12 min no primeiro boot, 7 min entre paradas (0 min pós-Oil Return), rampa de 1 rps/s, fan fixo 90s e depois modulado por Pc (≥ 2.7 MPa sobe / ≤ 2.1 MPa desce).',
           correta: true,
           feedback: [
             {
               quem: 'simon',
               emocao: 'animado',
-              texto: 'Certeiro! Entre **2.1 MPa** e **2.7 MPa** a velocidade mantém-se inalterada.',
-              fonte: [F_PC_ALTA, F_PC_BAIXA],
+              texto:
+                'Decolagem autorizada! 12 min (busca), 7 min (equalização), 0 min pós-Oil Return, 1 rps/s e fan controlando `Pc` entre **2.1 MPa** e **2.7 MPa** após 90s!',
+              fonte: [F_12MIN, F_7MIN, F_FAN_90S, F_FAN_PC, F_RAMPA],
             },
           ],
         },
         {
           id: 'b',
-          texto: 'Aumenta a velocidade em 1 step imediatamente.',
+          texto:
+            'Partida imediata ao energizar, rampa instantânea para frequência máxima e fan fixo em alta rotação o tempo todo.',
           feedback: [
             {
               quem: 'bia',
-              emocao: 'alerta',
-              texto: 'Só aumenta 1 step quando `Pc` ≥ **2.7 MPa**!',
-              fonte: F_PC_ALTA,
+              emocao: 'rindo',
+              texto:
+                'Isso é compressor antigo de oficina, não VRF inverter! No TVR Pro CO tem 12 min de boot, 7 min de reinício, 1 rps/s e fan modulado por `Pc` (**2.1** a **2.7 MPa**).',
+              fonte: [F_12MIN, F_7MIN, F_FAN_PC, F_RAMPA],
             },
           ],
         },
         {
           id: 'c',
-          texto: 'Diminui a velocidade em 1 step.',
+          texto:
+            '7 min no primeiro boot, 12 min pós-Oil Return, e fan acelera quando Pc cai abaixo de 2.1 MPa.',
           feedback: [
             {
               quem: 'simon',
               emocao: 'serio',
-              texto: 'Só diminui 1 step quando `Pc` ≤ **2.1 MPa**!',
-              fonte: F_PC_BAIXA,
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: 'insp-1',
-      tipo: 'inspecao',
-      titulo: 'Auditoria da Sequência de Partida (Timeline)',
-      enunciado: 'Em um sistema 18-22HP ligado pela primeira vez, qual comportamento comprova que o controle de partida (Startup Control) está saudável?',
-      fonte: [F_TIMELINE, F_DELAY_12, F_SV2, F_PC_ALTA],
-      pontos: [
-        {
-          id: 'p1',
-          rotulo: 'Aguardar 12 min de busca de endereços, partir fan fixo por 90s e ajustar por Pc (≥ 2.7 MPa sobe 1 step)',
-          correta: true,
-          feedback: [
-            {
-              quem: 'bia',
-              emocao: 'animado',
-              texto: 'Perfeito! Timeline completa do Startup Control validada sem falso alarme.',
-              fonte: [F_DELAY_12, F_PC_ALTA],
-            },
-          ],
-        },
-        {
-          id: 'p2',
-          rotulo: 'Desligar o disjuntor se o compressor não partir nos primeiros 3 minutos após energizar',
-          correta: false,
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'alerta',
-              texto: 'Jamais! O atraso inicial de primeira energização leva 12 minutos.',
-              fonte: F_DELAY_12,
-            },
-          ],
-        },
-        {
-          id: 'p3',
-          rotulo: 'Forçar abertura da SV2 com descarga fria logo na partida',
-          correta: false,
-          feedback: [
-            {
-              quem: 'bia',
-              emocao: 'serio',
-              texto: 'A `SV2` só abre quando a temperatura de descarga passa de **100°C**.',
-              fonte: F_SV2,
+              texto:
+                'Trocou os tempos e inverteu a física! Primeiro boot = 12 min, reinício pós-Oil Return = imediato, e `Pc` ≤ **2.1 MPa** REDUZ o fan (-1 step) pra não derrubar pressão.',
+              fonte: [F_12MIN, F_7MIN, F_FAN_PC],
             },
           ],
         },
       ],
     },
 
-    // ── 7. FILOSOFIA DE BALCÃO ──────────────────────────────────────────────
-    {
-      id: 'filo-1',
-      tipo: 'filosofia',
-      titulo: 'A Paciência Técnica dos 12 Minutos',
-      principio: 'Princípio de Ofício: Saber esperar o tempo da máquina evita criar um defeito que não existia.',
-      falas: [
-        {
-          quem: 'marta',
-          emocao: 'filosofico',
-          texto: 'Massa de fermentação natural tem hora certa pra crescer. Se você cutuca antes do tempo achando que deu errado, aí mesmo é que o pão sola.',
-        },
-        {
-          quem: 'simon',
-          emocao: 'filosofico',
-          texto: 'Sabedoria pura, Dona Marta. No VRF, respeitar os 12 minutos do boot e os 7 minutos de equalização é prova de maturidade técnica.',
-        },
-      ],
-    },
-
-    // ── 8. SAIDEIRA ─────────────────────────────────────────────────────────
+    // ── 8. REFERÊNCIA & SAIDEIRA ────────────────────────────────────────────
     {
       id: 'ref-1',
       tipo: 'referencia',
-      texto: 'Quer rever a timeline completa da partida e os 5 blocos de controle? Abra a aba **Tabelas & Parâmetros**.',
+      texto:
+        'Quer a tabela de tempos de atraso, limiares de `Pc` do ventilador e os 5 blocos de controle sempre à mão? Abre **Tabelas**.',
       alvo: { aba: 'tabelas' },
     },
     {
       id: 'saideira',
       tipo: 'saideira',
       pontos: [
-        '**Atrasos obrigatórios:** 12 minutos no primeiro boot (address search) e mínimo de 7 minutos entre paradas (exceto oil return).',
-        '**Rampa suave:** compressores sobem a 1 step/s (1 rps/s), `SV4` abre após 200s e `SV2` vigia descarga (> **100°C** abre).',
-        '**Controle de Fan na partida:** 90s em velocidade fixa; depois lê `Pc` a cada 10s (≥ **2.7 MPa** sobe 1 step, ≤ **2.1 MPa** desce 1 step).',
+        '**Relógios do startup:** 12 min na primeira energização (busca de endereços), 7 min mínimo entre paradas — exceção única: imediato pós-Oil Return.',
+        '**Rampa e EXVA:** compressores sobem a 1 rps/s; `EXVA` vai de 0 a 3000 steps controlada pela temperatura de descarga; `SV4` faz 1ª abertura em 200s.',
+        '**Fan DC por Pc:** 90s em velocidade fixa, depois checa `Pc` a cada 10s (`Pc` ≥ **2.7 MPa** acelera +1 step; `Pc` ≤ **2.1 MPa** reduz -1 step).',
       ],
-      proxima: 'No Tópico 03-02 vamos ver o regime de Operação Normal: rotação de 7 horas entre compressores, EXVA em 2112 steps e velocidades dos ventiladores!',
-      fonte: [F_DELAY_12, F_DELAY_7, F_SV2, F_PC_ALTA, F_PC_BAIXA],
+      proxima:
+        'No Tópico 03-02 saímos da partida pra Operação Normal: modulação assimétrica do inverter, prioridade BP1/BP2, EXVA em standby e histerese dos ventiladores!',
+      fonte: [F_12MIN, F_7MIN, F_RAMPA, F_EXVA, F_TIMELINE, F_FAN_PC],
     },
   ],
 };

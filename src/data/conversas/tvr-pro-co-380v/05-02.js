@@ -1,42 +1,51 @@
 // src/data/conversas/tvr-pro-co-380v/05-02.js
-// Roteiro "Papo de Balcão" — Curso TVR Pro CO 380V · Tópico 05-02
-// Todos os dados numéricos possuem âncora literal verificada por `npm run validar:conversas`.
+// Roteiro C.A.F.É. v2 — Curso TVR Pro CO 380V · Tópico 05-02
+// Módulo Inverter, Fan Module, Barramento 485-645V DC, Dial S7/SW1, LED1/LED2, Belt Comp B e Nikola Tesla.
 
-const F_INV = {
+const F_INV_PORTAS = {
   campo: 'conteudo_html',
-  trecho: 'Placa de potência que converte alimentação trifásica 380V AC em tensão/frequência variável para controlar a velocidade do compressor.',
+  trecho:
+    'CN6/CN7/CN11: Entrada de alimentação 3-fásica — 380V AC CN12/CN13/CN14: Saída de potência para o compressor (fases U, V, W) CN20: Saída de potência para o fan module — 18-22V DC CN2/CN3: Porta de controle do módulo inverter — 220V AC LED1/LED2: Indicadores de operação e erro — 0-3.3V DC CN8/CN9: Porta de comunicação com main board — 0-5V DC CN38: Alimentação do fan module IPM — 485-645V DC CN1/CN5: Conexão com o reator (reactor)',
 };
-const F_CN20 = {
-  campo: 'conteudo_html',
-  trecho: 'CN20: Saída de potência para o fan module — 18-22V DC',
+const F_DC_BUS = {
+  campo: 'infobox_campo',
+  trecho:
+    'Tanto o módulo inverter quanto o módulo fan operam com 485 a 645V DC armazenada nos capacitores eletrolíticos. Após desligar o disjuntor, aguardar MÍNIMO 5 minutos para descarga. Verificar com multímetro DC entre P e N antes de iniciar trabalho.',
 };
-const F_CN2 = {
+const F_LEDS = {
   campo: 'conteudo_html',
-  trecho: 'CN2/CN3: Porta de controle do módulo inverter — 220V AC',
+  trecho:
+    'LED1 ON contínuo + LED2 OFF: ✅ Normal — compressor operando LED1 Piscando + LED2 ON: ❌ Erro no módulo inverter — verificar código (xH4, PL, C7)',
 };
-const F_LED = {
-  campo: 'conteudo_html',
-  trecho: 'LED1/LED2: Indicadores de operação e erro — 0-3.3V DC',
+const F_LEDS_INFO = {
+  campo: 'infobox_campo',
+  trecho:
+    'Quando os LEDs indicam erro (LED1 piscando, LED2 aceso), o código aparece no display digital da placa principal (DSP2). Códigos comuns: xH4 (sobrecorrente), PL (overtemperature heatsink), C7 (falha repetida).',
 };
-const F_CN8 = {
-  campo: 'conteudo_html',
-  trecho: 'CN8/CN9: Porta de comunicação com main board — 0-5V DC',
+const F_S7_SW1 = {
+  campo: 'infobox_campo',
+  trecho:
+    'Se um módulo inverter ou fan for substituído, o dial switch (S7 ou SW1) deve ser configurado pela posição física (A=esquerda, B=direita conforme diagrama de fiação), não pela configuração do módulo antigo. Endereço incorreto causa conflito de comunicação e operação errática.',
 };
-const F_CN38 = {
-  campo: 'conteudo_html',
-  trecho: 'CN38: Alimentação do fan module IPM — 485-645V DC',
+const F_S7_TAB = {
+  campo: 'tabelas_html',
+  trecho:
+    'Compressor Inverter S7 0 → BP1 1 → BP2 Fan Module SW1 0 → FAN1 1 → FAN2',
 };
-const F_BUS = {
+const F_FAN_PORTAS = {
   campo: 'conteudo_html',
-  trecho: 'Barramento DC interno: Opera na faixa de 485 a 645V DC — tensão armazenada nos capacitores eletrolíticos.',
+  trecho:
+    'CN5/CN6: Alimentação do módulo fan (controle) — 18-22V DC CN2: Porta de atualização de firmware CN1/CN4: Portas de comunicação com main board — 0-5V DC CN7 (N) / CN8 (P): Alimentação do fan module IPM — 485-645V DC entre P e N CN3: Conexão do motor do ventilador SW1: Dial switch de endereço',
 };
-const F_SINGLE = {
-  campo: 'conteudo_html',
-  trecho: '8-16HP — Configuração Single',
+const F_BELT = {
+  campo: 'infobox_campo',
+  trecho:
+    'Na instalação ou manutenção de unidades 18-30HP, o cabo do Compressor B possui um belt (marca/faixa) adicional vs Compressor A. Facilita identificação visual durante reconexão. Inverter os cabos A e B causa conflito de fase e pode danificar o compressor.',
 };
 const F_DUAL = {
   campo: 'conteudo_html',
-  trecho: '18-30HP — Configuração Dual',
+  trecho:
+    'Diferenças do 8-16HP: 2× Compressor modules (A+B), 2× Fan modules (A+B), 2× Reactors (RA,A + RA,B) 2× Temperature sensors TFC (TFC1+TFC2), 2× Heatsink sensors TF (TF1+TF2) Porta USB de upgrade (presente apenas no 18-30HP)',
 };
 
 export default {
@@ -45,349 +54,412 @@ export default {
   aulaId: '05-02',
   status: 'publicado',
   revisao: {
-    tecnica: 'Simon Souza — Revisão Técnica Integral',
-    data: '2026-10-14',
+    tecnica: 'Simon Souza — Padrão C.A.F.É. v2',
+    data: '2026-12-05',
   },
   cenario: 'bancada-oficina',
   duracaoMin: 11,
   beats: [
-    // ── 1. CHEGADA ──────────────────────────────────────────────────────────
+    // ── 1. CONFLITO (IN MEDIA RES) ──────────────────────────────────────────
     {
       id: 'cena-1',
       tipo: 'cena',
-      texto: 'Quarta, 8h00. Na bancada da oficina estão abertos um módulo inverter de compressor e uma placa de ventilador DC (Fan Module IPM).',
+      texto:
+        'Quarta, 11h20 na oficina. Uma condensadora **18-30HP** chegou com dois módulos inverter trocados por terceiros. O técnico anterior jura que "encaixou tudo igual", mas assim que liga, dá conflito de comunicação e o `LED1` pisca furioso com `LED2` aceso.',
+      fonte: [F_DUAL, F_LEDS_INFO],
     },
     {
       id: 'fala-1',
       tipo: 'fala',
       quem: 'juninho',
-      emocao: 'surpreso',
-      texto: 'Simon, olha a grossura dos cabos `L1/L2/L3`, `P/N` e `U/V/W` no módulo inverter! E por que tem um cabo saindo do módulo do compressor direto para a placa do ventilador?',
+      emocao: 'curioso',
+      texto:
+        'Simon, os dois módulos inverter são idênticos fisicamente! Se o cara trocou o módulo B por uma placa nova de estoque, ela não se configura sozinha?',
     },
     {
       id: 'fala-2',
       tipo: 'fala',
       quem: 'simon',
-      emocao: 'animado',
-      texto: 'Olho vivo, Ju! A placa do ventilador (Fan Module) não tem ponte retificadora própria de alta tensão: ela bebe direto do barramento DC (**485-645V** DC) do módulo inverter!',
-      fonte: [F_CN38, F_BUS],
+      emocao: 'ironico',
+      texto:
+        'Placa nova de estoque vem com o dial switch `S7` em `0` (posição A = `BP1`)! Se o cara não girar `S7` pra `1` no módulo da direita, ficam dois `BP1` brigando no mesmo barramento!',
+      fonte: [F_S7_SW1, F_S7_TAB],
     },
     {
       id: 'fala-3',
       tipo: 'fala',
       quem: 'bia',
-      emocao: 'neutro',
-      texto: 'São duas ligações vitais entre eles: a porta `CN20` do inverter manda **18-22V** DC para a lógica do fan module, e a porta `CN38` recebe os **485-645V** DC para o IPM do ventilador!',
-      fonte: [F_CN20, F_CN38],
+      emocao: 'didatico',
+      texto:
+        'Mesma lei pro módulo do ventilador (`Fan Module`): `SW1 = 0` é `FAN1` (esquerda) e `SW1 = 1` é `FAN2` (direita). Sempre configure pela **posição física**, nunca no piloto automático!',
+      fonte: [F_S7_SW1, F_S7_TAB],
+    },
+    {
+      id: 'fala-4',
+      tipo: 'fala',
+      quem: 'simon',
+      emocao: 'alerta',
+      texto:
+        'E antes de enfiar a mão lá embaixo pra olhar `S7` ou `SW1`: tanto o módulo inverter quanto o módulo fan recebem **485** a **645V** DC nos capacitores! Disjuntor desligado + 5 minutos mínimos + multímetro DC entre `P` e `N`!',
+      fonte: F_DC_BUS,
+    },
+    {
+      id: 'fala-5',
+      tipo: 'fala',
+      quem: 'juninho',
+      emocao: 'surpreso',
+      texto:
+        'Peraí, o módulo do **ventilador** também leva **485-645V** DC?! Achei que fan fosse só **18-22V** DC de sinal!',
+      fonte: F_FAN_PORTAS,
     },
 
     // ── 2. APOSTA ───────────────────────────────────────────────────────────
     {
       id: 'aposta-1',
       tipo: 'escolha',
-      pergunta: 'O ventilador do condensador parou de girar e você suspeita da alimentação da placa do ventilador (Fan Module IPM). Onde nasce a tensão de alta potência (485-645V DC) que chega no conector CN38 do Fan Module?',
-      fonte: [F_CN38, F_BUS],
+      pergunta:
+        'Você olha as duas fontes que chegam no módulo do ventilador (`Fan Module`). O que chega em `CN5`/`CN6` comparado com `CN7 (N)` / `CN8 (P)`?',
+      fonte: [F_FAN_PORTAS, F_INV_PORTAS],
       opcoes: [
         {
           id: 'a',
-          texto: 'No barramento DC interno (terminais P e N, 485 a 645V DC) do módulo inverter do compressor.',
+          texto: 'CN5/CN6 levam 18-22V DC de controle; CN7(N)/CN8(P) levam 485-645V DC do barramento IPM (alta tensão letal!).',
           ideal: true,
           reacao: [
             {
-              quem: 'simon',
+              quem: 'bia',
               emocao: 'animado',
-              texto: 'Exato! O módulo inverter retifica os **380V** AC para **485 a 645V** DC no barramento P/N e compartilha essa energia com a porta `CN38` do Fan Module!',
-              fonte: [F_INV, F_CN38, F_BUS],
+              texto:
+                'Precisão cirúrgica! **18-22V** DC alimenta só o controle do fan (`CN5`/`CN6`); a potência do motor DC vem do barramento via `CN38` do inverter direto pros bornes `CN7(N)`/`CN8(P)` em **485-645V** DC!',
+              fonte: [F_FAN_PORTAS, F_INV_PORTAS],
             },
           ],
         },
         {
           id: 'b',
-          texto: 'Direto da porta de sensores de 0-5V DC da placa principal (Main PCB).',
+          texto: 'Ambos trabalham em 0-5V DC totalmente seguros pra desconectar energizado.',
           reacao: [
             {
-              quem: 'bia',
+              quem: 'simon',
               emocao: 'alerta',
-              texto: '**0-5V** DC é apenas o sinal de comunicação nas portas `CN8`/`CN9`! A potência do IPM na `CN38` opera em **485-645V** DC vindos do módulo inverter.',
-              fonte: [F_CN8, F_CN38],
+              texto:
+                '**0-5V** DC é só comunicação (`CN1`/`CN4`)! Encostar em `CN7`/`CN8` energizado ou antes de descarregar dá choque de **485-645V** DC!',
+              fonte: [F_FAN_PORTAS, F_DC_BUS],
             },
           ],
         },
         {
           id: 'c',
-          texto: 'De uma bateria interna soldada na placa do ventilador.',
+          texto: 'CN7/CN8 trazem 380V AC trifásico direto do disjuntor principal.',
           reacao: [
             {
-              quem: 'simon',
-              emocao: 'risada',
-              texto: 'Bateria pra tocar motor de condensadora foi boa, Ju! O IPM do fan module recebe **485-645V** DC na `CN38` e **18-22V** DC da `CN20`.',
-              fonte: [F_CN38, F_CN20],
+              quem: 'bia',
+              emocao: 'didatico',
+              texto:
+                'Quem recebe **380V** AC trifásico é o inverter em `CN6`/`CN7`/`CN11`. O fan module recebe tensão contínua (**485-645V** DC) em `CN7(N)`/`CN8(P)`!',
+              fonte: [F_INV_PORTAS, F_FAN_PORTAS],
             },
           ],
         },
       ],
     },
 
-    // ── 3. PAPO RETO ────────────────────────────────────────────────────────
-    {
-      id: 'fala-4',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'serio',
-      texto: 'Vamos seguir o caminho da força no módulo inverter: entram **380V** AC trifásicos em `L1/L2/L3`, passam pela ponte retificadora e viram **485 a 645V** DC nos terminais `P` e `N`.',
-      fonte: [F_INV, F_BUS],
-    },
-    {
-      id: 'fala-5',
-      tipo: 'fala',
-      quem: 'bia',
-      emocao: 'neutro',
-      texto: 'Entre o positivo da ponte e o barramento `P` entram os terminais `P1` e `P2`, onde fica conectado o reator DC (indutor de filtro que alisa a corrente contínua).',
-    },
+    // ── 3. LEITURA DE LEDs & FIAÇÃO NO GUARDANAPO ───────────────────────────
     {
       id: 'fala-6',
       tipo: 'fala',
       quem: 'simon',
-      emocao: 'neutro',
-      texto: 'Depois, os transistores IGBT chaveiam esses **485 a 645V** DC e entregam tensão e frequência variáveis nas saídas `U/V/W` (fios vermelho, azul e preto) para o compressor!',
-      fonte: F_BUS,
+      emocao: 'didatico',
+      texto:
+        'A leitura rápida de saúde pelos LEDs vale pros dois módulos (Inverter e Fan): `LED1` aceso fixo + `LED2` apagado = operando normal. `LED1` piscando + `LED2` aceso = erro ativo (`xH4`, `PL`, `C7` em `DSP2`)!',
+      fonte: [F_LEDS, F_LEDS_INFO],
     },
     {
       id: 'fala-7',
       tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'curioso',
-      texto: 'E as portas de baixa tensão do módulo inverter (`CN2/CN3`, `CN8/CN9`, `LED1/LED2`)?',
+      quem: 'bia',
+      emocao: 'confiante',
+      texto:
+        'Portas do inverter: entrada **380V** AC (`CN6`/`7`/`11`), saída `U/V/W` (`CN12`/`13`/`14`), reator (`CN1`/`5`), controle **220V** AC (`CN2`/`3`), sinal **0-5V** DC (`CN8`/`9`), fan **18-22V** DC (`CN20`) e IPM **485-645V** DC (`CN38`).',
+      fonte: F_INV_PORTAS,
     },
     {
       id: 'fala-8',
       tipo: 'fala',
-      quem: 'bia',
-      emocao: 'animado',
-      texto: '`CN2/CN3` recebe controle em **220V** AC; `CN8/CN9` comunica com a Main PCB em **0-5V** DC; `LED1/LED2` sinalizam operação e erro em **0-3.3V** DC; e `CN20` manda **18-22V** DC pro Fan Module!',
-      fonte: [F_CN2, F_CN8, F_LED, F_CN20],
+      quem: 'juninho',
+      emocao: 'pensativo',
+      texto:
+        'Na hora de reconectar os cabos de força dos dois compressores num chassi **18-30HP**, como eu evito cruzar o chicote do Compressor A com o do Compressor B?',
+      fonte: F_BELT,
     },
     {
       id: 'fala-9',
       tipo: 'fala',
       quem: 'simon',
-      emocao: 'alerta',
-      texto: 'Na configuração Single (**8-16HP**) há 1 módulo inverter e 1 fan module (`FANA`). Na Dual (**18-30HP**), tudo é duplicado em paralelo: Inverter A + Fan A e Inverter B + Fan B!',
-      fonte: [F_SINGLE, F_DUAL],
-    },
-    {
-      id: 'fala-9b',
-      tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'curioso',
-      texto: 'E como as duas placas inverter iguais sabem quem é o Compressor A e quem é o Compressor B na configuração Dual?',
-    },
-    {
-      id: 'fala-9c',
-      tipo: 'fala',
-      quem: 'bia',
-      emocao: 'animado',
-      texto: 'Pelo DIP switch `S7` em cada módulo inverter: `S7=0` (OFF) define o módulo A da esquerda e `S7=1` (ON) define o módulo B da direita!',
+      emocao: 'aprovando',
+      texto:
+        'Detalhe de fábrica que salva a vida: o cabo do Compressor B vem com uma faixa/marca extra (`belt`) pra diferenciar do A! Cruzar A com B cria conflito de fase e pode detonar o compressor. E só o **18-30HP** traz porta USB de upgrade!',
+      fonte: [F_BELT, F_DUAL],
     },
 
-    // ── 4. CAUSO DE OBRA ────────────────────────────────────────────────────
+    // ── 4. INSPEÇÃO DE CAMPO & CÁLCULO PRÁTICO ──────────────────────────────
     {
-      id: 'causo-1',
-      tipo: 'causo',
-      titulo: 'O Conector CN20 Froxo que Condenou um Motor de Ventilador Bom',
-      fonte: [F_CN20, F_CN38, F_DUAL],
-      falas: [
+      id: 'insp-1',
+      tipo: 'inspecao',
+      titulo: 'Inspeção de Campo — Checklist Pós-Troca de Módulo Inverter (18-30HP)',
+      enunciado:
+        'Você vai substituir o Módulo Inverter B (lado direito) de uma condensadora **18-30HP**. Qual sequência completa garante zero choque e zero conflito?',
+      fonte: [F_DC_BUS, F_S7_SW1, F_S7_TAB, F_BELT],
+      pontos: [
         {
-          quem: 'simon',
-          emocao: 'serio',
-          texto: 'Numa máquina de **30HP** (configuração Dual, **18-30HP**), o ventilador B parou de funcionar e o técnico anterior já tinha orçado um motor DC novo e uma placa Fan Module nova.',
-          fonte: F_DUAL,
+          id: 'p1',
+          rotulo: 'Desligar disjuntor, esperar 5 min, medir P-N (485-645V DC zerado), ajustar S7=1 (posição direita/BP2) e confirmar o belt no cabo do Comp B',
+          correta: true,
+          feedback: [
+            {
+              quem: 'simon',
+              emocao: 'animado',
+              texto:
+                'Procedimento de livro! 5 minutos + multímetro em `P-N` (contra **485-645V** DC), `S7 = 1` pra direita (`BP2`) e conferência da faixa (`belt`) no cabo do Compressor B!',
+              fonte: [F_DC_BUS, F_S7_SW1, F_S7_TAB, F_BELT],
+            },
+          ],
         },
         {
-          quem: 'juninho',
-          emocao: 'curioso',
-          texto: 'E você mediu as tensões de entrada do Fan Module antes de trocar as peças, Simon?',
+          id: 'p2',
+          rotulo: 'Deixar S7 no default de fábrica (0) e ligar direto, porque a Main PCB renomeia o módulo sozinha',
+          correta: false,
+          feedback: [
+            {
+              quem: 'bia',
+              emocao: 'alerta',
+              texto:
+                'A Main PCB não renomeia `S7`! Dois módulos em `0` geram colisão no barramento — posição física B (direita) exige `S7 = 1` (`BP2`).',
+              fonte: [F_S7_SW1, F_S7_TAB],
+            },
+          ],
         },
         {
-          quem: 'simon',
-          emocao: 'animado',
-          texto: 'Na hora! Tinha **485-645V** DC chegando na `CN38`, mas na entrada de baixa tensão vinda da porta `CN20` do módulo inverter B (que deve entregar **18-22V** DC) estava zerado!',
-          fonte: [F_CN38, F_CN20],
+          id: 'p3',
+          rotulo: 'Usar qualquer um dos dois chicotes U/V/W, já que os compressores A e B trabalham juntos',
+          correta: false,
+          feedback: [
+            {
+              quem: 'simon',
+              emocao: 'serio',
+              texto:
+                'Nunca troque os chicotes A e B! O cabo do Compressor B tem uma marca (`belt`) extra justamente pra impedir conflito de fase e dano ao motor.',
+              fonte: F_BELT,
+            },
+          ],
         },
+      ],
+    },
+    {
+      id: 'calc-1',
+      tipo: 'calculadora',
+      titulo: 'Conta de Segurança — Janela de Tensão do Barramento DC',
+      formula: 'Amplitude DC = V_max − V_min',
+      enunciado:
+        'Tanto o módulo inverter quanto a entrada IPM do módulo fan (`CN7`/`CN8`) operam em barramento DC normal de **485** a **645V** DC armazenados nos capacitores. Qual é a amplitude (em volts) dessa faixa operacional do barramento DC?',
+      unidade: 'V',
+      respostaCorreta: 160,
+      tolerancia: 1,
+      leituras: [
+        { rotulo: 'Mínimo do barramento DC', valor: '485 V DC' },
+        { rotulo: 'Máximo do barramento DC', valor: '645 V DC' },
+        { rotulo: 'Espera mínima pós-disjuntor', valor: '5 min + medir P-N' },
+      ],
+      opcoesRapidas: [80, 120, 160, 220],
+      fonte: F_DC_BUS,
+      explicacaoSucesso: [
         {
           quem: 'bia',
           emocao: 'animado',
-          texto: 'O plugue da `CN20` no módulo inverter estava apenas mal encaixado depois de uma preventiva! Encaixamos o conector até dar o clique, os **18-22V** DC voltaram e o ventilador partiu na hora!',
-          fonte: F_CN20,
+          texto:
+            'Na mosca! Entre **485** e **645V** DC são 160 volts de variação normal — e qualquer ponto dessa janela é letal, então nunca pule os 5 minutos nem a medição entre `P` e `N`!',
+          fonte: F_DC_BUS,
+        },
+      ],
+      explicacaoErro: [
+        {
+          quem: 'simon',
+          emocao: 'bem-humorado',
+          texto:
+            'Conta simples de bancada: **645V** menos **485** dá 160 volts de faixa operacional nos capacitores do barramento DC!',
+          fonte: F_DC_BUS,
         },
       ],
     },
 
-    // ── 5. MITO OU VERDADE ──────────────────────────────────────────────────
+    // ── 5. CAUSO DE OBRA & MITOS ────────────────────────────────────────────
+    {
+      id: 'causo-1',
+      tipo: 'causo',
+      titulo: 'A "Placa Defeituosa de Fábrica" que Só Precisava de Um Clique no S7',
+      fonte: [F_S7_SW1, F_S7_TAB],
+      falas: [
+        {
+          quem: 'simon',
+          emocao: 'rindo',
+          texto:
+            'Um técnico trocou o módulo inverter do lado direito duas vezes na mesma semana — devolveu a primeira peça pro distribuidor jurando que veio queimada da caixa!',
+        },
+        {
+          quem: 'juninho',
+          emocao: 'rindo',
+          texto:
+            'Deixa eu adivinhar: as duas placas vieram com `S7 = 0` de fábrica e ele nem olhou o dial switch antes de aparafusar!',
+        },
+        {
+          quem: 'simon',
+          emocao: 'aprovando',
+          texto:
+            'Exato! Na direita (`BP2`), o switch `S7` tem que ir pra `1` — mesma regra do `SW1 = 1` no `Fan Module` da direita (`FAN2`). Dei um clique com a chavinha e a máquina subiu na hora!',
+          fonte: [F_S7_SW1, F_S7_TAB],
+        },
+        {
+          quem: 'bia',
+          emocao: 'confiante',
+          texto:
+            'Sempre configure `S7` e `SW1` pela posição física do diagrama, jamais confiando no default de embalagem!',
+          fonte: F_S7_SW1,
+        },
+      ],
+    },
     {
       id: 'mito-1',
       tipo: 'mitoVerdade',
-      afirmacao: 'A porta CN38 da placa do ventilador (Fan Module IPM) recebe tensão de alta potência na faixa de 485-645V DC proveniente do barramento DC.',
-      verdade: true,
-      fonte: F_CN38,
+      afirmacao:
+        'Apenas o módulo inverter do compressor armazena 485 a 645V DC; o módulo do ventilador (Fan Module) trabalha só em baixa tensão segura.',
+      verdade: false,
+      fonte: [F_DC_BUS, F_FAN_PORTAS],
       explicacao: [
         {
           quem: 'bia',
-          emocao: 'animado',
-          texto: 'Verdade! A `CN38` alimenta o IPM do ventilador com **485-645V** DC, enquanto a `CN20` do inverter fornece **18-22V** DC para a lógica.',
-          fonte: [F_CN38, F_CN20],
+          emocao: 'alerta',
+          texto:
+            'Mito perigoso! O Fan Module recebe **485-645V** DC entre `CN7 (N)` e `CN8 (P)` vindos do barramento DC. Mesma espera de 5 min e medição com multímetro DC!',
+          fonte: [F_DC_BUS, F_FAN_PORTAS],
         },
       ],
     },
     {
       id: 'mito-2',
       tipo: 'mitoVerdade',
-      afirmacao: 'Nas unidades de 18-30HP (Configuração Dual), um único módulo inverter alimenta simultaneamente os dois compressores em paralelo.',
-      verdade: false,
-      fonte: [F_SINGLE, F_DUAL],
+      afirmacao:
+        'Quando LED1 está aceso contínuo e LED2 está apagado no módulo inverter ou fan, a placa está operando normalmente.',
+      verdade: true,
+      fonte: F_LEDS,
       explicacao: [
         {
           quem: 'simon',
-          emocao: 'alerta',
-          texto: 'Mito! Em **18-30HP** (Configuração Dual), cada compressor possui seu próprio módulo inverter, seu próprio reator DC e seu próprio Fan Module dedicados.',
-          fonte: F_DUAL,
+          emocao: 'aprovando',
+          texto:
+            'Verdade! `LED1` fixo + `LED2` apagado = tudo certo. Erro é `LED1` piscando + `LED2` aceso fixo!',
+          fonte: F_LEDS,
         },
       ],
     },
 
-    // ── 6. DESAFIO DO BALCÃO + INTERAÇÃO ────────────────────────────────────
+    // ── 6. FILOSOFIA DE BALCÃO (NIKOLA TESLA) ───────────────────────────────
+    {
+      id: 'filo-1',
+      tipo: 'filosofia',
+      titulo: 'Nikola Tesla no Barramento DC: Energia Invisível Exige Respeito Visível',
+      principio:
+        'Eletricidade armazenada não faz barulho nem brilha — quem confia só no disjuntor desligado aposta a própria vida contra a física dos capacitores.',
+      falas: [
+        {
+          quem: 'marta',
+          emocao: 'filosofico',
+          texto:
+            'A chapa da sanduicheira fora da tomada continua queimando a mão por um bom tempo. Coisa que guarda energia não avisa com sirene antes de machucar.',
+        },
+        {
+          quem: 'simon',
+          emocao: 'filosofico',
+          texto:
+            'Nikola Tesla dominou a corrente alternada porque respeitava cada volt que manipulava. Aqui, a ponte retifica **380V** AC em **485-645V** DC que moram silenciosos nos capacitores: 5 minutos no relógio e ponteira em `P-N` são inegociáveis.',
+          fonte: [F_INV_PORTAS, F_DC_BUS],
+        },
+      ],
+    },
+
+    // ── 7. QUIZ FINAL ───────────────────────────────────────────────────────
     {
       id: 'desafio-1',
       tipo: 'quiz',
-      enunciado: 'Quais são as faixas de tensão normais nas portas CN20 (saída para o fan module), CN8/CN9 (comunicação com Main PCB) e no barramento DC interno (P/N) do módulo inverter?',
-      fonte: [F_CN20, F_CN8, F_BUS, F_CN2, F_INV],
+      enunciado:
+        'Qual conjunto descreve com precisão o módulo inverter, o módulo fan e a fiação dos modelos **18-30HP**?',
+      fonte: [F_DC_BUS, F_S7_TAB, F_LEDS, F_BELT, F_DUAL, F_FAN_PORTAS],
       opcoes: [
         {
           id: 'a',
-          texto: 'CN20: 18-22V DC | CN8/CN9: 0-5V DC | Barramento DC (P/N): 485 a 645V DC.',
+          texto:
+            'Ambos operam com 485-645V DC (esperar 5 min + medir P-N); S7/SW1 = 0 (A) e 1 (B); LED1 piscando + LED2 ON = erro; cabo do Comp B tem belt extra e 18-30HP tem USB.',
           correta: true,
           feedback: [
             {
               quem: 'simon',
               emocao: 'animado',
-              texto: 'Precisão cirúrgica! `CN20` = **18-22V** DC, `CN8/CN9` = **0-5V** DC e barramento DC = **485 a 645V** DC.',
-              fonte: [F_CN20, F_CN8, F_BUS],
+              texto:
+                'Parte 5 zerada com honra! **485-645V** DC nos dois módulos, `S7`/`SW1` (`0`=A, `1`=B), leitura de LEDs, `belt` no Comp B e porta USB no **18-30HP**!',
+              fonte: [F_DC_BUS, F_S7_TAB, F_LEDS, F_BELT, F_DUAL],
             },
           ],
         },
         {
           id: 'b',
-          texto: 'CN20: 485-645V DC | CN8/CN9: 220V AC | Barramento DC: 18-22V DC.',
+          texto:
+            'Fan module usa só 18-22V DC; S7=1 é Compressor A; LED1 aceso fixo + LED2 apagado indica falha grave.',
           feedback: [
             {
               quem: 'bia',
-              emocao: 'alerta',
-              texto: 'Trocou tudo! **485-645V** DC é no barramento DC e na `CN38`; a `CN20` entrega **18-22V** DC.',
-              fonte: [F_CN38, F_CN20, F_BUS],
+              emocao: 'rindo',
+              texto:
+                'Invertido nos três! Fan module tem **485-645V** DC em `CN7`/`CN8`, `S7=0` é `BP1` (A) e `LED1` fixo + `LED2` apagado é operação normal!',
+              fonte: [F_FAN_PORTAS, F_S7_TAB, F_LEDS],
             },
           ],
         },
         {
           id: 'c',
-          texto: 'Todas operam em 380V AC trifásico.',
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'serio',
-              texto: '**380V** AC é apenas na entrada trifásica `L1/L2/L3` do módulo inverter.',
-              fonte: F_INV,
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: 'insp-1',
-      tipo: 'inspecao',
-      titulo: 'Rastreamento de Tensão no Conjunto Inverter + Fan Module',
-      enunciado: 'Ao inspecionar o conjunto de potência de uma condensadora de 8-16HP, qual ponto apresenta perigo de choque elétrico letal de alta tensão contínua (485-645V DC)?',
-      fonte: [F_SINGLE, F_CN38, F_CN20, F_LED],
-      pontos: [
-        {
-          id: 'p1',
-          rotulo: 'Terminais do barramento DC (P/N) e conector CN38 do Fan Module IPM (485-645V DC)',
-          correta: true,
+          texto:
+            'Nos modelos 18-30HP existe apenas 1 reator compartilhado e os cabos dos compressores A e B são intercambiáveis.',
           feedback: [
             {
               quem: 'simon',
               emocao: 'alerta',
-              texto: 'Atenção máxima! Tanto o barramento P/N quanto a porta `CN38` trabalham com **485-645V** DC.',
-              fonte: F_CN38,
-            },
-          ],
-        },
-        {
-          id: 'p2',
-          rotulo: 'Indicadores luminosos LED1/LED2 (0-3.3V DC)',
-          correta: false,
-          feedback: [
-            {
-              quem: 'bia',
-              emocao: 'neutro',
-              texto: 'Os LEDs operam em baixíssima tensão (**0-3.3V** DC); o perigo letal está nos **485-645V** DC da `CN38` e barramento P/N.',
-              fonte: [F_LED, F_CN38],
-            },
-          ],
-        },
-        {
-          id: 'p3',
-          rotulo: 'Porta CN20 de alimentação lógica (18-22V DC)',
-          correta: false,
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'neutro',
-              texto: 'A `CN20` opera em **18-22V** DC; quem carrega **485-645V** DC é a porta `CN38` e os terminais P/N.',
-              fonte: [F_CN20, F_CN38],
+              texto:
+                'No **18-30HP** são 2 módulos inverter, 2 fan modules e 2 reatores (`RA,A` + `RA,B`), e o cabo do Comp B tem marca (`belt`) extra — nunca inverta A e B!',
+              fonte: [F_DUAL, F_BELT],
             },
           ],
         },
       ],
     },
 
-    // ── 7. FILOSOFIA DE BALCÃO ──────────────────────────────────────────────
-    {
-      id: 'filo-1',
-      tipo: 'filosofia',
-      titulo: 'Respeito Absoluto à Alta Tensão DC',
-      principio: 'Princípio de Ofício: Alta tensão contínua no barramento DC não dá segunda chance; meça sempre a descarga dos capacitores antes de tocar na placa.',
-      falas: [
-        {
-          quem: 'marta',
-          emocao: 'filosofico',
-          texto: 'Panela de pressão apitando a gente não abre na marra; desliga o fogo, espera a pressão cair toda e confirma antes de destampar.',
-        },
-        {
-          quem: 'simon',
-          emocao: 'filosofico',
-          texto: 'Capacitor eletrolítico de **485 a 645V** DC é uma panela de pressão elétrica, Dona Marta. Desligou o disjuntor, espera descarregar e confere no multímetro.',
-          fonte: F_BUS,
-        },
-      ],
-    },
-
-    // ── 8. SAIDEIRA ─────────────────────────────────────────────────────────
+    // ── 8. REFERÊNCIA & SAIDEIRA ────────────────────────────────────────────
     {
       id: 'ref-1',
       tipo: 'referencia',
-      texto: 'Quer revisar a tabela completa de portas do Módulo Inverter e do Fan Module? Acesse a aba **Tabelas & Parâmetros**.',
+      texto:
+        'Quer o mapa completo das 8 portas do módulo inverter, tensões críticas, endereçamento `S7`/`SW1` e tabela `8-16HP` vs `18-30HP`? Abre **Tabelas**.',
       alvo: { aba: 'tabelas' },
+      fonte: F_DUAL,
     },
     {
       id: 'saideira',
       tipo: 'saideira',
       pontos: [
-        '**Conversão de potência:** entra **380V** AC em `L1/L2/L3`, retifica para **485 a 645V** DC no barramento P/N (com reator em `P1/P2`) e sai variável em `U/V/W`.',
-        '**Ponte Inverter ↔ Fan Module:** a porta `CN20` fornece **18-22V** DC e a porta `CN38` alimenta o IPM do ventilador com **485-645V** DC.',
-        '**Arquitetura escalável:** **8-16HP** = Configuração Single (1 conjunto); **18-30HP** = Configuração Dual (2 conjuntos independentes A e B).',
+        '**Barramento DC letal:** módulo inverter (`CN38`) e fan module (`CN7`/`CN8`) trabalham em **485-645V** DC — aguarde mínimo 5 min após desligar e meça `P-N` em DC.',
+        '**Endereçamento físico:** `S7` (`0`=`BP1`, `1`=`BP2`) e `SW1` (`0`=`FAN1`, `1`=`FAN2`) seguem a posição física (A=esquerda, B=direita).',
+        '**LEDs e identificação:** `LED1` fixo + `LED2` OFF = normal; `LED1` piscando + `LED2` ON = erro; no **18-30HP**, o cabo do Comp B tem `belt` extra.',
       ],
-      proxima: 'Na Parte 6 (Tópico 06-01) vamos entrar no Diagnóstico e Troubleshooting: tabela geral de erros e falhas de comunicação E0, E1, E2 e H0!',
-      fonte: [F_INV, F_BUS, F_CN20, F_CN38, F_SINGLE, F_DUAL],
+      proxima:
+        'Na Parte 6 (Tópico 06-01 e 06-02) entramos no troubleshooting de campo: códigos de erro, bobinas, EXV, EEPROM e contagem de flashes do LED1!',
+      fonte: [F_DC_BUS, F_S7_SW1, F_S7_TAB, F_LEDS, F_BELT],
     },
   ],
 };

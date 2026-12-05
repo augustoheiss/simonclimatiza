@@ -1,58 +1,56 @@
 // src/data/conversas/tvr-pro-co-380v/06-03.js
-// Roteiro "Papo de Balcão" — Curso TVR Pro CO 380V · Tópico 06-03
-// Todos os dados numéricos possuem âncora literal verificada por `npm run validar:conversas`.
+// Roteiro C.A.F.É. v2 — Curso TVR Pro CO 380V · Tópico 06-03
+// Troubleshooting Pressão/Temp/Fan/xL, Sensores NTC (10kΩ / 55kΩ a 25°C), Troca Compressor 8 Passos, Óleo FV50S e Louis Pasteur.
 
 const F_P1 = {
   campo: 'conteudo_html',
-  trecho: 'Trigger: Pressão descarga ≥ 4,3 MPa. Recover: ≤ 4,0 MPa por 2 min.',
+  trecho:
+    'P1 — Alta Pressão na Descarga Trigger: Pressão descarga ≥ 4,3 MPa. Recover: ≤ 4,0 MPa por 2 min. Reset: Automático. Sensor: CN17.',
 };
-const F_P2 = {
-  campo: 'conteudo_html',
-  trecho: 'P2 Trigger: Pressão sucção ≤ 0,05 MPa. Recover: ≥ 0,15 MPa.',
-};
-const F_P9 = {
-  campo: 'conteudo_html',
-  trecho: 'Trigger: Pressão descarga ≤ 0,3 MPa. Recover: > 0,3 MPa.',
-};
-const F_P4 = {
-  campo: 'conteudo_html',
-  trecho: 'P4 Trigger: T7C1/2 ≥ 120°C. Recover: ≤ 90°C.',
-};
-const F_P6 = {
-  campo: 'conteudo_html',
-  trecho: 'Trigger: T3 ≥ 65°C. Recover:',
-};
-const F_PL = {
-  campo: 'conteudo_html',
-  trecho: 'PL Trigger: TF1/2 ≥ 80°C. Recover:',
+const F_H8 = {
+  campo: 'tabelas_html',
+  trecho:
+    'H8 Sensor HP com erro ≤ 0,3 MPa > 0,3 MPa Auto',
 };
 const F_PP = {
   campo: 'conteudo_html',
-  trecho: 'Trigger: Superheat ≤ 0°C por 20 min OU ≤ 5°C por 60 min.',
+  trecho:
+    'Trigger: Superheat ≤ 0°C por 20 min OU ≤ 5°C por 60 min. Sensores: CN4, CN5. ⚠️ PP indica risco de retorno de líquido ao compressor!',
 };
-const F_P7_540 = {
+const F_FAN_540 = {
   campo: 'conteudo_html',
-  trecho: 'Referência: Tensão DC normal entre P e N no fan module = 540V DC.',
+  trecho:
+    'xH9 = Proteção Escalada: xP9 aparece 10× em 120 min → reinício manual. Referência: Tensão DC normal entre P e N no fan module = 540V DC.',
 };
-const F_COMP_5OHM = {
-  campo: 'conteudo_html',
-  trecho: 'Resistência entre 3 fases > 5Ω? → Substituir compressor',
-};
-const F_XL1 = {
+const F_ESCAL = {
   campo: 'infobox_campo',
-  trecho: '700V = xL2.',
+  trecho:
+    'Quatro códigos usam proteção escalada: quando um erro simples se repete, o sistema ativa bloqueio com reinício manual. P2→H5 (3×/60min), P4→H6 (3×/100min), PL→C7 (3×/100min), xP9→xH9 (10×/120min).',
 };
-const F_XL2 = {
-  campo: 'conteudo_html',
-  trecho: 'xL2 — DC Bus High Voltage (> 700V)',
-};
-const F_OLEO = {
-  campo: 'conteudo_html',
-  trecho: 'Adicionar óleo FV50S: 8-12HP→4L, 14-16HP→5L, 18-22HP→6L, 24-30HP→9L',
-};
-const F_NTC = {
+const F_DC_REF = {
   campo: 'infobox_campo',
-  trecho: 'A 25°C: sensor ambiente/trocador = ~10 kΩ, sensor topo compressor/descarga = ~55 kΩ.',
+  trecho:
+    'Módulo inversor P-N = 450-650V (normal). 700V = xL2. Fan module P-N = 540V DC. Sempre medir com multímetro DC antes de substituir placas. Resistência fases compressor > 5Ω',
+};
+const F_SENS_25 = {
+  campo: 'infobox_campo',
+  trecho:
+    'A 25°C: sensor ambiente/trocador = ~10 kΩ, sensor topo compressor/descarga = ~55 kΩ. Valor muito baixo = curto. MΩ/infinito = aberto. Inconsistente com temp. = defeituoso.',
+};
+const F_FV50S = {
+  campo: 'infobox_campo',
+  trecho:
+    'Na substituição de compressor, usar exclusivamente FV50S. Óleo escuro/preto = contaminação, exigindo limpeza de todos compressores, separadores, acumuladores e filtros. Quantidades: 4L (8-12HP), 5L (14-16HP), 6L (18-22HP), 9L (24-30HP).',
+};
+const F_8PASSOS = {
+  campo: 'conteudo_html',
+  trecho:
+    'Remover compressor e drenar óleo (agitar antes, drenar por tubo de descarga) Inspecionar óleo: Claro/transparente = OK. Escuro/preto = sistema contaminado Verificar óleo nos outros compressores: Limpo → Passo 6. Contaminado → Passos 4-5 Substituir separadores de óleo e acumuladores se contaminado',
+};
+const F_XL0 = {
+  campo: 'conteudo_html',
+  trecho:
+    'xL0 — Inverter Module Protection Fiação compressor incorreta? → Reconectar Resistência entre 3 fases > 5Ω? → Substituir compressor Resistência isolação IPM soltos ou sem gel silicone? → Apertar/reaplicar',
 };
 
 export default {
@@ -61,259 +59,203 @@ export default {
   aulaId: '06-03',
   status: 'publicado',
   revisao: {
-    tecnica: 'Simon Souza — Revisão Técnica Integral',
-    data: '2026-10-14',
+    tecnica: 'Simon Souza — Padrão C.A.F.É. v2',
+    data: '2026-12-05',
   },
-  cenario: 'bancada-oficina',
+  cenario: 'casa-de-maquinas',
   duracaoMin: 12,
   beats: [
-    // ── 1. CHEGADA ──────────────────────────────────────────────────────────
+    // ── 1. CONFLITO (IN MEDIA RES) ──────────────────────────────────────────
     {
       id: 'cena-1',
       tipo: 'cena',
-      texto: 'Sábado, 8h00. Na bancada da oficina estão duas cartelas de sensores NTC, um galão de óleo sintético FV50S e a tabela de códigos P1 a PP e xL0 a xL5.',
+      texto:
+        'Sexta, 8h30 na oficina. Compressor queimado em cima da bancada. Ao agitar e drenar pelo tubo de descarga, o óleo sai preto igual café passado de ontem. Juninho já traz um compressor novo e uma lata de óleo POE genérico na mão.',
+      fonte: [F_8PASSOS, F_FV50S],
     },
     {
       id: 'fala-1',
       tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'curioso',
-      texto: 'Simon, tenho dois sensores NTC na mão e os dois estão na temperatura da sala, **25°C**. Um deu **10 kΩ** e o outro deu **55 kΩ** no multímetro. Qual dos dois está pifado?',
-      fonte: F_NTC,
+      quem: 'simon',
+      emocao: 'alerta',
+      texto:
+        'Para tudo e esconde essa lata de POE! Primeiro: no TVR Pro CO só entra óleo exclusivo **FV50S**. Segundo: saiu óleo preto? O sistema inteiro tá contaminado — se soldar compressor novo assim, ele morre em semanas!',
+      fonte: F_FV50S,
     },
     {
       id: 'fala-2',
       tipo: 'fala',
-      quem: 'simon',
-      emocao: 'risada',
-      texto: 'Nenhum dos dois, Ju! Os dois estão perfeitos! É que na linha TVR Pro CO existem duas famílias de termistores NTC totalmente diferentes!',
-      fonte: F_NTC,
+      quem: 'juninho',
+      emocao: 'surpreso',
+      texto:
+        'Mas o outro compressor do gabinete ainda tava rodando! Mesmo assim eu tenho que conferir o óleo dele, trocar separador, acumulador e revisar filtros?',
+      fonte: F_8PASSOS,
     },
     {
       id: 'fala-3',
       tipo: 'fala',
       quem: 'bia',
-      emocao: 'animado',
-      texto: 'A **25°C**, os sensores de ambiente e trocador (`T3`, `T4`, `T6A`, `T6B`) medem **~10 kΩ**, enquanto o sensor de topo/descarga do compressor (`T7C1`/`T7C2`) mede **~55 kΩ**!',
-      fonte: F_NTC,
+      emocao: 'serio',
+      texto:
+        'Sem negociação! O protocolo dos 8 passos exige inspecionar todos os compressores: óleo escuro = substituir separadores de óleo e acumuladores, limpar filtros, lavar com óleo limpo e completar com **FV50S** exato pro porte!',
+      fonte: [F_8PASSOS, F_FV50S],
+    },
+    {
+      id: 'fala-4',
+      tipo: 'fala',
+      quem: 'simon',
+      emocao: 'didatico',
+      texto:
+        'E antes de chegar no extremo de trocar compressor, o Tópico 06-03 amarra todos os alarmes que avisam o desastre antes: pressão (`P1`, `P2`, `H8`), temperatura (`P4`, `P5`, `PL`, `PP`), fan (`xP9`/`xH9`) e subcódigos `xL`!',
+      fonte: [F_P1, F_H8, F_PP, F_FAN_540],
+    },
+    {
+      id: 'fala-5',
+      tipo: 'fala',
+      quem: 'juninho',
+      emocao: 'curioso',
+      texto:
+        'Falando em alarme que avisa cedo: eu nunca tinha visto esse código `PP` antes. Ele tem a ver com pressão alta ou com superaquecimento?',
     },
 
     // ── 2. APOSTA ───────────────────────────────────────────────────────────
     {
       id: 'aposta-1',
       tipo: 'escolha',
-      pergunta: 'Uma condensadora apresenta o código `PP` (proteção contra golpe de líquido / insuficiente superaquecimento na descarga). Qual condição dispara o código PP?',
-      fonte: [F_PP, F_P4, F_P1],
+      pergunta:
+        'O display exibe o código `PP` (monitorado pelos sensores `CN4` e `CN5`). O que o `PP` está alertando e qual é o gatilho exato?',
+      fonte: [F_PP, F_P1],
       opcoes: [
         {
           id: 'a',
-          texto: 'Superheat de descarga ≤ 0°C por 20 minutos OU ≤ 5°C por 60 minutos (indicando retorno de líquido ao compressor).',
+          texto:
+            'Superheat insuficiente (≤ 0°C por 20 min OU ≤ 5°C por 60 min) — alerta direto de risco de retorno de líquido ao compressor!',
           ideal: true,
           reacao: [
             {
-              quem: 'simon',
+              quem: 'bia',
               emocao: 'animado',
-              texto: 'Diagnóstico fino! Quando o superaquecimento na descarga fica ≤ **0°C** por 20 min ou ≤ **5°C** por 60 min, está voltando refrigerante líquido e lavando o óleo do compressor!',
+              texto:
+                'Cirúrgico! `PP` grita "risco de golpe de líquido!" quando o superheat fica ≤ **0°C** por 20 min ou ≤ **5°C** por 60 min — cheque sensores `CN4`/`CN5`, isolamento térmico e excesso de carga!',
               fonte: F_PP,
             },
           ],
         },
         {
           id: 'b',
-          texto: 'Temperatura de descarga acima de 120°C.',
+          texto: 'Pressão de descarga altíssima acima de 4,3 MPa por falta de ventilação.',
           reacao: [
             {
-              quem: 'bia',
-              emocao: 'alerta',
-              texto: 'Descarga ≥ **120°C** dispara o código `P4`! O código `PP` é o oposto: descarga fria demais, com superheat ≤ **0°C** por 20 min ou ≤ **5°C** por 60 min.',
-              fonte: [F_P4, F_PP],
+              quem: 'simon',
+              emocao: 'didatico',
+              texto:
+                'Pressão ≥ **4,3 MPa** é `P1`! `PP` é o oposto no superheat: superheat baixo demais (≤ **0°C**/20 min ou ≤ **5°C**/60 min) ameaçando retorno de líquido!',
+              fonte: [F_P1, F_PP],
             },
           ],
         },
         {
           id: 'c',
-          texto: 'Pressão de descarga ≥ 4,3 MPa.',
+          texto: 'Velocidade baixa do ventilador do condensador 10 vezes em 120 minutos.',
           reacao: [
             {
-              quem: 'simon',
-              emocao: 'serio',
-              texto: 'Pressão ≥ **4,3 MPa** é `P1`. O código `PP` protege contra retorno de líquido (superheat ≤ **0°C** por 20 min ou ≤ **5°C** por 60 min).',
-              fonte: [F_P1, F_PP],
+              quem: 'bia',
+              emocao: 'bem-humorado',
+              texto:
+                'Velocidade baixa do fan é `xP9` (escalando pra `xH9` após 10× em 120 min). `PP` é superheat insuficiente com risco de liquid slugging!',
+              fonte: [F_FAN_540, F_PP],
             },
           ],
         },
       ],
     },
 
-    // ── 3. PAPO RETO ────────────────────────────────────────────────────────
-    {
-      id: 'fala-4',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'neutro',
-      texto: 'Vamos revisar a família `P`: `P1` é alta pressão (≥ **4,3 MPa**, recupera ≤ **4,0 MPa** por 2 min), `P2` é baixa sucção (≤ **0,05 MPa**, recupera ≥ **0,15 MPa**) e `H8` é sensor com leitura ≤ **0,3 MPa**.',
-      fonte: [F_P1, F_P2, F_P9],
-    },
-    {
-      id: 'fala-5',
-      tipo: 'fala',
-      quem: 'bia',
-      emocao: 'neutro',
-      texto: 'Nos térmicos: `P4` é descarga alta (`T7C1/2` ≥ **120°C**, recupera ≤ **90°C**, exigindo checar se a taxa de combinação está < 130 por cento), `P5` é condensador alto (`T3` ≥ **65°C**, recupera < 55 graus) e `PL` é módulo quente (`TF1/2` ≥ **80°C**, recupera < **65°C**).',
-      fonte: [F_P4, F_P6, F_PL],
-    },
+    // ── 3. SENSORES, FAN & SUBCÓDIGOS xL NO GUARDANAPO ──────────────────────
     {
       id: 'fala-6',
       tipo: 'fala',
       quem: 'simon',
-      emocao: 'serio',
-      texto: 'Já o `xP9` é proteção no módulo do ventilador DC, onde a referência normal entre os terminais P e N do fan module é de **540V** DC!',
-      fonte: F_P7_540,
+      emocao: 'confiante',
+      texto:
+        'Atalho de ouro pra testar sensor NTC no multímetro em temperatura ambiente (**25°C**): sensor ambiente/trocador bate perto de **10 kΩ**; sensor de topo/descarga do compressor bate perto de **55 kΩ**! Muito baixo = curto; MΩ/infinito = aberto!',
+      fonte: F_SENS_25,
     },
     {
       id: 'fala-7',
       tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'curioso',
-      texto: 'E os códigos `xL0`, `xL1`, `xL2`, `xL4` e `xL5` do módulo inverter, junto com a carga de óleo `FV50S`?',
+      quem: 'bia',
+      emocao: 'didatico',
+      texto:
+        'Na linha do fan (`xP9` → `xH9`, 10× em 120 min), mede sempre a tensão DC entre `P` e `N` no fan module: o normal cravado é **540V** DC! Se fugiu disso, olhe alimentação e placa de filtro AC antes de trocar o fan module.',
+      fonte: [F_FAN_540, F_DC_REF],
     },
     {
       id: 'fala-8',
       tipo: 'fala',
-      quem: 'bia',
-      emocao: 'animado',
-      texto: '`xL0` é falha do IPM/IGBT, `xL1` é DC Bus baixo (< 350 volts), `xL2` é DC Bus alto (> **700V**), `xL4` é falha de circuito MCE e `xL5` é perda de velocidade/desmagnetização.',
-      fonte: [F_XL1, F_XL2],
+      quem: 'juninho',
+      emocao: 'pensativo',
+      texto:
+        'E quando cai num subcódigo `xL0` ou `xL2` no módulo inverter? O que eu meço primeiro pra não errar o culpado?',
     },
     {
       id: 'fala-9',
       tipo: 'fala',
       quem: 'simon',
-      emocao: 'alerta',
-      texto: 'E se precisar repor óleo `FV50S` ou condenar compressor: condene se a resistência entre fases passar de > **5Ω** ou a isolação cair abaixo de < 100 quilo-ohms; e use a tabela de óleo `FV50S` (**8-12HP**→4L, **14-16HP**→5L, **18-22HP**→6L, **24-30HP**→9L)!',
-      fonte: [F_COMP_5OHM, F_OLEO],
-    },
-    {
-      id: 'fala-9b',
-      tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'curioso',
-      texto: 'E quando a gente drena o óleo do compressor queimado nos 8 passos de substituição, o que a cor do óleo revela?',
-    },
-    {
-      id: 'fala-9c',
-      tipo: 'fala',
-      quem: 'bia',
-      emocao: 'alerta',
-      texto: 'Se sair claro e transparente, o circuito está limpo; se sair escuro ou preto, houve contaminação e você precisa limpar o sistema e trocar separadores e acumuladores!',
+      emocao: 'serio',
+      texto:
+        'Mediu `P-N` no inversor? Normal é **450-650V**; acima de **700V** é `xL2` (retificador/rede). No `xL0`, checa fiação, fases do compressor (> **5Ω** condena!), isolação, parafusos do IPM e gel silicone no heat sink!',
+      fonte: [F_DC_REF, F_XL0],
     },
 
-    // ── 4. CAUSO DE OBRA ────────────────────────────────────────────────────
+    // ── 4. INSPEÇÃO VISUAL & CÁLCULO PRÁTICO ────────────────────────────────
     {
-      id: 'causo-1',
-      tipo: 'causo',
-      titulo: 'A EXV Travada Aberta que Lavou o Óleo e Deu Código PP',
-      fonte: [F_PP, F_OLEO],
-      falas: [
+      id: 'insp-1',
+      tipo: 'inspecao',
+      titulo: 'Inspeção de Procedimento — Troca de Compressor e Tabela de Sensores',
+      imagem: '/images/academia/trane-tvrpro-co/parte-06/topico06-03/infografico.jpg',
+      enunciado:
+        'Olha o guia dos 8 passos de troca de compressor e referência de sensores. A **25°C**, você mede um sensor de descarga (`T7C`) e o multímetro marca **10 kΩ**. Qual o veredito técnico?',
+      fonte: [F_SENS_25, F_FV50S],
+      pontos: [
         {
-          quem: 'simon',
-          emocao: 'serio',
-          texto: 'Numa máquina de **24-30HP**, o sistema começou a apresentar código `PP` após uma hora de operação e o óleo do visor do compressor parecia espumar.',
-          fonte: [F_PP, F_OLEO],
-        },
-        {
-          quem: 'juninho',
-          emocao: 'curioso',
-          texto: 'Tinha alguma válvula de expansão jogando líquido direto na linha de sucção, Simon?',
-        },
-        {
-          quem: 'simon',
-          emocao: 'alerta',
-          texto: 'A `SV2` de injeção de líquido tinha travado mecanicamente aberta! O superheat de descarga caía para ≤ **0°C** por 20 minutos e a placa disparava `PP` para evitar calço hidráulico!',
-          fonte: F_PP,
-        },
-        {
-          quem: 'bia',
-          emocao: 'animado',
-          texto: 'Substituímos a `SV2` travada, revisamos a carga de óleo `FV50S` (que no chassi **24-30HP** leva 9L na referência de reposição) e o superheat voltou ao normal!',
-          fonte: F_OLEO,
-        },
-      ],
-    },
-
-    // ── 5. MITO OU VERDADE ──────────────────────────────────────────────────
-    {
-      id: 'mito-1',
-      tipo: 'mitoVerdade',
-      afirmacao: 'A 25°C, o sensor NTC de ambiente/trocador (T3/T4/T6A/T6B) mede aproximadamente 10 kΩ, enquanto o sensor de topo/descarga do compressor (T7C1/2) mede aproximadamente 55 kΩ.',
-      verdade: true,
-      fonte: F_NTC,
-      explicacao: [
-        {
-          quem: 'bia',
-          emocao: 'animado',
-          texto: 'Verdade! Jamais intercambie os dois: a **25°C**, ambiente/trocador = **~10 kΩ** e topo do compressor/descarga = **~55 kΩ**.',
-          fonte: F_NTC,
-        },
-      ],
-    },
-    {
-      id: 'mito-2',
-      tipo: 'mitoVerdade',
-      afirmacao: 'Um compressor cuja resistência de isolação para a carcaça está abaixo de 100 quilo-ohms e resistência entre fases acima de 5Ω pode continuar operando normalmente.',
-      verdade: false,
-      fonte: F_COMP_5OHM,
-      explicacao: [
-        {
-          quem: 'simon',
-          emocao: 'alerta',
-          texto: 'Mito! Pelo fluxograma do manual, resistência entre fases > **5Ω** ou resistência de isolação < 100 quilo-ohms exige substituição imediata do compressor.',
-          fonte: F_COMP_5OHM,
-        },
-      ],
-    },
-
-    // ── 6. DESAFIO DO BALCÃO + INTERAÇÃO ────────────────────────────────────
-    {
-      id: 'desafio-1',
-      tipo: 'quiz',
-      enunciado: 'Qual é o volume de referência de óleo sintético FV50S indicado no procedimento de reposição por classe de capacidade (8-12HP, 14-16HP, 18-22HP e 24-30HP)?',
-      fonte: F_OLEO,
-      opcoes: [
-        {
-          id: 'a',
-          texto: '8-12HP → 4L | 14-16HP → 5L | 18-22HP → 6L | 24-30HP → 9L.',
+          id: 'p1',
+          rotulo: 'Sensor defeituoso (ou trocado por modelo errado!): a 25°C o de descarga deve marcar ~55 kΩ, enquanto ~10 kΩ é do sensor ambiente/trocador',
           correta: true,
           feedback: [
             {
-              quem: 'simon',
+              quem: 'bia',
               emocao: 'animado',
-              texto: 'Gabarito de ouro! Óleo `FV50S`: **8-12HP**→4L, **14-16HP**→5L, **18-22HP**→6L e **24-30HP**→9L.',
-              fonte: F_OLEO,
+              texto:
+                'Olho de laboratório! **10 kΩ** a **25°C** é curva de ambiente/trocador (`T3`/`T4`). O de topo/descarga tem que marcar ~**55 kΩ** a **25°C** — alguém pôs o sensor errado ou ele desviou da curva!',
+              fonte: F_SENS_25,
             },
           ],
         },
         {
-          id: 'b',
-          texto: 'Todas as classes utilizam apenas 1 litro de óleo mineral.',
+          id: 'p2',
+          rotulo: 'Leitura perfeita: todos os sensores NTC do TVR Pro CO valem 10 kΩ a 25°C',
+          correta: false,
+          feedback: [
+            {
+              quem: 'simon',
+              emocao: 'alerta',
+              texto:
+                'Pegadinha clássica! Só ambiente/trocador vale ~**10 kΩ** a **25°C**; topo de compressor/descarga vale ~**55 kΩ**!',
+              fonte: F_SENS_25,
+            },
+          ],
+        },
+        {
+          id: 'p3',
+          rotulo: 'Significa que o sensor está aberto (circuito rompido)',
+          correta: false,
           feedback: [
             {
               quem: 'bia',
-              emocao: 'alerta',
-              texto: 'O óleo é sintético `FV50S` e os volumes vão de 4L (**8-12HP**) até 9L (**24-30HP**)!',
-              fonte: F_OLEO,
-            },
-          ],
-        },
-        {
-          id: 'c',
-          texto: '8-12HP → 9L e 24-30HP → 4L.',
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'serio',
-              texto: 'Invertido! **8-12HP** leva 4L e o chassi maior **24-30HP** leva 9L de `FV50S`.',
-              fonte: F_OLEO,
+              emocao: 'didatico',
+              texto:
+                'Sensor aberto marca MΩ ou infinito! **10 kΩ** a **25°C** num ponto que exige ~**55 kΩ** indica desvio severo ou sensor trocado de família.',
+              fonte: F_SENS_25,
             },
           ],
         },
@@ -322,74 +264,208 @@ export default {
     {
       id: 'calc-1',
       tipo: 'calculadora',
-      titulo: 'Identificação de Sensor NTC a 25°C',
-      enunciado: 'Você está testando um sensor de temperatura de topo/descarga do compressor (T7C1) imerso em água a 25°C. Qual valor aproximado de resistência em kΩ você deve encontrar no multímetro?',
-      formula: 'R_descarga(25°C) ≈ 55 kΩ (54,89 kΩ na tabela)',
-      unidade: 'kΩ',
-      respostaCorreta: 55,
-      tolerancia: 1.5,
-      opcoesRapidas: [10, 29, 55, 180],
+      titulo: 'Conta de Logística — Estoque de Óleo Exclusivo FV50S pós-Contaminação',
+      formula: 'Óleo Total (L) = Volume Módulo Grande + (2 × Volume Módulos Menores)',
+      enunciado:
+        'Numa bateria modular contaminada com óleo escuro, você precisa fazer limpeza completa e recarga de óleo exclusivo **FV50S** em **1** módulo **24-30HP** (9L) e **2** módulos **14-16HP** (5L cada). Quantos **litros** de `FV50S` você precisa levar pra obra?',
+      unidade: 'litros',
+      respostaCorreta: 19,
+      tolerancia: 0.2,
       leituras: [
-        { rotulo: 'Temperatura de ensaio', valor: '25°C' },
-        { rotulo: 'Tipo de sensor', valor: 'Topo compressor / descarga (T7C1/2)' },
+        { rotulo: '1× Módulo 24-30HP', valor: '9 L de FV50S' },
+        { rotulo: '2× Módulos 14-16HP', valor: '5 L cada (FV50S)' },
+        { rotulo: 'Óleo obrigatório', valor: 'Exclusivo FV50S (PVE)' },
       ],
-      fonte: F_NTC,
+      opcoesRapidas: [14, 15, 19, 27],
+      fonte: F_FV50S,
       explicacaoSucesso: [
         {
-          quem: 'bia',
+          quem: 'simon',
           emocao: 'animado',
-          texto: 'Na mosca! A **25°C**, o sensor de descarga mede **~55 kΩ** (enquanto o de ambiente/trocador mede **~10 kΩ**).',
-          fonte: F_NTC,
+          texto:
+            'Almoxarifado redondo! `9 + (2 × 5)` = 19 litros de `FV50S` na carrinha — zero improviso com óleo errado e zero retorno por falta de fluido!',
+          fonte: F_FV50S,
         },
       ],
       explicacaoErro: [
         {
-          quem: 'simon',
-          emocao: 'alerta',
-          texto: 'Lembre-se da regra a **25°C**: sensor de ambiente/trocador = **~10 kΩ**; sensor de topo/descarga do compressor = **~55 kΩ**.',
-          fonte: F_NTC,
+          quem: 'bia',
+          emocao: 'bem-humorado',
+          texto:
+            'Puxa da tabela do `FV50S`: **24-30HP** leva 9L e cada **14-16HP** leva 5L (`2 × 5 = 10`). Soma `9 + 10` = 19 litros!',
+          fonte: F_FV50S,
         },
       ],
     },
 
-    // ── 7. FILOSOFIA DE BALCÃO ──────────────────────────────────────────────
+    // ── 5. CAUSO DE OBRA & MITOS ────────────────────────────────────────────
+    {
+      id: 'causo-1',
+      tipo: 'causo',
+      titulo: 'O Compressor Novo que Durou 40 Dias Porque Ninguém Olhou o Óleo Velho',
+      fonte: [F_8PASSOS, F_FV50S],
+      falas: [
+        {
+          quem: 'simon',
+          emocao: 'serio',
+          texto:
+            'Uma empresa terceirizada trocou um compressor queimado numa **24-30HP**, botou o novo, fez vácuo rápido e entregou. Quarenta dias depois, o compressor novo travou igualzinho.',
+          fonte: F_FV50S,
+        },
+        {
+          quem: 'juninho',
+          emocao: 'curioso',
+          texto:
+            'O que eles pularam na hora da troca?',
+        },
+        {
+          quem: 'simon',
+          emocao: 'ironico',
+          texto:
+            'Não agitaram nem drenaram o óleo pra olhar a cor! O óleo estava preto de contaminação ácida — deixaram o separador velho, os acumuladores velhos e ainda completaram com óleo errado em vez de 9L de **FV50S**.',
+          fonte: [F_8PASSOS, F_FV50S],
+        },
+        {
+          quem: 'bia',
+          emocao: 'aprovando',
+          texto:
+            'A economia de pular os passos 2 a 5 custou o dobro em compressor e mão de obra. Óleo preto exige limpeza sistêmica completa!',
+          fonte: [F_8PASSOS, F_FV50S],
+        },
+      ],
+    },
+    {
+      id: 'mito-1',
+      tipo: 'mitoVerdade',
+      afirmacao:
+        'A proteção escalada xH9 trava com reinício manual quando xP9 (falha de velocidade do fan) ocorre 10 vezes em 120 minutos.',
+      verdade: true,
+      fonte: [F_FAN_540, F_ESCAL],
+      explicacao: [
+        {
+          quem: 'simon',
+          emocao: 'aprovando',
+          texto:
+            'Verdade! São 4 travamentos escalados: `P2→H5` (3×/60 min), `P4→H6` (3×/100 min), `PL→C7` (3×/100 min) e `xP9→xH9` (10×/120 min)!',
+          fonte: F_ESCAL,
+        },
+      ],
+    },
+    {
+      id: 'mito-2',
+      tipo: 'mitoVerdade',
+      afirmacao:
+        'Se faltar óleo FV50S na hora de trocar o compressor do TVR Pro CO, posso completar com qualquer óleo sintético que tiver no carro.',
+      verdade: false,
+      fonte: F_FV50S,
+      explicacao: [
+        {
+          quem: 'bia',
+          emocao: 'alerta',
+          texto:
+            'Mito destruidor! O manual exige **exclusivamente FV50S** nas quantidades exatas (4L **8-12HP**, 5L **14-16HP**, 6L **18-22HP**, 9L **24-30HP**).',
+          fonte: F_FV50S,
+        },
+      ],
+    },
+
+    // ── 6. FILOSOFIA DE BALCÃO (LOUIS PASTEUR) ──────────────────────────────
     {
       id: 'filo-1',
       tipo: 'filosofia',
-      titulo: 'Tabela de Termistor é Bússola de Bolso',
-      principio: 'Princípio de Ofício: Medir resistência de NTC sem saber a temperatura ambiente é olhar bússola sem saber onde fica o norte.',
+      titulo: 'Louis Pasteur na Oficina: Não Se Coloca Órgão Novo em Corpo Contaminado',
+      principio:
+        'Substituir o componente queimado sem eliminar a contaminação que o matou garante a repetição exata da falha em prazo ainda menor.',
       falas: [
         {
           quem: 'marta',
           emocao: 'filosofico',
-          texto: 'Densidade de calda de açúcar muda conforme a temperatura da panela; se medir quente achando que está fria, erra o ponto do doce.',
+          texto:
+            'Se azedou o leite dentro da jarra, não adianta só derramar o que tá por cima e jogar leite fresco em cima do fundo sujo — em duas horas o leite bom vira coalhada igual.',
         },
         {
           quem: 'simon',
           emocao: 'filosofico',
-          texto: 'Termistor NTC é igualzinho, Dona Marta! Sempre cruze a temperatura no termômetro com os **~10 kΩ** ou **~55 kΩ** a **25°C** antes de trocar o sensor.',
-          fonte: F_NTC,
+          texto:
+            'Louis Pasteur provou que o inimigo invisível contamina tudo o que toca. Numa queima de compressor, óleo escuro significa circuito inteiro infectado: sem limpar filtros, trocar separador/acumulador e usar **FV50S** puro, o compressor novo já nasce condenado.',
+          fonte: [F_8PASSOS, F_FV50S],
         },
       ],
     },
 
-    // ── 8. SAIDEIRA ─────────────────────────────────────────────────────────
+    // ── 7. QUIZ FINAL ───────────────────────────────────────────────────────
+    {
+      id: 'desafio-1',
+      tipo: 'quiz',
+      enunciado:
+        'Qual conjunto de valores de diagnóstico do Tópico 06-03 fecha 100% com o manual?',
+      fonte: [F_SENS_25, F_DC_REF, F_PP, F_FV50S, F_P1],
+      opcoes: [
+        {
+          id: 'a',
+          texto:
+            'A 25°C: ambiente/trocador ~10 kΩ e descarga ~55 kΩ; Fan DC P-N = 540V DC; PP = superheat ≤ 0°C/20 min ou ≤ 5°C/60 min; óleo exclusivo FV50S (4/5/6/9L).',
+          correta: true,
+          feedback: [
+            {
+              quem: 'simon',
+              emocao: 'animado',
+              texto:
+                'Diagnóstico cirúrgico! **10 kΩ** vs **55 kΩ** a **25°C**, **540V** DC no fan module, `PP` protegendo contra golpe de líquido e **FV50S** nas doses exatas!',
+              fonte: [F_SENS_25, F_DC_REF, F_PP, F_FV50S],
+            },
+          ],
+        },
+        {
+          id: 'b',
+          texto:
+            'A 25°C: descarga ~10 kΩ e ambiente ~55 kΩ; Fan DC P-N em baixa tensão; óleo mineral comum na troca.',
+          feedback: [
+            {
+              quem: 'bia',
+              emocao: 'rindo',
+              texto:
+                'Invertido nos sensores, errado na tensão (**540V** DC) e fatal no óleo (só **FV50S**)!',
+              fonte: [F_SENS_25, F_DC_REF, F_FV50S],
+            },
+          ],
+        },
+        {
+          id: 'c',
+          texto:
+            'H8 indica pressão acima de 4,3 MPa e óleo preto dispensa trocar separador e acumulador.',
+          feedback: [
+            {
+              quem: 'simon',
+              emocao: 'alerta',
+              texto:
+                '`H8` dispara em pressão ≤ **0,3 MPa** (sensor HP), e óleo preto obriga trocar separadores, acumuladores e lavar todo o circuito!',
+              fonte: [F_H8, F_8PASSOS],
+            },
+          ],
+        },
+      ],
+    },
+
+    // ── 8. REFERÊNCIA & SAIDEIRA ────────────────────────────────────────────
     {
       id: 'ref-1',
       tipo: 'referencia',
-      texto: 'Quer consultar as duas tabelas completas de resistência por temperatura dos sensores NTC? Abra a aba **Tabelas & Parâmetros**.',
+      texto:
+        'Quer as curvas completas R×T dos sensores (Tables 6-3.1 e 6-3.2), todos os subcódigos `xL` e a tabela de óleo `FV50S`? Abre **Tabelas**.',
       alvo: { aba: 'tabelas' },
     },
     {
       id: 'saideira',
       tipo: 'saideira',
       pontos: [
-        '**Gatilhos Série P:** `P1` ≥ **4,3 MPa**; `P2` ≤ **0,05 MPa**; `P4` ≥ **120°C**; `P5` (`T3`) ≥ **65°C**; `PL` (`TF1/2`) ≥ **80°C**; `PP` = superheat ≤ **0°C** (20 min) ou ≤ **5°C** (60 min).',
-        '**Inversor e Óleo FV50S:** `xL1` < 350 volts, `xL2` > **700V**, fan module P-N = **540V** DC, e óleo `FV50S`: **8-12HP**→4L, **14-16HP**→5L, **18-22HP**→6L, **24-30HP**→9L.',
-        '**Duas famílias NTC a 25°C:** ambiente/trocador = **~10 kΩ**; topo do compressor/descarga = **~55 kΩ**.',
+        '**Alertas críticos:** `P1` (≥ **4,3 MPa** / ≤ **4,0 MPa**), `H8` (≤ **0,3 MPa**), `PP` (superheat ≤ **0°C**/20 min ou ≤ **5°C**/60 min) e 4 travamentos (`H5`, `H6`, `C7`, `xH9`).',
+        '**Multímetro rápido:** a **25°C**, ambiente/trocador = ~**10 kΩ** e descarga = ~**55 kΩ**; inversor `P-N` = **450-650V** (`xL2` > **700V**) e fan `P-N` = **540V** DC.',
+        '**Troca de compressor:** agitar/drenar e olhar a cor do óleo — preto = trocar separadores/acumuladores e limpar tudo; usar só **FV50S** (4L **8-12HP**, 5L **14-16HP**, 6L **18-22HP**, 9L **24-30HP**).',
       ],
-      proxima: 'No Tópico 06-04 (última aula do curso!) vamos fechar com chave de ouro: RS-485 avançado, teste de diodo do IGBT/IPM, Megger e química do PVE FV50S!',
-      fonte: [F_P1, F_P2, F_P4, F_P6, F_PL, F_PP, F_XL1, F_XL2, F_P7_540, F_OLEO, F_NTC],
+      proxima:
+        'No último tópico do curso (06-04) fechamos com chave de ouro: RS-485 no osciloscópio, modo diodo no IPM, P-traps e a química mortal do Copper Plating!',
+      fonte: [F_P1, F_H8, F_PP, F_ESCAL, F_SENS_25, F_DC_REF, F_8PASSOS, F_FV50S],
     },
   ],
 };

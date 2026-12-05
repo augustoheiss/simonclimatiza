@@ -1,5 +1,5 @@
 // src/data/conversas/instalacao-hvac/05-01.js
-// Roteiro "Papo de Balcão" — Curso de Instalação HVAC · Aula 05-01
+// Roteiro "Papo de Balcão" (Padrão C.A.F.É. v2) — Curso de Instalação HVAC · Aula 05-01
 // Todos os dados numéricos possuem âncora literal verificada por `npm run validar:conversas`.
 
 export default {
@@ -9,7 +9,7 @@ export default {
   status: 'publicado',
   revisao: {
     tecnica: 'Simon Souza — Revisão Técnica Integral',
-    data: '2026-10-14',
+    data: '2026-12-05',
   },
   cenario: 'obra-forro',
   duracaoMin: 10,
@@ -17,45 +17,40 @@ export default {
     {
       id: 'cena-1',
       tipo: 'cena',
-      texto: 'Sexta, 7h30. Salão corporativo em obras. No teto, uma unidade Cassete de 4 vias e uma evaporadora Built-In dutada suspensa em varões roscados.',
+      texto: 'Sexta-feira, 7h30. Salão corporativo em acabamento. No teto estão um Cassete 4 vias e uma evaporadora Built-In dutada em varões roscados, enquanto o eletricista mede um lustre gigante bem na frente de uma aleta.',
     },
     {
       id: 'fala-1',
       tipo: 'fala',
       quem: 'juninho',
       emocao: 'curioso',
-      texto: 'Simon, o eletricista quer instalar uma luminária pendente grandona bem na frente da aleta do Cassete, a uns 20 centímetros da saída de ar. Tem problema?',
+      texto: 'Simon, o eletricista quer pendurar uma luminária grandona a um palmo da boca do Cassete pra centralizar na mesa. Deixo ele furar o gesso ali?',
     },
     {
       id: 'fala-2',
       tipo: 'fala',
       quem: 'simon',
       emocao: 'alerta',
-      texto: 'Embarga essa luminária agora, Ju! As unidades Cassete dependem do **Efeito Coanda**: o jato de ar frio cola no forro de gesso por baixa pressão e viaja longe antes de descer suavemente!',
+      texto: 'Segura a furadeira desse rapaz, Ju! O Cassete só distribui ar longe por causa do **Efeito Coanda**: o jato frio cola no teto por baixa pressão e escorrega suave antes de descer na sala.',
     },
     {
       id: 'fala-3',
       tipo: 'fala',
       quem: 'bia',
       emocao: 'serio',
-      texto: 'Se tiver uma viga, sanca ou luminária no caminho, rompe a camada limite do Efeito Coanda! O ar gelado bate no obstáculo e mergulha direto de volta para a grade central de retorno!',
+      texto: 'Se uma viga, sanca ou luminária cortar esse jato, você quebra a camada limite: o ar gelado rebate direto pro retorno central, engana o sensor e desliga a máquina com a sala quente!',
     },
     {
       id: 'fala-4',
       tipo: 'fala',
       quem: 'simon',
-      texto: 'Aí o sensor de retorno acha que a sala já gelou e desliga o compressor com o salão fervendo! Para evitar essa quebra de camada, exige-se distância livre de **500mm a 1000mm** de qualquer obstáculo.',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'Para evitar essa quebra de camada, exige-se distância de 500mm a 1000mm de qualquer obstáculo.',
-      },
-    },
-    {
-      id: 'fala-5',
-      tipo: 'fala',
-      quem: 'bia',
-      texto: 'E olha a geometria hidráulica do Cassete: a bomba centrífuga interna eleva o condensado verticalmente em **850 mm a 910 mm** acima da bandeja (a famosa *Lift Trap*) antes de cair com **1%** de declive!',
+      emocao: 'didatico',
+      texto: 'Regra de ouro: mantenha **500mm a 1000mm** livres de qualquer obstáculo no teto. E na bomba interna do Cassete, a subida vertical (*Lift Trap*) vai de **850 mm a 910 mm** acima da bandeja antes de descer com mínimo de **1%** de queda!',
       fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'Para evitar essa quebra de camada, exige-se distância de 500mm a 1000mm de qualquer obstáculo.',
+        },
         {
           campo: 'conteudo_html',
           trecho: 'As unidades cassete operam com bombas centrífugas internas capazes de elevar a água condensada verticalmente em 850 mm a 910 mm acima da bandeja.',
@@ -69,110 +64,178 @@ export default {
     {
       id: 'aposta-1',
       tipo: 'escolha',
-      pergunta: 'Em uma unidade evaporadora Built-In Dutada (oculta no forro): por que é proibido deixar o retorno aberto sugando ar solto direto do entreforro (Open Plenum) sem duto de retorno?',
+      pergunta: 'Agora olhando para a unidade Built-In Dutada (oculta no forro): o empreiteiro sugere economizar o duto de retorno deixando a traseira aberta puxando ar solto do entreforro (*Open Plenum*). Por que você recusa?',
       opcoes: [
         {
           id: 'a',
-          texto: 'Porque o ar do entreforro é limpo demais e esfria rápido demais.',
+          texto: 'Porque sem duto de retorno a máquina puxa ar demais e acaba congelando o motor do ventilador centrífugo.',
           reacao: [
             {
-              quem: 'simon',
-              emocao: 'ironico',
-              texto: 'Limpo demais?! Já olhou o que tem em cima de um forro comercial antigo, Ju?',
+              quem: 'bia',
+              emocao: 'didatico',
+              texto: 'O perigo não é "ar limpo demais" — é o veneno que o entreforro esconde acima do gesso!',
             },
           ],
         },
         {
           id: 'b',
-          texto: 'Porque o entreforro não é selado: a máquina suga poeira de fibra mineral, calor da laje superior, ar não tratado de frestas e contaminantes biológicos/VOCs, destruindo a eficiência e a qualidade do ar.',
+          texto: 'Porque o entreforro não é selado: a máquina aspira poeira de obra, calor da laje superior, ar não filtrado de frestas e contaminantes biológicos, arruinando eficiência e qualidade do ar.',
           ideal: true,
           reacao: [
             {
               quem: 'bia',
               emocao: 'animado',
-              texto: 'Na mosca! O retorno deve ser **100% dutado** desde a grelha do ambiente até a caixa plenum traseira da máquina, isolado termicamente!',
+              texto: 'Cirúrgico! O retorno tem que ser **100% dutado** e isolado da grelha da sala direto até o plenum traseiro da máquina!',
             },
           ],
         },
         {
           id: 'c',
-          texto: 'Porque o ventilador centrífugo só funciona sem filtro.',
+          texto: 'Só há problema se o forro for de drywall; em forro modular removível o retorno aberto funciona igual.',
           reacao: [
             {
-              quem: 'bia',
-              texto: 'Jamais opere sem filtro: a serpentina entope e perde toda a troca térmica!',
+              quem: 'simon',
+              emocao: 'alerta',
+              texto: 'Forro modular é ainda mais cheio de frestas, poeira de fibra mineral e ar quente de corredores vizinhos! Retorno de elite é sempre dutado.',
             },
           ],
         },
       ],
     },
     {
-      id: 'fala-6',
+      id: 'fala-5',
       tipo: 'fala',
       quem: 'simon',
-      texto: 'E na saída e entrada da unidade Built-In, para não passar vibração da máquina para os dutos de chapa, instalamos o **colarinho de lona flexível** (*Canvas Connector*)!',
-    },
-    {
-      id: 'fala-7',
-      tipo: 'fala',
-      quem: 'bia',
-      emocao: 'alerta',
-      texto: 'Mas atenção à regra da lona: ela deve ter comprimento menor que **250 mm** (10 polegadas) e ficar perfeitamente alinhada e esticada, sem dobrar nem colapsar na sucção!',
+      emocao: 'didatico',
+      texto: 'Na boca da Built-In, para a vibração não virar tambor no duto metálico, vai **colarinho de lona flexível** (*Canvas Connector*) — sempre esticado, alinhado e menor que **250 mm** (10 polegadas)!',
       fonte: {
         campo: 'conteudo_html',
         trecho: 'comprimento menor que 250 mm (10 polegadas) e estar perfeitamente alinhados',
       },
     },
     {
-      id: 'fala-8',
+      id: 'fala-6',
+      tipo: 'fala',
+      quem: 'bia',
+      emocao: 'alerta',
+      texto: 'E cuidado com duto flexível sanfonado: se não for bem esticado, a rugosidade interna pode quadruplicar o atrito! Limite ao ramal final de no máximo **1,5** metros até o difusor.',
+      fonte: {
+        campo: 'infobox_campo',
+        trecho: 'Limite o uso de dutos flexíveis a ramais finais de no máximo 1,5 metros para acoplamento final a difusores',
+      },
+    },
+    {
+      id: 'fala-7',
       tipo: 'fala',
       quem: 'simon',
-      texto: 'E na fixação dos 4 varões roscados no teto: sempre use sistema de **porca e contraporca travadas** (*Double-Nut Locking*) com arruela e coxim de borracha para a vibração nunca desenroscar o nível!',
+      emocao: 'serio',
+      texto: 'Nos 4 varões roscados do teto, sempre trava com **porca e contraporca** (*Double-Nut*) + coxim de borracha. E nunca entregue Built-In sem ajustar a **Pressão Estática (TESP)** na placa!',
+    },
+    {
+      id: 'fala-8',
+      tipo: 'fala',
+      quem: 'marta',
+      emocao: 'curioso',
+      texto: 'Voltando naquele dreno do Cassete, Simon: depois que a bomba sobe a água até o ponto alto no forro, quanto de espaço eu preciso guardar pro resto da descida horizontal?',
     },
     {
       id: 'fala-9',
       tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'curioso',
-      texto: 'Bia, e quando a gente instala os dutos num Built-In Inverter, a máquina adivinha sozinha o tamanho do duto ou a gente precisa configurar a pressão estática (TESP) no controle?',
+      quem: 'bia',
+      emocao: 'animado',
+      texto: 'Conta simples de obra, Dona Marta! A regra mínima pós-subida é **1%** (1:100 — ou seja, 10 milímetros de queda por metro). Vamos calcular na prática!',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'A linha de descarga do dreno deve subir verticalmente logo na saída da boia antes de inclinar horizontalmente com no mínimo 1% (1:100) de declive',
+      },
+    },
+    {
+      id: 'calc-1',
+      tipo: 'calculadora',
+      titulo: 'Conta de Forro — Queda Horizontal Pós-Lift Trap do Cassete (1%)',
+      formula: 'Queda_Mínima (mm) = Comprimento (m) × 10 mm/m',
+      enunciado: 'Após subir na bomba interna do Cassete (faixa **850 mm a 910 mm**), o trecho horizontal do dreno cruza **10 metros** de forro com o declive mínimo exigido de **1%** (1:100 — 10 milímetros por metro). Quantos **mm** de queda vertical esse trecho exige?',
+      leituras: [
+        { rotulo: 'Elevação da Bomba Interna', valor: '850 mm a 910 mm' },
+        { rotulo: 'Trecho Horizontal no Forro', valor: '10 metros' },
+        { rotulo: 'Declive Mínimo Pós-Subida', valor: '1% (1:100)' },
+      ],
+      unidade: 'mm',
+      respostaCorreta: 100,
+      tolerancia: 1,
+      opcoesRapidas: [10, 50, 100, 250],
+      fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'As unidades cassete operam com bombas centrífugas internas capazes de elevar a água condensada verticalmente em 850 mm a 910 mm acima da bandeja.',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'A linha de descarga do dreno deve subir verticalmente logo na saída da boia antes de inclinar horizontalmente com no mínimo 1% (1:100) de declive',
+        },
+      ],
+      explicacaoSucesso: [
+        {
+          quem: 'simon',
+          emocao: 'animado',
+          texto: 'Cravado! Dez metros a **1%** (1:100) pedem cem milímetros de queda livre até a prumada — conferiu isso antes de fixar o Cassete, nunca mais briga com viga no caminho!',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'inclinar horizontalmente com no mínimo 1% (1:100) de declive',
+          },
+        },
+      ],
+      explicacaoErro: [
+        {
+          quem: 'bia',
+          emocao: 'didatico',
+          texto: 'Na escala **1%** (1:100), cada metro pede dez milímetros de queda: multiplique dez metros por dez e chega a **100** milímetros!',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'inclinar horizontalmente com no mínimo 1% (1:100) de declive',
+          },
+        },
+      ],
     },
     {
       id: 'causo-1',
       tipo: 'causo',
-      titulo: 'O Zé Gambiarra e o Built-In que “Assoviava” nas Portas',
+      titulo: 'O Apartamento de Luxo Onde as Grelhas Assoviavam Como Turbina',
       falas: [
         {
           quem: 'simon',
           emocao: 'serio',
-          texto: 'Num apartamento de alto padrão, o Zé instalou um Built-In com apenas dois metros de duto retinho, mas configurou a **Pressão Estática Externa (TESP)** na placa para o valor máximo industrial!',
+          texto: 'Num apartamento recém-reformado, a equipe instalou um Built-In com só dois metros de duto retinho — mas deixou a **Pressão Estática Externa (TESP)** na placa travada no nível máximo industrial!',
         },
         {
           quem: 'bia',
           emocao: 'alerta',
-          texto: 'Com TESP alta demais para um duto curto de baixa perda, a vazão (CFM) disparou! Parecia uma turbina de avião nas grelhas e a velocidade do ar arrancava água da bandeja!',
+          texto: 'Com TESP alta demais num duto curto, o ar voou acima dos limites acústicos: parecia turbina de avião nas grelhas e o vento arrancava gotas d’água da bandeja pra dentro do duto!',
         },
         {
-          quem: 'simon',
-          texto: 'E se configurar TESP baixa demais num duto longo, a vazão morre e a serpentina congela! Por isso ajustamos a curva de pressão estática pela tabela OEM ou ativamos o *Auto-ESP* no comissionamento.',
+          quem: 'marta',
+          emocao: 'risada',
+          texto: 'O morador pagou fortuna por silêncio de hotel cinco estrelas e ganhou pista de decolagem na sala de TV! Bastava ajustar a TESP ou rodar o *Auto-ESP*.',
         },
       ],
     },
     {
       id: 'mito-1',
       tipo: 'mitoVerdade',
-      afirmacao: 'Unidades Piso-Teto instaladas na posição horizontal junto ao forro podem ficar inclinadas para a frente para jogar o ar mais rápido no chão.',
+      afirmacao: 'Unidades Piso-Teto instaladas na horizontal junto ao teto podem ficar ligeiramente tombadas para a frente para jogar o vento mais rápido no piso.',
       verdade: false,
       explicacao: [
         {
           quem: 'simon',
-          texto: 'Mito! Se inclinar para a frente contra o caimento da bandeja de dreno, a água acumula na borda frontal e escorre pela carcaça em cima do cliente!',
+          emocao: 'alerta',
+          texto: 'Mito! Tombar a evaporadora contra o caimento da bandeja faz o condensado acumular na borda dianteira e escorrer pela carenagem direto na cabeça do cliente.',
         },
       ],
     },
     {
       id: 'mito-2',
       tipo: 'mitoVerdade',
-      afirmacao: 'As bombas centrífugas internas de unidades Cassete são projetadas para elevar a água condensada verticalmente em 850 mm a 910 mm acima da bandeja antes do trecho horizontal.',
+      afirmacao: 'As bombas centrífugas internas de unidades Cassete elevam o condensado verticalmente de 850 mm a 910 mm acima da bandeja antes da queda horizontal.',
       verdade: true,
       fonte: {
         campo: 'conteudo_html',
@@ -181,7 +244,8 @@ export default {
       explicacao: [
         {
           quem: 'bia',
-          texto: 'Verdade! Respeite o teto de elevação vertical de **850 mm a 910 mm** da bomba interna e, a partir do ponto alto, desça com no mínimo **1%** de declividade.',
+          emocao: 'aprovando',
+          texto: 'Verdade! Respeite essa janela de **850 mm a 910 mm** no *Lift Trap* e, do ponto mais alto em diante, caia com no mínimo **1%** de declividade.',
           fonte: [
             {
               campo: 'conteudo_html',
@@ -196,9 +260,37 @@ export default {
       ],
     },
     {
+      id: 'filosofia-1',
+      tipo: 'filosofia',
+      titulo: 'Henri Coanda e a Arte de Tornar o Conforto Invisível',
+      falas: [
+        {
+          quem: 'bia',
+          emocao: 'filosofico',
+          texto: 'Henri Coanda era engenheiro aeronáutico e descobriu por que um jato de fluido abraça uma superfície lisa. O mesmo princípio que guia asas de avião é o que faz o Cassete gelar um salão sem bater vento na nuca de ninguém.',
+        },
+        {
+          quem: 'simon',
+          emocao: 'filosofico',
+          texto: 'Quando você conversa com o arquiteto e explica por que precisa de **500mm a 1000mm** livres e lona abaixo de **250 mm**, você deixa de ser "o cara do ar" e vira consultor técnico respeitado na mesa.',
+          fonte: [
+            {
+              campo: 'conteudo_html',
+              trecho: 'Para evitar essa quebra de camada, exige-se distância de 500mm a 1000mm de qualquer obstáculo.',
+            },
+            {
+              campo: 'conteudo_html',
+              trecho: 'comprimento menor que 250 mm (10 polegadas) e estar perfeitamente alinhados',
+            },
+          ],
+        },
+      ],
+      principio: 'Henri Coanda no entreforro: a melhor climatização comercial é a que ninguém vê, ninguém ouve e todo mundo sente.',
+    },
+    {
       id: 'desafio-1',
       tipo: 'quiz',
-      enunciado: 'Por que a conexão flexível de lona (Canvas Connector) entre a saída da evaporadora Built-In e o duto metálico deve ter menos de 250 mm e ficar esticada sem dobras?',
+      enunciado: 'Por que a conexão flexível de lona (Canvas Connector) entre a Built-In e o duto de chapa precisa ter menos de 250 mm e ficar bem esticada sem folgas?',
       fonte: {
         campo: 'conteudo_html',
         trecho: 'comprimento menor que 250 mm (10 polegadas) e estar perfeitamente alinhados',
@@ -206,7 +298,7 @@ export default {
       opcoes: [
         {
           id: 'a',
-          texto: 'Porque lonas longas ou frouxas colapsam/vibram com a pressão do ar, gerando perda de carga severa (TESP alta), turbulência e ruído aerodinâmico.',
+          texto: 'Porque lonas compridas ou frouxas colapsam/vibram na corrente de ar, disparando a perda de carga (TESP), a turbulência e o ruído.',
           correta: true,
           fonte: {
             campo: 'conteudo_html',
@@ -216,7 +308,7 @@ export default {
             {
               quem: 'bia',
               emocao: 'animado',
-              texto: 'Exato! Comprimento menor que **250 mm** (10 polegadas) e alinhamento perfeito desacoplam a vibração mecânica sem estrangular o fluxo de ar!',
+              texto: 'Na mosca! Menor que **250 mm** (10 polegadas) e alinhada: desacopla a vibração da máquina sem estrangular a boca do ventilador!',
               fonte: {
                 campo: 'conteudo_html',
                 trecho: 'comprimento menor que 250 mm (10 polegadas) e estar perfeitamente alinhados',
@@ -226,65 +318,33 @@ export default {
         },
         {
           id: 'b',
-          texto: 'Para poder fazer curvas de 90 graus usando só a lona mole.',
+          texto: 'Porque lonas maiores que 250 mm rasgam imediatamente quando o ventilador liga na velocidade média.',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'comprimento menor que 250 mm (10 polegadas) e estar perfeitamente alinhados',
+          },
           feedback: [
             {
               quem: 'simon',
-              texto: 'Usar lona flexível como curva de 90 graus estrangula a boca do ventilador!',
+              emocao: 'didatico',
+              texto: 'Elas não rasgam na partida — o problema é aerodinâmico: lona longa ou torta vibra, enruga e mata a pressão estática do sistema!',
             },
           ],
         },
-      ],
-    },
-    {
-      id: 'calc-1',
-      tipo: 'calculadora',
-      titulo: 'Calculadora Hidráulica de Cassete — Teto de Elevação Vertical (Lift Trap)',
-      formula: 'Elevação Máxima da Bomba Interna = 850 mm a 910 mm',
-      enunciado: 'Você está montando a subida vertical (*Lift Trap*) na saída da bomba centrífuga de uma unidade Cassete antes de entrar na queda horizontal de **1%**. Pelo texto técnico da aula (faixa de **850 mm a 910 mm**), qual é o limite **máximo** dessa elevação em **mm**?',
-      leituras: [
-        { rotulo: 'Faixa de Elevação (Cassete)', valor: '850 mm a 910 mm' },
-        { rotulo: 'Declive Horizontal Pós-Subida', valor: '1% (1:100)' },
-        { rotulo: 'Lona Flexível Máxima', valor: '250 mm' },
-      ],
-      unidade: 'mm',
-      respostaCorreta: 910,
-      tolerancia: 1,
-      opcoesRapidas: [250, 500, 850, 910],
-      fonte: [
         {
-          campo: 'conteudo_html',
-          trecho: 'As unidades cassete operam com bombas centrífugas internas capazes de elevar a água condensada verticalmente em 850 mm a 910 mm acima da bandeja.',
-        },
-        {
-          campo: 'conteudo_html',
-          trecho: 'A linha de descarga do dreno deve subir verticalmente logo na saída da boia antes de inclinar horizontalmente com no mínimo 1% (1:100) de declive',
-        },
-        {
-          campo: 'conteudo_html',
-          trecho: 'comprimento menor que 250 mm (10 polegadas) e estar perfeitamente alinhados',
-        },
-      ],
-      explicacaoSucesso: [
-        {
-          quem: 'simon',
-          emocao: 'animado',
-          texto: 'Cravado! O teto da faixa de **850 mm a 910 mm** garante que a bomba centrífuga vença a coluna hidrostática sem perder vazão.',
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'As unidades cassete operam com bombas centrífugas internas capazes de elevar a água condensada verticalmente em 850 mm a 910 mm acima da bandeja.',
-          },
-        },
-      ],
-      explicacaoErro: [
-        {
-          quem: 'bia',
-          emocao: 'alerta',
-          texto: 'Confira os números da aula: a bomba interna do Cassete eleva de **850 mm a 910 mm** acima da bandeja; o limite superior é **910 mm**.',
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'As unidades cassete operam com bombas centrífugas internas capazes de elevar a água condensada verticalmente em 850 mm a 910 mm acima da bandeja.',
-          },
+          id: 'c',
+          texto: 'Apenas para facilitar a substituição do filtro de tela pelo alçapão.',
+          feedback: [
+            {
+              quem: 'bia',
+              emocao: 'serio',
+              texto: 'A função da lona menor que **250 mm** é isolar vibração mecânica mantendo o escoamento aerodinâmico limpo!',
+              fonte: {
+                campo: 'conteudo_html',
+                trecho: 'comprimento menor que 250 mm (10 polegadas) e estar perfeitamente alinhados',
+              },
+            },
+          ],
         },
       ],
     },
@@ -292,7 +352,7 @@ export default {
       id: 'inspecao-1',
       tipo: 'inspecao',
       titulo: 'Inspeção Comercial — Cassete, Built-In e Efeito Coanda',
-      enunciado: 'Observe o slide de Instalação Comercial de Elite da Aula 05-01 e aponte a montagem que garante aerodinâmica e drenagem perfeitas:',
+      enunciado: 'Observe o slide de Instalação Comercial de Elite da Aula 05-01 e aponte a montagem que entrega aerodinâmica e drenagem impecáveis:',
       imagem: '/images/academia/hvac-instalacao/modulo05/modulo05-01/Modulo-05-01-Elite Commercial HVAC Installation Training-01.jpg',
       legendaImagem: 'Módulo 05-01 — Unidades Cassete, Built-In Dutadas e Piso-Teto',
       pontos: [
@@ -318,7 +378,7 @@ export default {
             {
               quem: 'bia',
               emocao: 'animado',
-              texto: 'Padrão arquitetônico de elite! Coanda livre (**500mm a 1000mm**), elevação respeitando **850 mm a 910 mm** e lona alinhada abaixo de **250 mm**.',
+              texto: 'Padrão de elite! Coanda livre (**500mm a 1000mm**), *Lift Trap* em **850 mm a 910 mm** e lona alinhada abaixo de **250 mm**.',
               fonte: [
                 {
                   campo: 'conteudo_html',
@@ -338,47 +398,22 @@ export default {
         },
         {
           id: 'p2',
-          rotulo: 'Cassete colado em viga que rebate o ar frio para o retorno e Built-In sugando poeira solta do entreforro sem duto de retorno.',
+          rotulo: 'Cassete colado em viga rebatendo ar frio no retorno e Built-In sugando poeira solta do entreforro sem duto de retorno.',
           correta: false,
           feedback: [
             {
               quem: 'simon',
-              texto: 'Quebra do Efeito Coanda + *Open Plenum* sujo = cliente reclamando de calor, poeira e conta de luz alta!',
+              emocao: 'alerta',
+              texto: 'Coanda quebrado + *Open Plenum* sujo = cliente passando calor, respirando poeira e pagando conta de luz alta!',
             },
           ],
         },
       ],
     },
     {
-      id: 'filosofia-1',
-      tipo: 'filosofia',
-      titulo: 'A Climatização Mais Bonita é Aquela que Ninguém Vê nem Ouve',
-      falas: [
-        {
-          quem: 'bia',
-          emocao: 'filosofico',
-          texto: 'Em obras de arquitetura de alto padrão, o nosso maior elogio é o silêncio. Quando um Built-In está nivelado na contraporca, com a lona abaixo de **250 mm** e a TESP calibrada, o ar acaricia a sala sem fazer alarde.',
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'comprimento menor que 250 mm (10 polegadas) e estar perfeitamente alinhados',
-          },
-        },
-        {
-          quem: 'simon',
-          emocao: 'filosofico',
-          texto: 'Dialogar com o arquiteto e mostrar por que precisamos de **500mm a 1000mm** livres pro Efeito Coanda é o que transforma o instalador num consultor respeitado na obra.',
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'Para evitar essa quebra de camada, exige-se distância de 500mm a 1000mm de qualquer obstáculo.',
-          },
-        },
-      ],
-      principio: 'Conforto de alto padrão exige domínio invisível da aerodinâmica no entreforro.',
-    },
-    {
       id: 'ref-1',
       tipo: 'referencia',
-      texto: 'Consulte os parâmetros de **Efeito Coanda** (**500mm a 1000mm**), **Lift Trap** (**850 mm a 910 mm**) e **TESP** na aba **Tabelas & Parâmetros**.',
+      texto: 'Consulte a tabela de velocidades NBR 16401, **Efeito Coanda** (**500mm a 1000mm**) e **Lift Trap** (**850 mm a 910 mm**) na aba **Bancada** (Tabelas).',
       alvo: { aba: 'tabelas' },
       fonte: [
         {
@@ -395,11 +430,11 @@ export default {
       id: 'saideira',
       tipo: 'saideira',
       pontos: [
-        '**Cassete e Efeito Coanda:** mantenha **500mm a 1000mm** livres de obstáculos no teto e respeite a subida *Lift Trap* de **850 mm a 910 mm** seguida de **1%** de queda.',
-        '**Built-In Dutado:** retorno **100% dutado** (proibido *Open Plenum*), lona flexível menor que **250 mm** e ajuste obrigatório da pressão estática (**TESP**).',
-        '**Suspensão Segura:** varões roscados travados com porca/contraporca (*Double-Nut*) e amortecedores elastoméricos.',
+        '**Cassete e Efeito Coanda:** deixe **500mm a 1000mm** livres de obstáculos no forro e respeite o *Lift Trap* de **850 mm a 910 mm** seguido de queda mínima de **1%**.',
+        '**Built-In Dutado:** retorno **100% dutado** (proibido *Open Plenum*), lona flexível menor que **250 mm**, duto flexível até **1,5** m e TESP ajustada.',
+        '**Suspensão blindada:** 4 varões com porca/contraporca (*Double-Nut*) e coxins elastoméricos.',
       ],
-      proxima: 'Na Aula 05-02 vamos dominar a dinâmica dos fluidos em redes VRF: Refnets, Vórtices de Dean e caixas BS de Recuperação de Calor.',
+      proxima: 'Na Aula 05-02 vamos entrar na engenharia pesada de tubulação VRF: Refnets, Vórtices de Dean e caixas BS de Recuperação de Calor.',
       fonte: [
         {
           campo: 'conteudo_html',
@@ -416,6 +451,10 @@ export default {
         {
           campo: 'conteudo_html',
           trecho: 'comprimento menor que 250 mm (10 polegadas) e estar perfeitamente alinhados',
+        },
+        {
+          campo: 'infobox_campo',
+          trecho: 'Limite o uso de dutos flexíveis a ramais finais de no máximo 1,5 metros',
         },
       ],
     },

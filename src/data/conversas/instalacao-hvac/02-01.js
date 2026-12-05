@@ -1,5 +1,5 @@
 // src/data/conversas/instalacao-hvac/02-01.js
-// Roteiro "Papo de Balcão" — Curso de Instalação HVAC · Aula 02-01
+// Roteiro "Papo de Balcão" (Padrão C.A.F.É. v2) — Curso de Instalação HVAC · Aula 02-01
 // Todos os dados numéricos possuem âncora literal verificada por `npm run validar:conversas`.
 
 export default {
@@ -9,7 +9,7 @@ export default {
   status: 'publicado',
   revisao: {
     tecnica: 'Simon Souza — Revisão Técnica Integral',
-    data: '2026-10-14',
+    data: '2026-12-05',
   },
   cenario: 'padaria-manha',
   duracaoMin: 10,
@@ -17,54 +17,55 @@ export default {
     {
       id: 'cena-1',
       tipo: 'cena',
-      texto: 'Segunda, 7h10. Balcão da padaria. Bia abre a planta arquitetônica de um escritório enquanto Simon toma café coado.',
+      texto: 'Segunda-feira, 7h10. Balcão da padaria. Bia espalha uma planta arquitetônica cheia de marcações de fachada Oeste e equipamentos enquanto Dona Marta traz o café coado e observa a careta do Juninho.',
     },
     {
       id: 'fala-1',
       tipo: 'fala',
       quem: 'juninho',
-      emocao: 'animado',
-      texto: 'Bia, pra que essa planilha toda? O empreiteiro falou que é só multiplicar os metros quadrados da sala por uma continha fixa de bolso e jogar uma máquina maior pra sobrar!',
+      emocao: 'bem-humorado',
+      texto: 'Bia, pra que essa planilha com cara de imposto de renda? O mestre de obras falou que ele multiplica os metros quadrados de cabeça e joga um aparelho mais forte "pra sobrar".',
     },
     {
       id: 'fala-2',
       tipo: 'fala',
-      quem: 'simon',
+      quem: 'marta',
       emocao: 'ironico',
-      texto: 'A famosa “regra de bolso” que transforma escritório em caverna úmida! Máquina grande demais é veneno, Juninho.',
+      texto: 'Adoro essa lógica! É igual assar bolo no forno no talo pra terminar em cinco minutos: queima a casca por fora e fica cru e grudento por dentro.',
     },
     {
       id: 'fala-3',
       tipo: 'fala',
-      quem: 'bia',
-      emocao: 'serio',
-      texto: 'Isso é a **Patologia do Superdimensionamento**. Uma máquina exagerada derruba a temperatura rápido demais e entra em **short-cycling**, ligando e desligando a cada 3 a 5 minutos.',
+      quem: 'simon',
+      emocao: 'risada',
+      texto: 'Dona Marta acabou de resumir a **Patologia do Superdimensionamento** melhor que metade dos catálogos! Máquina grande demais transforma escritório chique em caverna gelada e úmida.',
     },
     {
       id: 'fala-4',
       tipo: 'fala',
-      quem: 'simon',
-      emocao: 'alerta',
-      texto: 'E sabe o que esse liga-desliga faz? Na partida fixa a corrente bate no LRA (6 a 10 vezes a nominal), o óleo é arremessado no *flashing* e a máquina desliga antes do óleo voltar pro cárter!',
+      quem: 'bia',
+      emocao: 'serio',
+      texto: 'Equipamento exagerado bate o termostato cedo e entra em **short-cycling** (ciclos de 3 a 5 minutos). A cada partida a corrente dispara no LRA (6 a 10× nominal), arremessa óleo por *flashing* e desliga antes do óleo retornar.',
     },
     {
       id: 'aposta-1',
       tipo: 'escolha',
-      pergunta: 'Quando um sistema superdimensionado desliga precocemente em poucos minutos sem manter a serpentina abaixo do ponto de orvalho, o que acontece com a umidade relativa do ambiente?',
+      pergunta: 'Quando um ar-condicionado superdimensionado desliga precocemente em ciclos curtos sem manter a serpentina abaixo do ponto de orvalho por tempo suficiente, o que acontece dentro da sala?',
       opcoes: [
         {
           id: 'a',
-          texto: 'Cai para zero e deixa o ar seco demais.',
+          texto: 'A umidade relativa despenca demais, ressecando garganta e dando choque de estática nas maçanetas.',
           reacao: [
             {
               quem: 'bia',
-              texto: 'Pelo contrário! Sem tempo de condensação nas aletas, a água continua toda suspensa no ar.',
+              emocao: 'didatico',
+              texto: 'É justamente o contrário! Para secar o ar, o vapor d’água precisa de tempo contínuo encostando na serpentina fria para condensar e ir pro dreno.',
             },
           ],
         },
         {
           id: 'b',
-          texto: 'Permanece acima de 60%, gerando sensação de “frio e úmido”, odores e proliferação de fungos e bolor.',
+          texto: 'A umidade relativa fica estacionada acima de 60%, criando sensação de "frio e úmido", cheiro de guardado e terreno fértil para fungos e bolor.',
           ideal: true,
           fonte: {
             campo: 'conteudo_html',
@@ -74,7 +75,7 @@ export default {
             {
               quem: 'simon',
               emocao: 'animado',
-              texto: 'Na mosca! Com umidade acima de **60%**, a sala fica com cheiro de mofo mesmo com o termômetro marcando frio.',
+              texto: 'Na mosca! Acima de **60%** de umidade relativa, o cliente reclama que está "gelado, mas abafado" — e ainda culpa o filtro pelo cheiro de mofo!',
               fonte: {
                 campo: 'conteudo_html',
                 trecho: 'a umidade relativa do ambiente permanecerá acima de 60%, causando desconforto térmico, odores desagradáveis e proliferação de agentes patológicos como fungos e bolor.',
@@ -84,12 +85,12 @@ export default {
         },
         {
           id: 'c',
-          texto: 'Não muda nada, porque temperatura e umidade são a mesma coisa.',
+          texto: 'O equipamento economiza energia elétrica, pois passa a maior parte da hora parado em espera.',
           reacao: [
             {
               quem: 'simon',
-              emocao: 'ironico',
-              texto: 'Esqueceu da Aula 01-02? Termômetro lê calor sensível; umidade é calor latente!',
+              emocao: 'alerta',
+              texto: 'Cada partida repetida puxa pico de corrente e impede o ciclo de estabilizar no ponto de máxima eficiência — o cliente paga mais luz para passar desconforto!',
             },
           ],
         },
@@ -99,13 +100,15 @@ export default {
       id: 'fala-5',
       tipo: 'fala',
       quem: 'bia',
-      texto: 'Por isso seguimos o **ACCA Manual J** e a **EN ISO 52016-1**: calculamos condução térmica ($Q_c = U \\times A \\times TD$), ganho solar nos vidros (SHGC, crítico na fachada Oeste) e infiltração real.',
+      emocao: 'didatico',
+      texto: 'Por isso trabalhamos com **ACCA Manual J** e **EN ISO 52016-1**: somamos condução pelo envelope (`Qc = U × A × TD`), radiação solar nos vidros (SHGC, brutal na fachada Oeste), infiltração e fontes internas reais.',
     },
     {
       id: 'fala-6',
       tipo: 'fala',
-      quem: 'bia',
-      texto: 'E mapeamos cada fonte interna pela ASHRAE: uma pessoa sentada em escritório libera **245 BTU/h** sensíveis e **155 BTU/h** latentes; já em trabalho pesado na fábrica são **580 BTU/h** sensíveis e **870 BTU/h** latentes!',
+      quem: 'simon',
+      emocao: 'animado',
+      texto: 'E olha como o corpo humano muda tudo na tabela ASHRAE 8.18: uma pessoa sentada em escritório libera **245 BTU/h** sensíveis e **155 BTU/h** latentes; numa fábrica em trabalho pesado, salta para **580 BTU/h** sensíveis e **870 BTU/h** latentes!',
       fonte: {
         campo: 'tabelas_html',
         trecho: 'Ocupante (Escritório / Sentado) 245 BTU/h (72W) 155 BTU/h (45W) ASHRAE Fundamentals - Tabela 8.18 Ocupante (Fábrica / Trabalho Pesado) 580 BTU/h (170W) 870 BTU/h (255W)',
@@ -114,8 +117,9 @@ export default {
     {
       id: 'fala-7',
       tipo: 'fala',
-      quem: 'simon',
-      texto: 'Já um computador de **100W** gera **341 BTU/h** e um servidor de rack de **750W** despeja **2.559 BTU/h** de calor sensível puro (**0 BTU/h** latente)! Em salas de servidores (CPDs), o SHR fica colado em 1.0.',
+      quem: 'bia',
+      emocao: 'serio',
+      texto: 'Já máquinas não suam: uma estação CAD de **100W** gera **341 BTU/h** sensíveis puros (**0 BTU/h** latente) pela regra `1W = 3,412 BTU/h`, e um rack de servidor de **750W** joga **2.559 BTU/h** sensíveis puros — SHR colado em 1.0!',
       fonte: {
         campo: 'tabelas_html',
         trecho: 'Computador / Estação CAD (100W) 341 BTU/h (100W) 0 BTU/h (Sensível Puro) Conversão Física: 1W = 3,412 BTU/h Servidor de Rack Comercial (750W) 2.559 BTU/h (750W) 0 BTU/h (Sensível Puro)',
@@ -125,24 +129,62 @@ export default {
       id: 'fala-8',
       tipo: 'fala',
       quem: 'juninho',
-      emocao: 'curioso',
-      texto: 'E depois que eu tenho o cálculo pronto no Manual J, é só comprar qualquer máquina com a mesma capacidade total em BTU/h?',
+      emocao: 'duvida',
+      texto: 'Beleza: fechei a soma do Manual J e deu certinho. Aí na hora de comprar o aparelho é só escolher um que tenha o mesmo número grande de capacidade total na capa do catálogo?',
     },
     {
       id: 'fala-9',
       tipo: 'fala',
       quem: 'bia',
       emocao: 'alerta',
-      texto: 'Aí mora o **Erro Fatal do Manual S**! Se a sala exige **26.000 BTU/h** de calor sensível e você escolhe uma máquina de **36.000 BTU/h** totais que só entrega **24.000 BTU/h** sensíveis, ela nunca vai bater o setpoint!',
+      texto: 'Caiu na armadilha do **Manual S**! Se a sala exige **26.000 BTU/h** sensíveis e você compra uma máquina de **36.000 BTU/h** totais que só entrega **24.000 BTU/h** sensíveis, o compressor vai girar o dia inteiro sem nunca bater o setpoint!',
       fonte: {
         campo: 'infobox_campo',
         trecho: 'Um sistema pode ter capacidade total de 36.000 BTU/h, mas se o seu evaporador fornecer apenas 24.000 BTU/h de resfriamento sensível e a sua edificação exigir 26.000 BTU/h sensíveis, o sistema operará de forma contínua e falhará em satisfazer a temperatura de projeto do termostato.',
       },
     },
     {
+      id: 'calc-1',
+      tipo: 'calculadora',
+      titulo: 'Conta de Guardanapo — O Calor de Um Trabalhador vs. Escritório (ASHRAE)',
+      formula: 'Carga_Total = Calor_Sensível + Calor_Latente',
+      enunciado: 'Pela tabela ASHRAE 8.18 da aula, um trabalhador em atividade pesada na fábrica libera **580 BTU/h** sensíveis e **870 BTU/h** latentes. Qual é a carga térmica **total** (em **BTU/h**) que esse único corpo despeja no galpão?',
+      leituras: [
+        { rotulo: 'Calor Sensível (Fábrica)', valor: '580 BTU/h (170W)' },
+        { rotulo: 'Calor Latente (Fábrica)', valor: '870 BTU/h (255W)' },
+        { rotulo: 'Referência Escritório', valor: '245 + 155 BTU/h' },
+      ],
+      unidade: 'BTU/h',
+      respostaCorreta: 1450,
+      tolerancia: 1,
+      opcoesRapidas: [400, 870, 1450, 2559],
+      fonte: {
+        campo: 'tabelas_html',
+        trecho: 'Ocupante (Escritório / Sentado) 245 BTU/h (72W) 155 BTU/h (45W) ASHRAE Fundamentals - Tabela 8.18 Ocupante (Fábrica / Trabalho Pesado) 580 BTU/h (170W) 870 BTU/h (255W)',
+      },
+      explicacaoSucesso: [
+        {
+          quem: 'simon',
+          emocao: 'animado',
+          texto: 'Cravado! `580 + 870 =` **1.450** — mais de três vezes e meia o calor de alguém sentado digitando! É por isso que "metro quadrado igual" com uso diferente exige projetos completamente opostos.',
+        },
+      ],
+      explicacaoErro: [
+        {
+          quem: 'bia',
+          emocao: 'didatico',
+          texto: 'Soma as duas parcelas do trabalhador da fábrica na tabela ASHRAE: **580 BTU/h** sensíveis + **870 BTU/h** latentes = **1.450** no total!',
+          fonte: {
+            campo: 'tabelas_html',
+            trecho: 'Ocupante (Fábrica / Trabalho Pesado) 580 BTU/h (170W) 870 BTU/h (255W)',
+          },
+        },
+      ],
+    },
+    {
       id: 'causo-1',
       tipo: 'causo',
-      titulo: 'O Zé Gambiarra e o Catálogo Nominal no Sol de 40,5°C',
+      titulo: 'A Promessa de Catálogo que Derreteu no Sol de 40,5°C',
       fonte: {
         campo: 'tabelas_html',
         trecho: 'Temperatura Externa (DB) 95°F (35,0°C) 105°F (40,5°C)',
@@ -151,7 +193,7 @@ export default {
         {
           quem: 'simon',
           emocao: 'serio',
-          texto: 'O Zé vendeu uma máquina olhando só o número grande da capa do catálogo, que é testado na condição padrão AHRI: **80°F** (**26,7°C**) lá dentro e **95°F** (**35,0°C**) lá fora.',
+          texto: 'Um representante comercial fechou uma clínica inteira olhando só o número bonito na capa do catálogo — que é medido na condição nominal AHRI: **80°F** (**26,7°C**) dentro e **95°F** (**35,0°C**) fora.',
           fonte: {
             campo: 'tabelas_html',
             trecho: 'Temperatura Interna (DB) 80°F (26,7°C) 75°F (23,9°C) Redução na capacidade de extração de calor sensível pelo evaporador Umidade Relativa Interna 50% (Saturação a 67°F WB) 50% (Saturação a 62,5°F WB) Menor volume de umidade disponível para troca latente inicial Temperatura Externa (DB) 95°F (35,0°C) 105°F (40,5°C)',
@@ -159,30 +201,37 @@ export default {
         },
         {
           quem: 'bia',
-          texto: 'Só que o cliente queria a sala a **75°F** (**23,9°C**) num verão de **105°F** (**40,5°C**) na rua! A pressão de descarga subiu, a capacidade real derreteu e o Zé não sabia explicar por quê.',
+          emocao: 'alerta',
+          texto: 'Só que os médicos queriam a sala a **75°F** (**23,9°C**) numa tarde de janeiro batendo **105°F** (**40,5°C**) na cobertura! A pressão de condensação subiu, a capacidade real murchou e o consultório não baixava de 26 graus.',
           fonte: {
             campo: 'tabelas_html',
             trecho: 'Temperatura Interna (DB) 80°F (26,7°C) 75°F (23,9°C) Redução na capacidade de extração de calor sensível pelo evaporador Umidade Relativa Interna 50% (Saturação a 67°F WB) 50% (Saturação a 62,5°F WB) Menor volume de umidade disponível para troca latente inicial Temperatura Externa (DB) 95°F (35,0°C) 105°F (40,5°C)',
           },
+        },
+        {
+          quem: 'marta',
+          emocao: 'bem-humorado',
+          texto: 'É o clássico: o catálogo prometeu desempenho de dia fresco e a realidade cobrou desempenho de meio-dia no verão. Quem não lê a tabela expandida paga a diferença em vergonha.',
         },
       ],
     },
     {
       id: 'mito-1',
       tipo: 'mitoVerdade',
-      afirmacao: 'Em uma Central de Processamento de Dados (CPD / Sala de Servidores), o ideal é usar um ar-condicionado residencial comum focado em alta desumidificação.',
+      afirmacao: 'Numa sala de servidores (CPD), usar um split residencial comum com forte remoção de umidade é ótimo porque mantém o ambiente livre de oxidação.',
       verdade: false,
       explicacao: [
         {
           quem: 'bia',
-          texto: 'Mito! Servidores dissipam apenas calor sensível seco (SHR próximo de 1.0). Usar equipamento de conforto comum desumidifica demais e desperdiça energia; exige-se climatização de precisão (CRAC).',
+          emocao: 'alerta',
+          texto: 'Mito caro! Servidores dissipam calor sensível puro (SHR próximo de 1.0). Split residencial desperdiça energia tentando desumidificar um ar já seco e ainda cria risco de eletricidade estática — CPD exige precisão (CRAC).',
         },
       ],
     },
     {
       id: 'mito-2',
       tipo: 'mitoVerdade',
-      afirmacao: 'Um sistema de 36.000 BTU/h totais que entrega apenas 24.000 BTU/h sensíveis não conseguirá satisfazer o termostato de uma sala que exige 26.000 BTU/h de carga sensível.',
+      afirmacao: 'Uma máquina de 36.000 BTU/h totais com apenas 24.000 BTU/h sensíveis não consegue segurar o termostato de uma sala que demanda 26.000 BTU/h sensíveis.',
       verdade: true,
       fonte: {
         campo: 'infobox_campo',
@@ -191,7 +240,8 @@ export default {
       explicacao: [
         {
           quem: 'simon',
-          texto: 'Verdade! O termostato lê apenas bulbo seco (calor sensível). Pelo Manual S, a capacidade sensível expandida precisa cobrir os **26.000 BTU/h** sensíveis do projeto.',
+          emocao: 'aprovando',
+          texto: 'Verdade! O termostato da parede só enxerga temperatura de bulbo seco (calor sensível). Pelo Manual S, a parcela sensível expandida precisa cobrir os **26.000 BTU/h** da obra.',
           fonte: {
             campo: 'infobox_campo',
             trecho: 'Um sistema pode ter capacidade total de 36.000 BTU/h, mas se o seu evaporador fornecer apenas 24.000 BTU/h de resfriamento sensível e a sua edificação exigir 26.000 BTU/h sensíveis, o sistema operará de forma contínua e falhará em satisfazer a temperatura de projeto do termostato.',
@@ -200,81 +250,74 @@ export default {
       ],
     },
     {
+      id: 'filosofia-1',
+      tipo: 'filosofia',
+      titulo: 'Deming e a Diferença Entre Engenharia e Palpite',
+      falas: [
+        {
+          quem: 'bia',
+          emocao: 'filosofico',
+          texto: 'O estatístico W. Edwards Deming — o homem que ajudou a ensinar o Japão a fazer engenharia de precisão — deixou uma frase que devia vir gravada na prancheta: "sem dados, você é apenas mais uma pessoa com uma opinião".',
+        },
+        {
+          quem: 'simon',
+          emocao: 'filosofico',
+          texto: 'Na rua, jogar máquina grande "pra sobrar" parece generosidade, mas na real é só preguiça de calcular. O verdadeiro luxo da climatização é o cliente entrar na sala e nem lembrar que existe ar-condicionado — porque temperatura e umidade estão em paz.',
+        },
+        {
+          quem: 'juninho',
+          emocao: 'pensativo',
+          texto: 'Anotado: quando o ar-condicionado vira assunto na sala — porque tá barulhento, úmido ou quente — é porque alguém opinou onde devia ter calculado.',
+        },
+      ],
+      principio: 'W. Edwards Deming no projeto: conforto térmico invisível nasce nos dados do Manual J/S, nunca na "regra de bolso".',
+    },
+    {
       id: 'desafio-1',
       tipo: 'quiz',
-      enunciado: 'Em um saguão com pé-direito duplo, difusores de teto sopram ar quente em baixa velocidade e o retorno também fica no alto. O que ocorre com o fluxo térmico?',
+      enunciado: 'Num saguão de hotel com pé-direito duplo operando em aquecimento, os difusores de teto sopram ar quente em baixa velocidade e a grelha de retorno também fica no alto. Qual problema acontece?',
       opcoes: [
         {
           id: 'a',
-          texto: 'Curto-circuito de ar (Short-Circuiting): o ar quente flutua direto para o retorno superior sem aquecer o piso, mantendo o termostato ligado sem parar.',
+          texto: 'Curto-circuito de ar (Short-Circuiting): o ar quente, menos denso, flutua direto para o retorno superior sem alcançar o piso onde estão as pessoas.',
           correta: true,
           feedback: [
             {
               quem: 'simon',
               emocao: 'animado',
-              texto: 'Exato! Sem velocidade de arremesso ou desestratificadores para vencer a flutuabilidade térmica, o calor faz curva curta no teto!',
+              texto: 'Exato! Sem velocidade de arremesso ou desestratificação para vencer a flutuabilidade do ar quente, você esquenta o lustre do teto enquanto o hóspede bate queixo no piso!',
             },
           ],
         },
         {
           id: 'b',
-          texto: 'O ar quente desce sozinho por gravidade até o piso.',
+          texto: 'O ar quente desce rápido demais por gravidade e cria corrente incômoda nos tornozelos dos hóspedes.',
           feedback: [
             {
               quem: 'bia',
-              texto: 'O ar quente é menos denso e tende a subir, estratificando no topo do pé-direito duplo!',
+              emocao: 'didatico',
+              texto: 'Ar quente é menos denso que ar frio — ele sobe e estratifica no teto; quem despenca pro piso é o ar frio!',
             },
           ],
         },
-      ],
-    },
-    {
-      id: 'calc-1',
-      tipo: 'calculadora',
-      titulo: 'Calculadora ASHRAE — Conversão de Carga Interna de Estação CAD (100W)',
-      formula: 'Q_sensível = Potência_W × 3,412 BTU/h',
-      enunciado: 'Pela tabela ASHRAE da aula, cada **1W** elétrico dissipado equivale a **3,412 BTU/h** de calor sensível puro (**0 BTU/h** latente). Qual é a carga térmica sensível em **BTU/h** de uma Estação CAD de **100W**?',
-      leituras: [
-        { rotulo: 'Potência da Estação CAD', valor: '100W' },
-        { rotulo: 'Fator de Conversão Física', valor: '3,412 BTU/h por W' },
-        { rotulo: 'Componente Latente', valor: '0 BTU/h (Sensível Puro)' },
-      ],
-      unidade: 'BTU/h',
-      respostaCorreta: 341,
-      tolerancia: 1,
-      opcoesRapidas: [155, 245, 341, 580],
-      fonte: {
-        campo: 'tabelas_html',
-        trecho: 'Computador / Estação CAD (100W) 341 BTU/h (100W) 0 BTU/h (Sensível Puro) Conversão Física: 1W = 3,412 BTU/h',
-      },
-      explicacaoSucesso: [
         {
-          quem: 'bia',
-          emocao: 'animado',
-          texto: 'Perfeito! Uma estação CAD de **100W** adiciona **341 BTU/h** de calor sensível puro (**0 BTU/h** latente) ao ambiente.',
-          fonte: {
-            campo: 'tabelas_html',
-            trecho: 'Computador / Estação CAD (100W) 341 BTU/h (100W) 0 BTU/h (Sensível Puro) Conversão Física: 1W = 3,412 BTU/h',
-          },
-        },
-      ],
-      explicacaoErro: [
-        {
-          quem: 'simon',
-          emocao: 'alerta',
-          texto: 'Multiplique **100W** por **3,412 BTU/h**: na tabela ASHRAE da aula, uma estação CAD de **100W** gera **341 BTU/h** sensíveis.',
-          fonte: {
-            campo: 'tabelas_html',
-            trecho: 'Computador / Estação CAD (100W) 341 BTU/h (100W) 0 BTU/h (Sensível Puro) Conversão Física: 1W = 3,412 BTU/h',
-          },
+          id: 'c',
+          texto: 'A umidade relativa cai abaixo de 10% porque o retorno superior seca todo o saguão antes de aquecer.',
+          feedback: [
+            {
+              quem: 'simon',
+              emocao: 'serio',
+              texto: 'O defeito aqui é puramente aerodinâmico e de densidade: curto-circuito térmico no teto sem mistura na zona ocupada.',
+            },
+          ],
         },
       ],
     },
     {
       id: 'inspecao-1',
       tipo: 'inspecao',
-      titulo: 'Inspeção de Projeto — Manual J + Manual S',
-      enunciado: 'Analise o slide de Dimensionamento de Carga Térmica e aponte qual decisão respeita o cruzamento entre **Manual J** e **Manual S**:',
+      titulo: 'Inspeção de Projeto — Manual J + Manual S na Prática',
+      enunciado: 'Analise o slide de Dimensionamento de Carga Térmica e escolha a decisão que aplica corretamente o cruzamento entre **Manual J** e **Manual S**:',
       imagem: '/images/academia/hvac-instalacao/modulo02/modulo02-01/Module02-01-Precision HVAC Load Sizing Masterclass-01.jpg',
       legendaImagem: 'Módulo 02-01 — Dimensionamento de Carga Térmica de Precisão',
       fonte: {
@@ -284,24 +327,25 @@ export default {
       pontos: [
         {
           id: 'p1',
-          rotulo: 'Cruzar a carga sensível (ex.: 26.000 BTU/h) e latente do Manual J com a tabela expandida do fabricante na condição real de projeto.',
+          rotulo: 'Cruzar a carga sensível (ex.: 26.000 BTU/h) e latente do Manual J com a tabela de desempenho expandido do fabricante na condição real da cidade.',
           correta: true,
           feedback: [
             {
               quem: 'bia',
               emocao: 'animado',
-              texto: 'Isso mesmo! Sem atender aos **26.000 BTU/h** sensíveis nas tabelas expandidas do Manual S, mesmo uma máquina de **36.000 BTU/h** nominais falha em campo.',
+              texto: 'Perfeito! Só assim você garante que os **26.000 BTU/h** sensíveis sejam atendidos em campo — e não apenas no papel de **36.000 BTU/h** nominais.',
             },
           ],
         },
         {
           id: 'p2',
-          rotulo: 'Dobrar a potência por metro quadrado no chute para a máquina desligar de 3 em 3 minutos.',
+          rotulo: 'Aplicar uma folga fixa de +40% sobre a regra de m² para compensar dias mais quentes sem precisar abrir tabela expandida.',
           correta: false,
           feedback: [
             {
               quem: 'simon',
-              texto: 'Isso gera *short-cycling*, perda de óleo por *flashing* e umidade acima de **60%**!',
+              emocao: 'alerta',
+              texto: 'Folga cega é o bilhete direto pro *short-cycling*, *flashing* de óleo e umidade estacionada acima de **60%**!',
               fonte: {
                 campo: 'conteudo_html',
                 trecho: 'a umidade relativa do ambiente permanecerá acima de 60%',
@@ -312,46 +356,36 @@ export default {
       ],
     },
     {
-      id: 'filosofia-1',
-      tipo: 'filosofia',
-      titulo: 'Sobrar Potência Não é Generosidade, é Preguiça de Calcular',
-      falas: [
-        {
-          quem: 'simon',
-          emocao: 'filosofico',
-          texto: 'Na rua, muita gente empurra máquina maior dizendo que “é melhor sobrar do que faltar”. Na engenharia térmica, sobrar sem cálculo não é generosidade — é preguiça de medir.',
-        },
-        {
-          quem: 'bia',
-          emocao: 'filosofico',
-          texto: 'O verdadeiro luxo da climatização é quando a pessoa entra na sala e esquece que existe ar-condicionado, porque a temperatura e a umidade estão em perfeito equilíbrio.',
-        },
-      ],
-      principio: 'Conforto térmico invisível nasce na planilha antes de nascer na ferramenta.',
-    },
-    {
       id: 'ref-1',
       tipo: 'referencia',
-      texto: 'Consulte a tabela ASHRAE de ganhos internos e a desvalorização nominal do **Manual S** na aba **Tabelas & Parâmetros**.',
+      texto: 'Consulte a tabela ASHRAE 8.18 de ganhos internos e o quadro de desvalorização nominal do **Manual S** na aba **Bancada** (Tabelas).',
       alvo: { aba: 'tabelas' },
     },
     {
       id: 'saideira',
       tipo: 'saideira',
       pontos: [
-        '**Diga não à regra de bolso:** superdimensionamento causa *short-cycling*, *flashing* de óleo e ar frio e úmido (umidade acima de **60%**).',
-        '**Manual J + Manual S:** calcule o envelope real e garanta que a capacidade **sensível** e **latente** na condição real atendam ao projeto.',
-        '**Olho no SHR:** escritórios, fábricas (**580 BTU/h** sensível / **870 BTU/h** latente) e salas de servidores (**2.559 BTU/h** sensível puro por rack de **750W**) exigem seleções completamente diferentes.',
+        '**Aposente a regra de bolso:** superdimensionamento gera *short-cycling*, *flashing* de óleo e ambiente frio e úmido (umidade acima de **60%**).',
+        '**Manual J + Manual S:** cheque sempre a capacidade **sensível** expandida na condição real da obra — **36.000 BTU/h** nominais podem perder feio se só entregarem **24.000 BTU/h** sensíveis.',
+        '**Cada uso tem um SHR:** escritório (**245 BTU/h** sensível / **155 BTU/h** latente), fábrica (**580** / **870 BTU/h**) e CPD (**2.559 BTU/h** sensíveis por rack de **750W**) são mundos diferentes.',
       ],
-      proxima: 'Na Aula 02-02 vamos posicionar os equipamentos dominando aerodinâmica, isoladores de vibração e folgas NEC 110.26.',
+      proxima: 'Na Aula 02-02 vamos subir pra cobertura posicionar máquinas sem curto-circuito de ar, sem vibrar a laje e com as folgas sagradas da NEC 110.26.',
       fonte: [
         {
           campo: 'conteudo_html',
           trecho: 'a umidade relativa do ambiente permanecerá acima de 60%',
         },
         {
+          campo: 'infobox_campo',
+          trecho: 'Um sistema pode ter capacidade total de 36.000 BTU/h, mas se o seu evaporador fornecer apenas 24.000 BTU/h de resfriamento sensível',
+        },
+        {
           campo: 'tabelas_html',
-          trecho: 'Ocupante (Fábrica / Trabalho Pesado) 580 BTU/h (170W) 870 BTU/h (255W) ASHRAE Fundamentals - Tabela 8.18 Computador / Estação CAD (100W) 341 BTU/h (100W) 0 BTU/h (Sensível Puro) Conversão Física: 1W = 3,412 BTU/h Servidor de Rack Comercial (750W) 2.559 BTU/h (750W)',
+          trecho: 'Ocupante (Escritório / Sentado) 245 BTU/h (72W) 155 BTU/h (45W) ASHRAE Fundamentals - Tabela 8.18 Ocupante (Fábrica / Trabalho Pesado) 580 BTU/h (170W) 870 BTU/h (255W)',
+        },
+        {
+          campo: 'tabelas_html',
+          trecho: 'Computador / Estação CAD (100W) 341 BTU/h (100W) 0 BTU/h (Sensível Puro) Conversão Física: 1W = 3,412 BTU/h Servidor de Rack Comercial (750W) 2.559 BTU/h (750W)',
         },
       ],
     },

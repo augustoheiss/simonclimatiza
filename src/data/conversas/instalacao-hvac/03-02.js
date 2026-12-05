@@ -1,5 +1,5 @@
 // src/data/conversas/instalacao-hvac/03-02.js
-// Roteiro "Papo de Balcão" — Curso de Instalação HVAC · Aula 03-02
+// Roteiro "Papo de Balcão" (Padrão C.A.F.É. v2) — Curso de Instalação HVAC · Aula 03-02
 // Todos os dados numéricos possuem âncora literal verificada por `npm run validar:conversas`.
 
 export default {
@@ -9,7 +9,7 @@ export default {
   status: 'publicado',
   revisao: {
     tecnica: 'Simon Souza — Revisão Técnica Integral',
-    data: '2026-10-14',
+    data: '2026-12-05',
   },
   cenario: 'bancada-oficina',
   duracaoMin: 10,
@@ -17,21 +17,21 @@ export default {
     {
       id: 'cena-1',
       tipo: 'cena',
-      texto: 'Sexta, 7h30. Bancada de solda. Simon segura dois pedaços de tubo de cobre serrados ao meio: um brilhando como espelho por dentro e outro coberto de casca preta descascando.',
+      texto: 'Sexta-feira, 7h30. Bancada de solda. Simon estende dois pedaços de tubo de cobre serrados longitudinalmente ao meio: um reluz como joia por dentro; o outro parece chaminé de churrasqueira soltando casca preta.',
     },
     {
       id: 'fala-1',
       tipo: 'fala',
       quem: 'juninho',
       emocao: 'espantado',
-      texto: 'Nossa, Simon! Por fora as duas soldas pareciam iguais, mas por dentro esse segundo tubo tá cheio de uma crosta preta soltando farelo! O que é isso?',
+      texto: 'Caramba, Simon! Por fora as duas soldas pareciam capa de revista, mas por dentro esse segundo cano tá parecendo escapamento de caminhão velho! De onde saiu esse carvão todo?',
     },
     {
       id: 'fala-2',
       tipo: 'fala',
       quem: 'simon',
       emocao: 'serio',
-      texto: 'Isso aí é **óxido cúprico (CuO)** — a fuligem de quem faz brasagem sem purgar nitrogênio! Na engenharia moderna, soldar cobre sem nitrogênio é sabotagem mecânica.',
+      texto: 'Isso aí é **óxido cúprico (CuO)** — o troféu de quem brasa sem nitrogênio! Na climatização moderna, brasar cobre sem purga é sabotagem mecânica com hora marcada.',
       fonte: {
         campo: 'conteudo_html',
         trecho: 'Brazar tubulações de cobre sem circular nitrogênio é um ato latente de sabotagem mecânica.',
@@ -41,8 +41,8 @@ export default {
       id: 'fala-3',
       tipo: 'fala',
       quem: 'bia',
-      emocao: 'serio',
-      texto: 'Durante a brasagem, o cobre é aquecido entre **590°C a 815°C** (**1100°F a 1500°F**). Nesse calor, os **21%** de oxigênio do ar reagem com o cobre formando essa casca preta quebradiça de CuO!',
+      emocao: 'didatico',
+      texto: 'Na brasagem, o cobre esquenta entre **590°C a 815°C** (**1100°F a 1500°F**) pra prata correr por capilaridade. Nesse forno, os **21%** de oxigênio do ar lá dentro reagem com o cobre e formam essa crosta quebradiça!',
       fonte: [
         {
           campo: 'conteudo_html',
@@ -58,7 +58,8 @@ export default {
       id: 'fala-4',
       tipo: 'fala',
       quem: 'simon',
-      texto: 'No tempo do R-22 com óleo mineral apolar, essa fuligem ficava quieta no fundo do cano. Mas os óleos **POE** e **PVE** são altamente polares: agem como detergente e arrancam toda a crosta pra circular!',
+      emocao: 'alerta',
+      texto: 'Antigamente, no óleo mineral apolar do R-22, essa fuligem dormia quieta no fundo do tubo. Hoje, os óleos **POE** e **PVE** são altamente polares: funcionam como detergente e arrancam a crosta inteira pra viajar pelo circuito!',
       fonte: {
         campo: 'conteudo_html',
         trecho: 'os óleos sintéticos Polioléster (POE) e Polivinil Éter (PVE) possuem uma estrutura molecular altamente polar. Esta polaridade atua como um solvente de limpeza ativo de alta afinidade química pelas superfícies metálicas.',
@@ -69,7 +70,7 @@ export default {
       tipo: 'fala',
       quem: 'bia',
       emocao: 'alerta',
-      texto: 'E onde essa lama abrasiva vai parar? Na **EEV**, que trabalha de 480 a 2000 micro-passos com folgas na casa de micrômetros! Trava a agulha aberta ou fechada, entope telas e catalisa ácido no POE.',
+      texto: 'E adivinha onde esse farelo para? Na **EEV**, que trabalha em 480 a 2000 micro-passos com folgas microscópicas — trava a agulha aberta ou fechada, entope filtros e catalisa ácido no POE.',
       fonte: {
         campo: 'conteudo_html',
         trecho: 'A resolução dessas válvulas varia de 480 a 2000 micro-passos do fechamento total à abertura total.',
@@ -78,22 +79,22 @@ export default {
     {
       id: 'aposta-1',
       tipo: 'escolha',
-      pergunta: 'Ao regular o fluxômetro de nitrogênio seco (OFDN) para a brasagem limpa: qual é a vazão exata durante a solda e o que acontece se você abrir pressão demais?',
+      pergunta: 'Você já fez o expurgo inicial do ar na linha e agora vai acender o maçarico. Como deve ajustar o nitrogênio seco (OFDN) no fluxômetro durante toda a brasagem?',
       opcoes: [
         {
           id: 'a',
-          texto: 'Abrir jato forte direto do regulador sem fluxômetro para soprar com alta velocidade.',
+          texto: 'Abrir um jato bem forte direto do regulador sem fluxômetro para garantir que nenhum oxigênio volte.',
           reacao: [
             {
               quem: 'simon',
               emocao: 'alerta',
-              texto: 'Se soprar forte, você resfria o cobre por convecção e a pressão interna expulsa a prata derretida, abrindo poros (*pinholes*) na solda!',
+              texto: 'Exagero mortal! Fluxo forte vira dissipador interno que esfria o cobre e ainda sopra a prata líquida pra fora, abrindo microfuros (*pinholes*) na solda!',
             },
           ],
         },
         {
           id: 'b',
-          texto: 'Manter fluxo estrito de 2 a 5 SCFH (1,5 a 2,0 PSI) até o cobre esfriar ao toque.',
+          texto: 'Manter fluxo estrito de 2 a 5 SCFH (1,5 a 2,0 PSI) durante todo o aquecimento até o cobre esfriar ao toque.',
           ideal: true,
           fonte: {
             campo: 'infobox_campo',
@@ -103,7 +104,7 @@ export default {
             {
               quem: 'bia',
               emocao: 'animado',
-              texto: 'Na mosca! O fluxo de **2 a 5 SCFH** (**1,5 a 2,0 PSI**) é apenas um sussurro contínuo que expulsa os **21%** de oxigênio sem esfriar a junta nem soprar a prata!',
+              texto: 'Cirúrgico! **2 a 5 SCFH** (**1,5 a 2,0 PSI**) é um sussurro suave que bloqueia os **21%** de oxigênio sem esfriar o tubo nem expulsar a liga capilar!',
               fonte: [
                 {
                   campo: 'infobox_campo',
@@ -119,12 +120,12 @@ export default {
         },
         {
           id: 'c',
-          texto: 'Fechar o nitrogênio assim que tirar a chama do maçarico, com o tubo ainda vermelho.',
+          texto: 'Desligar o cilindro no segundo em que apagar a chama, economizando nitrogênio enquanto a solda esfria.',
           reacao: [
             {
               quem: 'simon',
-              emocao: 'alerta',
-              texto: 'Se cortar o nitrogênio com o cobre quente, o ar entra imediatamente e oxida tudo no resfriamento!',
+              emocao: 'ironico',
+              texto: 'Economia de centavos! Cortou o nitrogênio com o tubo ainda quente, o ar atmosférico corre de volta pro interior e oxida tudo no resfriamento.',
             },
           ],
         },
@@ -134,42 +135,92 @@ export default {
       id: 'fala-6',
       tipo: 'fala',
       quem: 'simon',
-      texto: 'E pra ninguém esquecer na bancada: ao unir cobre com cobre usamos liga Foscoper (**15%** de prata, como StaySilv 15) **sem fluxo**, porque o fósforo já é desoxidante!',
+      emocao: 'didatico',
+      texto: 'Regra rápida das varetas na bancada: **cobre com cobre** vai com liga foscoper (como StaySilv 15) **sem fluxo**, porque o fósforo já faz o papel desoxidante!',
     },
     {
       id: 'fala-7',
       tipo: 'fala',
       quem: 'bia',
-      texto: 'Mas se for **cobre com latão** ou **cobre com aço** (como em válvulas de serviço e distribuidores), aí é obrigatório usar vareta de prata (30% a 45%) **com fluxo branco**, limpando todo resíduo depois.',
+      emocao: 'didatico',
+      texto: 'Já **cobre com latão** ou **cobre com aço** (válvulas de serviço e distribuidores) exige vareta de prata com fluxo branco — limpando todo resíduo depois e protegendo EEVs e válvulas de 4 vias com pasta térmica ou pano úmido.',
     },
     {
       id: 'fala-8',
       tipo: 'fala',
-      quem: 'simon',
-      emocao: 'alerta',
-      texto: 'E nunca encoste chama perto de uma EEV ou válvula de 4 vias sem envolver o corpo com pano molhado ou pasta dissipadora térmica! O interior nunca pode passar do limite térmico dos vedantes.',
+      quem: 'marta',
+      emocao: 'curioso',
+      texto: 'E em obra grande de hospital ou prédio comercial, Simon, como é que o fiscal sabe se o instalador usou nitrogênio de verdade ou se só fingiu?',
     },
     {
       id: 'fala-9',
       tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'curioso',
-      texto: 'E antes de acender o maçarico, eu limpo o tubo com lixa de ferro ou com esponja abrasiva sem metal?',
+      quem: 'simon',
+      emocao: 'ironico',
+      texto: 'Aí é que o filho chora e a mãe não vê, Dona Marta! Nas obras de missão crítica, o fiscal manda cortar aleatoriamente até **5%** das juntas prontas no meio pra fazer autópsia ao vivo!',
+      fonte: {
+        campo: 'infobox_campo',
+        trecho: 'as equipes fiscalizadoras realizam cortes aleatórios (tipicamente até 5%) de juntas prontas para inspeção longitudinal destrutiva.',
+      },
+    },
+    {
+      id: 'calc-1',
+      tipo: 'calculadora',
+      titulo: 'Conta de Auditoria — O Corte Destrutivo de 5% na Obra VRF',
+      formula: 'Juntas_Cortadas = Total_Juntas × 5%',
+      enunciado: 'Sua equipe concluiu um andar de VRF hospitalar com **80** juntas brasadas. Aplicando o protocolo de inspeção destrutiva de missão crítica citado na aula (**5%** de cortes aleatórios longitudinais), quantas juntas prontas o fiscal vai escolher e mandar serrar no meio?',
+      leituras: [
+        { rotulo: 'Juntas Prontas no Andar', valor: '80 juntas' },
+        { rotulo: 'Taxa de Auditoria Destrutiva', valor: '5% aleatório' },
+        { rotulo: 'Purga Obrigatória na Brasagem', valor: '2 a 5 SCFH' },
+      ],
+      unidade: 'juntas',
+      respostaCorreta: 4,
+      tolerancia: 0,
+      opcoesRapidas: [2, 4, 5, 8],
+      fonte: [
+        {
+          campo: 'infobox_campo',
+          trecho: 'as equipes fiscalizadoras realizam cortes aleatórios (tipicamente até 5%) de juntas prontas para inspeção longitudinal destrutiva.',
+        },
+        {
+          campo: 'infobox_campo',
+          trecho: 'Mantenha o fluxo estritamente entre 2 a 5 SCFH (1,5 a 2,0 PSI) durante o aquecimento.',
+        },
+      ],
+      explicacaoSucesso: [
+        {
+          quem: 'marta',
+          emocao: 'risada',
+          texto: 'Quatro juntas serradas na sorte (`80 × 0,05 = 4`)! Basta UMA delas aparecer preta por dentro pro fiscal condenar a rede inteira. É ou não é melhor abrir o cilindro de nitrogênio logo de manhã?',
+        },
+      ],
+      explicacaoErro: [
+        {
+          quem: 'bia',
+          emocao: 'didatico',
+          texto: 'Calcula **5%** de 80: dez por cento de 80 é 8; metade disso são **4** juntas escolhidas na sorte pelo fiscal!',
+          fonte: {
+            campo: 'infobox_campo',
+            trecho: 'as equipes fiscalizadoras realizam cortes aleatórios (tipicamente até 5%) de juntas prontas para inspeção longitudinal destrutiva.',
+          },
+        },
+      ],
     },
     {
       id: 'causo-1',
       tipo: 'causo',
-      titulo: 'O Zé Gambiarra e a Auditoria de Corte de 5% no VRF',
+      titulo: 'A Mangueira de Enfeite no Hospital que Custou Centenas de Metros de Cobre',
       falas: [
         {
           quem: 'simon',
           emocao: 'serio',
-          texto: 'Num hospital, o Zé tentou economizar gás e brasou um andar inteiro de VRF com a mangueira de nitrogênio só pendurada na válvula — cilindro fechado, só pra inglês ver!',
+          texto: 'Num hospital em ampliação, uma empreiteira terceirizada quis economizar cilindro e soldou um pavimento inteiro com a mangueira de nitrogênio só pendurada na ponta — registro fechado, puro teatro!',
         },
         {
           quem: 'bia',
           emocao: 'alerta',
-          texto: 'O engenheiro fiscal aplicou o protocolo de auditoria de missão crítica: mandou cortar aleatoriamente **5%** das juntas prontas no meio para inspeção longitudinal destrutiva!',
+          texto: 'No fim da semana chegou a fiscalização técnica e aplicou o corte aleatório de **5%** nas juntas prontas.',
           fonte: {
             campo: 'infobox_campo',
             trecho: 'as equipes fiscalizadoras realizam cortes aleatórios (tipicamente até 5%) de juntas prontas para inspeção longitudinal destrutiva.',
@@ -177,19 +228,21 @@ export default {
         },
         {
           quem: 'simon',
-          texto: 'Quando serraram a primeira curva e saiu carvão preto na mão do fiscal, condenaram a rede inteira! O Zé teve que arrancar centenas de metros de cobre às próprias custas.',
+          emocao: 'ironico',
+          texto: 'Na primeira curva serrada, caiu pó preto de CuO na palma da mão do engenheiro fiscal! A rede inteira foi reprovada na hora e a terceirizada arrancou tudo do bolso.',
         },
       ],
     },
     {
       id: 'mito-1',
       tipo: 'mitoVerdade',
-      afirmacao: 'Jogar água fria com pano encharcado diretamente sobre a solda ainda incandescente acelera o serviço e melhora a resistência da junta.',
+      afirmacao: 'Encostar pano encharcado de água fria direto na solda incandescente acelera o serviço e tempera a liga deixando a junta mais forte.',
       verdade: false,
       explicacao: [
         {
           quem: 'bia',
-          texto: 'Mito! O choque térmico brusco (*quenching*) causa contração diferencial violenta e microfissuras na liga de prata. Deixe esfriar com o nitrogênio fluindo a **2 a 5 SCFH**.',
+          emocao: 'alerta',
+          texto: 'Mito! O choque térmico brusco (*quenching*) provoca contração violenta e microfissuras na prata. Deixe esfriar naturalmente sob o sussurro de **2 a 5 SCFH** de nitrogênio.',
           fonte: {
             campo: 'conteudo_html',
             trecho: 'O fluxo ideal de 2 a 5 SCFH gera apenas um leve sopro positivo contínuo que impede a entrada de oxigênio sem esfriar a junta.',
@@ -200,7 +253,7 @@ export default {
     {
       id: 'mito-2',
       tipo: 'mitoVerdade',
-      afirmacao: 'No óleo PVE, a fuligem de óxido cúprico e a umidade ficam retidas pela alta tensão superficial, dificultando a evacuação até 500 microns.',
+      afirmacao: 'No óleo PVE, a fuligem e a umidade ficam presas pela alta tensão superficial, atrasando a chegada ao patamar de vácuo de 500 microns.',
       verdade: true,
       fonte: {
         campo: 'conteudo_html',
@@ -209,7 +262,8 @@ export default {
       explicacao: [
         {
           quem: 'simon',
-          texto: 'Verdade! Mesmo sem sofrer hidrólise ácida como o POE, o PVE arranca a fuligem da parede e segura a umidade, atrasando o vácuo de **500 microns**.',
+          emocao: 'aprovando',
+          texto: 'Verdade! Mesmo sem formar ácido como o POE, o PVE carrega a fuligem e segura a água com força, fazendo você penar pra bater **500 microns**.',
           fonte: {
             campo: 'conteudo_html',
             trecho: 'impedindo a sua eliminação completa durante a desidratação por vácuo e retardando o alcance do patamar de 500 microns.',
@@ -218,19 +272,58 @@ export default {
       ],
     },
     {
+      id: 'filosofia-1',
+      tipo: 'filosofia',
+      titulo: 'Heráclito, o Fogo e o Que Flui Dentro do Cobre Fechado',
+      falas: [
+        {
+          quem: 'bia',
+          emocao: 'filosofico',
+          texto: 'O filósofo Heráclito dizia que o fogo é o grande transformador de todas as coisas e que "tudo flui". Na brasagem entre **590°C a 815°C**, o mesmo fogo cria uma obra-prima ou fabrica carvão.',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'variando de 590°C a 815°C (1100°F a 1500°F)',
+          },
+        },
+        {
+          quem: 'simon',
+          emocao: 'filosofico',
+          texto: 'E o que decide entre arte e sabotagem é o que você escolhe deixar fluir por dentro do cano quando ninguém tá olhando: oxigênio preguiçoso ou **2 a 5 SCFH** de nitrogênio honesto.',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'O fluxo ideal de 2 a 5 SCFH gera apenas um leve sopro positivo contínuo que impede a entrada de oxigênio sem esfriar a junta.',
+          },
+        },
+        {
+          quem: 'juninho',
+          emocao: 'bem-humorado',
+          texto: 'Lixar por fora pra ficar brilhando é só maquiagem de foto — o meu caráter técnico vai ficar brilhando é do lado de dentro do tubo!',
+        },
+      ],
+      principio: 'Heráclito no maçarico: lixa por fora engana o olho; purga a 2–5 SCFH por dentro convence a física.',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'O fluxo ideal de 2 a 5 SCFH gera apenas um leve sopro positivo contínuo que impede a entrada de oxigênio sem esfriar a junta.',
+      },
+    },
+    {
       id: 'desafio-1',
       tipo: 'quiz',
-      enunciado: 'Por que a liga de prata flui para dentro do espaço microscópico entre o tubo macho e a bolsa fêmea mesmo quando soldamos de baixo para cima?',
+      enunciado: 'Por que a liga de brasagem de prata consegue subir e preencher totalmente a folga entre o tubo macho e a bolsa fêmea mesmo quando soldamos de baixo para cima contra a gravidade?',
       opcoes: [
         {
           id: 'a',
-          texto: 'Por Capilaridade e Atração Térmica: o metal de adição fundido é atraído para a zona mais quente (a base da bolsa aquecida uniformemente).',
+          texto: 'Por Capilaridade e Atração Térmica: o metal fundido é puxado para a região mais quente da junta quando tubo e bolsa atingem 590°C a 815°C uniformemente.',
           correta: true,
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'Durante o processo de brasagem, o cobre é aquecido a temperaturas extremas, variando de 590°C a 815°C (1100°F a 1500°F), para que a liga de brasagem de prata (como a liga StaySilv 15) atinja fluidez ideal por capilaridade.',
+          },
           feedback: [
             {
               quem: 'bia',
               emocao: 'animado',
-              texto: 'Exato! A prata segue o calor por capilaridade entre **590°C a 815°C**: aqueça o tubo e depois a bolsa para puxar a liga até o fundo!',
+              texto: 'Na mosca! A prata persegue o calor entre **590°C a 815°C** por capilaridade: aqueça o tubo, leve a chama pra base da bolsa e veja a liga correr até o fundo!',
               fonte: {
                 campo: 'conteudo_html',
                 trecho: 'Durante o processo de brasagem, o cobre é aquecido a temperaturas extremas, variando de 590°C a 815°C (1100°F a 1500°F), para que a liga de brasagem de prata (como a liga StaySilv 15) atinja fluidez ideal por capilaridade.',
@@ -240,65 +333,29 @@ export default {
         },
         {
           id: 'b',
-          texto: 'Porque o maçarico empurra a vareta derretida na marra sem aquecer o tubo.',
+          texto: 'Porque a pressão do nitrogênio de purga suga a prata derretida para o fundo da conexão.',
           feedback: [
             {
               quem: 'simon',
-              texto: 'Derreter a vareta na chama com o tubo frio só cria uma bola superficial colada que vaza no teste de **500 PSI**!',
+              emocao: 'didatico',
+              texto: 'Pelo contrário: o nitrogênio faz uma leve pressão positiva (para fora) só pra barrar o ar; quem puxa a prata pra dentro é a **capilaridade** seguindo o calor!',
+            },
+          ],
+        },
+        {
+          id: 'c',
+          texto: 'Porque derretemos a vareta direto na chama do maçarico e pingamos gota por gota sobre a borda fria.',
+          feedback: [
+            {
+              quem: 'simon',
+              emocao: 'alerta',
+              texto: 'Pingar vareta em cobre frio só faz um caroço superficial sem penetração que abre vazamento no teste de **500 PSI**!',
               fonte: {
                 campo: 'tabelas_html',
                 trecho: 'Pressurização estática a 500 PSI com Nitrogênio por 24 horas.',
               },
             },
           ],
-        },
-      ],
-    },
-    {
-      id: 'calc-1',
-      tipo: 'calculadora',
-      titulo: 'Calculadora de Fluxômetro — Teto de Vazão de Purga Contínua (SCFH)',
-      formula: 'Faixa Ideal de Brasagem = 2 a 5 SCFH (1,5 a 2,0 PSI)',
-      enunciado: 'Você já fez o expurgo inicial da linha e agora vai posicionar o pino do fluxômetro na faixa de brasagem ativa (**1,5 a 2,0 PSI**). Qual é o limite **máximo** dessa faixa estrita de vazão contínua em **SCFH**?',
-      leituras: [
-        { rotulo: 'Vazão Mínima Contínua', valor: '2 SCFH' },
-        { rotulo: 'Pressão Equivalente', valor: '1,5 a 2,0 PSI' },
-        { rotulo: 'Teor de O₂ Deslocado', valor: '21% no ar' },
-      ],
-      unidade: 'SCFH',
-      respostaCorreta: 5,
-      tolerancia: 0,
-      opcoesRapidas: [2, 5, 15, 21],
-      fonte: [
-        {
-          campo: 'infobox_campo',
-          trecho: 'Mantenha o fluxo estritamente entre 2 a 5 SCFH (1,5 a 2,0 PSI) durante o aquecimento.',
-        },
-        {
-          campo: 'conteudo_html',
-          trecho: 'Nesse patamar de calor, o oxigênio atmosférico (21% no ar) no interior da tubulação não purgada reage violentamente com a superfície do metal.',
-        },
-      ],
-      explicacaoSucesso: [
-        {
-          quem: 'simon',
-          emocao: 'animado',
-          texto: 'Cravado! Entre **2 a 5 SCFH** (**1,5 a 2,0 PSI**) você mantém atmosfera inerte perfeita sem soprar a prata para fora da bolsa.',
-          fonte: {
-            campo: 'infobox_campo',
-            trecho: 'Mantenha o fluxo estritamente entre 2 a 5 SCFH (1,5 a 2,0 PSI) durante o aquecimento.',
-          },
-        },
-      ],
-      explicacaoErro: [
-        {
-          quem: 'bia',
-          emocao: 'alerta',
-          texto: 'Olhe na régua do fluxômetro: a faixa estrita durante o aquecimento é de **2 a 5 SCFH** (**1,5 a 2,0 PSI**); o teto é **5 SCFH**.',
-          fonte: {
-            campo: 'infobox_campo',
-            trecho: 'Mantenha o fluxo estritamente entre 2 a 5 SCFH (1,5 a 2,0 PSI) durante o aquecimento.',
-          },
         },
       ],
     },
@@ -322,7 +379,7 @@ export default {
             {
               quem: 'bia',
               emocao: 'animado',
-              texto: 'Padrão cirúrgico! Com **2 a 5 SCFH** até esfriar, o tubo sai espelhado por dentro e passa em qualquer auditoria de corte de **5%**!',
+              texto: 'Padrão cirúrgico! Com **2 a 5 SCFH** até esfriar, o cobre sai espelhado por dentro e passa rindo na auditoria de corte de **5%**!',
               fonte: [
                 {
                   campo: 'conteudo_html',
@@ -338,7 +395,7 @@ export default {
         },
         {
           id: 'p2',
-          rotulo: 'Aquecer o cobre a 815°C com ar atmosférico (21% de oxigênio) dentro do tubo e limpar só por fora com lixa.',
+          rotulo: 'Aquecer o cobre a 815°C com ar atmosférico (21% de oxigênio) por dentro e dar acabamento bonito só por fora com esponja abrasiva.',
           correta: false,
           fonte: [
             {
@@ -353,38 +410,17 @@ export default {
           feedback: [
             {
               quem: 'simon',
-              texto: 'Lixar por fora é maquiagem: por dentro a casca de CuO vai virar lodo no óleo POE e travar a EEV!',
+              emocao: 'alerta',
+              texto: 'Lixar por fora é pura maquiagem: por dentro a crosta de CuO vai virar lodo abrasivo no óleo POE e travar a EEV!',
             },
           ],
         },
       ],
     },
     {
-      id: 'filosofia-1',
-      tipo: 'filosofia',
-      titulo: 'Integridade é o que Fica Dentro do Cano Fechado',
-      falas: [
-        {
-          quem: 'simon',
-          emocao: 'filosofico',
-          texto: 'Sabe por que a brasagem com nitrogênio é a maior prova de caráter da nossa profissão, Ju? Porque depois que a solda fecha, ninguém lá fora enxerga o que ficou dentro do tubo.',
-        },
-        {
-          quem: 'bia',
-          emocao: 'filosofico',
-          texto: 'O amador lixa por fora pra enganar o olho do cliente. O profissional de elite purga por dentro a **2 a 5 SCFH** porque deve satisfação à própria consciência e à física.',
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'O fluxo ideal de 2 a 5 SCFH gera apenas um leve sopro positivo contínuo que impede a entrada de oxigênio sem esfriar a junta.',
-          },
-        },
-      ],
-      principio: 'Caráter técnico é fazer por dentro do tubo fechado o mesmo capricho que todo mundo vê por fora.',
-    },
-    {
       id: 'ref-1',
       tipo: 'referencia',
-      texto: 'Consulte os parâmetros do protocolo de purga e o ensaio estático a **500 PSI** por **24** horas na aba **Tabelas & Parâmetros**.',
+      texto: 'Consulte o comparativo de óleos (**Mineral vs. POE vs. PVE**) e o ensaio a **500 PSI** por 24 horas na aba **Bancada** (Tabelas).',
       alvo: { aba: 'tabelas' },
       fonte: {
         campo: 'tabelas_html',
@@ -395,11 +431,11 @@ export default {
       id: 'saideira',
       tipo: 'saideira',
       pontos: [
-        '**Zero Óxido Cúprico (CuO):** entre **590°C a 815°C**, os **21%** de O₂ do ar criam fuligem que o óleo POE/PVE arranca e joga nas EEVs.',
-        '**Sussurro de Nitrogênio:** expurgo inicial e fluxo estrito de **2 a 5 SCFH** (**1,5 a 2,0 PSI**) mantido até o resfriamento ao toque.',
-        '**Proteção Térmica e Auditoria:** proteja válvulas com pasta/pano úmido e solde cada junta como se ela fosse passar no corte destrutivo de **5%**.',
+        '**Zero Óxido Cúprico (CuO):** entre **590°C a 815°C**, os **21%** de O₂ viram fuligem que POE/PVE desprendem e jogam nas EEVs.',
+        '**Sussurro de Nitrogênio:** expurgo inicial e fluxo estrito de **2 a 5 SCFH** (**1,5 a 2,0 PSI**) até o tubo esfriar ao toque — sem *quenching* com água.',
+        '**Pronto pra auditoria:** solde cada junta como se ela fosse sorteada no corte destrutivo de **5%** da fiscalização.',
       ],
-      proxima: 'Na Aula 03-03 vamos fechar o Módulo 3 blindando a tubulação com Isolamento Térmico, Barreira de Vapor e controle de temperatura de descarga.',
+      proxima: 'Na Aula 03-03 vamos fechar o Módulo 3 vestindo a armadura térmica da tubulação contra condensação e contra o superaquecimento da descarga.',
       fonte: [
         {
           campo: 'conteudo_html',

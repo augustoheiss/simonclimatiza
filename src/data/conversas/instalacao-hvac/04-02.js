@@ -1,5 +1,5 @@
 // src/data/conversas/instalacao-hvac/04-02.js
-// Roteiro "Papo de Balcão" — Curso de Instalação HVAC · Aula 04-02
+// Roteiro "Papo de Balcão" (Padrão C.A.F.É. v2) — Curso de Instalação HVAC · Aula 04-02
 // Todos os dados numéricos possuem âncora literal verificada por `npm run validar:conversas`.
 
 export default {
@@ -9,7 +9,7 @@ export default {
   status: 'publicado',
   revisao: {
     tecnica: 'Simon Souza — Revisão Técnica Integral',
-    data: '2026-10-14',
+    data: '2026-12-05',
   },
   cenario: 'bancada-oficina',
   duracaoMin: 10,
@@ -17,21 +17,21 @@ export default {
     {
       id: 'cena-1',
       tipo: 'cena',
-      texto: 'Quarta, 7h30. Bancada elétrica. Simon segura uma contatora com borne carbonizado, um alicate de crimpagem com catraca, terminais ilhós tubulares e uma chave de fenda torquímetro.',
+      texto: 'Quarta-feira, 7h30. Bancada elétrica. No centro da mesa há uma contatora com o borne derretido parecendo marshmallow queimado, ao lado de um alicate de catraca, terminais ilhós e uma chave de fenda torquímetro.',
     },
     {
       id: 'fala-1',
       tipo: 'fala',
       quem: 'juninho',
       emocao: 'espantado',
-      texto: 'Simon, olha o borne dessa contatora que a gente tirou ontem: derreteu o plástico todo! O instalador antigo só decapou o cabo flexível e apertou no parafuso.',
+      texto: 'Simon, cheira isso aqui! O borne da contatora que a gente tirou ontem derreteu todo, mas o cabo tava dimensionado certo! Como é que pegou fogo só na pontinha?',
     },
     {
       id: 'fala-2',
       tipo: 'fala',
       quem: 'simon',
       emocao: 'serio',
-      texto: 'Esse é o assassino silencioso dos quadros elétricos, Ju! Apertar cabo flexível nu debaixo de parafuso provoca o **Efeito Gaiola** (*bird-caging*) e derruba a área de contato para **60% a 80%**!',
+      texto: 'Fio flexível nu esmagado direto no parafuso, Ju! O aperto corta os fios externos (*bird-caging*) e derruba a área real de contato pra **60% a 80%** — às vezes até **60%** cravados!',
       fonte: [
         {
           campo: 'conteudo_html',
@@ -47,47 +47,41 @@ export default {
       id: 'fala-3',
       tipo: 'fala',
       quem: 'bia',
-      emocao: 'serio',
-      texto: 'Com menos área útil, a resistência de contato sobe e entra em cena a Lei de Joule ($P = I^2 \\times R$): o calor cresce com o quadrado da corrente!',
+      emocao: 'didatico',
+      texto: 'Menos área de contato sobe a resistência `R` e acorda a **Lei de Joule** (`P = I² × R`): o calor cresce com o quadrado da corrente! Depois vem a **Fluência a Frio** (*Cold Flow*), o cobre cede e o parafuso afrouxa sozinho.',
     },
     {
       id: 'fala-4',
       tipo: 'fala',
-      quem: 'simon',
-      texto: 'E piora com a **Fluência a Frio** (*Cold Flow*): sob pressão e ciclos térmicos (aquece quando liga, esfria quando para), o cobre escoa plasticamente e o parafuso afrouxa sozinho!',
-    },
-    {
-      id: 'fala-5',
-      tipo: 'fala',
-      quem: 'bia',
+      quem: 'marta',
       emocao: 'alerta',
-      texto: 'Quando o borne afrouxa, abrem-se micro-arcos em série que oxidam o cobre, formando uma camada semicondutora que realimenta o aquecimento (*Thermal Runaway*) até incendiar o quadro!',
+      texto: 'Aí o quadro vira churrasqueira elétrica dentro da casa de máquinas! E olha que um pacotinho de terminal ilhós custa menos que dois cafés aqui no balcão!',
     },
     {
       id: 'aposta-1',
       tipo: 'escolha',
-      pergunta: 'Um técnico diz que não tem terminal ilhós tubular na maleta, mas oferece “estanhar a ponta do cabo flexível com ferro de solda” antes de apertar no borne. O que diz a engenharia elétrica?',
+      pergunta: 'No meio da obra, acabaram os terminais ilhós da maleta. Um colega veterano sugere: "deixa comigo, eu estanho a pontinha do cabo flexível com ferro de solda pra ficar duro igual fio rígido". Você topa?',
       opcoes: [
         {
           id: 'a',
-          texto: 'Excelente ideia, a solda de estanho deixa a ponta dura igual fio rígido.',
+          texto: 'Sim — o estanho une todos os filamentos e impede o efeito gaiola quando o parafuso apertar.',
           reacao: [
             {
               quem: 'simon',
               emocao: 'alerta',
-              texto: 'Armadilha mortal! A liga de estanho/chumbo é muito mais mole que o cobre e sofre fluência a frio severa sob a pressão do parafuso!',
+              texto: 'Armadilha clássica! Estanho é muito mais mole que cobre: sob a pressão do parafuso ele escoa a frio (*cold flow*) ainda mais rápido, afrouxa o borne e derrete sob carga!',
             },
           ],
         },
         {
           id: 'b',
-          texto: 'Estanhar pontas de cabos para bornes de parafuso é terminantemente proibido: o estanho escoa a frio, afrouxa o contato, derrete sob aquecimento e gera incêndio.',
+          texto: 'Nem pensar — estanhar pontas para bornes de parafuso é proibido; o correto é buscar terminais ilhós/olhais e crimpar com alicate de catraca.',
           ideal: true,
           reacao: [
             {
               quem: 'bia',
               emocao: 'animado',
-              texto: 'Exato! Só usamos **terminais tubulares (ilhós/ferrules)** ou olhais crimpados com alicate de catraca calibrado, garantindo **100%** da seção transversal em contato!',
+              texto: 'Cirúrgico! Só terminal tubular (ilhós) ou olhal crimpado na catraca mantém **100%** da seção em contato plano sem fluência de estanho!',
               fonte: {
                 campo: 'conteudo_html',
                 trecho: 'Em uma junta perfeita, 100% da seção transversal do cabo faz contato mecânico plano com o barramento do borne.',
@@ -97,59 +91,124 @@ export default {
         },
         {
           id: 'c',
-          texto: 'Basta enrolar fita isolante na ponta do cobre nu e prender no parafuso.',
+          texto: 'Só se eu dobrar o cabo desencapado ao meio antes de apertar pra engrossar o cobre no borne.',
           reacao: [
             {
               quem: 'bia',
-              texto: 'Fita isolante dentro do borne isola a corrente e derrete na primeira partida!',
+              emocao: 'serio',
+              texto: 'Dobrar fio nu sem luva só aumenta o bolo de filamentos soltos pro parafuso guilhotinar na hora do aperto!',
             },
           ],
         },
       ],
     },
     {
-      id: 'fala-6',
+      id: 'fala-5',
       tipo: 'fala',
       quem: 'simon',
-      texto: 'E nada de apertar terminal com alicate universal de bico! O alicate de crimpagem **com catraca** só destrava quando atinge a pressão de **solda a frio** (*cold weld*), eliminando vazios de oxigênio entre os filamentos.',
+      emocao: 'didatico',
+      texto: 'E nada de "dar uma mordidinha" com alicate universal! O alicate de crimpagem **com catraca** só solta quando atinge a pressão de **solda a frio** (*cold weld*), expulsando o oxigênio entre os fios.',
+    },
+    {
+      id: 'fala-6',
+      tipo: 'fala',
+      quem: 'bia',
+      emocao: 'serio',
+      texto: 'Olha a norma UL 486F de arrancamento (*Pull-Out Test*): um cabo **AWG 12** (**4,00 mm²**) crimpado direito precisa aguentar **60 N** (**13,5** lbf) de tração sem escorregar — e um **AWG 10** (**6,00 mm²**) pede **90 N**!',
+      fonte: [
+        {
+          campo: 'tabelas_html',
+          trecho: 'AWG 12 4,00 mm² 60 N 13,5 lbf',
+        },
+        {
+          campo: 'tabelas_html',
+          trecho: 'AWG 10 6,00 mm² 90 N 20,2 lbf',
+        },
+      ],
     },
     {
       id: 'fala-7',
       tipo: 'fala',
-      quem: 'bia',
-      texto: 'Olha o rigor da norma de tração (*Pull-Out Test*): um cabo **AWG 12** (**4,00 mm²**) bem crimpado precisa suportar uma força de arrancamento mínima de **60 N** (**13,5** lbf) sem escorregar!',
-      fonte: {
-        campo: 'tabelas_html',
-        trecho: 'AWG 12 4,00 mm² 60 N 13,5 lbf',
-      },
+      quem: 'simon',
+      emocao: 'didatico',
+      texto: 'Fechou a crimpagem, entra a **chave de fenda torquímetro** e marcação com caneta de lacre! Depois a câmera termográfica audita o quadro: **1°C a 3°C** já é alerta leve; **16°C a 30°C** é anomalia severa; acima de **30°C** é emergência!',
+      fonte: [
+        {
+          campo: 'tabelas_html',
+          trecho: '1°C a 3°C Anomalia Leve (Estágio Inicial)',
+        },
+        {
+          campo: 'tabelas_html',
+          trecho: '16°C a 30°C Anomalia Severa',
+        },
+        {
+          campo: 'tabelas_html',
+          trecho: 'Acima de 30°C Crítico / Emergência',
+        },
+      ],
     },
     {
       id: 'fala-8',
       tipo: 'fala',
-      quem: 'simon',
-      texto: 'Depois de crimpar, entra a **chave de fenda torquímetro**: apertar de menos deixa resistência alta; apertar demais espana a rosca do borne ou quebra a gaiola da contatora.',
+      quem: 'juninho',
+      emocao: 'curioso',
+      texto: 'Espera aí: essa Lei de Joule (`P = I² × R`) faz tanta diferença assim quando o borne afrouxa e a máquina puxa mais corrente num dia quente?',
     },
     {
       id: 'fala-9',
       tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'curioso',
-      texto: 'E no comissionamento com a câmera termográfica, Bia? Qual diferença de temperatura num borne já acende o sinal amarelo?',
+      quem: 'bia',
+      emocao: 'animado',
+      texto: 'Faz uma diferença assustadora porque a corrente entra ao quadrado! Testa no guardanapo agora pra nunca mais subestimar um parafuso frouxo.',
+    },
+    {
+      id: 'calc-1',
+      tipo: 'calculadora',
+      titulo: 'Conta de Guardanapo — O Efeito Explosivo da Lei de Joule no Borne Solto',
+      formula: 'Fator_Calor = (Multiplicador_I)² × Multiplicador_R',
+      enunciado: 'Um borne mal apertado teve a resistência `R` dobrada (`2×`) pelo *bird-caging*. No pico do verão, a corrente `I` no circuito também dobrou (`2×`). Pela **Lei de Joule** (`P = I² × R`), quantas vezes aumenta a potência dissipada em calor naquele borne?',
+      leituras: [
+        { rotulo: 'Aumento na Resistência (R)', valor: '2× (borne oxidado/solto)' },
+        { rotulo: 'Aumento na Corrente (I)', valor: '2× (pico de carga)' },
+        { rotulo: 'Contato Crimpado Perfeito', valor: '100% da seção' },
+      ],
+      unidade: 'vezes',
+      respostaCorreta: 8,
+      tolerancia: 0,
+      opcoesRapidas: [2, 4, 6, 8],
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'Em uma junta perfeita, 100% da seção transversal do cabo faz contato mecânico plano com o barramento do borne.',
+      },
+      explicacaoSucesso: [
+        {
+          quem: 'bia',
+          emocao: 'animado',
+          texto: 'Assustador, né?! `2² = 4` (da corrente ao quadrado) multiplicado por `2` (da resistência dobrada) = **8** vezes mais calor no mesmo parafuso! É assim que nasce a fuga térmica (*Thermal Runaway*)!',
+        },
+      ],
+      explicacaoErro: [
+        {
+          quem: 'simon',
+          emocao: 'didatico',
+          texto: 'Lembra do quadrado na corrente: `2² = 4`. Agora multiplica pelo dobro da resistência (`4 × 2`) = **8** vezes mais calor fritando a contatora!',
+        },
+      ],
     },
     {
       id: 'causo-1',
       tipo: 'causo',
-      titulo: 'O Zé Gambiarra e o Terminal Apertado no Alicate de Corte',
+      titulo: 'A "Mordidinha" no Alicate Universal que Acendeu Vermelho na Termografia',
       falas: [
         {
           quem: 'simon',
           emocao: 'serio',
-          texto: 'Num chiller de shopping, o Zé comprou os terminais ilhós, mas em vez de usar o alicate de catraca, deu só uma “mordidinha” com o corte do alicate universal.',
+          texto: 'Num chiller de shopping, o eletricista até comprou os terminais ilhós — mas esqueceu o alicate de catraca no carro e deu só uma beliscada com o alicate universal pra "quebrar o galho".',
         },
         {
           quem: 'bia',
           emocao: 'alerta',
-          texto: 'Na auditoria termográfica NETA com câmera infravermelha, o borne da fase R estava na faixa de **16°C a 30°C** mais quente que as outras fases — classificado como **Anomalia Severa**!',
+          texto: 'Na auditoria termográfica da entrega, o borne da fase R já brilhava entre **16°C a 30°C** acima das outras fases — **Anomalia Severa** antes mesmo do verão chegar!',
           fonte: {
             campo: 'tabelas_html',
             trecho: '16°C a 30°C Anomalia Severa',
@@ -157,7 +216,8 @@ export default {
         },
         {
           quem: 'simon',
-          texto: 'Se passasse de **30°C** de Delta-T já seria **Crítico / Emergência**! Refizemos todas as pontas no alicate de catraca hexagonal e o Delta-T caiu a zero.',
+          emocao: 'animado',
+          texto: 'Faltava um triz pra cruzar **30°C** (**Crítico / Emergência**)! Refizemos todas as pontas no alicate de catraca hexagonal e a câmera voltou a mostrar as três fases frias por igual.',
           fonte: {
             campo: 'tabelas_html',
             trecho: 'Acima de 30°C Crítico / Emergência',
@@ -168,19 +228,20 @@ export default {
     {
       id: 'mito-1',
       tipo: 'mitoVerdade',
-      afirmacao: 'Quando um cabo de alumínio precisa ser conectado a um borne de cobre ou latão, basta desencapar e juntar os dois metais diretamente a seco.',
+      afirmacao: 'Para conectar um alimentador de alumínio a um borne de cobre ou latão no quadro do VRF, basta desencapar bem limpo e apertar forte a seco.',
       verdade: false,
       explicacao: [
         {
           quem: 'bia',
-          texto: 'Mito! O par cobre-alumínio sofre **corrosão galvânica** e o alumínio expande muito mais que o cobre. Exige-se conector bimetálico homologado (AL/CU) e pasta antioxidante!',
+          emocao: 'alerta',
+          texto: 'Mito perigoso! Cobre e alumínio em contato direto sofrem **corrosão galvânica** e dilatam em taxas diferentes. Exige-se conector bimetálico homologado (AL/CU) e pasta antioxidante!',
         },
       ],
     },
     {
       id: 'mito-2',
       tipo: 'mitoVerdade',
-      afirmacao: 'Pela tabela de termografia infravermelha da aula, um aquecimento diferencial (Delta-T) de 1°C a 3°C entre conexões similares já caracteriza Anomalia Leve (Estágio Inicial), e de 4°C a 15°C caracteriza Anomalia Moderada.',
+      afirmacao: 'Pela tabela de termografia infravermelha da aula, um aquecimento diferencial (Delta-T) de 1°C a 3°C já marca Anomalia Leve (Estágio Inicial), e de 4°C a 15°C marca Anomalia Moderada.',
       verdade: true,
       fonte: [
         {
@@ -195,7 +256,8 @@ export default {
       explicacao: [
         {
           quem: 'simon',
-          texto: 'Verdade! A câmera termográfica enxerga a falha semanas antes da fumaça: **1°C a 3°C** é estágio inicial e **4°C a 15°C** já exige programação de reparo.',
+          emocao: 'aprovando',
+          texto: 'Verdade! A câmera vê o incêndio semanas antes da fumaça: **1°C a 3°C** entra em observação e **4°C a 15°C** já agenda parada corretiva.',
           fonte: [
             {
               campo: 'tabelas_html',
@@ -210,19 +272,42 @@ export default {
       ],
     },
     {
+      id: 'filosofia-1',
+      tipo: 'filosofia',
+      titulo: 'James Prescott Joule e os Últimos Cinco Milímetros do Cabo',
+      falas: [
+        {
+          quem: 'bia',
+          emocao: 'filosofico',
+          texto: 'James Prescott Joule era filho de cervejeiro e descobriu, medindo precisão de laboratório, que toda resistência elétrica cobra pedágio em forma de calor — e ao quadrado da corrente.',
+        },
+        {
+          quem: 'simon',
+          emocao: 'filosofico',
+          texto: 'Por isso incêndio elétrico quase nunca começa no meio de cinquenta metros de cabo novo: ele nasce nos últimos cinco milímetros mal crimpados dentro do borne.',
+        },
+        {
+          quem: 'marta',
+          emocao: 'filosofico',
+          texto: 'O clique da catraca e o risquinho de tinta no parafuso são a assinatura silenciosa de quem respeita a energia que tá mexendo.',
+        },
+      ],
+      principio: 'James Joule no painel: a segurança de quilômetros de fiação depende do capricho nos últimos cinco milímetros.',
+    },
+    {
       id: 'desafio-1',
       tipo: 'quiz',
-      enunciado: 'Por que a crimpagem com matriz calibrada e catraca até o fim do curso é chamada na engenharia de “solda a frio” (cold weld)?',
+      enunciado: 'Por que a crimpagem com matriz calibrada e catraca até o destravamento automático é chamada de "solda a frio" (*cold weld*) na engenharia elétrica?',
       opcoes: [
         {
           id: 'a',
-          texto: 'Porque a pressão mecânica extrema deforma os filamentos de cobre e a luva metálica em um bloco homogêneo sem espaços vazios (gas-tight), impedindo a oxidação interna.',
+          texto: 'Porque a pressão mecânica controlada deforma os filamentos de cobre e a luva num bloco hermético sem vazios de ar (gas-tight), bloqueando a oxidação interna.',
           correta: true,
           feedback: [
             {
               quem: 'bia',
               emocao: 'animado',
-              texto: 'Exato! Uma crimpagem *gas-tight* funde mecanicamente as superfícies sem ar no meio, mantendo **100%** da área condutiva ativa por décadas!',
+              texto: 'Exato! Crimpagem *gas-tight* funde mecanicamente o cobre sem oxigênio no meio, preservando **100%** da área condutiva e aguentando tração UL 486F!',
               fonte: {
                 campo: 'conteudo_html',
                 trecho: 'Em uma junta perfeita, 100% da seção transversal do cabo faz contato mecânico plano com o barramento do borne.',
@@ -232,62 +317,25 @@ export default {
         },
         {
           id: 'b',
-          texto: 'Porque usa nitrogênio líquido para congelar o terminal.',
+          texto: 'Porque o terminal ilhós vem revestido por dentro de uma cola condutiva que seca sem precisar de calor.',
           feedback: [
             {
               quem: 'simon',
-              emocao: 'ironico',
-              texto: 'Solda a frio é puramente pressão mecânica de precisão, Ju!',
+              emocao: 'didatico',
+              texto: 'Não existe cola ali dentro! É pura deformação mecânica sob alta pressão calibrada que expulsa o ar entre os filamentos.',
             },
           ],
         },
-      ],
-    },
-    {
-      id: 'calc-1',
-      tipo: 'calculadora',
-      titulo: 'Calculadora de Bancada — Força de Tração Mínima para Cabo 4,00 mm² (AWG 12)',
-      formula: 'Força Mínima Pull-Out (AWG 12 / 4,00 mm²) = 60 N (13,5 lbf)',
-      enunciado: 'Pela tabela de ensaio de tração (*Pull-Out Test*) da aula, um cabo de bitola **AWG 12** (**4,00 mm²**) crimpado com terminal tubular precisa suportar no mínimo **13,5** lbf sem soltar. Qual é o valor exato dessa força mínima em Newtons (**N**)?',
-      leituras: [
-        { rotulo: 'Bitola do Condutor', valor: 'AWG 12 (4,00 mm²)' },
-        { rotulo: 'Força em Libras-Força', valor: '13,5 lbf' },
-        { rotulo: 'Contato Efetivo c/ Terminal', valor: '100%' },
-      ],
-      unidade: 'N',
-      respostaCorreta: 60,
-      tolerancia: 0.5,
-      opcoesRapidas: [15, 30, 60, 100],
-      fonte: [
         {
-          campo: 'tabelas_html',
-          trecho: 'AWG 12 4,00 mm² 60 N 13,5 lbf',
-        },
-        {
-          campo: 'conteudo_html',
-          trecho: 'Em uma junta perfeita, 100% da seção transversal do cabo faz contato mecânico plano com o barramento do borne.',
-        },
-      ],
-      explicacaoSucesso: [
-        {
-          quem: 'simon',
-          emocao: 'animado',
-          texto: 'Cravado! Para **AWG 12** (**4,00 mm²**), a crimpagem deve resistir a **60 N** (13,5 lbf) de tração mecânica.',
-          fonte: {
-            campo: 'tabelas_html',
-            trecho: 'AWG 12 4,00 mm² 60 N 13,5 lbf',
-          },
-        },
-      ],
-      explicacaoErro: [
-        {
-          quem: 'bia',
-          emocao: 'alerta',
-          texto: 'Consulte a linha do **AWG 12** (**4,00 mm²**) na tabela: a força mínima de tração exigida é de **60 N** (13,5 lbf).',
-          fonte: {
-            campo: 'tabelas_html',
-            trecho: 'AWG 12 4,00 mm² 60 N 13,5 lbf',
-          },
+          id: 'c',
+          texto: 'Porque substitui a necessidade de usar chave torquímetro no parafuso do borne depois.',
+          feedback: [
+            {
+              quem: 'bia',
+              emocao: 'serio',
+              texto: 'Um complementa o outro: a catraca sela o cabo no terminal, e o torquímetro garante a pressão certa do terminal contra o barramento do borne!',
+            },
+          ],
         },
       ],
     },
@@ -301,7 +349,7 @@ export default {
       pontos: [
         {
           id: 'p1',
-          rotulo: 'Cabo flexível crimpado com terminal ilhós em alicate de catraca (100% de contato), torqueado na especificação e validado por termografia.',
+          rotulo: 'Cabo flexível crimpado com terminal ilhós em alicate de catraca (100% de contato), torqueado e validado na termografia.',
           correta: true,
           fonte: {
             campo: 'conteudo_html',
@@ -311,17 +359,23 @@ export default {
             {
               quem: 'bia',
               emocao: 'animado',
-              texto: 'Perfeito! **100%** da seção transversal trabalhando fria, sem *bird-caging* e sem fluência a frio!',
-              fonte: {
-                campo: 'conteudo_html',
-                trecho: 'Em uma junta perfeita, 100% da seção transversal do cabo faz contato mecânico plano com o barramento do borne.',
-              },
+              texto: 'Perfeito! **100%** da seção trabalhando fria, sem *bird-caging* e resistente ao teste de tração (**60 N** no **4,00 mm²**)!',
+              fonte: [
+                {
+                  campo: 'conteudo_html',
+                  trecho: 'Em uma junta perfeita, 100% da seção transversal do cabo faz contato mecânico plano com o barramento do borne.',
+                },
+                {
+                  campo: 'tabelas_html',
+                  trecho: 'AWG 12 4,00 mm² 60 N 13,5 lbf',
+                },
+              ],
             },
           ],
         },
         {
           id: 'p2',
-          rotulo: 'Fio flexível nu esmagado pelo parafuso (bird-caging com 60% de contato) apresentando mais de 30°C de aquecimento.',
+          rotulo: 'Fio flexível nu esmagado no parafuso (bird-caging caindo para 60% de contato) já batendo mais de 30°C de Delta-T.',
           correta: false,
           fonte: [
             {
@@ -336,7 +390,8 @@ export default {
           feedback: [
             {
               quem: 'simon',
-              texto: 'Fio espanado com **60%** de contato e acima de **30°C** de Delta-T é incêndio anunciado no quadro!',
+              emocao: 'alerta',
+              texto: 'Fio espanado em **60%** de contato acima de **30°C** de Delta-T é incêndio agendado no quadro!',
               fonte: [
                 {
                   campo: 'infobox_campo',
@@ -353,27 +408,9 @@ export default {
       ],
     },
     {
-      id: 'filosofia-1',
-      tipo: 'filosofia',
-      titulo: 'O Clique da Catraca é a Assinatura do Profissional',
-      falas: [
-        {
-          quem: 'simon',
-          emocao: 'filosofico',
-          texto: 'Quando você abre um quadro elétrico e vê todos os cabos identificados com anilhas, terminais ilhós crimpados na catraca e marcas de lacre de torque nos parafusos, você nem precisa perguntar quem fez.',
-        },
-        {
-          quem: 'bia',
-          emocao: 'filosofico',
-          texto: 'Porque o incêndio elétrico nunca começa no meio de um cabo inteiro; ele começa nos últimos cinco milímetros da ponta mal feita.',
-        },
-      ],
-      principio: 'A segurança de quilômetros de cabo elétrico depende dos últimos cinco milímetros dentro do borne.',
-    },
-    {
       id: 'ref-1',
       tipo: 'referencia',
-      texto: 'Consulte a tabela de **Força de Extração por Bitola** (**60 N** para **4,00 mm²**) e os limiares de **Termografia** na aba **Tabelas & Parâmetros**.',
+      texto: 'Consulte a tabela UL 486F de **Força de Tração** (**60 N** em **4,00 mm²**) e os degraus de **Termografia** na aba **Bancada** (Tabelas).',
       alvo: { aba: 'tabelas' },
       fonte: {
         campo: 'tabelas_html',
@@ -384,11 +421,11 @@ export default {
       id: 'saideira',
       tipo: 'saideira',
       pontos: [
-        '**Proibido fio nu ou estanhado:** esmagar cabo flexível nu causa *bird-caging* e derruba o contato para **60% a 80%**; estanho sofre fluência a frio.',
-        '**Solda a frio na catraca:** use terminais ilhós/olhais com alicate de catraca (**100%** de contato, resistindo a **60 N** em cabo **4,00 mm²**) e chave torquímetro.',
-        '**Termografia Preventiva:** Delta-T de **1°C a 3°C** é anomalia inicial, **4°C a 15°C** moderada, **16°C a 30°C** severa e acima de **30°C** emergência.',
+        '**Proibido fio nu ou estanhado:** esmagar cabo nu gera *bird-caging* (**60% a 80%** de contato); estanho sofre fluência a frio.',
+        '**Solda a frio na catraca:** terminais ilhós/olhais com alicate de catraca (**100%** de contato, **60 N** em **4,00 mm²**) + chave torquímetro.',
+        '**Termografia preventiva:** **1°C a 3°C** (leve), **4°C a 15°C** (moderada), **16°C a 30°C** (severa) e acima de **30°C** (emergência).',
       ],
-      proxima: 'Na Aula 04-03 vamos fechar o Módulo 4 dominando o cabeamento de dados RS-485, topologia Daisy-Chain e blindagem contra EMI em VRF.',
+      proxima: 'Na Aula 04-03 vamos fechar o Módulo 4 dominando o sistema nervoso RS-485, topologia Daisy-Chain e blindagem anti-EMI em VRF!',
       fonte: [
         {
           campo: 'conteudo_html',

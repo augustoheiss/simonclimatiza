@@ -1,5 +1,5 @@
 // src/data/conversas/instalacao-hvac/02-03.js
-// Roteiro "Papo de Balcão" — Curso de Instalação HVAC · Aula 02-03
+// Roteiro "Papo de Balcão" (Padrão C.A.F.É. v2) — Curso de Instalação HVAC · Aula 02-03
 // Todos os dados numéricos possuem âncora literal verificada por `npm run validar:conversas`.
 
 export default {
@@ -9,7 +9,7 @@ export default {
   status: 'publicado',
   revisao: {
     tecnica: 'Simon Souza — Revisão Técnica Integral',
-    data: '2026-10-14',
+    data: '2026-12-05',
   },
   cenario: 'obra-forro',
   duracaoMin: 10,
@@ -17,21 +17,21 @@ export default {
     {
       id: 'cena-1',
       tipo: 'cena',
-      texto: 'Quarta, 7h40. Forro técnico de gesso de um escritório corporativo. Juninho segura um rolo de fita plástica ao lado de um cano de PVC de 3/4".',
+      texto: 'Quarta-feira, 7h40. Forro técnico de gesso de um escritório corporativo. Juninho está no alto da escada com um rolo de fita plástica na mão, pronto para abraçar um cano de PVC de 3/4" junto com a tubulação de cobre.',
     },
     {
       id: 'fala-1',
       tipo: 'fala',
       quem: 'juninho',
-      emocao: 'curioso',
-      texto: 'Simon, pra economizar suporte aqui no forro, posso amarrar esse tubo de dreno de PVC direto junto com a linha de cobre de sucção?',
+      emocao: 'animado',
+      texto: 'Simon, olha que sacada prática: pra economizar tirante aqui no forro, vou amarrar o tubo de dreno de PVC coladinho na linha de cobre de sucção. Fica um pacote só, super organizado!',
     },
     {
       id: 'fala-2',
       tipo: 'fala',
       quem: 'simon',
       emocao: 'alerta',
-      texto: 'Solta essa fita agora, Juninho! Amarrar o dreno de PVC na linha fria de sucção (*Line-Set Bundling*) é estritamente proibido!',
+      texto: 'Larga essa fita como se fosse cobra, Ju! Agrupar o PVC do dreno junto com a linha fria de sucção (*Line-Set Bundling*) é estritamente proibido — você tá montando uma máquina de fazer chuva dentro do gesso!',
       fonte: {
         campo: 'infobox_campo',
         trecho: 'Agrupar a tubulação plástica de dreno de PVC amarrada diretamente contra a tubulação fria de sucção de cobre do refrigerante (o line-set) é estritamente proibido.',
@@ -42,7 +42,7 @@ export default {
       tipo: 'fala',
       quem: 'bia',
       emocao: 'serio',
-      texto: 'O cobre gelado resfria o PVC por condução térmica, fazendo o cano de dreno suar por fora e pingar no forro de gesso inteirinho, além de acelerar algas e biofilme!',
+      texto: 'A condução térmica do cobre gela a parede do PVC; o plástico passa a condensar umidade do ar quente do forro por fora e gotejar sem parar no teto, além de virar estufa de algas e biofilme por dentro.',
       fonte: {
         campo: 'infobox_campo',
         trecho: 'O resfriamento por condução térmica gela o PVC, fazendo a parede plástica condensar umidade externa e gotejar ("suar") de forma contínua no interior de forros decorativos de gesso.',
@@ -52,7 +52,8 @@ export default {
       id: 'fala-4',
       tipo: 'fala',
       quem: 'simon',
-      texto: 'Um cano barato de 3/4" protege projetos milionários! Em evaporadoras de pressão negativa (*Draw-Through*), o ventilador puxa ar pelo dreno se não tiver sifão **P-Trap**.',
+      emocao: 'didatico',
+      texto: 'Nunca subestime o "cano barato de 3/4" que protege projetos de milhões": em evaporadoras de pressão negativa (*Draw-Through*), sem um sifão **P-Trap** bem calculado o ventilador puxa ar pelo dreno e prende toda a água dentro da bandeja!',
       fonte: {
         campo: 'conteudo_html',
         trecho: 'O Cano Barato de 3/4" que Protege Projetos de Milhões',
@@ -61,16 +62,16 @@ export default {
     {
       id: 'aposta-1',
       tipo: 'escolha',
-      pergunta: 'Quando instalamos um respiro vertical (vent) aberto à atmosfera numa linha de dreno por gravidade, onde ele deve ficar em relação ao sifão P-Trap?',
+      pergunta: 'Você montou o sifão P-Trap certinho na saída da evaporadora *Draw-Through* e vai adicionar um respiro vertical (vent) aberto à atmosfera para aliviar a descida. Onde esse respiro precisa ficar?',
       opcoes: [
         {
           id: 'a',
-          texto: 'Antes do sifão (entre a bandeja da evaporadora e o P-Trap).',
+          texto: 'A montante (antes) do sifão, bem colado na saída da bandeja para quebrar o vácuo do ventilador.',
           reacao: [
             {
               quem: 'simon',
               emocao: 'alerta',
-              texto: 'Se colocar antes do sifão, você anula o selo hídrico! O ventilador vai chupar ar pelo respiro e a água vai transbordar na bandeja.',
+              texto: 'Armadilha clássica! Botar respiro antes do sifão mata o selo hídrico: o ventilador chupa ar fácil pelo respiro e a bandeja transborda no forro!',
               fonte: {
                 campo: 'conteudo_html',
                 trecho: 'Se colocado antes (entre a bandeja e o sifão), ele anula o selo, puxando ar direto da atmosfera e mantendo a água retida na bandeja.',
@@ -80,13 +81,13 @@ export default {
         },
         {
           id: 'b',
-          texto: 'Obrigatoriamente a jusante (depois) do sifão, com o topo subindo acima do nível superior da bandeja interna.',
+          texto: 'Obrigatoriamente a jusante (depois) do sifão, com o topo subindo acima do nível superior da bandeja da evaporadora.',
           ideal: true,
           reacao: [
             {
               quem: 'bia',
               emocao: 'animado',
-              texto: 'Na mosca! O respiro depois do sifão quebra o efeito pistão na descida e, subindo acima da bandeja, evita transbordo pelo respiro.',
+              texto: 'Perfeito! Depois do sifão ele alivia o efeito pistão na queda d’água sem quebrar o selo — e ficar acima da bandeja impede que água volte pelo respiro!',
               fonte: {
                 campo: 'conteudo_html',
                 trecho: 'O respiro deve obrigatoriamente ser posicionado a jusante (depois) do sifão.',
@@ -96,12 +97,12 @@ export default {
         },
         {
           id: 'c',
-          texto: 'Colocar dois sifões seguidos sem respiro nenhum para dobrar a segurança.',
+          texto: 'Sem respiro nenhum, mas colocando um segundo sifão no meio do trecho horizontal pra dobrar a vedação de cheiro.',
           reacao: [
             {
               quem: 'bia',
               emocao: 'alerta',
-              texto: 'Dois sifões seguidos sem ventilação criam o **Duplo Sifonamento** (*Double Trapping*): um colchão pneumático de ar preso que trava a drenagem!',
+              texto: 'Dois sifões seguidos sem respiro criam **Duplo Sifonamento** (*Double Trapping*): um bolsão de ar preso trava a água igual dedo tampando o topo de um canudinho!',
               fonte: {
                 campo: 'conteudo_html',
                 trecho: 'A Paralisia por Duplo Sifonamento (Double Trapping): Ocorre quando existem dois sifões consecutivos sem ventilação intermediária (seja por erro de montagem ou sags na linha).',
@@ -115,63 +116,127 @@ export default {
       id: 'fala-5',
       tipo: 'fala',
       quem: 'bia',
-      texto: 'E atenção à geometria pós-sifão: a declividade mínima de código é **1%** (1/8" por pé), mas o padrão recomendado de engenharia é **2%** de queda contínua (1/4" por pé)!',
+      emocao: 'didatico',
+      texto: 'Na linha pós-sifão, a declividade mínima de código é **1%** (1/8" por pé), mas o nosso padrão de engenharia é **2%** de queda contínua (1/4" por pé).',
       fonte: {
         campo: 'conteudo_html',
         trecho: 'A declividade mínima ditada em código é de 1% (1/8" por pé linear), porém o padrão recomendado de engenharia é de 2% de queda contínua (1/4" por pé).',
       },
     },
     {
-      id: 'fala-6',
+      id: 'fala-5b',
       tipo: 'fala',
       quem: 'simon',
-      texto: 'Como o PVC amolece no calor do entreforro (*creep*), você precisa fixar suportes horizontais a cada **4** pés (**1,2** metros) e verticais a cada **10** pés (**3,0** metros) para não formar barriga!',
+      emocao: 'serio',
+      texto: 'E como o PVC amolece no calor do entreforro (*creep*), vai suporte horizontal a cada **4** pés (**1,2** metros) e vertical a cada **10** pés (**3,0** metros) pra nunca fazer barriga!',
       fonte: {
         campo: 'tabelas_html',
         trecho: 'Polyvinyl Chloride (PVC) Horizontal 4 pés (1,2 metros) Abraçadeiras tipo gota, cavaletes metálicos rígidos ou calhas plásticas. Polyvinyl Chloride (PVC) Vertical 10 pés (3,0 metros)',
       },
     },
     {
-      id: 'fala-7',
+      id: 'fala-6',
       tipo: 'fala',
       quem: 'juninho',
       emocao: 'curioso',
-      texto: 'E quando a máquina fica parada no inverno e a água do sifão seca? Não sobe cheiro ruim pelo cano?',
+      texto: 'E naquelas evaporadoras de pressão negativa, como eu sei a profundidade exata do selo do P-Trap sem chutar?',
+    },
+    {
+      id: 'fala-7',
+      tipo: 'fala',
+      quem: 'simon',
+      emocao: 'serio',
+      texto: 'Pela Pressão Estática (TESP): a **0,50** polegadas w.c. (125 Pa), o selo pede **38 mm** e altura **H** de **25 mm**. E se ficar meses parada no inverno, use **sifões mecânicos a seco** pra não puxar odor!',
+      fonte: [
+        {
+          campo: 'tabelas_html',
+          trecho: '0,50 polegadas w.c. (125 Pa) + 1,00" (Selo) / + 0,50" (H) 1,50 polegada (38 mm) 1,00 polegada (25 mm)',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'Para anular esse risco, projetos de elite especificam sifões mecânicos a seco (como os da Des Champs Technologies).',
+        },
+      ],
     },
     {
       id: 'fala-8',
       tipo: 'fala',
       quem: 'bia',
-      texto: 'Sobe sim! Por isso projetos de elite usam **sifões mecânicos a seco** (*Waterless Air-Traps*), com uma esfera interna que veda no vácuo quando seco e flutua quando desce água, além de jamais ligar direto no esgoto sem *Air Gap*!',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'Para anular esse risco, projetos de elite especificam sifões mecânicos a seco (como os da Des Champs Technologies).',
-      },
-    },
-    {
-      id: 'fala-9',
-      tipo: 'fala',
-      quem: 'simon',
-      texto: 'E quando usamos bomba de condensado, duas regras salvam vidas: válvula de retenção (*check valve*) na saída para a água da coluna não voltar, e a boia de segurança cabeada em série no comando de **24V**!',
+      emocao: 'alerta',
+      texto: 'E quando o forro é baixo demais para correr por gravidade, entra bomba de condensado — com válvula de retenção (*check valve*) e o microinterruptor da boia cabeado em série no comando de **24V** (linhas R ou Y)!',
       fonte: {
         campo: 'infobox_campo',
         trecho: 'O microinterruptor de segurança do sensor de boia deve ser cabeado em série com o circuito de controle de 24V (linhas R ou Y).',
       },
     },
     {
+      id: 'calc-1',
+      tipo: 'calculadora',
+      titulo: 'Conta de Escada — Queda Vertical no Forro com Declividade de 2%',
+      formula: 'Desnível (cm) = Comprimento (m) × 2 cm/m',
+      enunciado: 'Sua linha de dreno cruza **15 metros** de forro com a declividade recomendada de **2%** (dois centímetros de queda por metro). Quantos **cm** de desnível vertical livres você precisa ter no entreforro?',
+      leituras: [
+        { rotulo: 'Comprimento Horizontal', valor: '15 metros' },
+        { rotulo: 'Declividade Padrão Simon', valor: '2% (2 cm por metro)' },
+        { rotulo: 'Suporte PVC Horizontal', valor: 'A cada 1,2 metros' },
+      ],
+      unidade: 'cm',
+      respostaCorreta: 30,
+      tolerancia: 0.5,
+      opcoesRapidas: [15, 25, 30, 45],
+      fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'A declividade mínima ditada em código é de 1% (1/8" por pé linear), porém o padrão recomendado de engenharia é de 2% de queda contínua (1/4" por pé).',
+        },
+        {
+          campo: 'tabelas_html',
+          trecho: 'Polyvinyl Chloride (PVC) Horizontal 4 pés (1,2 metros)',
+        },
+      ],
+      explicacaoSucesso: [
+        {
+          quem: 'simon',
+          emocao: 'animado',
+          texto: 'Cravado! Quinze metros a **2%** pedem **30** centímetros de queda livre — fora o espaço do sifão! Se o forro só tiver vinte centímetros livres, você já descobre ANTES da obra que vai precisar de bomba de condensado com interlock de **24V**!',
+          fonte: [
+            {
+              campo: 'conteudo_html',
+              trecho: 'padrão recomendado de engenharia é de 2% de queda contínua',
+            },
+            {
+              campo: 'infobox_campo',
+              trecho: 'circuito de controle de 24V (linhas R ou Y).',
+            },
+          ],
+        },
+      ],
+      explicacaoErro: [
+        {
+          quem: 'bia',
+          emocao: 'didatico',
+          texto: 'Cada metro com **2%** de queda desce dois centímetros: multiplique `15 × 2 =` **30** centímetros de desnível total!',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'padrão recomendado de engenharia é de 2% de queda contínua',
+          },
+        },
+      ],
+    },
+    {
       id: 'causo-1',
       tipo: 'causo',
-      titulo: 'O Zé Gambiarra e a Bomba de Condensado sem Interlock',
+      titulo: 'Os Dois Fios Enrolados que Deram Banho no Rack de Servidores',
       falas: [
         {
           quem: 'simon',
           emocao: 'serio',
-          texto: 'Num CPD comercial, o Zé instalou a bomba de condensado ligada na tomada, mas deixou os dois fios do microinterruptor da boia enrolados com fita isolante à toa.',
+          texto: 'Num CPD comercial, a equipe anterior instalou uma bomba de condensado novinha ligada na tomada — mas achou trabalhoso puxar o fio até a placa e deixou os dois cabinhos da boia de segurança enrolados com fita isolante.',
         },
         {
           quem: 'bia',
           emocao: 'alerta',
-          texto: 'Se tivesse ligado em série na linha de **24V** (fios R ou Y), quando a mangueira dobrou no forro a boia teria aberto o circuito e desligado o compressor na hora!',
+          texto: 'Se tivessem ligado a boia em série no comando de **24V** (linhas R ou Y), no minuto em que a mangueira dobrou no forro ela teria aberto o circuito e desligado a evaporadora na hora!',
           fonte: {
             campo: 'conteudo_html',
             trecho: 'Lógica de Intertravamento (Safety Interlock): O microinterruptor interno do sensor de nível alto da bomba deve ser ligado em série na linha de alimentação de 24V de controle do termostato ou contactora do compressor (fios R ou Y).',
@@ -179,23 +244,30 @@ export default {
         },
         {
           quem: 'simon',
-          texto: 'Sem o *interlock* de **24V**, a evaporadora continuou produzindo água a noite inteira em cima do rack de servidores!',
+          emocao: 'alerta',
+          texto: 'Sem o *interlock* de **24V**, o compressor seguiu firme a madrugada toda despejando litros d’água direto em cima dos switches do rack!',
           fonte: {
             campo: 'infobox_campo',
             trecho: 'O microinterruptor de segurança do sensor de boia deve ser cabeado em série com o circuito de controle de 24V (linhas R ou Y).',
           },
+        },
+        {
+          quem: 'marta',
+          emocao: 'ironico',
+          texto: 'Economizaram dez minutos de fio de comando e compraram um chuveiro de luxo pro servidor do cliente.',
         },
       ],
     },
     {
       id: 'mito-1',
       tipo: 'mitoVerdade',
-      afirmacao: 'Pode-se conectar o tubo de dreno de condensado diretamente fechado na prumada de esgoto sanitário do prédio.',
+      afirmacao: 'Ligar o PVC do dreno diretamente vedado dentro da prumada de esgoto do prédio é uma saída limpa porque elimina o ralo aparente.',
       verdade: false,
       explicacao: [
         {
           quem: 'simon',
-          texto: 'Mito criminoso! Se o sifão secar, a pressão negativa da evaporadora aspira gás metano e bactérias do esgoto para os pulmões dos ocupantes. Exige-se descarga indireta com folga física de ar (*Air Gap*).',
+          emocao: 'alerta',
+          texto: 'Mito perigoso para a saúde! Se o sifão secar, a sucção do ventilador aspira gás metano e bactérias do esgoto direto pra dentro da sala. Dreno sempre termina em descarga indireta com folga física de ar (*Air Gap*).',
           fonte: {
             campo: 'infobox_campo',
             trecho: 'A terminação deve descarregar com folga física de ar (Air Gap) acima da borda de um ralo ou pia de captação indireta.',
@@ -215,6 +287,7 @@ export default {
       explicacao: [
         {
           quem: 'bia',
+          emocao: 'aprovando',
           texto: 'Verdade! Até **20 TR** (**240.000 BTU/h**) o mínimo é 3/4" (**25 mm** externo); de **21 a 40 TR** sobe para 1 polegada (**32 mm** externo).',
           fonte: {
             campo: 'tabelas_html',
@@ -224,19 +297,52 @@ export default {
       ],
     },
     {
+      id: 'filosofia-1',
+      tipo: 'filosofia',
+      titulo: 'Blaise Pascal, a Gravidade e a Gota Amarela no Gesso',
+      falas: [
+        {
+          quem: 'bia',
+          emocao: 'filosofico',
+          texto: 'Blaise Pascal desvendou a hidrostática há quase quatrocentos anos, mas até hoje tem obra tentando negociar com a pressão estática e com a gravidade como se fosse desconto em loja de material.',
+        },
+        {
+          quem: 'marta',
+          emocao: 'filosofico',
+          texto: 'Vou falar como dona de comércio: o cliente pode não entender nada de entalpia ou superaquecimento. Mas se cair uma única gota amarela no gesso da mesa de jantar, na cabeça dele a obra inteira não prestou.',
+        },
+        {
+          quem: 'simon',
+          emocao: 'filosofico',
+          texto: 'A água é o auditor mais sincero da engenharia, Ju: ela nunca lê o contrato, só obedece à física de Pascal. Respeite os **2%** de queda, o P-Trap e o **24V** — e seu domingo à noite continua em paz.',
+          fonte: [
+            {
+              campo: 'conteudo_html',
+              trecho: 'padrão recomendado de engenharia é de 2% de queda contínua',
+            },
+            {
+              campo: 'infobox_campo',
+              trecho: 'circuito de controle de 24V (linhas R ou Y).',
+            },
+          ],
+        },
+      ],
+      principio: 'Blaise Pascal no forro: a água não negocia com a pressa — nenhuma obra de milhões sobrevive a um dreno de centavos improvisado.',
+    },
+    {
       id: 'desafio-1',
       tipo: 'quiz',
-      enunciado: 'Uma tubulação de dreno de PVC horizontal foi presa apenas nas duas pontas de um vão de 5 metros no sótão quente, formando uma “barriga” (flecha) no meio do caminho. Qual patologia hidráulica vai travar o escoamento?',
+      enunciado: 'Um dreno horizontal de PVC atravessou um vão de 5 metros no sótão quente preso apenas nas duas pontas e formou uma "barriga" (flecha) no meio. Por que a bandeja passou a transbordar mesmo com o cano desentupido?',
       opcoes: [
         {
           id: 'a',
-          texto: 'Duplo Sifonamento (Double Trapping): a barriga forma um segundo sifão que aprisiona um bolsão de ar (air-lock) entre o P-Trap e a flecha.',
+          texto: 'Formou-se um Duplo Sifonamento (Double Trapping): a barriga virou um segundo sifão e aprisionou um bolsão de ar (air-lock) bloqueando o escoamento.',
           correta: true,
           feedback: [
             {
               quem: 'bia',
               emocao: 'animado',
-              texto: 'Exato! Por isso o código exige suporte horizontal no PVC a cada **4** pés (**1,2** metros) — barriga no cano vira um segundo sifão e cria bloqueio pneumático!',
+              texto: 'Exato! Por isso o PVC exige abraçadeira horizontal rígida a cada **4** pés (**1,2** metros) — qualquer flecha no calor vira segundo sifão e cria trava pneumática!',
               fonte: {
                 campo: 'conteudo_html',
                 trecho: 'a sustentação horizontal deve ocorrer rigidamente a cada **4 pés (1,2 metros)**, e a fixação vertical a cada **10 pés (3 metros)** sob pena de gerar flechas (barrigas) que resultam em duplo sifonamento.',
@@ -246,56 +352,25 @@ export default {
         },
         {
           id: 'b',
-          texto: 'A água ganha velocidade extra por efeito tobogã e limpa o cano.',
+          texto: 'O PVC dilatou no calor e encolheu o diâmetro interno pela metade, estrangulando a vazão.',
           feedback: [
             {
               quem: 'simon',
-              emocao: 'ironico',
-              texto: 'Tobogã só se for pro forro de gesso desabar quando a bandeja encher!',
+              emocao: 'didatico',
+              texto: 'O calor faz o PVC amolecer e arriar (*creep*), formando uma barriga que aprisiona ar entre dois selos de água — é bloqueio pneumático por duplo sifonamento!',
             },
           ],
         },
-      ],
-    },
-    {
-      id: 'calc-1',
-      tipo: 'calculadora',
-      titulo: 'Calculadora Hidrostática — Profundidade do Selo do P-Trap (0,50" w.c.)',
-      formula: 'Selo (mm) = 38 mm para TESP 0,50" w.c. (1,50 polegada)',
-      enunciado: 'Pelo Guia Paramétrico de Sifonamento em Pressão Negativa (*Draw-Through*) da aula, para uma câmara com pressão estática (TESP) de **0,50** polegadas w.c. (125 Pa) e altura de saída **H** de **25 mm**, qual é a profundidade vertical mínima do **Selo** em **mm**?',
-      leituras: [
-        { rotulo: 'Pressão Estática (TESP)', valor: '0,50" w.c. (125 Pa)' },
-        { rotulo: 'Altura de Saída (H)', valor: '1,00" (25 mm)' },
-        { rotulo: 'Profundidade do Selo (pol)', valor: '1,50 polegada' },
-      ],
-      unidade: 'mm',
-      respostaCorreta: 38,
-      tolerancia: 1,
-      opcoesRapidas: [25, 38, 50, 63],
-      fonte: {
-        campo: 'tabelas_html',
-        trecho: '0,50 polegadas w.c. (125 Pa) + 1,00" (Selo) / + 0,50" (H) 1,50 polegada (38 mm) 1,00 polegada (25 mm)',
-      },
-      explicacaoSucesso: [
         {
-          quem: 'simon',
-          emocao: 'animado',
-          texto: 'Cravado! Com **38 mm** (1,50 polegada) de profundidade de selo e **25 mm** de altura de saída, a coluna hidrostática vence o vácuo do ventilador com segurança.',
-          fonte: {
-            campo: 'tabelas_html',
-            trecho: '0,50 polegadas w.c. (125 Pa) + 1,00" (Selo) / + 0,50" (H) 1,50 polegada (38 mm) 1,00 polegada (25 mm)',
-          },
-        },
-      ],
-      explicacaoErro: [
-        {
-          quem: 'bia',
-          emocao: 'alerta',
-          texto: 'Confira na tabela de sifonamento: para 0,50" w.c. (125 Pa), a altura H é **25 mm** e a profundidade vertical do selo é **38 mm** (1,50 polegada).',
-          fonte: {
-            campo: 'tabelas_html',
-            trecho: '0,50 polegadas w.c. (125 Pa) + 1,00" (Selo) / + 0,50" (H) 1,50 polegada (38 mm) 1,00 polegada (25 mm)',
-          },
+          id: 'c',
+          texto: 'A água ganhou velocidade extra na descida e criou espuma que tampou a saída da bandeja.',
+          feedback: [
+            {
+              quem: 'marta',
+              emocao: 'ironico',
+              texto: 'Se a água estivesse correndo rápido, a bandeja tava vazia! O que trava a água na barriga é o bolsão de ar do duplo sifonamento.',
+            },
+          ],
         },
       ],
     },
@@ -309,7 +384,7 @@ export default {
       pontos: [
         {
           id: 'p1',
-          rotulo: 'Sifão P-Trap dimensionado pela TESP, respiro a jusante, declividade de 2%, suportes próprios e boia em série no 24V.',
+          rotulo: 'Sifão P-Trap dimensionado pela TESP, respiro a jusante, declividade de 2%, suportes próprios e boia cabeada em série no 24V.',
           correta: true,
           fonte: [
             {
@@ -325,7 +400,7 @@ export default {
             {
               quem: 'bia',
               emocao: 'animado',
-              texto: 'Perfeito! Escoamento contínuo com **2%** de queda, suportes independentes da linha de cobre e corte automático de **24V** se houver obstrução.',
+              texto: 'Padrão ouro! Queda contínua de **2%**, rota separada da linha fria de cobre e corte automático de **24V** contra qualquer imprevisto.',
               fonte: [
                 {
                   campo: 'conteudo_html',
@@ -341,61 +416,42 @@ export default {
         },
         {
           id: 'p2',
-          rotulo: 'Tubo de PVC amarrado na linha fria de sucção, sem sifão e conectado direto na coluna de esgoto sanitário.',
+          rotulo: 'Tubo de PVC amarrado na linha fria de sucção, sem sifão e conectado vedado na coluna de esgoto sanitário.',
           correta: false,
           feedback: [
             {
               quem: 'simon',
-              texto: 'Três erros fatais num só dreno: suor por condução térmica, retenção de água por vácuo e aspiração de gás de esgoto!',
+              emocao: 'alerta',
+              texto: 'Combo proibido: PVC suando no gesso por condução, água travada por pressão negativa e cheiro de esgoto puxado pro ambiente!',
             },
           ],
         },
       ],
-    },
-    {
-      id: 'filosofia-1',
-      tipo: 'filosofia',
-      titulo: 'O Detalhe Barato que Derruba Reputações Caras',
-      falas: [
-        {
-          quem: 'simon',
-          emocao: 'filosofico',
-          texto: 'O cliente pode não entender nada de entalpia ou diagrama P-H, Ju. Mas se cair uma única gota de água amarela no gesso da sala de jantar dele, pra ele a instalação inteira é um lixo.',
-        },
-        {
-          quem: 'bia',
-          emocao: 'filosofico',
-          texto: 'Respeitar os **2%** de declividade, o nível de bolha e o intertravamento de **24V** é o que garante que o seu telefone não toque no domingo à noite.',
-          fonte: [
-            {
-              campo: 'conteudo_html',
-              trecho: 'padrão recomendado de engenharia é de 2% de queda contínua',
-            },
-            {
-              campo: 'infobox_campo',
-              trecho: 'circuito de controle de 24V (linhas R ou Y).',
-            },
-          ],
-        },
-      ],
-      principio: 'Nenhuma engenharia de milhões sobrevive a um dreno de centavos feito no improviso.',
     },
     {
       id: 'ref-1',
       tipo: 'referencia',
-      texto: 'Consulte o dimensionamento **IMC 307.2**, a geometria do **P-Trap por TESP** e o espaçamento de suportes na aba **Tabelas & Parâmetros**.',
+      texto: 'Consulte o dimensionamento **IMC 307.2**, a geometria do **P-Trap por TESP** (ex.: **38 mm** de selo a **0,50** w.c.) e o espaçamento de suportes na aba **Bancada** (Tabelas).',
       alvo: { aba: 'tabelas' },
+      fonte: {
+        campo: 'tabelas_html',
+        trecho: '0,50 polegadas w.c. (125 Pa) + 1,00" (Selo) / + 0,50" (H) 1,50 polegada (38 mm) 1,00 polegada (25 mm)',
+      },
     },
     {
       id: 'saideira',
       tipo: 'saideira',
       pontos: [
-        '**P-Trap e Respiro:** sifão dimensionado pela pressão negativa (*Draw-Through*) e respiro sempre a **jusante** (depois do sifão).',
-        '**Declividade e Suportes:** queda de **2%** (mínimo **1%**), suportes horizontais no PVC a cada **4** pés (**1,2** m) e proibido amarrar na linha de sucção.',
-        '**Proteção Ativa:** descarga indireta com *Air Gap* e boia de segurança cabeada em série no comando de **24V**.',
+        '**P-Trap e Respiro:** dimensione o selo pela pressão estática (ex.: **38 mm** para **0,50** w.c.) e coloque o respiro sempre a **jusante** (depois do sifão).',
+        '**Declividade e Suportes:** queda de **2%** (mínimo **1%**), suportes horizontais no PVC a cada **4** pés (**1,2** m) e proibição total de amarrar o dreno na sucção.',
+        '**Blindagem contra alagamento:** descarga indireta com *Air Gap* e boia de bomba cabeada em série no comando de **24V**.',
       ],
-      proxima: 'Parabéns por concluir o Módulo 2! Encare o Desafio do Módulo 2 e nos vemos no Módulo 3 para dominar a Maestria do Cobre!',
+      proxima: 'Módulo 2 fechado! Encare o Desafio da Rodada do Módulo 2 e nos vemos no Módulo 3 para dominar a Maestria do Cobre!',
       fonte: [
+        {
+          campo: 'tabelas_html',
+          trecho: '0,50 polegadas w.c. (125 Pa) + 1,00" (Selo) / + 0,50" (H) 1,50 polegada (38 mm) 1,00 polegada (25 mm)',
+        },
         {
           campo: 'conteudo_html',
           trecho: 'A declividade mínima ditada em código é de 1% (1/8" por pé linear), porém o padrão recomendado de engenharia é de 2% de queda contínua (1/4" por pé).',

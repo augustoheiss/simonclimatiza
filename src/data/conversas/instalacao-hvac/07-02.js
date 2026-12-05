@@ -1,5 +1,5 @@
 // src/data/conversas/instalacao-hvac/07-02.js
-// Roteiro "Papo de Balcão" — Curso de Instalação HVAC · Aula 07-02
+// Roteiro "Papo de Balcão" (Padrão C.A.F.É. v2) — Curso de Instalação HVAC · Aula 07-02
 // Todos os dados numéricos possuem âncora literal verificada por `npm run validar:conversas`.
 
 export default {
@@ -9,7 +9,7 @@ export default {
   status: 'publicado',
   revisao: {
     tecnica: 'Simon Souza — Revisão Técnica Integral',
-    data: '2026-10-14',
+    data: '2026-12-05',
   },
   cenario: 'casa-de-maquinas',
   duracaoMin: 10,
@@ -17,44 +17,39 @@ export default {
     {
       id: 'cena-1',
       tipo: 'cena',
-      texto: 'Sexta, 16h00. Sala de controle da cobertura. Simon e Bia conectam o notebook ao barramento digital da central VRF para exportar a gravação da baseline e fechar o Handover Digital.',
+      texto: 'Sexta-feira, 16h00. Sala de controle da cobertura. Última aula do curso! Simon conecta o notebook ao barramento da central VRF para exportar o Birth Certificate, enquanto Dona Marta liga por vídeo pronta pra comemorar a entrega.',
     },
     {
       id: 'fala-1',
       tipo: 'fala',
       quem: 'juninho',
       emocao: 'curioso',
-      texto: 'Simon, por que nas centrais VRF modernas você proíbe espetar o manifold analógico de latão nas válvulas de serviço para fazer diagnóstico de rotina?',
+      texto: 'Simon, já que estamos fechando o curso, me responde uma coisa que eu vejo todo mundo fazer na rua: por que você proíbe espetar manifold de latão no VRF pra fazer revisão de rotina?',
     },
     {
       id: 'fala-2',
       tipo: 'fala',
       quem: 'simon',
       emocao: 'serio',
-      texto: 'Porque toda mangueira analógica rouba fluido refrigerante ao conectar e desconectar, Ju! Em VRF, perder algumas onças já bagunça a equalização dinâmica das EEVs.',
+      texto: 'Porque cada engate de mangueira rouba onças de refrigerante da linha e bagunça a calibração fina das EEVs! Central VRF é computador industrial — você audita pelo barramento, sem abrir o circuito hermético!',
     },
     {
       id: 'fala-3',
       tipo: 'fala',
       quem: 'bia',
       emocao: 'animado',
-      texto: 'Centrais VRF são computadores industriais! Conectando o **Daikin D-Checker** ou o **Mitsubishi Maintenance Tool 2** direto no barramento de dados, lemos tudo sem abrir o circuito hermético!',
+      texto: 'Com **Daikin D-Checker** você lê cada válvula ao vivo: no *Oil Return* do VRV-III, **EVH** abre em **600 pulses**, **EVL** em **760 pulses**, **EVHS/EVLS** em **480 pulses** e **EVSC** fecha em **0 pulses**!',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'Durante o ciclo automático de retorno de óleo (Oil Return Operation) em uma unidade VRV-III, por exemplo, a EEV principal (EVH) deve abrir-se exatamente em 600 pulses, a EEV de desvio líquido (EVL) a 760 pulses, as linhas de controle de subresfriamento (EVHS/EVLS) a 480 pulses, e a válvula de desvio de gás quente (EVSC) deve ser vedada a 0 pulses.',
+      },
     },
     {
       id: 'fala-4',
       tipo: 'fala',
-      quem: 'simon',
-      texto: 'Veja o poder do **D-Checker** no ciclo de retorno de óleo (*Oil Return*) de um VRV-III: a EEV principal (**EVH**) abre exatamente em **600 pulses**, a **EVL** em **760 pulses**, **EVHS/EVLS** em **480 pulses** e a **EVSC** fecha em **0 pulses**!',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'As EEVs das evaporadoras acopladas a caixas Branch Provider (BP) operam tipicamente na faixa de 0 a 2000 pulses (mapeadas localmente em escalas de 0 a 480 pulses). Durante o ciclo automático de retorno de óleo (Oil Return Operation) em uma unidade VRV-III, por exemplo, a EEV principal (EVH) deve abrir-se exatamente em 600 pulses, a EEV de desvio líquido (EVL) a 760 pulses, as linhas de controle de subresfriamento (EVHS/EVLS) a 480 pulses, e a válvula de desvio de gás quente (EVSC) deve ser vedada a 0 pulses.',
-      },
-    },
-    {
-      id: 'fala-5',
-      tipo: 'fala',
       quem: 'bia',
-      texto: 'E no **Maintenance Tool 2** da Mitsubishi, o *Pre-error Data Monitoring* grava a caixa-preta em intervalos de **1 minuto** antes do **Código de Erro 1500**, mostrando se foi sensor avariado ou EEV travada!',
+      emocao: 'didatico',
+      texto: 'E no **Mitsubishi Maintenance Tool 2**, o *Pre-error Data Monitoring* vira uma caixa-preta de avião gravando de **1 em 1 minuto** antes do **Código de Erro 1500** — entregando na bandeja se foi sensor ou EEV!',
       fonte: {
         campo: 'conteudo_html',
         trecho: 'O destaque é a função Pre-error Data Monitoring, que funciona como uma caixa-preta de aviação gravando os dados operacionais em intervalos de 1 minuto. Em falhas intermitentes como o Código de Erro 1500',
@@ -63,22 +58,22 @@ export default {
     {
       id: 'aposta-1',
       tipo: 'escolha',
-      pergunta: 'Para emitir a Certidão de Nascimento Digital (Birth Certificate) no Handover da obra e homologar a garantia dos compressores VRF junto ao fabricante, o que é obrigatório entregar?',
+      pergunta: 'Chegou a hora de emitir a Certidão de Nascimento Digital (*Birth Certificate*) e ativar a garantia oficial dos compressores VRF junto ao fabricante. O que precisa ir nesse dossiê?',
       opcoes: [
         {
           id: 'a',
-          texto: 'Apenas o termo de entrega assinado pelo síndico e a nota fiscal dos equipamentos.',
+          texto: 'Nota fiscal dos equipamentos, foto da placa de identificação e termo de recebimento assinado pelo síndico.',
           reacao: [
             {
               quem: 'simon',
               emocao: 'alerta',
-              texto: 'Sem os gráficos digitais de pressão, vácuo, balanço de massa e telemetria OEM, nenhum fabricante homologa a garantia estendida dos compressores VRF!',
+              texto: 'Isso só prova que você descarregou o caminhão! Sem gráficos digitais de pressão, vácuo e baseline OEM, nenhum fabricante homologa garantia estendida de compressor VRF.',
             },
           ],
         },
         {
           id: 'b',
-          texto: 'Dossiê digital com ensaio a 600 PSIG por 24 horas, vácuo < 500 mícrons, memória de carga, 12 horas de pré-aquecimento de cárter e gravação de 2 horas de telemetria OEM enviado em 21 a 90 dias.',
+          texto: 'Logs de 600 PSIG por 24 horas, vácuo < 500 mícrons com timestamp, memória de carga, 12 horas de pré-aquecimento de cárter e 2 horas de telemetria OEM enviados em 21 a 90 dias.',
           ideal: true,
           fonte: [
             {
@@ -98,7 +93,7 @@ export default {
             {
               quem: 'bia',
               emocao: 'animado',
-              texto: 'Padrão ouro! Com **600 PSIG por 24 horas**, **< 500 mícrons**, **12 horas** de cárter aquecido e **2 horas** de telemetria enviada em **21 a 90 dias**, a obra fica blindada!',
+              texto: 'Padrão ouro! **600 PSIG por 24 horas**, **< 500 mícrons**, **12 horas** de cárter aquecido e **2 horas** de baseline enviados em **21 a 90 dias** blindam a obra inteira!',
               fonte: [
                 {
                   campo: 'conteudo_html',
@@ -118,67 +113,123 @@ export default {
         },
         {
           id: 'c',
-          texto: 'Deixar para coletar a telemetria somente quando o sistema apresentar defeito.',
+          texto: 'Apenas gravar a telemetria OEM se a central der algum alarme nos primeiros três meses de uso.',
           reacao: [
             {
               quem: 'simon',
-              texto: 'Sem a *baseline* do primeiro dia, você nunca terá a referência original para provar que a instalação nasceu perfeita!',
+              emocao: 'serio',
+              texto: 'Se esperar quebrar pra coletar dado, você perdeu a foto do dia em que o sistema nasceu saudável — e perdeu a janela de homologação da fábrica!',
             },
           ],
         },
       ],
     },
     {
-      id: 'fala-6',
+      id: 'fala-5',
       tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'curioso',
-      texto: 'E na foto do cabeamento de comunicação M-NET ou P1/P2 para o Handover Digital, Simon, qual é o detalhe do cabo **16 AWG** que todo auditor confere?',
+      quem: 'simon',
+      emocao: 'didatico',
+      texto: 'Na auditoria de entrega, o inspetor também confere a rede de dados: cabo blindado par trançado **16 AWG** com a malha (*shield*) aterrada em **um único ponto**, sem *ground loop*!',
       fonte: {
         campo: 'infobox_campo',
         trecho: 'Utilize estritamente cabo blindado de par trançado classe 16 AWG e certifique-se de que a blindagem (shield) do cabo seja aterrada em um único ponto, conforme especificado nos manuais de comissionamento.',
       },
+    },
+    {
+      id: 'fala-5b',
+      tipo: 'fala',
+      quem: 'juninho',
+      emocao: 'bem-humorado',
+      texto: 'Essa do aterramento em ponto único eu nunca mais esqueço do Módulo 4! Aterrar a malha nas duas pontas transforma o cabo de rede em antena de ruído!',
+    },
+    {
+      id: 'fala-6',
+      tipo: 'fala',
+      quem: 'marta',
+      emocao: 'animado',
+      texto: 'E agora vem a parte que faz o empresário sorrir de orelha a orelha: transformar essa entrega técnica impecável em contrato mensal recorrente de **PMOC**!',
     },
     {
       id: 'fala-7',
       tipo: 'fala',
-      quem: 'simon',
-      texto: 'Cabo de par trançado blindado bitola **16 AWG** com a malha de blindagem (*shield*) aterrada em **um único ponto**! Aterrar a malha nas duas pontas cria *ground loops* que derrubam a comunicação.',
-      fonte: {
-        campo: 'infobox_campo',
-        trecho: 'Utilize estritamente cabo blindado de par trançado classe 16 AWG e certifique-se de que a blindagem (shield) do cabo seja aterrada em um único ponto, conforme especificado nos manuais de comissionamento.',
-      },
+      quem: 'bia',
+      emocao: 'serio',
+      texto: 'Exato, Dona Marta! Pela **Lei Federal nº 13.589/2018** e **Portaria nº 3.523/GM**, todo prédio público ou coletivo cuja soma instalada atingir **60.000 BTU/h** precisa de PMOC — mais análise semestral de ar independente pela **ANVISA RE 09/2003**.',
+      fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'Lei Federal nº 13.589/2018 e Portaria nº 3.523/GM do Ministério da Saúde: Obrigatório para edifícios públicos ou coletivos cuja soma das capacidades de refrigeração instaladas atinja ou ultrapasse o limite de 60.000 BTU/h (5 TR).',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'Qualidade do Ar ANVISA RE 09/2003: Exige vistorias técnicas periódicas semestrais que incluem a amostragem física de fungos, bactérias, partículas de poeira e taxas de CO₂ em circulação.',
+        },
+      ],
     },
     {
       id: 'fala-8',
       tipo: 'fala',
-      quem: 'bia',
-      texto: 'E no fechamento comercial, usamos o Handover Digital para assinar o contrato **PMOC**! Pela **Lei Federal nº 13.589/2018** e **Portaria nº 3.523/GM**, o PMOC é obrigatório a partir de **60.000 BTU/h (5 TR)** somados.',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'Lei Federal nº 13.589/2018 e Portaria nº 3.523/GM do Ministério da Saúde: Obrigatório para edifícios públicos ou coletivos cuja soma das capacidades de refrigeração instaladas atinja ou ultrapasse o limite de 60.000 BTU/h (5 TR).',
-      },
+      quem: 'juninho',
+      emocao: 'bem-humorado',
+      texto: 'Espera aí! Cada tonelada de refrigeração vale doze mil unidades térmicas por hora. Então quantas TR somadas no prédio já ligam o alerta vermelho da Lei do PMOC? Deixa eu fechar essa conta!',
     },
     {
-      id: 'fala-9',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'alerta',
-      texto: 'Além disso, pela **ANVISA RE 09/2003**, a análise microbiológica semestral do ar deve ser feita por laboratório independente, sem vínculo societário com a empresa que faz a manutenção mecânica!',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'Qualidade do Ar ANVISA RE 09/2003: Exige vistorias técnicas periódicas semestrais que incluem a amostragem física de fungos, bactérias, partículas de poeira e taxas de CO₂ em circulação.',
-      },
+      id: 'calc-1',
+      tipo: 'calculadora',
+      titulo: 'Conta Legal — O Gatilho do PMOC em Toneladas de Refrigeração (TR)',
+      formula: 'Capacidade (TR) = Capacidade (BTU/h) ÷ 12.000',
+      enunciado: 'Pela **Lei Federal nº 13.589/2018**, prédios públicos ou coletivos cuja soma das máquinas chegue a **60.000 BTU/h** precisam de PMOC. Sabendo que cada tonelada equivale a doze mil unidades por hora, a quantas **TR** somadas corresponde esse gatilho legal?',
+      leituras: [
+        { rotulo: 'Gatilho Somado (Lei 13.589/2018)', valor: '60.000 BTU/h' },
+        { rotulo: 'Fator de Conversão', valor: '12.000 por tonelada' },
+        { rotulo: 'Baseline OEM no Handover', valor: '2 horas gravadas' },
+      ],
+      unidade: 'TR',
+      respostaCorreta: 5,
+      tolerancia: 0,
+      opcoesRapidas: [2, 5, 10, 12],
+      fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'Lei Federal nº 13.589/2018 e Portaria nº 3.523/GM do Ministério da Saúde: Obrigatório para edifícios públicos ou coletivos cuja soma das capacidades de refrigeração instaladas atinja ou ultrapasse o limite de 60.000 BTU/h (5 TR).',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'Gravação da Baseline de Operação OEM: Gravação contínua de no mínimo 2 horas extraída do software do fabricante',
+        },
+      ],
+      explicacaoSucesso: [
+        {
+          quem: 'marta',
+          emocao: 'animado',
+          texto: 'Cravado! `60.000 ÷ 12.000 =` **5 TR** — cinco splits de 12.000 somados já entram na **Lei 13.589/2018**! Até a minha padaria com a cozinha e o salão já entra fácil nessa conta!',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'Lei Federal nº 13.589/2018 e Portaria nº 3.523/GM do Ministério da Saúde: Obrigatório para edifícios públicos ou coletivos cuja soma das capacidades de refrigeração instaladas atinja ou ultrapasse o limite de 60.000 BTU/h (5 TR).',
+          },
+        },
+      ],
+      explicacaoErro: [
+        {
+          quem: 'simon',
+          emocao: 'didatico',
+          texto: 'Divide **60.000 BTU/h** por 12.000: chegamos exatamente a **5 TR**, o gatilho da **Lei 13.589/2018**!',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'Lei Federal nº 13.589/2018 e Portaria nº 3.523/GM do Ministério da Saúde: Obrigatório para edifícios públicos ou coletivos cuja soma das capacidades de refrigeração instaladas atinja ou ultrapasse o limite de 60.000 BTU/h (5 TR).',
+          },
+        },
+      ],
     },
     {
       id: 'causo-1',
       tipo: 'causo',
-      titulo: 'O Erro 1500 que Quase Fez o Técnico Recolher Gás à Toa',
+      titulo: 'A Caixa-Preta do Erro 1500 que Salvou a Carga Inteira do VRF',
       falas: [
         {
           quem: 'simon',
           emocao: 'serio',
-          texto: 'Num prédio corporativo, um VRF deu **Código de Erro 1500**. Olhando uma tabelinha resumida de bolso, o técnico achou que era “excesso de carga” e já ia recolher refrigerante!',
+          texto: 'Num prédio comercial, um VRF disparou o **Código de Erro 1500**. Olhando uma tabelinha resumida de bolso, o técnico de plantão cravou "excesso de gás" e já estava puxando a recolhedora!',
           fonte: {
             campo: 'conteudo_html',
             trecho: 'O destaque é a função Pre-error Data Monitoring, que funciona como uma caixa-preta de aviação gravando os dados operacionais em intervalos de 1 minuto. Em falhas intermitentes como o Código de Erro 1500',
@@ -186,8 +237,8 @@ export default {
         },
         {
           quem: 'bia',
-          emocao: 'alerta',
-          texto: 'Plugar o **Maintenance Tool 2** salvou o dia: puxamos o *Pre-error Data* gravado de **1 em 1 minuto** e vimos que a carga estava perfeita; era apenas um termistor descalibrado acusando baixo superaquecimento!',
+          emocao: 'animado',
+          texto: 'Conectamos o **Maintenance Tool 2** e abrimos o *Pre-error Data* gravado de **1 em 1 minuto**: a carga estava perfeita! O vilão era só um termistor maluco fingindo superaquecimento baixo.',
           fonte: {
             campo: 'conteudo_html',
             trecho: 'O destaque é a função Pre-error Data Monitoring, que funciona como uma caixa-preta de aviação gravando os dados operacionais em intervalos de 1 minuto. Em falhas intermitentes como o Código de Erro 1500',
@@ -195,14 +246,15 @@ export default {
         },
         {
           quem: 'simon',
-          texto: 'Trocamos o sensor em vinte minutos sem tocar em uma grama de fluido refrigerante. Quem tem telemetria não chuta diagnóstico!',
+          emocao: 'risada',
+          texto: 'Trocamos um sensor barato em vinte minutos sem desperdiçar uma grama de refrigerante! Telemetria separa cirurgião de adivinho.',
         },
       ],
     },
     {
       id: 'mito-1',
       tipo: 'mitoVerdade',
-      afirmacao: 'Pela Lei Federal nº 13.589/2018 e Portaria nº 3.523/GM, o PMOC só se torna obrigatório quando um único equipamento individual possui mais de 60.000 BTU/h (5 TR).',
+      afirmacao: 'Pela Lei Federal nº 13.589/2018, o PMOC só se aplica quando um único equipamento isolado tem capacidade acima de 60.000 BTU/h (5 TR).',
       verdade: false,
       fonte: {
         campo: 'conteudo_html',
@@ -211,7 +263,8 @@ export default {
       explicacao: [
         {
           quem: 'bia',
-          texto: 'Mito! A lei considera a **soma** das capacidades instaladas no edifício: se a soma atingir ou passar de **60.000 BTU/h (5 TR)**, o PMOC com TRT/ART é obrigatório!',
+          emocao: 'didatico',
+          texto: 'Mito! A lei soma TODAS as máquinas do imóvel: bateu ou passou de **60.000 BTU/h (5 TR)** somados, o PMOC com responsabilidade técnica é obrigatório!',
           fonte: {
             campo: 'conteudo_html',
             trecho: 'Lei Federal nº 13.589/2018 e Portaria nº 3.523/GM do Ministério da Saúde: Obrigatório para edifícios públicos ou coletivos cuja soma das capacidades de refrigeração instaladas atinja ou ultrapasse o limite de 60.000 BTU/h (5 TR).',
@@ -222,7 +275,7 @@ export default {
     {
       id: 'mito-2',
       tipo: 'mitoVerdade',
-      afirmacao: 'Durante a operação automática de retorno de óleo (Oil Return Operation) em uma unidade Daikin VRV-III, a válvula de expansão principal (EVH) deve abrir em 600 pulsos e a EVSC permanecer em 0 pulsos.',
+      afirmacao: 'Durante o retorno de óleo (Oil Return) de um Daikin VRV-III, a válvula principal EVH abre em 600 pulsos enquanto a EVSC permanece fechada em 0 pulsos.',
       verdade: true,
       fonte: [
         {
@@ -237,6 +290,7 @@ export default {
       explicacao: [
         {
           quem: 'simon',
+          emocao: 'aprovando',
           texto: 'Verdade! No *Oil Return* do VRV-III, **EVH = 600 Pulsos**, **EVL = 760 Pulsos**, **EVHS/EVLS = 480 Pulsos** e **EVSC = 0 Pulsos**.',
           fonte: [
             {
@@ -260,9 +314,50 @@ export default {
       ],
     },
     {
+      id: 'filosofia-1',
+      tipo: 'filosofia',
+      titulo: 'Marco Aurélio e o Diário Digital da Obra Bem-Feita',
+      falas: [
+        {
+          quem: 'simon',
+          emocao: 'filosofico',
+          texto: 'O imperador filósofo Marco Aurélio escrevia toda noite um diário sincero auditando as próprias ações. O *Birth Certificate* é o nosso diário técnico: se não está registrado em dados digitais (**600 PSIG**, **< 500 mícrons**, **2 horas** de baseline), não aconteceu.',
+          fonte: [
+            {
+              campo: 'conteudo_html',
+              trecho: 'Registros de Ensaio com Nitrogênio Seco: Gráficos obtidos via manômetros digitais registrando a pressurização contínua a 600 PSIG (41,3 bar) durante 24 horas',
+            },
+            {
+              campo: 'conteudo_html',
+              trecho: 'Screenshots Qualificados do Teste de Vácuo (Decay Test): Capturas de tela dos aplicativos de medição contendo o timestamp (data/hora), comprovando vácuo final abaixo de 500 mícrons',
+            },
+            {
+              campo: 'conteudo_html',
+              trecho: 'Gravação da Baseline de Operação OEM: Gravação contínua de no mínimo 2 horas extraída do software do fabricante',
+            },
+          ],
+        },
+        {
+          quem: 'bia',
+          emocao: 'filosofico',
+          texto: 'Sete módulos depois, você não instala mais "aparelho de ar": você entrega engenharia documentada, garantia homologada e contratos **PMOC** (**60.000 BTU/h / 5 TR**) que constroem respeito e recorrência.',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'Lei Federal nº 13.589/2018 e Portaria nº 3.523/GM do Ministério da Saúde: Obrigatório para edifícios públicos ou coletivos cuja soma das capacidades de refrigeração instaladas atinja ou ultrapasse o limite de 60.000 BTU/h (5 TR).',
+          },
+        },
+        {
+          quem: 'juninho',
+          emocao: 'animado',
+          texto: 'Da roldana do tubo de cobre até a caixa-preta do VRF! Valeu cada café no balcão, turma — agora bora assinar esse certificado com orgulho!',
+        },
+      ],
+      principio: 'Marco Aurélio na entrega: o que não está provado em dados digitais não aconteceu — assine com baseline e lidere com PMOC.',
+    },
+    {
       id: 'desafio-1',
       tipo: 'quiz',
-      enunciado: 'Ao finalizar a entrega técnica digital (Handover) de uma instalação comercial que soma mais de 60.000 BTU/h (5 TR), como converter a entrega em contrato recorrente de alto valor?',
+      enunciado: 'Ao entregar uma instalação comercial somando mais de 60.000 BTU/h (5 TR), qual é a jogada mais inteligente para transformar o encerramento da obra em relacionamento recorrente de alto valor?',
       fonte: {
         campo: 'conteudo_html',
         trecho: 'Lei Federal nº 13.589/2018 e Portaria nº 3.523/GM do Ministério da Saúde: Obrigatório para edifícios públicos ou coletivos cuja soma das capacidades de refrigeração instaladas atinja ou ultrapasse o limite de 60.000 BTU/h (5 TR).',
@@ -270,13 +365,13 @@ export default {
       opcoes: [
         {
           id: 'a',
-          texto: 'Apresentar o Birth Certificate Digital e propor um Contrato PMOC Habilitado por Telemetria, comparando mensalmente os dados do D-Checker/Maintenance Tool contra a baseline original.',
+          texto: 'Entregar o Birth Certificate Digital e propor um Contrato PMOC Habilitado por Telemetria, comparando periodicamente a operação atual contra a baseline do primeiro dia.',
           correta: true,
           feedback: [
             {
               quem: 'simon',
               emocao: 'animado',
-              texto: 'Jogada de mestre! Você garante a conformidade com a **Lei 13.589/2018** (**60.000 BTU/h / 5 TR**) e fideliza o cliente pela telemetria proprietária.',
+              texto: 'Jogada de mestre! Você protege o cliente perante a **Lei 13.589/2018** (**60.000 BTU/h / 5 TR**) e transforma uma instalação pontual em receita mensal previsível.',
               fonte: {
                 campo: 'conteudo_html',
                 trecho: 'Lei Federal nº 13.589/2018 e Portaria nº 3.523/GM do Ministério da Saúde: Obrigatório para edifícios públicos ou coletivos cuja soma das capacidades de refrigeração instaladas atinja ou ultrapasse o limite de 60.000 BTU/h (5 TR).',
@@ -286,73 +381,29 @@ export default {
         },
         {
           id: 'b',
-          texto: 'Entregar apenas a chave da casa de máquinas e esperar o cliente ligar quando quebrar.',
+          texto: 'Incluir a análise microbiológica do ar da ANVISA RE 09/2003 no seu próprio CNPJ de manutenção mecânica para baratear o pacote.',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'Qualidade do Ar ANVISA RE 09/2003: Exige vistorias técnicas periódicas semestrais',
+          },
           feedback: [
             {
               quem: 'bia',
-              texto: 'Sem PMOC o cliente fica exposto a multas da Vigilância Sanitária e sua empresa perde a receita recorrente mensal!',
+              emocao: 'alerta',
+              texto: 'Proibido! A análise laboratorial semestral de qualidade do ar exige laboratório independente, sem vínculo societário com a empresa que executa a manutenção mecânica!',
             },
           ],
         },
-      ],
-    },
-    {
-      id: 'calc-1',
-      tipo: 'calculadora',
-      titulo: 'Gatilho Legal do PMOC — Lei Federal 13.589/2018 (TR)',
-      formula: 'Limite Mínimo Somado PMOC = 60.000 BTU/h = 5 TR',
-      enunciado: 'Pela **Lei Federal nº 13.589/2018** e **Portaria nº 3.523/GM**, edifícios cuja soma das capacidades atinja **60.000 BTU/h** exigem PMOC. A quantas **TR** equivalem **60.000 BTU/h**?',
-      leituras: [
-        { rotulo: 'Capacidade Térmica Limite', valor: '60.000 BTU/h' },
-        { rotulo: 'Gravação Baseline OEM', valor: '2 horas (12h cárter)' },
-        { rotulo: 'Abertura EVH Oil Return', valor: '600 Pulsos' },
-      ],
-      unidade: 'TR',
-      respostaCorreta: 5,
-      tolerancia: 0,
-      opcoesRapidas: [2, 5, 12, 24],
-      fonte: [
         {
-          campo: 'conteudo_html',
-          trecho: 'Gravação da Baseline de Operação OEM: Gravação contínua de no mínimo 2 horas extraída do software do fabricante (D-Checker, Maintenance Tool ou Tracer)',
-        },
-        {
-          campo: 'conteudo_html',
-          trecho: 'Também deve constar a verificação de pré-aquecimento do cárter por 12 horas antes da partida.',
-        },
-        {
-          campo: 'conteudo_html',
-          trecho: 'Registros de Ensaio com Nitrogênio Seco: Gráficos obtidos via manômetros digitais registrando a pressurização contínua a 600 PSIG (41,3 bar) durante 24 horas',
-        },
-        {
-          campo: 'conteudo_html',
-          trecho: 'Lei Federal nº 13.589/2018 e Portaria nº 3.523/GM do Ministério da Saúde: Obrigatório para edifícios públicos ou coletivos cuja soma das capacidades de refrigeração instaladas atinja ou ultrapasse o limite de 60.000 BTU/h (5 TR).',
-        },
-        {
-          campo: 'tabelas_html',
-          trecho: 'EVH 600 Pulsos Linha de expansão principal externa',
-        },
-      ],
-      explicacaoSucesso: [
-        {
-          quem: 'bia',
-          emocao: 'animado',
-          texto: 'Cravado! **60.000 BTU/h** equivalem a **5 TR**, o gatilho oficial da **Lei Federal nº 13.589/2018** para o PMOC obrigatório.',
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'Lei Federal nº 13.589/2018 e Portaria nº 3.523/GM do Ministério da Saúde: Obrigatório para edifícios públicos ou coletivos cuja soma das capacidades de refrigeração instaladas atinja ou ultrapasse o limite de 60.000 BTU/h (5 TR).',
-          },
-        },
-      ],
-      explicacaoErro: [
-        {
-          quem: 'simon',
-          emocao: 'alerta',
-          texto: 'Lembre-se da conversão legal na Portaria 3.523/GM e Lei 13.589/2018: **60.000 BTU/h** equivalem a **5 TR**.',
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'Lei Federal nº 13.589/2018 e Portaria nº 3.523/GM do Ministério da Saúde: Obrigatório para edifícios públicos ou coletivos cuja soma das capacidades de refrigeração instaladas atinja ou ultrapasse o limite de 60.000 BTU/h (5 TR).',
-          },
+          id: 'c',
+          texto: 'Deixar um cartão de visita colado na evaporadora e aguardar o cliente chamar quando algum aparelho parar.',
+          feedback: [
+            {
+              quem: 'marta',
+              emocao: 'ironico',
+              texto: 'Aí você deixa o cliente exposto à Vigilância Sanitária e ainda entrega a manutenção mensal de bandeja pro concorrente!',
+            },
+          ],
         },
       ],
     },
@@ -360,13 +411,13 @@ export default {
       id: 'inspecao-1',
       tipo: 'inspecao',
       titulo: 'Inspeção de Handover Digital — Telemetria OEM e PMOC',
-      enunciado: 'Observe o slide de Entrega Técnica Digital da Aula 07-02 e selecione o protocolo completo de fechamento de obra:',
+      enunciado: 'Observe o slide de Entrega Técnica Digital da Aula 07-02 e selecione o fechamento completo de obra de elite:',
       imagem: '/images/academia/hvac-instalacao/modulo07/modulo07-02/Modulo-07-02-Elite HVAC Digital Handover Masterclass-01.jpg',
       legendaImagem: 'Módulo 07-02 — Telemetria D-Checker / Maintenance Tool, Birth Certificate e PMOC',
       pontos: [
         {
           id: 'p1',
-          rotulo: 'Birth Certificate com logs de 600 PSIG (24 horas), < 500 mícrons, 2 horas de telemetria OEM, cabo 16 AWG aterrado em ponto único e contrato PMOC (5 TR).',
+          rotulo: 'Birth Certificate com logs de 600 PSIG (24 horas), < 500 mícrons, 2 horas de telemetria OEM, cabo 16 AWG aterrado em ponto único e PMOC (5 TR).',
           correta: true,
           fonte: [
             {
@@ -394,63 +445,28 @@ export default {
             {
               quem: 'simon',
               emocao: 'animado',
-              texto: 'Entrega 100% Digital! Garantia homologada, blindagem jurídica total e contrato PMOC recorrente assinado.',
+              texto: 'Entrega 100% Digital! Garantia homologada, blindagem jurídica impecável e contrato PMOC fechado!',
             },
           ],
         },
         {
           id: 'p2',
-          rotulo: 'Diagnóstico invasivo com manômetro analógico, blindagem aterrada nas duas pontas e entrega sem registro de baseline.',
+          rotulo: 'Diagnóstico invasivo no manifold de latão, shield aterrado nas duas pontas e entrega verbal sem baseline gravado.',
           correta: false,
           feedback: [
             {
               quem: 'bia',
-              texto: 'Purga fluido da rede, cria *ground loop* no barramento de dados e deixa a instaladora sem prova técnica de partida!',
+              emocao: 'alerta',
+              texto: 'Desperdiça fluido, cria *ground loop* no barramento e deixa a instaladora sem nenhuma prova técnica perante a fábrica!',
             },
           ],
         },
       ],
-    },
-    {
-      id: 'filosofia-1',
-      tipo: 'filosofia',
-      titulo: 'Se Você Não Pode Provar com Dados Digitais, Não Aconteceu',
-      falas: [
-        {
-          quem: 'simon',
-          emocao: 'filosofico',
-          texto: 'Durante sete módulos vimos que a engenharia de climatização de elite não aceita improviso: da broca diamantada na viga ao pulso eletrônico da EEV no **D-Checker**.',
-        },
-        {
-          quem: 'bia',
-          emocao: 'filosofico',
-          texto: 'Emitir a **Certidão de Nascimento Digital** (**600 PSIG**, **< 500 mícrons**, **2 horas** de telemetria) e assinar o **PMOC** (**60.000 BTU/h / 5 TR**) é coroar o trabalho técnico com respeito e valor.',
-          fonte: [
-            {
-              campo: 'conteudo_html',
-              trecho: 'Registros de Ensaio com Nitrogênio Seco: Gráficos obtidos via manômetros digitais registrando a pressurização contínua a 600 PSIG (41,3 bar) durante 24 horas',
-            },
-            {
-              campo: 'conteudo_html',
-              trecho: 'Screenshots Qualificados do Teste de Vácuo (Decay Test): Capturas de tela dos aplicativos de medição contendo o timestamp (data/hora), comprovando vácuo final abaixo de 500 mícrons',
-            },
-            {
-              campo: 'conteudo_html',
-              trecho: 'Gravação da Baseline de Operação OEM: Gravação contínua de no mínimo 2 horas extraída do software do fabricante',
-            },
-            {
-              campo: 'conteudo_html',
-              trecho: 'Lei Federal nº 13.589/2018 e Portaria nº 3.523/GM do Ministério da Saúde: Obrigatório para edifícios públicos ou coletivos cuja soma das capacidades de refrigeração instaladas atinja ou ultrapasse o limite de 60.000 BTU/h (5 TR).',
-            },
-          ],
-        },
-      ],
-      principio: 'Se não está provado em dados digitais, não aconteceu: documente a Certidão de Nascimento e lidere pelo PMOC.',
     },
     {
       id: 'ref-1',
       tipo: 'referencia',
-      texto: 'Consulte os protocolos **OEM** (**D-Checker** e **Maintenance Tool 2**) e os pulsos do **Oil Return** (**EVH = 600 Pulsos**) na aba **Tabelas & Parâmetros**.',
+      texto: 'Consulte a tabela de **Protocolos OEM** (**D-Checker** / **Maintenance Tool 2**) e pulsos de **Oil Return** (**EVH = 600 Pulsos**) na aba **Bancada** (Tabelas).',
       alvo: { aba: 'tabelas' },
       fonte: {
         campo: 'tabelas_html',
@@ -461,11 +477,11 @@ export default {
       id: 'saideira',
       tipo: 'saideira',
       pontos: [
-        '**Telemetria Não-Invasiva:** use **D-Checker** (**EVH = 600 Pulsos** no *Oil Return*) e **Maintenance Tool 2** (*Pre-error Data* de **1 minuto**) + Smart Probes.',
-        '**Birth Certificate Digital:** gráficos de **600 PSIG (24 horas)**, vácuo **< 500 mícrons**, **12 horas** de cárter e **2 horas** de baseline OEM enviados em **21 a 90 dias**.',
-        '**PMOC por Telemetria:** obrigatório a partir de **60.000 BTU/h (5 TR)** somados (**Lei 13.589/2018**), com análise de ar isenta (**ANVISA RE 09/2003**) e cabo **16 AWG** aterrado em ponto único.',
+        '**Telemetria Não-Invasiva:** **D-Checker** (**EVH = 600 Pulsos** no *Oil Return*) e **Maintenance Tool 2** (*Pre-error Data* de **1 minuto**) sem sangrar o circuito.',
+        '**Birth Certificate Digital:** **600 PSIG (24 horas)**, **< 500 mícrons**, **12 horas** de cárter e **2 horas** de baseline OEM enviados em **21 a 90 dias**.',
+        '**PMOC & Qualidade do Ar:** obrigatório a partir de **60.000 BTU/h (5 TR)** somados (**Lei 13.589/2018**), análise isenta (**ANVISA RE 09/2003**) e cabo **16 AWG** em ponto único.',
       ],
-      proxima: 'Parabéns! Você concluiu todas as 20 aulas técnicas do Curso de Instalação e Manutenção de Climatização no Papo de Balcão!',
+      proxima: 'Parabéns, você fechou todas as 20 aulas técnicas de Instalação HVAC! Garanta seu Certificado e nos vemos no curso de Manutenção Preventiva e Preditiva!',
       fonte: [
         {
           campo: 'conteudo_html',

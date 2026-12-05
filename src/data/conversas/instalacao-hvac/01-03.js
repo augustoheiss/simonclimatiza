@@ -1,5 +1,5 @@
 // src/data/conversas/instalacao-hvac/01-03.js
-// Roteiro "Papo de Balcão" — Curso de Instalação HVAC · Aula 01-03
+// Roteiro "Papo de Balcão" (Padrão C.A.F.É. v2) — Curso de Instalação HVAC · Aula 01-03
 // Todos os dados numéricos possuem âncora literal verificada por `npm run validar:conversas`.
 
 export default {
@@ -9,7 +9,7 @@ export default {
   status: 'publicado',
   revisao: {
     tecnica: 'Simon Souza — Revisão Técnica Integral',
-    data: '2026-10-14',
+    data: '2026-12-05',
   },
   cenario: 'bancada-oficina',
   duracaoMin: 10,
@@ -17,21 +17,21 @@ export default {
     {
       id: 'cena-1',
       tipo: 'cena',
-      texto: 'Quarta, 7h30. Bancada da oficina. Dois cilindros com faixa vermelha no domo e uma lata de óleo POE lacrada sobre a mesa.',
+      texto: 'Quarta-feira, 7h30. Bancada da oficina. Dois cilindros com faixa vermelha no domo e uma lata metálica de óleo POE ainda lacrada dividem espaço com um Juninho suando frio tentando rosquear uma mangueira.',
     },
     {
       id: 'fala-1',
       tipo: 'fala',
       quem: 'juninho',
-      emocao: 'surpreso',
-      texto: 'Simon, fui rosquear minha mangueira comum nesse cilindro de R-32 com faixa vermelha e a porca gira em falso! A rosca veio espanada de fábrica?',
+      emocao: 'irritado',
+      texto: 'Simon, esse fornecedor mandou o cilindro de R-32 com defeito! Tô girando a conexão da mangueira pro lado direito faz dois minutos e a rosca não pega de jeito nenhum. Vou buscar o grifo!',
     },
     {
       id: 'fala-2',
       tipo: 'fala',
       quem: 'simon',
       emocao: 'risada',
-      texto: 'Para tudo antes que você pegue o alicate de pressão, Ju! Cilindro **A2L** tem **rosca esquerda** (*lefty-tighty*) de propósito pra impedir ferramenta que solta faísca!',
+      texto: 'Larga esse grifo antes que você vire notícia no jornal local, Ju! Cilindro **A2L** tem **rosca esquerda** (*lefty-tighty*) de propósito pra impedir você de ligar ferramenta comum que solta faísca!',
       fonte: {
         campo: 'infobox_campo',
         trecho: 'Cilindro A2L (R-32, R-454B): Rosca esquerda (lefty-tighty!), faixa vermelha proeminente no domo, válvula de alívio resettável',
@@ -40,9 +40,16 @@ export default {
     {
       id: 'fala-3',
       tipo: 'fala',
+      quem: 'marta',
+      emocao: 'bem-humorado',
+      texto: 'É igual o botijão da cozinha industrial: quando o engenheiro bota rosca ao contrário, é um recado educado dizendo "para e lê o rótulo antes de fazer besteira".',
+    },
+    {
+      id: 'fala-4',
+      tipo: 'fala',
       quem: 'bia',
-      emocao: 'serio',
-      texto: 'Bem-vindo à nova era química, Juninho. A Emenda de Kigali e o AIM Act impuseram limite de GWP abaixo de **700**, aposentando o antigo **R-410A** (que tinha GWP de **2.088**).',
+      emocao: 'didatico',
+      texto: 'Exato, Dona Marta! A Emenda de Kigali e o AIM Act impuseram limite de GWP abaixo de **700**, aposentando o **R-410A** (GWP **2.088**). Os titulares classe **A2L** agora são o **R-32** puro (GWP **675**) e o **R-454B** (GWP **466**).',
       fonte: [
         {
           campo: 'conteudo_html',
@@ -52,43 +59,37 @@ export default {
           campo: 'conteudo_html',
           trecho: 'O Legado de Referência: R-410A Mistura quase-azeotrópica (50% R-32 + 50% R-125) que dominou por duas décadas. GWP de 2.088 — grosseiramente incompatível com mandatos modernos.',
         },
+        {
+          campo: 'tabelas_html',
+          trecho: 'GWP Direto 2.088 675 466',
+        },
       ],
-    },
-    {
-      id: 'fala-4',
-      tipo: 'fala',
-      quem: 'simon',
-      texto: 'Os dois grandes titulares agora são classe **A2L** (levemente inflamáveis): o **R-32** puro (GWP **675**) e a mistura zeotrópica **R-454B** (GWP **466**).',
-      fonte: {
-        campo: 'tabelas_html',
-        trecho: 'GWP Direto 2.088 675 466',
-      },
     },
     {
       id: 'aposta-1',
       tipo: 'escolha',
-      pergunta: 'Na hora de completar carga em campo: qual a diferença crítica de manuseio entre uma botija de R-32 e uma botija de R-454B?',
+      pergunta: 'Você está em cima da escada com uma botija de R-32 numa mão e uma de R-454B na outra. Na hora de injetar carga, qual é a diferença que pode arruinar o sistema se você ignorar?',
       opcoes: [
         {
           id: 'a',
-          texto: 'Nenhuma, ambos são misturas e só podem entrar em fase vapor.',
+          texto: 'Os dois são da nova geração A2L, então ambos exigem carga em fase vapor para não dar golpe de líquido no compressor.',
           reacao: [
             {
               quem: 'simon',
               emocao: 'alerta',
-              texto: 'Errado! Se carregar R-454B em vapor, você destrói a mistura no cilindro e na máquina.',
+              texto: 'Cilada clássica! Carregar **R-454B** em fase vapor destrói a receita química da mistura dentro do cilindro e dentro da máquina.',
             },
           ],
         },
         {
           id: 'b',
-          texto: 'O R-32 é substância pura (Glide 0K, aceita líquido ou vapor), mas o R-454B é mistura zeotrópica e exige carga SOMENTE em fase líquida.',
+          texto: 'O R-32 é fluido puro (Glide 0K, aceita líquido ou vapor), mas o R-454B é mistura zeotrópica e exige retirada 100% em fase líquida.',
           ideal: true,
           reacao: [
             {
               quem: 'bia',
               emocao: 'animado',
-              texto: 'Na mosca! O R-454B tem **68,9%** de R-32 e **31,1%** de R-1234yf. Se carregar em vapor, o R-32 escapa primeiro e fraciona a mistura para sempre!',
+              texto: 'Cirúrgico! O R-454B mistura **68,9%** de R-32 com **31,1%** de R-1234yf. Se você puxar vapor, o R-32 foge primeiro e fraciona a mistura para sempre!',
               fonte: {
                 campo: 'conteudo_html',
                 trecho: 'Mistura de 68,9% R-32 + 31,1% R-1234yf (HFO ultra-baixo GWP):',
@@ -98,12 +99,20 @@ export default {
         },
         {
           id: 'c',
-          texto: 'O R-454B pode ser ventilado para a atmosfera sem recuperadora.',
+          texto: 'O R-454B aceita ser misturado em cima de R-410A sem recolher a carga antiga, porque tem pressão parecida.',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'O Legado de Referência: R-410A',
+          },
           reacao: [
             {
               quem: 'bia',
               emocao: 'alerta',
-              texto: 'Jamais! A EPA Section 608 proíbe terminantemente ventilar fluidos A2L.',
+              texto: 'Nunca misture refrigerantes! Misturar A2L com R-410A invalida a curva pressão-temperatura, anula a segurança do equipamento e condena a carga inteira para descarte.',
+              fonte: {
+                campo: 'conteudo_html',
+                trecho: 'O Legado de Referência: R-410A',
+              },
             },
           ],
         },
@@ -113,17 +122,19 @@ export default {
       id: 'fala-5',
       tipo: 'fala',
       quem: 'bia',
-      texto: 'Olha a vantagem do **R-32**: por ser componente único, tem Glide de **0K**, entrega **+10%** de capacidade e pede carga até **40%** menor que o R-410A, mas trabalha com descarga mais quente.',
+      emocao: 'didatico',
+      texto: 'Olha o duelo técnico: o **R-32** puro tem Glide **0K**, entrega **+10%** de capacidade e pede carga até **40%** menor que o R-410A — mas trabalha com temperatura de descarga mais quente.',
       fonte: {
         campo: 'conteudo_html',
         trecho: 'Capacidade de resfriamento +10% e eficiência +7% vs. R-410A Carga até 40% menor para mesma capacidade térmica Glide = 0K — fluido puro, ebulição/condensação a temperatura constante',
       },
     },
     {
-      id: 'fala-6',
+      id: 'fala-5b',
       tipo: 'fala',
       quem: 'simon',
-      texto: 'Já o **R-454B** entrega capacidade térmica de **~97%** do R-410A com descarga mais fresca, porém tem Glide de **1,0K a 1,3K** (**~2°F**). Por isso, carga nele é **100%** líquida!',
+      emocao: 'didatico',
+      texto: 'Já o **R-454B** entrega **~97%** da capacidade do R-410A com descarga mais fresca, mas tem Glide de **1,0K a 1,3K** (**~2°F**) — por isso a retirada nele é **100%** líquida!',
       fonte: [
         {
           campo: 'conteudo_html',
@@ -136,18 +147,18 @@ export default {
       ],
     },
     {
-      id: 'fala-7',
+      id: 'fala-6',
       tipo: 'fala',
       quem: 'juninho',
       emocao: 'curioso',
-      texto: 'E essa lata de óleo POE lacrada aí, Simon? Por que você trata ela como se fosse nitroglicerina?',
+      texto: 'E essa lata de óleo POE aí do lado, Simon? Você tampou ela com mais pressa do que a Dona Marta tampa o doce de leite quando entra abelha na padaria.',
     },
     {
-      id: 'fala-8',
+      id: 'fala-7',
       tipo: 'fala',
       quem: 'simon',
       emocao: 'alerta',
-      texto: 'Porque o óleo **POE** absorve até **2.500 ppm** de água — cem vezes mais que o óleo mineral antigo (que saturava em **25** ppm)!',
+      texto: 'Porque o óleo **POE** é uma esponja molecular: ele bebe até **2.500 ppm** de água do ar — cem vezes mais que o velho óleo mineral (que saturava em **25** ppm)!',
       fonte: [
         {
           campo: 'conteudo_html',
@@ -160,39 +171,100 @@ export default {
       ],
     },
     {
-      id: 'fala-9',
+      id: 'fala-8',
       tipo: 'fala',
       quem: 'bia',
-      texto: 'Quando o POE bebe umidade, ocorre a **hidrólise**: Éster + Água vira **Ácido Carboxílico + Álcool**. O ácido destrói o verniz, fura a serpentina e faz *copper plating* nos mancais.',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'Quando POE absorve umidade, ocorre a reação de hidrólise — a reversão química do próprio processo de fabricação: Éster + Água ⇌ Ácido Carboxílico + Álcool',
-      },
+      emocao: 'serio',
+      texto: 'E no POE, água + calor vira **hidrólise**: Éster + Água gera **Ácido Carboxílico + Álcool**, que dissolve cobre e destrói o verniz do motor. Já o **PVE** absorve até **6.500 ppm**, mas tem ligação éter (risco zero de hidrólise ácida — embora água livre ainda congele na EEV!).',
+      fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'Quando POE absorve umidade, ocorre a reação de hidrólise — a reversão química do próprio processo de fabricação: Éster + Água ⇌ Ácido Carboxílico + Álcool',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'Absorve até 6.500 ppm (260× mineral), mas possui ligações éter em vez de éster — risco zero de hidrólise.',
+        },
+      ],
     },
     {
-      id: 'fala-10',
-      tipo: 'fala',
-      quem: 'bia',
-      texto: 'Já o óleo **PVE** (usado em muitos VRFs e splits) absorve até **6.500 ppm**, mas tem ligação éter: risco zero de hidrólise ácida, embora a água ainda congele na EEV se não evacuar!',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'Absorve até 6.500 ppm (260× mineral), mas possui ligações éter em vez de éster — risco zero de hidrólise.',
-      },
+      id: 'calc-1',
+      tipo: 'calculadora',
+      titulo: 'Conta de Bancada — Corte Real de Impacto Climático (GWP)',
+      formula: 'Redução_GWP = GWP_R410A − GWP_R454B',
+      enunciado: 'Um cliente de rede varejista perguntou por que está pagando por equipamentos novos em **R-454B** (GWP **466**) em vez de manter a frota no antigo **R-410A** (GWP **2.088**). Quantos pontos de GWP você elimina da conta climática nessa troca?',
+      leituras: [
+        { rotulo: 'GWP R-410A (Legado)', valor: '2.088' },
+        { rotulo: 'GWP R-454B (A2L)', valor: '466' },
+        { rotulo: 'Teto Legal (Kigali/AIM)', valor: '< 700' },
+      ],
+      unidade: 'pontos GWP',
+      respostaCorreta: 1622,
+      tolerancia: 1,
+      opcoesRapidas: [234, 1413, 1622, 2088],
+      fonte: [
+        {
+          campo: 'tabelas_html',
+          trecho: 'GWP Direto 2.088 675 466',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'A partir de janeiro de 2025, novos equipamentos devem utilizar refrigerantes com GWP abaixo de 700.',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'GWP 466 — redução de ~78% vs. R-410A',
+        },
+      ],
+      explicacaoSucesso: [
+        {
+          quem: 'bia',
+          emocao: 'animado',
+          texto: 'Cravou! `2.088 − 466 =` **1.622** pontos a menos de GWP — uma queda de **~78%** que coloca o R-454B com folga abaixo do teto de **700**!',
+          fonte: [
+            {
+              campo: 'conteudo_html',
+              trecho: 'GWP 466 — redução de ~78% vs. R-410A',
+            },
+            {
+              campo: 'conteudo_html',
+              trecho: 'A partir de janeiro de 2025, novos equipamentos devem utilizar refrigerantes com GWP abaixo de 700.',
+            },
+          ],
+        },
+      ],
+      explicacaoErro: [
+        {
+          quem: 'simon',
+          emocao: 'alerta',
+          texto: 'Faz a subtração direta dos GWPs da tabela: **2.088** do R-410A menos **466** do R-454B dá **1.622** pontos de redução!',
+          fonte: [
+            {
+              campo: 'tabelas_html',
+              trecho: 'Comparativo de Refrigerantes: R-410A vs. R-32 vs. R-454B',
+            },
+            {
+              campo: 'tabelas_html',
+              trecho: 'GWP Direto 2.088 675 466',
+            },
+          ],
+        },
+      ],
     },
     {
       id: 'causo-1',
       tipo: 'causo',
-      titulo: 'O Zé Gambiarra e o “Bypass” no Sensor RDS',
+      titulo: 'O Instalador que Tentou "Calar" o Sensor RDS na Marra',
       falas: [
         {
           quem: 'simon',
           emocao: 'serio',
-          texto: 'Numa obra nova com fluido A2L, o Zé achou que o sensor de vazamento **RDS** na evaporadora era “frescura eletrônica” e puxou o plugue da placa.',
+          texto: 'Num condomínio de escritórios com máquinas A2L novas, o técnico da construtora achou que o sensor de vazamento **RDS** dentro da evaporadora estava dando alarme à toa e resolveu "simplificar": arrancou o plugue da placa.',
         },
         {
           quem: 'bia',
           emocao: 'alerta',
-          texto: 'Pela norma UL 60335-2-40, o RDS aciona mitigação entre **20-25%** do LFL em **30** segundos: corta o compressor, joga o blower no máximo, desliga resistências e abre os dampers.',
+          texto: 'Pela UL 60335-2-40, o RDS é o anjo da guarda do A2L: entre **20-25%** do LFL, ele corta o compressor, dispara o ventilador no máximo, desliga resistências e abre dampers para diluir o gás!',
           fonte: {
             campo: 'conteudo_html',
             trecho: 'RDS monitora continuamente e aciona mitigação a 20-25% do LFL.',
@@ -200,7 +272,8 @@ export default {
         },
         {
           quem: 'simon',
-          texto: 'Resultado: assim que o Zé desconectou o sensor, a placa entrou em **lockout permanente**! Teve que voltar com o rabo entre as pernas e reconectar o sensor certificado.',
+          emocao: 'ironico',
+          texto: 'E a placa é mais esperta que malandro: assim que perdeu o sinal do sensor, entrou em **lockout permanente**. Não ligou nem com reza brava até ele instalar o sensor certificado de volta.',
           fonte: {
             campo: 'infobox_campo',
             trecho: 'Se o sensor RDS falhar ou for desconectado, o sistema entra em lockout permanente até que um substituto certificado seja instalado.',
@@ -211,7 +284,7 @@ export default {
     {
       id: 'mito-1',
       tipo: 'mitoVerdade',
-      afirmacao: 'Puxar vácuo rápido demais em dia frio pode congelar as gotas de água dentro do tubo, dando leitura falsa de 500 mícrons por sublimação lenta.',
+      afirmacao: 'Puxar vácuo rápido demais num dia frio pode congelar gotículas de água dentro do tubo e enganar o vacuômetro em 500 mícrons.',
       verdade: true,
       fonte: {
         campo: 'infobox_campo',
@@ -220,7 +293,8 @@ export default {
       explicacao: [
         {
           quem: 'bia',
-          texto: 'Verdade! É a **Armadilha da Sublimação**. Para derreter esse gelo invisível, usamos a Tripla Evacuação quebrando o vácuo com nitrogênio seco (OFDN) a **3-5 PSIG**.',
+          emocao: 'didatico',
+          texto: 'Verdade! É a **Armadilha da Sublimação**. A saída é a Tripla Evacuação: quebrar o vácuo com nitrogênio seco (OFDN) a **3-5 PSIG** para aquecer e arrastar a umidade oculta.',
           fonte: {
             campo: 'tabelas_html',
             trecho: 'Quebrar vácuo c/ OFDN a 3-5 PSIG 5-10 min N₂ seco mistura com vapor d\'água residual; aquece gelo localizado',
@@ -231,12 +305,13 @@ export default {
     {
       id: 'mito-2',
       tipo: 'mitoVerdade',
-      afirmacao: 'Para trabalhar com R-32 e R-454B, qualquer bomba de vácuo antiga com motor de escovas e chave mecânica comum atende às normas A2L.',
+      afirmacao: 'Como os fluidos A2L são apenas "levemente inflamáveis", qualquer bomba de vácuo antiga com motor de escovas serve se a sala estiver arejada.',
       verdade: false,
       explicacao: [
         {
           quem: 'simon',
-          texto: 'Mito perigoso! Fluidos A2L exigem equipamento **spark-proof** (à prova de faísca), com motores DC brushless e chaves solid-state seladas.',
+          emocao: 'alerta',
+          texto: 'Mito perigoso! A2L exige ferramentas **spark-proof** (à prova de faísca): motores DC brushless, relés selados e chaves solid-state — justamente porque um pico de concentração perto da bomba não dá segunda chance.',
           fonte: {
             campo: 'conteudo_html',
             trecho: 'Bombas de vácuo, máquinas de recuperação e detectores eletrônicos devem ser redesenhados com motores DC brushless (zero sparking), relés hermeticamente selados e chaves solid-state.',
@@ -245,13 +320,36 @@ export default {
       ],
     },
     {
+      id: 'filosofia-1',
+      tipo: 'filosofia',
+      titulo: 'Lavoisier na Lata de Óleo e no Cilindro',
+      falas: [
+        {
+          quem: 'bia',
+          emocao: 'filosofico',
+          texto: 'Antoine Lavoisier gravou na química a lei que todo técnico devia lembrar antes de abrir uma válvula: na natureza nada se cria e nada se perde — tudo se transforma.',
+        },
+        {
+          quem: 'simon',
+          emocao: 'filosofico',
+          texto: 'O gás que alguém "solta no ar" não desaparece; vira carga climática lá fora. A gota de água que entrou no óleo POE aberto não some; se transforma em ácido silencioso que rói o estator seis meses depois.',
+        },
+        {
+          quem: 'marta',
+          emocao: 'filosofico',
+          texto: 'A química tem memória longa, meninos. Quem trata o invisível com respeito hoje não leva surpresa na fatura de amanhã.',
+        },
+      ],
+      principio: 'Lavoisier na bancada: nada some no circuito — cada gota de umidade e cada grama de fluido cobram sua conta.',
+    },
+    {
       id: 'desafio-1',
       tipo: 'quiz',
-      enunciado: 'Pelas regras atualizadas da EPA Section 608 para sistemas maiores, qual é o limite máximo de taxa de vazamento anual permitido para Conforto-Resfriamento (Comfort Cooling)?',
+      enunciado: 'Pelas regras atualizadas da EPA Section 608 para sistemas comerciais de maior porte, qual passou a ser o teto anual máximo de vazamento tolerado para Conforto-Resfriamento (Comfort Cooling)?',
       opcoes: [
         {
           id: 'a',
-          texto: 'Apenas 10% ao ano (reduzido do limite anterior de 15%).',
+          texto: 'Apenas 10% ao ano (reduzido do limite antigo de 15%).',
           correta: true,
           fonte: {
             campo: 'infobox_campo',
@@ -261,7 +359,7 @@ export default {
             {
               quem: 'bia',
               emocao: 'animado',
-              texto: 'Exato! O teto caiu de **15%** para **10%** em Conforto-Resfriamento (sendo **20%** em Comercial e **30%** em Processos Industriais IPR).',
+              texto: 'Na mosca! Conforto caiu de **15%** para **10%** ao ano — enquanto Comercial fica em **20%** e Processos Industriais (IPR) em **30%**.',
               fonte: [
                 {
                   campo: 'conteudo_html',
@@ -277,11 +375,7 @@ export default {
         },
         {
           id: 'b',
-          texto: 'Até 30% ao ano para qualquer split ou chiller de escritório.',
-          onte: {
-            campo: 'conteudo_html',
-            trecho: 'Limites de vazamento: IPR 30%, Comercial 20%, Conforto-Resfriamento apenas 10%',
-          },
+          texto: 'Até 20% ao ano, igual aos racks de refrigeração comercial de supermercado.',
           fonte: {
             campo: 'conteudo_html',
             trecho: 'Limites de vazamento: IPR 30%, Comercial 20%, Conforto-Resfriamento apenas 10%',
@@ -289,7 +383,27 @@ export default {
           feedback: [
             {
               quem: 'simon',
-              texto: 'O limite de **30%** é restrito a Processos Industriais (IPR); conforto caiu para **10%**!',
+              emocao: 'didatico',
+              texto: '**20%** vale para Refrigeração Comercial; em Conforto-Resfriamento a régua apertou para **10%**!',
+              fonte: {
+                campo: 'conteudo_html',
+                trecho: 'Limites de vazamento: IPR 30%, Comercial 20%, Conforto-Resfriamento apenas 10%',
+              },
+            },
+          ],
+        },
+        {
+          id: 'c',
+          texto: 'Até 30% ao ano, desde que o técnico reponha o gás na preventiva semestral.',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'Limites de vazamento: IPR 30%, Comercial 20%, Conforto-Resfriamento apenas 10%',
+          },
+          feedback: [
+            {
+              quem: 'bia',
+              emocao: 'alerta',
+              texto: '**30%** é exclusivo de Processos Industriais (IPR) — e "repor gás sem sanar vazamento" é justamente o hábito que a norma criminalizou.',
               fonte: {
                 campo: 'conteudo_html',
                 trecho: 'Limites de vazamento: IPR 30%, Comercial 20%, Conforto-Resfriamento apenas 10%',
@@ -300,80 +414,16 @@ export default {
       ],
     },
     {
-      id: 'calc-1',
-      tipo: 'calculadora',
-      titulo: 'Calculadora Química — GWP Direto do R-454B vs. Limite 700',
-      formula: 'GWP_R454B = 466 (< 700 mandato 2025)',
-      enunciado: 'Pela tabela comparativa de refrigerantes da aula, o **R-410A** possui GWP de **2.088** e o **R-32** possui GWP de **675**. Qual é o valor exato de **GWP Direto** da mistura zeotrópica **R-454B**?',
-      leituras: [
-        { rotulo: 'GWP R-410A (Legado)', valor: '2.088' },
-        { rotulo: 'GWP R-32 (Puro A2L)', valor: '675' },
-        { rotulo: 'Composição R-454B', valor: '68,9% R-32 + 31,1% R-1234yf' },
-      ],
-      unidade: 'GWP',
-      respostaCorreta: 466,
-      tolerancia: 0,
-      opcoesRapidas: [466, 675, 700, 2088],
-      fonte: [
-        {
-          campo: 'tabelas_html',
-          trecho: 'GWP Direto 2.088 675 466',
-        },
-        {
-          campo: 'conteudo_html',
-          trecho: 'Mistura de 68,9% R-32 + 31,1% R-1234yf (HFO ultra-baixo GWP): GWP 466 — redução de ~78% vs. R-410A',
-        },
-      ],
-      explicacaoSucesso: [
-        {
-          quem: 'bia',
-          emocao: 'animado',
-          texto: 'Cravado! Com GWP **466**, o R-454B representa uma redução de **~78%** frente ao R-410A (**2.088**), ficando com folga abaixo do teto de **700**.',
-          fonte: [
-            {
-              campo: 'conteudo_html',
-              trecho: 'A partir de janeiro de 2025, novos equipamentos devem utilizar refrigerantes com GWP abaixo de 700.',
-            },
-            {
-              campo: 'conteudo_html',
-              trecho: 'GWP 466 — redução de ~78% vs. R-410A',
-            },
-            {
-              campo: 'tabelas_html',
-              trecho: 'GWP Direto 2.088 675 466',
-            },
-          ],
-        },
-      ],
-      explicacaoErro: [
-        {
-          quem: 'simon',
-          emocao: 'alerta',
-          texto: 'Olhe na tabela comparativa: R-410A é **2.088**, R-32 é **675** e o R-454B tem GWP de **466**.',
-          fonte: [
-            {
-              campo: 'tabelas_html',
-              trecho: 'Comparativo de Refrigerantes: R-410A vs. R-32 vs. R-454B',
-            },
-            {
-              campo: 'tabelas_html',
-              trecho: 'GWP Direto 2.088 675 466',
-            },
-          ],
-        },
-      ],
-    },
-    {
       id: 'inspecao-1',
       tipo: 'inspecao',
       titulo: 'Inspeção de Bancada — Protocolo A2L e Óleo POE',
-      enunciado: 'Observe o painel de protocolos modernos da Aula 01-03 e aponte qual procedimento está **100% correto** para trabalhar com R-454B e óleo POE:',
+      enunciado: 'Observe o painel de protocolos modernos da Aula 01-03 e aponte o procedimento **100% correto** para trabalhar com R-454B e óleo POE:',
       imagem: '/images/academia/hvac-instalacao/modulo01/modulo01-03/Module01-03-Modern Refrigerant Handling Protocols-01.jpg',
       legendaImagem: 'Módulo 01-03 — Protocolos de Manuseio de Fluidos Modernos A2L',
       pontos: [
         {
           id: 'p1',
-          rotulo: 'Inverter o cilindro de R-454B (ou usar dip tube) para carga 100% líquida com adaptador de rosca esquerda e ferramentas brushless spark-proof.',
+          rotulo: 'Inverter o cilindro de R-454B (ou usar dip tube) para retirada 100% líquida, adaptador de rosca esquerda e ferramentas brushless spark-proof.',
           correta: true,
           fonte: {
             campo: 'infobox_campo',
@@ -383,7 +433,7 @@ export default {
             {
               quem: 'simon',
               emocao: 'animado',
-              texto: 'Padrão ouro! Carga **100%** líquida previne o fracionamento da mistura zeotrópica e o ferramental spark-proof garante segurança A2L.',
+              texto: 'Padrão de elite! Carga **100%** líquida impede fracionamento zeotrópico e o kit *spark-proof* blinda a operação A2L.',
               fonte: {
                 campo: 'infobox_campo',
                 trecho: 'Protocolo: Sempre inverter o cilindro R-454B ou utilizar tubo pescador (dip tube) para garantir remoção 100% líquida.',
@@ -393,13 +443,13 @@ export default {
         },
         {
           id: 'p2',
-          rotulo: 'Deixar a lata de óleo POE aberta na bancada e carregar R-454B em fase vapor para ir mais rápido.',
+          rotulo: 'Carregar R-454B em fase vapor pela sucção com o cilindro em pé para proteger o compressor, deixando o frasco de POE aberto para equalizar.',
           correta: false,
           feedback: [
             {
               quem: 'bia',
               emocao: 'alerta',
-              texto: 'Crime duplo! O POE absorve até **2.500 ppm** de água do ar gerando ácido, e carregar R-454B em vapor destrói a proporção química da mistura.',
+              texto: 'Erro duplo! Carregar R-454B em vapor fraciona a mistura, e POE aberto absorve até **2.500 ppm** de água e vira ácido.',
               fonte: {
                 campo: 'conteudo_html',
                 trecho: 'Alta polaridade = agressivamente higroscópico — absorve até 2.500 ppm de água (100× mais que óleos minerais).',
@@ -410,27 +460,9 @@ export default {
       ],
     },
     {
-      id: 'filosofia-1',
-      tipo: 'filosofia',
-      titulo: 'O Pacto Silencioso com a Química',
-      falas: [
-        {
-          quem: 'bia',
-          emocao: 'filosofico',
-          texto: 'Sabe o que mais me impressiona na química do circuito, Ju? Uma gota de umidade que entra no óleo POE hoje não faz barulho nenhum na partida.',
-        },
-        {
-          quem: 'simon',
-          emocao: 'filosofico',
-          texto: 'Ela espera meses em silêncio para virar ácido carboxílico e roer o verniz do estator por dentro. Caprichar na desidratação hoje é fazer um pacto de lealdade com o futuro da obra.',
-        },
-      ],
-      principio: 'A química não tem pressa nem aceita desculpas: proteja o óleo e o fluido hoje para o compressor sobreviver amanhã.',
-    },
-    {
       id: 'ref-1',
       tipo: 'referencia',
-      texto: 'Consulte a tabela comparativa **R-410A vs. R-32 vs. R-454B** e as 6 fases da Tripla Evacuação na aba **Tabelas & Parâmetros**.',
+      texto: 'Consulte a tabela **R-410A vs. R-32 vs. R-454B** e o roteiro de Tripla Evacuação na aba **Bancada** (Tabelas).',
       alvo: { aba: 'tabelas' },
       fonte: {
         campo: 'tabelas_html',
@@ -441,11 +473,11 @@ export default {
       id: 'saideira',
       tipo: 'saideira',
       pontos: [
-        '**R-32 vs. R-454B:** ambos são A2L (rosca esquerda e ferramentas *spark-proof*); R-32 é puro (GWP **675**), enquanto R-454B é zeotrópico (GWP **466**, carga **100%** líquida).',
-        '**Inimigo nº 1 do POE:** absorve até **2.500 ppm** de umidade e sofre hidrólise formando ácido carboxílico e *copper plating*.',
-        '**Segurança ativa RDS:** aciona mitigação entre **20-25%** do LFL; desconectar ou tentar bypass trava o sistema em *lockout* permanente.',
+        '**Nova geração A2L:** rosca esquerda, faixa vermelha e ferramentas *spark-proof*; R-32 é puro (GWP **675**), R-454B é zeotrópico (GWP **466**, carga **100%** líquida).',
+        '**Óleo POE sob guarda armada:** bebe até **2.500 ppm** de umidade e sofre hidrólise ácida — lata aberta na bancada é veneno.',
+        '**Sensor RDS sagrado:** dispara mitigação entre **20-25%** do LFL; desconectar gera *lockout* permanente.',
       ],
-      proxima: 'Na Aula 01-04 vamos dominar segurança NFPA 70E, LOTO, a obsolescência do manifold analógico e o setup de alta condutância.',
+      proxima: 'Na Aula 01-04 vamos aposentar o manifold de ponteiro, acelerar o vácuo em 16x com VCRT e trancar o cadeado LOTO no bolso.',
       fonte: [
         {
           campo: 'tabelas_html',

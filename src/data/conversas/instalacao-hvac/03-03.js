@@ -1,5 +1,5 @@
 // src/data/conversas/instalacao-hvac/03-03.js
-// Roteiro "Papo de Balcão" — Curso de Instalação HVAC · Aula 03-03
+// Roteiro "Papo de Balcão" (Padrão C.A.F.É. v2) — Curso de Instalação HVAC · Aula 03-03
 // Todos os dados numéricos possuem âncora literal verificada por `npm run validar:conversas`.
 
 export default {
@@ -9,7 +9,7 @@ export default {
   status: 'publicado',
   revisao: {
     tecnica: 'Simon Souza — Revisão Técnica Integral',
-    data: '2026-10-14',
+    data: '2026-12-05',
   },
   cenario: 'obra-forro',
   duracaoMin: 10,
@@ -17,28 +17,28 @@ export default {
     {
       id: 'cena-1',
       tipo: 'cena',
-      texto: 'Segunda, 7h30. Corredor técnico da obra. Juninho segura tubos de espuma elastomérica de célula fechada, lata de adesivo de contato e um pacote de abraçadeiras plásticas.',
+      texto: 'Segunda-feira, 7h30. Corredor técnico da obra. Juninho já vestiu a espuma elastomérica de célula fechada na sucção e saca do bolso um punhado de enforca-gatos pretos com cara de quem vai "deixar tudo bem firme".',
     },
     {
       id: 'fala-1',
       tipo: 'fala',
       quem: 'juninho',
-      emocao: 'curioso',
-      texto: 'Simon, já vesti o isolante esponjoso na linha de sucção! Posso passar o enforca-gato bem apertado a cada meio metro pra ficar bonitinho?',
+      emocao: 'animado',
+      texto: 'Simon, vou dar um aperto bonito com enforca-gato a cada meio metro nessa espuma preta! Fica com cara de obra organizada, né?',
     },
     {
       id: 'fala-2',
       tipo: 'fala',
       quem: 'simon',
-      emocao: 'alerta',
-      texto: 'Esconde esse pacote de enforca-gato agora, Ju! Quem isola não é a borracha, é o gás parado dentro das milhões de microcélulas fechadas!',
+      emocao: 'ironico',
+      texto: 'Fica parecendo linguiça calabresa pronta pra pingar no gesso, Ju! Quem isola o calor não é a borracha da espuma — é o gás preso dentro das milhões de microcélulas fechadas!',
     },
     {
       id: 'fala-3',
       tipo: 'fala',
       quem: 'bia',
-      emocao: 'serio',
-      texto: 'Olha a tabela da aula: quando você esmaga um isolante elastomérico de 1,00 polegada (**25 mm**, R-4,2) para 0,25 polegada (**6 mm**, R-1,1), você causa **73,8%** de perda térmica naquele ponto!',
+      emocao: 'alerta',
+      texto: 'Olha o estrago na tabela: esmagar um isolante elastomérico de **25 mm** (R-4,2) pra **6 mm** (R-1,1) com abraçadeira plástica provoca **73,8%** de perda térmica naquele anel!',
       fonte: {
         campo: 'tabelas_html',
         trecho: '1,00 polegada (25 mm) R-4,2 0,25 polegada (6 mm) R-1,1 73,8% de perda térmica',
@@ -47,15 +47,76 @@ export default {
     {
       id: 'fala-4',
       tipo: 'fala',
-      quem: 'simon',
-      texto: 'E sabe o que o “roubo térmico” na linha de sucção faz com o compressor? Ele é refrigerado pelo próprio gás de sucção que retorna frio do evaporador!',
+      quem: 'marta',
+      emocao: 'bem-humorado',
+      texto: 'É igual vestir casaco de inverno de pluma e enrolar fita crepe apertando o corpo inteiro: se você esmaga o ar que estava dentro, passa frio do mesmo jeito!',
+    },
+    {
+      id: 'aposta-1',
+      tipo: 'escolha',
+      pergunta: 'Você precisa emendar dois trechos de isolante elastomérico de célula fechada sobre a linha fria de sucção. Qual técnica garante vedação eterna sem abrir fresta quando o tubo gelar?',
+      opcoes: [
+        {
+          id: 'a',
+          texto: 'Esticar a espuma até encostar na próxima barra e envolver a emenda com duas voltas firmes de fita PVC.',
+          reacao: [
+            {
+              quem: 'simon',
+              emocao: 'alerta',
+              texto: 'Espuma esticada encolhe quando o cobre bate **40°F** (**4,4°C**)! A emenda abre por baixo da fita e o forro vira piscina!',
+              fonte: {
+                campo: 'conteudo_html',
+                trecho: 'um tubo de cobre de sucção operando a 40°F (4,4°C) condensará umidade externa intensamente',
+              },
+            },
+          ],
+        },
+        {
+          id: 'b',
+          texto: 'Cortar as espumas 5 a 10 mm mais longas (compressão longitudinal / bunching positivo) e fazer solda química de contato (Wet Seal) em todas as faces.',
+          ideal: true,
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'Corte as espumas 5 a 10 mm mais longas e empurre-as sob compressão lateral (bunching positivo)',
+          },
+          reacao: [
+            {
+              quem: 'bia',
+              emocao: 'animado',
+              texto: 'Cirúrgico! Os **5 a 10 mm** extras mantêm a junta comprimida sob retração térmica, e a colagem *Wet Seal* funde a barreira de vapor numa peça única!',
+              fonte: {
+                campo: 'conteudo_html',
+                trecho: 'Corte as espumas 5 a 10 mm mais longas e empurre-as sob compressão lateral (bunching positivo)',
+              },
+            },
+          ],
+        },
+        {
+          id: 'c',
+          texto: 'Passar uma única espuma mais grossa abraçando a linha de líquido e a de sucção juntas pra ganhar espessura de parede.',
+          reacao: [
+            {
+              quem: 'bia',
+              emocao: 'alerta',
+              texto: 'Misturar linha quente de líquido com linha fria de sucção na mesma espuma cria um trocador de calor indesejado que superaquece o retorno do compressor!',
+            },
+          ],
+        },
+      ],
     },
     {
       id: 'fala-5',
       tipo: 'fala',
+      quem: 'simon',
+      emocao: 'serio',
+      texto: 'E tem o perigo que mata o compressor sem fazer barulho: ele é resfriado pelo próprio gás frio que volta na sucção! Se a linha roubar calor no forro, a descarga explode.',
+    },
+    {
+      id: 'fala-6',
+      tipo: 'fala',
       quem: 'bia',
       emocao: 'alerta',
-      texto: 'É a **Regra dos 225°F (107°C) de Sobrevivência**: a temperatura de descarga a **15 cm** do compressor nunca pode passar de **225°F** (**107°C**), senão a placa de válvulas bate **300°F** (**149°C**) e acima de **350°F** o óleo POE quebra!',
+      texto: 'Grava a **Regra dos 225°F (107°C) de Sobrevivência**: a descarga a **15 cm** do compressor não pode passar de **225°F** (**107°C**), senão a placa de válvulas bate **300°F** (**149°C**) e acima de **350°F** o óleo POE quebra!',
       fonte: [
         {
           campo: 'conteudo_html',
@@ -68,109 +129,87 @@ export default {
       ],
     },
     {
-      id: 'fala-6',
+      id: 'fala-7',
       tipo: 'fala',
       quem: 'simon',
-      texto: 'E tem o segundo inimigo no Brasil: com umidade média de **75%** e ponto de orvalho em **59°F** (**15°C**), um tubo de sucção a **40°F** (**4,4°C**) sem vedação perfeita condensa água sem parar!',
+      emocao: 'didatico',
+      texto: 'E no Brasil, com **75%** de umidade média e ponto de orvalho em **59°F** (**15°C**), o **Vapor Drive** empurra vapor d’água por qualquer fresta até o tubo a **40°F** (**4,4°C**). Por isso colamos até as pontas nas válvulas!',
       fonte: {
         campo: 'conteudo_html',
         trecho: 'cuja umidade média é de 75% e o ponto de orvalho situa-se frequentemente em 59°F (15°C) —, um tubo de cobre de sucção operando a 40°F (4,4°C) condensará umidade externa intensamente',
       },
     },
     {
-      id: 'aposta-1',
-      tipo: 'escolha',
-      pergunta: 'Ao cortar e unir dois trechos de isolante elastomérico de célula fechada na tubulação frigorífica, qual é a técnica correta de corte e colagem?',
-      opcoes: [
-        {
-          id: 'a',
-          texto: 'Cortar a espuma esticada no limite e passar apenas fita crepe por fora.',
-          reacao: [
-            {
-              quem: 'simon',
-              emocao: 'alerta',
-              texto: 'Quando o cobre gelar a **40°F** (**4,4°C**), a espuma vai encolher, abrir fresta na emenda e chover no forro!',
-              fonte: {
-                campo: 'conteudo_html',
-                trecho: 'um tubo de cobre de sucção operando a 40°F (4,4°C) condensará umidade externa intensamente',
-              },
-            },
-          ],
-        },
-        {
-          id: 'b',
-          texto: 'Cortar a espuma 5 a 10 mm mais longa para instalar sob compressão longitudinal (bunching positivo) e fazer solda química de contato (Wet Seal) em todas as faces.',
-          ideal: true,
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'Corte as espumas 5 a 10 mm mais longas e empurre-as sob compressão lateral (bunching positivo)',
-          },
-          reacao: [
-            {
-              quem: 'bia',
-              emocao: 'animado',
-              texto: 'Exato! Cortar **5 a 10 mm** a mais mantém as juntas comprimidas e a colagem de contato (*Wet Seal*) funde a barreira de vapor numa peça monolítica!',
-              fonte: {
-                campo: 'conteudo_html',
-                trecho: 'Corte as espumas 5 a 10 mm mais longas e empurre-as sob compressão lateral (bunching positivo)',
-              },
-            },
-          ],
-        },
-        {
-          id: 'c',
-          texto: 'Vestir uma única espuma larga engolindo os tubos de líquido e sucção juntos.',
-          reacao: [
-            {
-              quem: 'bia',
-              emocao: 'alerta',
-              texto: 'Juntar a linha quente de líquido com a linha fria de sucção dentro do mesmo isolante transfere calor direto pro compressor!',
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: 'fala-7',
-      tipo: 'fala',
-      quem: 'bia',
-      texto: 'A diferença entre pressão de vapor externa (ar quente e úmido) e interna (tubo a **40°F** / **4,4°C**) cria o **Vapor Drive**: o vapor tenta furar qualquer fresta em direção ao cobre frio!',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'um tubo de cobre de sucção operando a 40°F (4,4°C) condensará umidade externa intensamente',
-      },
-    },
-    {
       id: 'fala-8',
       tipo: 'fala',
-      quem: 'simon',
-      texto: 'Por isso toda emenda e todas as pontas do isolante (nas válvulas de serviço e nos flanges) precisam ser seladas na cola de contato para a água não caminhar por dentro do tubo!',
+      quem: 'juninho',
+      emocao: 'pensativo',
+      texto: 'Então quando eu aperto uma abraçadeira plástica no elastômero, eu praticamente arranco quase toda a resistência térmica daquele ponto?',
     },
     {
       id: 'fala-9',
       tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'pensativo',
-      texto: 'Agora fez todo sentido! Se entrar uma fresta de ar úmido numa ponta aberta, a água condensa lá dentro e escorre escondida por metros até achar onde vazar.',
+      quem: 'marta',
+      emocao: 'ironico',
+      texto: 'Faz essa continha de R-Value agora, Juninho, pra ver quanto dinheiro do cliente você esmaga com um enforca-gato de dez centavos!',
+    },
+    {
+      id: 'calc-1',
+      tipo: 'calculadora',
+      titulo: 'Conta de Bancada — Quanto de R-Value o Enforca-Gato Destrói',
+      formula: 'ΔR_Perdido = R_Original − R_Esmagado',
+      enunciado: 'Pela tabela da aula, um isolante elastomérico de **25 mm** entrega resistência térmica **R-4,2**. Ao esmagá-lo para **6 mm** com enforca-gato, o valor despenca para **R-1,1** (perda de **73,8%**). Quantos pontos de **R-Value** foram destruídos nesse único aperto?',
+      leituras: [
+        { rotulo: 'Elastômero 25 mm (Nominal)', valor: 'R-4,2' },
+        { rotulo: 'Esmagado para 6 mm', valor: 'R-1,1' },
+        { rotulo: 'Queda Percentual', valor: '73,8% de perda térmica' },
+      ],
+      unidade: 'R-Value',
+      respostaCorreta: 3.1,
+      tolerancia: 0.1,
+      opcoesRapidas: [1.1, 2.5, 3.1, 4.2],
+      fonte: {
+        campo: 'tabelas_html',
+        trecho: '1,00 polegada (25 mm) R-4,2 0,25 polegada (6 mm) R-1,1 73,8% de perda térmica',
+      },
+      explicacaoSucesso: [
+        {
+          quem: 'bia',
+          emocao: 'animado',
+          texto: 'Cravado! `4,2 − 1,1 =` **3,1** pontos de R-Value jogados no lixo num único clique de abraçadeira plástica! O que sobra (`R-1,1`) vira ponte térmica garantida pra suar no gesso.',
+        },
+      ],
+      explicacaoErro: [
+        {
+          quem: 'simon',
+          emocao: 'didatico',
+          texto: 'Subtrai o R-Value final (`1,1`) do original (`4,2`): `4,2 − 1,1 =` **3,1** pontos destruídos pelo esmagamento de **25 mm** para **6 mm**!',
+          fonte: {
+            campo: 'tabelas_html',
+            trecho: '1,00 polegada (25 mm) R-4,2 0,25 polegada (6 mm) R-1,1 73,8% de perda térmica',
+          },
+        },
+      ],
     },
     {
       id: 'causo-1',
       tipo: 'causo',
-      titulo: 'O Zé Gambiarra e o Isolante Esfarelado no Sol',
+      titulo: 'O Elastômero Preto ao Sol que Virou Farinha em Oito Meses',
       falas: [
         {
           quem: 'simon',
           emocao: 'serio',
-          texto: 'Na cobertura de uma clínica, o Zé passou dez metros de linha frigorífica exposta ao sol só com o elastômero preto nu, sem proteção mecânica nem fita/pintura UV.',
+          texto: 'Na cobertura de uma clínica médica, deixaram dez metros de linha frigorífica ao relento vestida só com a espuma preta nua — sem jaqueta mecânica nem pintura UV.',
+        },
+        {
+          quem: 'marta',
+          emocao: 'ironico',
+          texto: 'Sol de meio-dia + bem-te-vi procurando material pro ninho: combinação imbatível pra virar farelo preto na laje!',
         },
         {
           quem: 'bia',
           emocao: 'alerta',
-          texto: 'A radiação ultravioleta e os pássaros destruíram a espuma em menos de um ano! O cobre de sucção ficou pelado no sol de verão.',
-        },
-        {
-          quem: 'simon',
-          texto: 'O superaquecimento de retorno explodiu, a descarga a **15 cm** do compressor passou fácil de **225°F** (**107°C**) e o óleo POE virou borra ácida!',
+          texto: 'Em menos de um ano o cobre de sucção estava pelado no sol. O superaquecimento disparou, a descarga a **15 cm** do compressor passou fácil de **225°F** (**107°C**) e o óleo POE carbonizou!',
           fonte: {
             campo: 'conteudo_html',
             trecho: 'A Regra dos 225°F (107°C) de Sobrevivência: A temperatura da linha de descarga, medida a 15 cm da saída do compressor, nunca deve ultrapassar 225°F (107°C).',
@@ -181,19 +220,20 @@ export default {
     {
       id: 'mito-1',
       tipo: 'mitoVerdade',
-      afirmacao: 'Quando a tubulação passa por uma abraçadeira metálica de suporte, deve-se rasgar o isolante e apoiar o cobre nu direto no ferro para ficar mais firme.',
+      afirmacao: 'Nos pontos de abraçadeira metálica de suporte, vale a pena rasgar o isolante e encostar o cobre direto no aço pra linha ficar mais firme.',
       verdade: false,
       explicacao: [
         {
           quem: 'simon',
-          texto: 'Mito! O contato metal-metal cria uma **Ponte Térmica** (*Thermal Bridge*) que gela o suporte, rompe a barreira de vapor e goteja no forro. Use calços isolantes rígidos de alta densidade nos suportes!',
+          emocao: 'alerta',
+          texto: 'Mito! Contato cobre-ferro cria uma **Ponte Térmica** (*Thermal Bridge*) que gela o tirante metálico, rompe a barreira de vapor e goteja direto no forro. Use calços isolantes rígidos de alta densidade!',
         },
       ],
     },
     {
       id: 'mito-2',
       tipo: 'mitoVerdade',
-      afirmacao: 'Comprimir uma manta de fibra de vidro de 6,25 polegadas (158 mm, R-19) para dentro de uma cavidade de 3,50 polegadas (89 mm, R-13) gera 31,5% de perda térmica.',
+      afirmacao: 'Comprimir uma manta de fibra de vidro de 158 mm (R-19) para caber numa cavidade de 89 mm (R-13) faz perder 31,5% da eficiência térmica.',
       verdade: true,
       fonte: {
         campo: 'tabelas_html',
@@ -202,7 +242,8 @@ export default {
       explicacao: [
         {
           quem: 'bia',
-          texto: 'Verdade! Na tabela de compressão da aula, esmagar de **158 mm** (R-19) para **89 mm** (R-13) expulsa o ar estagnado e perde **31,5%** da resistência térmica.',
+          emocao: 'aprovando',
+          texto: 'Verdade! Na tabela de compressão da aula, espremer de **158 mm** (R-19) para **89 mm** (R-13) expulsa o ar estagnado e sacrifica **31,5%** da resistência térmica.',
           fonte: {
             campo: 'tabelas_html',
             trecho: '6,25 polegadas (158 mm) R-19 3,50 polegadas (89 mm) R-13 31,5% de perda térmica',
@@ -211,13 +252,40 @@ export default {
       ],
     },
     {
+      id: 'filosofia-1',
+      tipo: 'filosofia',
+      titulo: 'Joseph Fourier e a Armadura da Energia Conquistada',
+      falas: [
+        {
+          quem: 'bia',
+          emocao: 'filosofico',
+          texto: 'Joseph Fourier provou matematicamente que o calor nunca descansa: enquanto houver diferença de temperatura e um caminho fino, o fluxo térmico invade o tubo sem pedir licença.',
+        },
+        {
+          quem: 'simon',
+          emocao: 'filosofico',
+          texto: 'Cada BTU que você arrancou da sala custou projeto, cobre e conta de luz. Deixar esse calor voltar pela sucção por causa de um enforca-gato apertado ou uma emenda sem cola é jogar seu próprio suor fora.',
+        },
+        {
+          quem: 'juninho',
+          emocao: 'animado',
+          texto: 'Entendido: isolante não é roupinha de acabamento, é o colete à prova de balas do compressor contra os **225°F** (**107°C**)!',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'A Regra dos 225°F (107°C) de Sobrevivência: A temperatura da linha de descarga, medida a 15 cm da saída do compressor, nunca deve ultrapassar 225°F (107°C).',
+          },
+        },
+      ],
+      principio: 'Joseph Fourier na tubulação: o calor sempre acha a fresta — proteja o retorno para salvar o compressor e o gesso.',
+    },
+    {
       id: 'desafio-1',
       tipo: 'quiz',
-      enunciado: 'Qual é o efeito termodinâmico direto no compressor quando o isolamento da linha de sucção falha num sótão quente?',
+      enunciado: 'Quando o isolamento da linha de sucção se degrada num entreforro quente de verão, qual é a consequência termodinâmica direta dentro do compressor?',
       opcoes: [
         {
           id: 'a',
-          texto: 'O gás de retorno chega superaquecido e pouco denso, falhando em resfriar o motor e elevando a descarga acima do limite de 225°F (107°C).',
+          texto: 'O vapor de retorno chega superaquecido e menos denso, perde capacidade de resfriar o motor e empurra a descarga acima de 225°F (107°C).',
           correta: true,
           fonte: {
             campo: 'conteudo_html',
@@ -227,7 +295,7 @@ export default {
             {
               quem: 'bia',
               emocao: 'animado',
-              texto: 'Na mosca! Sem o resfriamento do gás de sucção denso, a descarga passa de **225°F** (**107°C**) e a placa de válvulas passa de **300°F** (**149°C**)!',
+              texto: 'Exato! Gás quente e rarefeito não resfria o enrolamento: a descarga passa de **225°F** (**107°C**) e a placa de válvulas ferve acima de **300°F** (**149°C**)!',
               fonte: {
                 campo: 'conteudo_html',
                 trecho: 'A Regra dos 225°F (107°C) de Sobrevivência: A temperatura da linha de descarga, medida a 15 cm da saída do compressor, nunca deve ultrapassar 225°F (107°C). Se atingir esse patamar, as partes internas na placa de válvulas estarão a 300°F (149°C) ou mais.',
@@ -237,61 +305,29 @@ export default {
         },
         {
           id: 'b',
-          texto: 'O compressor trabalha mais frio e economiza energia elétrica.',
+          texto: 'O gás chega mais seco, o que melhora a lubrificação do compressor e reduz a corrente elétrica.',
           feedback: [
             {
               quem: 'simon',
-              texto: 'Ao contrário: o volume específico do gás sobe, a vazão mássica cai e o compressor frita!',
+              emocao: 'alerta',
+              texto: 'Superaquecimento exagerado na sucção destrói a densidade do gás, derruba a vazão mássica e superaquece tanto o motor quanto o óleo POE!',
             },
           ],
         },
-      ],
-    },
-    {
-      id: 'calc-1',
-      tipo: 'calculadora',
-      titulo: 'Calculadora de Campo — Perda Térmica por Esmagamento (Abraçadeira)',
-      formula: 'Perda (%) de 25 mm (R-4,2) → 6 mm (R-1,1) = 73,8%',
-      enunciado: 'Um instalador apertou uma abraçadeira plástica que esmagou o isolante elastomérico de 1,00 polegada (**25 mm**, R-4,2) para apenas 0,25 polegada (**6 mm**, R-1,1). Pela tabela da aula, qual é o percentual exato de **perda térmica** (**%**) causado nesse ponto?',
-      leituras: [
-        { rotulo: 'Espessura Nominal (R-4,2)', valor: '25 mm' },
-        { rotulo: 'Espessura Esmagada (R-1,1)', valor: '6 mm' },
-        { rotulo: 'Perda na Fibra (158 → 89 mm)', valor: '31,5%' },
-      ],
-      unidade: '%',
-      respostaCorreta: 73.8,
-      tolerancia: 0.2,
-      opcoesRapidas: [15.0, 31.5, 50.0, 73.8],
-      fonte: [
         {
-          campo: 'tabelas_html',
-          trecho: '1,00 polegada (25 mm) R-4,2 0,25 polegada (6 mm) R-1,1 73,8% de perda térmica',
-        },
-        {
-          campo: 'tabelas_html',
-          trecho: '6,25 polegadas (158 mm) R-19 3,50 polegadas (89 mm) R-13 31,5% de perda térmica',
-        },
-      ],
-      explicacaoSucesso: [
-        {
-          quem: 'simon',
-          emocao: 'animado',
-          texto: 'Impressionante, né? Esmagar **25 mm** para **6 mm** destrói **73,8%** do poder isolante, criando um anel de condensação garantido!',
-          fonte: {
-            campo: 'tabelas_html',
-            trecho: '1,00 polegada (25 mm) R-4,2 0,25 polegada (6 mm) R-1,1 73,8% de perda térmica',
-          },
-        },
-      ],
-      explicacaoErro: [
-        {
-          quem: 'bia',
-          emocao: 'alerta',
-          texto: 'Olhe na tabela de compressão da aula: reduzir de **25 mm** (R-4,2) para **6 mm** (R-1,1) provoca **73,8%** de perda térmica.',
-          fonte: {
-            campo: 'tabelas_html',
-            trecho: '1,00 polegada (25 mm) R-4,2 0,25 polegada (6 mm) R-1,1 73,8% de perda térmica',
-          },
+          id: 'c',
+          texto: 'Afeta apenas o consumo energético em cerca de 1%, sem nenhum risco mecânico para o compressor.',
+          feedback: [
+            {
+              quem: 'bia',
+              emocao: 'serio',
+              texto: 'É risco mecânico direto! Acima de **350°F** na descarga interna, o óleo POE quebra quimicamente e perde a viscosidade.',
+              fonte: {
+                campo: 'conteudo_html',
+                trecho: 'Acima de 350°F, os lubrificantes sintéticos (como o POE) quebram quimicamente, perdendo a viscosidade.',
+              },
+            },
+          ],
         },
       ],
     },
@@ -305,7 +341,7 @@ export default {
       pontos: [
         {
           id: 'p1',
-          rotulo: 'Linhas isoladas individualmente com sobrecomprimento de 5 a 10 mm, colagem Wet Seal contínua, suporte com calço rígido e proteção UV externa.',
+          rotulo: 'Linhas isoladas separadamente com sobrecomprimento de 5 a 10 mm, colagem Wet Seal contínua, suporte com calço rígido e proteção UV externa.',
           correta: true,
           fonte: {
             campo: 'conteudo_html',
@@ -315,7 +351,7 @@ export default {
             {
               quem: 'bia',
               emocao: 'animado',
-              texto: 'Blindagem 100%! Barreira de vapor hermética contra os **75%** de umidade e descarga segura abaixo de **225°F** (**107°C**).',
+              texto: 'Blindagem nota 10! Barreira de vapor fechada contra **75%** de umidade e descarga segura abaixo de **225°F** (**107°C**).',
               fonte: [
                 {
                   campo: 'conteudo_html',
@@ -331,7 +367,7 @@ export default {
         },
         {
           id: 'p2',
-          rotulo: 'Isolante estrangulado com abraçadeiras plásticas (6 mm, 73,8% de perda) e emendas abertas sem cola.',
+          rotulo: 'Isolante estrangulado com abraçadeiras plásticas (6 mm, 73,8% de perda) e emendas encostadas a seco sem cola.',
           correta: false,
           fonte: {
             campo: 'tabelas_html',
@@ -340,38 +376,17 @@ export default {
           feedback: [
             {
               quem: 'simon',
-              texto: 'Esse estrangulamento é um convite para o *Vapor Drive* encharcar a linha e manchar o forro!',
+              emocao: 'alerta',
+              texto: 'Estrangulamento + fresta seca = convite VIP pro *Vapor Drive* encharcar a linha e manchar o forro!',
             },
           ],
         },
       ],
     },
     {
-      id: 'filosofia-1',
-      tipo: 'filosofia',
-      titulo: 'Proteger a Energia que Já Custou Caro para Extrair',
-      falas: [
-        {
-          quem: 'bia',
-          emocao: 'filosofico',
-          texto: 'Cada BTU que o evaporador tirou lá de dentro da sala custou projeto, cobre e energia elétrica. Deixar esse calor entrar de volta na linha de sucção por um corte mal colado é jogar trabalho limpo no lixo.',
-        },
-        {
-          quem: 'simon',
-          emocao: 'filosofico',
-          texto: 'O isolamento não é a “roupa estética” do cano, Ju. É a armadura que garante que o gás chegue frio pra salvar a vida do compressor.',
-        },
-      ],
-      principio: 'Isolamento não é acabamento: é a barreira que protege o compressor contra os 225°F (107°C) e o forro contra o ponto de orvalho.',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'A Regra dos 225°F (107°C) de Sobrevivência: A temperatura da linha de descarga, medida a 15 cm da saída do compressor, nunca deve ultrapassar 225°F (107°C).',
-      },
-    },
-    {
       id: 'ref-1',
       tipo: 'referencia',
-      texto: 'Consulte a tabela de **Perda Térmica por Compressão** (**73,8%** no elastômero esmagado) na aba **Tabelas & Parâmetros**.',
+      texto: 'Consulte a tabela de **Perda por Compressão** (**73,8%** no elastômero esmagado) e espessuras mínimas ASHRAE 90.1 na aba **Bancada** (Tabelas).',
       alvo: { aba: 'tabelas' },
       fonte: {
         campo: 'tabelas_html',
@@ -382,11 +397,11 @@ export default {
       id: 'saideira',
       tipo: 'saideira',
       pontos: [
-        '**Regra dos 225°F (107°C):** a descarga a **15 cm** do compressor não pode passar de **225°F** (**107°C**); proteja a sucção contra roubo térmico.',
-        '**Zero Esmagamento:** nunca aperte enforca-gato na espuma — comprimir de **25 mm** para **6 mm** causa **73,8%** de perda térmica.',
-        '**Bunching + Wet Seal:** corte **5 a 10 mm** mais longo, cole todas as faces com adesivo de contato e proteja contra UV no exterior.',
+        '**Regra dos 225°F (107°C):** mantenha a descarga a **15 cm** do compressor abaixo de **225°F** (**107°C**), blindando o gás de sucção.',
+        '**Zero enforca-gato na espuma:** esmagar **25 mm** para **6 mm** rouba **73,8%** da eficiência térmica e cria goteira certa.',
+        '**Bunching + Wet Seal + UV:** corte **5 a 10 mm** a mais, sele todas as emendas e pontas na cola de contato e proteja contra o sol na área externa.',
       ],
-      proxima: 'Parabéns por concluir o Módulo 3! Vença o Desafio do Módulo 3 e prepare o multímetro True-RMS para o Módulo 4 (Rigor Elétrico e Dados)!',
+      proxima: 'Módulo 3 concluído! Encare o Desafio do Módulo 3 e prepare o multímetro True-RMS para o Módulo 4 (Rigor Elétrico e Dados)!',
       fonte: [
         {
           campo: 'conteudo_html',

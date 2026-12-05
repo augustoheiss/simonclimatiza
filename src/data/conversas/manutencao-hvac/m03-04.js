@@ -1,433 +1,355 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// CONVERSA — manutencao-hvac / m03-04
-// Manutenção do Sistema de Condensado
-// Cenário: Bancada da Oficina (sifão, amônio quaternário, proteção UV-C, borne R, heat trace)
-// ═══════════════════════════════════════════════════════════════════════════
+// src/data/conversas/manutencao-hvac/m03-04.js
+// Roteiro "Papo de Balcão" (Padrão C.A.F.É. v2) — Curso de Manutenção Avançada HVAC · Aula m03-04
+// Todos os dados numéricos possuem âncora literal verificada por `npm run validar:conversas`.
 
 export default {
   schema: 1,
   cursoId: 'manutencao-hvac',
   aulaId: 'm03-04',
-  versao: 1,
   status: 'publicado',
   revisao: {
     tecnica: 'Simon Souza — Revisão Técnica Integral',
-    data: '2026-10-14',
+    data: '2026-12-05',
   },
-  cenario: 'bancada-oficina',
-  elenco: ['simon', 'juninho', 'bia', 'marta'],
-  estimativaMin: 12,
-
+  cenario: 'casa-de-maquinas',
+  duracaoMin: 12,
   beats: [
-    // ── 1. ABERTURA ─────────────────────────────────────────────────────────
     {
-      id: 'abertura-1',
+      id: 'cena-1',
       tipo: 'cena',
-      texto: 'Na bancada da oficina, Simon segura um trecho de tubo de PVC amarelado e quebradiço ao lado de uma minibomba de condensado, fita de alumínio e pastilhas de amônio quaternário.',
+      texto: 'Segunda-feira, 7h45. Entreforro de um escritório corporativo com o gesso manchado de água. Juninho segura uma mangueira de dreno fazendo uma "barriga" no meio do caminho, ao lado de uma bomba de condensado disparando sem parar.',
     },
     {
-      id: 'abertura-2',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'serio',
-      texto: 'Turma, sabe o que mais gera chamado de emergência e estraga forro de gesso de cliente corporativo? Não é falha de compressor: é dreno entupido ou mal instalado!',
-    },
-    {
-      id: 'abertura-3',
+      id: 'fala-1',
       tipo: 'fala',
       quem: 'juninho',
-      emocao: 'curioso',
-      texto: 'Mestre, e pra limpar o lodo da bandeja e do dreno, posso jogar água sanitária (hipoclorito) que é baratinho?',
+      emocao: 'pensativo',
+      texto: 'Simon, coisa de louco! O cano de dreno não tá entupido, mas a bandeja transbordou! E lá na outra sala a bomba de condensado liga e desliga de dez em dez segundos feito maluca!',
     },
-
-    // ── 2. CONFLITO ─────────────────────────────────────────────────────────
     {
-      id: 'conflito-1',
+      id: 'fala-2',
       tipo: 'fala',
-      quem: 'marta',
-      emocao: 'alerta',
-      texto: 'Proibidíssimo no protocolo Simon, Juninho! O hipoclorito de sódio provoca corrosão galvânica severa em bandejas de aço galvanizado, resseca o PVC e evapora rápido sem deixar efeito residual!',
+      quem: 'simon',
+      emocao: 'risada',
+      texto: 'Dupla clássica de forro molhado, Ju! Essa barriga no tubo sem suporte (precisa suporte a cada 1,2 m!) criou um **duplo sifonamento**: prendeu uma bolsa de ar (*air lock*) no meio do cano e travou a água na bandeja!',
     },
     {
-      id: 'conflito-2',
+      id: 'fala-3',
       tipo: 'fala',
       quem: 'bia',
       emocao: 'didatico',
-      texto: 'Exato! Nós usamos exclusivamente algicidas e fitas biocidas à base de amônio quaternário de pH neutro, que destroem o biofilme sem atacar o metal nem o plástico.',
+      texto: 'E a bomba maluca em **curto ciclo (*short-cycling*)** é a **válvula de retenção (*check valve*)** cheia de biofilme da bactéria *Zooglea*: quando a bomba desliga, a coluna de água volta toda pro reservatório até queimar o motor!',
     },
     {
-      id: 'conflito-3',
+      id: 'fala-4',
+      tipo: 'fala',
+      quem: 'simon',
+      emocao: 'serio',
+      texto: 'Na gravidade, o IMC exige declividade mínima de **1%** (1/8" por pé), mas na Simon usamos **2%** (1/4" por pé) pra vencer a viscosidade do biofilme EPS — com *cleanout* a cada 3 m e tubo de 3/4" até **20 TR**!',
+      fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'inclinação mínima horizontal de 1/8" por pé (1% de declividade) [15]. As boas práticas Simon recomendam 1/4" por pé (2%) para vencer a viscosidade do biofilme EPS [17]. O diâmetro nominal interno mínimo é de 3/4" para sistemas até 20 TR',
+        },
+      ],
+    },
+    {
+      id: 'fala-5',
+      tipo: 'fala',
+      quem: 'marta',
+      emocao: 'alerta',
+      texto: 'E aviso vermelho no balcão: **água sanitária (hipoclorito de sódio)** é PROIBIDA na bandeja e no dreno! Ela corrói aço galvanizado, resseca o PVC e evapora sem efeito residual — só **amônio quaternário** (protege até 6 meses)!',
+    },
+    {
+      id: 'aposta-1',
       tipo: 'escolha',
-      pergunta: 'Ao instalar lâmpadas germicidas UV-C (254 nm) próximas à bandeja e à tubulação de dreno de PVC, qual proteção física é obrigatória?',
+      pergunta: 'Você está ligando o contato normalmente fechado (NF) do alarme de nível alto da bomba de condensado. Qual ligação garante proteção máxima segundo a Metodologia Simon?',
       opcoes: [
         {
           id: 'a',
-          texto: 'Blindar os tubos de PVC e cabos plásticos envolvendo-os com fita de alumínio autoadesiva refletiva.',
+          texto: 'Ligar em série no Borne R (alimentação geral de 24V do transformador), desligando simultaneamente compressor, ventilador evaporador e aquecedores.',
           ideal: true,
+          fonte: {
+            campo: 'infobox_campo',
+            trecho: 'Identifique o condutor de 24V vindo do transformador (borne R) antes de conectar ao termostato. Ligue o contato normalmente fechado (NF) do alarme de nível alto da bomba em série com este condutor R.',
+          },
           reacao: [
             {
               quem: 'simon',
-              emocao: 'aprovando',
-              texto: 'Exato! Sem a fita de alumínio autoadesiva, a radiação UV-C fotodegrada o polímero do PVC, deixando o tubo quebradiço até rachar!',
+              emocao: 'animado',
+              texto: 'Padrão Simon! Cortar o **Borne R** (**24V** geral) apaga o sistema inteiro na hora — impede o ventilador de arrastar água da bandeja cheia pros dutos e corta fornalhas que geram condensado ácido!',
+              fonte: {
+                campo: 'infobox_campo',
+                trecho: 'Identifique o condutor de 24V vindo do transformador (borne R)',
+              },
             },
           ],
         },
         {
           id: 'b',
-          texto: 'Pintar o tubo de PVC com tinta látex comum.',
+          texto: 'Ligar em série apenas no Borne Y (comando do compressor), deixando o ventilador evaporador ligado para secar a bandeja cheia.',
+          reacao: [
+            {
+              quem: 'bia',
+              emocao: 'alerta',
+              texto: 'Cilada! Com o ventilador ligado em pressão negativa sobre a bandeja cheia, ele atomiza e arrasta água pra dentro dos dutos — e no modo aquecimento a gás o condensado ácido (pH 2,9–4,0) continua escorrendo!',
+            },
+          ],
+        },
+        {
+          id: 'c',
+          texto: 'Deixar o contato de alarme desconectado porque o cliente vai ver a água escorrendo no forro de gesso.',
           reacao: [
             {
               quem: 'marta',
-              emocao: 'alerta',
-              texto: 'Tinta comum descasca com a umidade e não bloqueia a fotodegradação UV-C! Use fita metálica de alumínio.',
+              emocao: 'ironico',
+              texto: 'Se o alarme do cliente for o gesso caindo em cima da mesa do diretor, a conta do reparo civil vai pro nosso colo!',
             },
           ],
         },
       ],
     },
-
-    // ── 3. CAUSO ────────────────────────────────────────────────────────────
+    {
+      id: 'fala-6',
+      tipo: 'fala',
+      quem: 'bia',
+      emocao: 'didatico',
+      texto: 'Olho na química do condensado também: o de resfriamento tem pH 6,0 a 8,0 (neutro, mas corrosivo por falta de tampão), já o de fornalhas a gás (AFUE ≥ **95%**) é superácido (pH 2,9 a 4,0) e exige neutralizador de calcário/dolomita!',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'aquecedores e fornalhas a gás de alta eficiência (AFUE >= 95%). A condensação dos gases de combustão absorve óxidos de nitrogênio e ácidos carbônicos, resultando em um fluido altamente corrosivo com pH entre 2,9 e 4,0',
+      },
+    },
+    {
+      id: 'fala-7',
+      tipo: 'fala',
+      quem: 'simon',
+      emocao: 'alerta',
+      texto: 'Mais duas proteções físicas obrigatórias: onde tiver lâmpada **UV-C (254 nm)**, blinde o tubo de PVC com **fita de alumínio** pra UV-C não ressecar o plástico; e em dreno seco de estação fria, o **UMC 2024** recomenda **sifão seco mecânico (Air-Trap)**!',
+    },
+    {
+      id: 'fala-8',
+      tipo: 'fala',
+      quem: 'bia',
+      emocao: 'serio',
+      texto: 'E em **câmaras frias** (**-10°C a -30°C**), o tubo de dreno precisa de **cabo autoaquecedor (Heat Trace)** na geratriz inferior, envolvido em fita de alumínio (difusor térmico) e isolamento elastomérico de **25 mm**!',
+      fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'Em recintos com temperaturas de -10°C a -30°C, a umidade congela nas aletas do evaporador',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'isolamento de espuma elastomérica de célula fechada de **25 mm (1")**',
+        },
+      ],
+    },
+    {
+      id: 'fala-9',
+      tipo: 'fala',
+      quem: 'bia',
+      emocao: 'curioso',
+      texto: 'Pra dimensionar drenos e bombas em AHUs comerciais sem chutar, usamos a fórmula da seção 1.1: `V_condensado (gal/dia) = 1,35 × t_op × (1 − SHR) × Q_total`! Vamos testar numa unidade com **SHR = 0,70** da Tabela 3.4.1!',
+    },
+    {
+      id: 'fala-10',
+      tipo: 'fala',
+      quem: 'juninho',
+      emocao: 'bem-humorado',
+      texto: 'Manda os dados, Bia! Aposto que muita gente se assusta quando vê quantos galões de água uma máquina comercial tira do ar num único expediente!',
+    },
+    {
+      id: 'calc-1',
+      tipo: 'calculadora',
+      titulo: 'Dimensionamento de AHU — Volume Diário de Condensado pelo SHR',
+      formula: 'V_condensado (gal/dia) = 1,35 × t_op × (1 − SHR) × Q_total',
+      enunciado: 'Uma unidade de tratamento de ar comercial de **10** toneladas de refrigeração opera **10** horas por dia em aplicação de média temperatura com **SHR = 0,70** (Tabela 3.4.1). Usando `C = 1,35`, quantos **galões/dia** de água ela condensa?',
+      leituras: [
+        { rotulo: 'Capacidade Total (Q_total)', valor: '10 toneladas de refrigeração' },
+        { rotulo: 'Tempo Diário (t_op)', valor: '10 horas/dia' },
+        { rotulo: 'SHR (Média Temp. Tabela 3.4.1)', valor: '0,70 (fator latente 1 − SHR = 0,30)' },
+      ],
+      unidade: 'gal/dia',
+      respostaCorreta: 40.5,
+      tolerancia: 0.2,
+      opcoesRapidas: [13.5, 27, 40.5, 94.5],
+      fonte: {
+        campo: 'tabelas_html',
+        trecho: 'Armazenamento em Média Temp. 32°F / 0°C 0,70 Alta',
+      },
+      explicacaoSucesso: [
+        {
+          quem: 'simon',
+          emocao: 'animado',
+          texto: 'Cravado! `1,35 × 10 × (1 − 0,70) × 10 = 1,35 × 10 × 0,30 × 10 =` **40,5** galões por dia (mais de cento e cinquenta litros d’água todo santo dia)! Imagina isso caindo no forro sem P-Trap!',
+        },
+      ],
+      explicacaoErro: [
+        {
+          quem: 'bia',
+          emocao: 'didatico',
+          texto: 'Primeiro acha a fração latente (`1 − 0,70 = 0,30`), depois multiplica tudo: `1,35 × 10 × 0,30 × 10 =` **40,5** galões por dia!',
+        },
+      ],
+    },
     {
       id: 'causo-1',
       tipo: 'causo',
-      titulo: 'A Boia Ligada no Fio Y que Não Evitou a Inundação',
+      titulo: 'O Tubo de PVC que Virou Casca de Ovo Debaixo da Lâmpada UV-C',
       falas: [
         {
           quem: 'simon',
           emocao: 'serio',
-          texto: 'Num escritório de advocacia, o instalador ligou a chave de nível alto da bomba de condensado cortando só o fio Y (compressor), deixando o ventilador interno rodando.',
+          texto: 'Num hospital, instalaram uma lâmpada germicida **UV-C de 254 nm** linda sobre a bandeja pra acabar com o biofilme — só esqueceram um detalhe: o cano de dreno de PVC passava bem embaixo da luz!',
         },
         {
           quem: 'bia',
           emocao: 'alerta',
-          texto: 'Quando o dreno entupiu por duplo sifonamento numa mangueira flexível sem suporte a cada 1,2 metros, o compressor parou, mas a turbina continuou soprando e jogando a água da bandeja cheia direto sobre a mesa de reuniões!',
+          texto: 'Meses depois, o técnico encostou a chave no dreno pra limpar o sifão e o PVC despedaçou na mão igual casca de ovo! A luz UV-C causou **fotodegradação** (desidrocloração) quebrando o plástico!',
         },
         {
-          quem: 'juninho',
-          emocao: 'espantado',
-          texto: 'Por isso o intertravamento de segurança deve cortar o condutor de **24V** vindo do transformador (borne R) em série antes do termostato: assim apaga evaporadora, condensadora e ventilador de uma vez só!',
-          fonte: {
-            campo: 'infobox_campo',
-            trecho: 'Identifique o condutor de 24V vindo do transformador (borne R) antes de conectar ao termostato. Ligue o contato normalmente fechado (NF) do alarme de nível alto da bomba em série com este condutor R.',
-          },
+          quem: 'marta',
+          emocao: 'risada',
+          texto: 'Um rolinho de **fita de alumínio autoadesiva** blindando o PVC custa troco de pão e evita inundar a casa de máquinas!',
         },
       ],
-    },
-
-    // ── 4. INSIGHT ──────────────────────────────────────────────────────────
-    {
-      id: 'insight-1',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'didatico',
-      texto: 'Anotem os parâmetros da tubulação de condensado: declividade mínima de **1%** (1/8 pol. por pé), diâmetro interno mínimo de 3/4 pol. até **20 TR** e suporte rígido a cada 1,2 metros para evitar barrigas e duplo sifonamento (*air lock*).',
-      fonte: [
-        {
-          campo: 'tabelas_html',
-          trecho: 'Confirmar declividade (Mín. 1/8" por pé / 1% de inclinação)',
-        },
-        {
-          campo: 'conteudo_html',
-          trecho: 'O diâmetro nominal interno mínimo é de 3/4" para sistemas até 20 TR [17] e 1" a 1-1/4" para capacidades superiores [20].',
-        },
-      ],
-    },
-    {
-      id: 'insight-2',
-      tipo: 'fala',
-      quem: 'marta',
-      emocao: 'didatico',
-      texto: 'No sifão P-Trap, a Dimensão A (altura da saída) deve ser igual à pressão estática mais 0,5 pol. (mínimo de **50 mm** / 2 pol.) e a Dimensão C (profundidade do selo) pelo menos o dobro da pressão estática!',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'O sifão exige uma **Dimensão A** (altura da saída) igual à pressão estática do ventilador mais 0,5" (mínimo de 2" ou 50 mm) e uma **Dimensão C** (profundidade do selo) de pelo menos duas vezes a pressão estática máxima [20].',
-      },
-    },
-    {
-      id: 'insight-2b',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'didatico',
-      texto: 'E em câmaras de congelados (**-10°C a -30°C**), drenos abaixo de **0°C** exigem cabo autoaquecedor (*Heat Tracing*) fixado no fundo do tubo, coberto com fita de alumínio e isolamento de **25 mm**!',
-      fonte: [
-        {
-          campo: 'conteudo_html',
-          trecho: 'Em recintos com temperaturas de -10°C a -30°C, a umidade congela nas aletas do evaporador [3].',
-        },
-        {
-          campo: 'conteudo_html',
-          trecho: 'Tubulações que percorrem áreas abaixo de 0°C devem dispor de **cabos de aquecimento autorreguláveis** [44]. O cabo HT deve ser fixado ao longo da geratriz inferior e recoberto com **fita de alumínio autoadesiva** para distribuir uniformemente o calor antes de aplicar o isolamento de espuma elastomérica de célula fechada de **25 mm (1")** [44].',
-        },
-      ],
-    },
-    {
-      id: 'insight-3',
-      tipo: 'fala',
-      quem: 'bia',
-      emocao: 'didatico',
-      texto: 'Olhem também a Tabela 3.4.1 sobre a Razão de Calor Sensível (SHR) com **90%** de umidade: em resfriamento de conforto (**45°F** / **7,2°C**) o SHR é 0,59 (carga latente extrema, muita água no dreno!), enquanto em ultra baixa temperatura (**-30°F** / **-34,4°C**) o SHR vai a 0,98.',
-      fonte: {
-        campo: 'tabelas_html',
-        trecho: 'Parâmetros de projeto indicando a razão de calor sensível (SHR) estimada em ambientes saturados com 90% de umidade relativa. Ambiente de Aplicação Temperatura do Recinto (°F / °C) Razão de Calor Sensível (SHR) Severidade da Carga Latente Resfriamento de Conforto (Alta Temp.) 45°F / 7,2°C 0,59 Extrema Armazenamento em Média Temp. 32°F / 0°C 0,70 Alta Congelados (Câmara de Baixa Temp.) -10°F / -23,3°C 0,93 Baixa Congelados de Ultra Baixa Temp. -30°F / -34,4°C 0,98 Insignificante',
-      },
-    },
-    {
-      id: 'insight-4',
-      tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'curioso',
-      texto: 'Mestre, e aquele tê de inspeção na entrada do sifão? Como a gente deve deixá-lo depois de varetar o tubo?',
-    },
-    {
-      id: 'insight-5',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'alerta',
-      texto: 'O tê de limpeza na entrada do sifão deve ficar sempre tampado (com cap sem cola), enquanto o respiro vertical após o sifão fica aberto para a atmosfera!',
     },
     {
       id: 'mito-1',
       tipo: 'mitoVerdade',
-      afirmacao: 'Instalar dois sifões seguidos na mesma linha de dreno dobra a proteção contra entrada de ar falso.',
+      afirmacao: 'No protocolo Simon, água sanitária (hipoclorito de sódio) é a solução mais recomendada para limpar bandejas galvanizadas e tubos de PVC porque esteriliza por meses.',
       verdade: false,
       explicacao: [
         {
           quem: 'simon',
           emocao: 'alerta',
-          texto: 'Mito! Dois sifões em série (ou uma barriga na mangueira flexível após o sifão) aprisionam um bolsão de ar pressurizado (*air lock* / duplo sifonamento) que bloqueia a descida da água por gravidade e transborda a bandeja!',
+          texto: 'Mito proibido! Hipoclorito corrói bandejas metálicas, degrada PVC não estabilizado e evapora sem efeito residual. Use sempre algicida de **amônio quaternário** de pH neutro!',
         },
       ],
     },
-
-    // ── 5. PRÁTICA ──────────────────────────────────────────────────────────
     {
-      id: 'pratica-1',
-      tipo: 'inspecao',
-      titulo: 'Auditoria do Sistema de Condensado (Padrão ENG-03-04)',
-      enunciado: 'Qual das ações abaixo viola o protocolo técnico de manutenção do sistema de condensado?',
-      pontos: [
+      id: 'mito-2',
+      tipo: 'mitoVerdade',
+      afirmacao: 'Em câmaras de congelados, se o evaporador acumular 25 galões de gelo e drenar tudo em 5 minutos de degelo, a vazão de pico chega a 5 GPM (18,9 L/min), exigindo tubulação maior (1-5/8" a 2") e cabo Heat Trace.',
+      verdade: true,
+      explicacao: [
         {
-          id: 'p1',
-          rotulo: 'Confirmar declividade mínima de 1% (1/8 pol./pé) com suportes a cada 1,2 m, eliminando barrigas e duplo sifonamento.',
-          correta: false,
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'aprovando',
-              texto: 'Esta ação está correta! Sem barrigas na tubulação, não se forma bolsa de ar (*air lock*).',
-            },
-          ],
-          fonte: {
-            campo: 'tabelas_html',
-            trecho: 'Confirmar declividade (Mín. 1/8" por pé / 1% de inclinação)',
-          },
-        },
-        {
-          id: 'p2',
-          rotulo: 'Ligar o contato NF da boia de segurança da bomba em série no condutor 24V (Terminal R) e testar a parada total.',
-          correta: false,
-          feedback: [
-            {
-              quem: 'bia',
-              emocao: 'confiante',
-              texto: 'Ação correta! Cortar o Terminal R de **24V** garante parada total em caso de nível alto.',
-              fonte: {
-                campo: 'infobox_campo',
-                trecho: 'Identifique o condutor de 24V vindo do transformador (borne R) antes de conectar ao termostato. Ligue o contato normalmente fechado (NF) do alarme de nível alto da bomba em série com este condutor R.',
-              },
-            },
-          ],
-          fonte: {
-            campo: 'infobox_campo',
-            trecho: 'Identifique o condutor de 24V vindo do transformador (borne R) antes de conectar ao termostato.',
-          },
-        },
-        {
-          id: 'p3',
-          rotulo: 'Despejar água sanitária (hipoclorito de sódio) na bandeja de aço galvanizado e deixar tubos de PVC expostos à luz UV-C.',
-          correta: true,
-          feedback: [
-            {
-              quem: 'marta',
-              emocao: 'alerta',
-              texto: 'Violação grave identificada! Hipoclorito corrói a bandeja metálica e a luz UV-C degrada o PVC se ele não estiver blindado com fita de alumínio!',
-            },
-          ],
-        },
-        {
-          id: 'p4',
-          rotulo: 'Em câmaras abaixo de 0°C, fixar cabo autoaquecedor (Heat Tracing) no fundo do dreno com fita de alumínio e isolamento de 25 mm.',
-          correta: false,
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'aprovando',
-              texto: 'Ação correta! Cabo autorregulável na geratriz inferior, fita de alumínio e espuma elastomérica de **25 mm**!',
-              fonte: {
-                campo: 'conteudo_html',
-                trecho: 'Tubulações que percorrem áreas abaixo de 0°C devem dispor de **cabos de aquecimento autorreguláveis** [44]. O cabo HT deve ser fixado ao longo da geratriz inferior e recoberto com **fita de alumínio autoadesiva** para distribuir uniformemente o calor antes de aplicar o isolamento de espuma elastomérica de célula fechada de **25 mm (1")** [44].',
-              },
-            },
-          ],
+          quem: 'bia',
+          emocao: 'aprovando',
+          texto: 'Verdade! `25 ÷ 5 = 5 GPM` de pico repentino — se usar cano fino ou sem *Heat Trace* + alumínio + espuma de **25 mm**, o gelo entope o dreno e vira rinque de patinação no piso da câmara!',
           fonte: {
             campo: 'conteudo_html',
-            trecho: 'Tubulações que percorrem áreas abaixo de 0°C devem dispor de **cabos de aquecimento autorreguláveis** [44]. O cabo HT deve ser fixado ao longo da geratriz inferior e recoberto com **fita de alumínio autoadesiva** para distribuir uniformemente o calor antes de aplicar o isolamento de espuma elastomérica de célula fechada de **25 mm (1")** [44].',
+            trecho: 'isolamento de espuma elastomérica de célula fechada de **25 mm (1")**',
           },
         },
       ],
     },
-
-    // ── 6. TESTE ────────────────────────────────────────────────────────────
-    {
-      id: 'quiz-1',
-      tipo: 'quiz',
-      enunciado: 'Uma minibomba de condensado fica ligando e desligando repetidamente a cada poucos segundos (short-cycling) mesmo depois que o ar-condicionado já parou de condensar água. Qual é a causa mecânica?',
-      opcoes: [
-        {
-          id: 'a',
-          texto: 'A válvula de retenção (*check valve*) na saída da bomba acumulou biofilme e perdeu estanqueidade, fazendo a coluna de água vertical retornar ao reservatório.',
-          correta: true,
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'aprovando',
-              texto: 'Exato! A bomba joga a água para cima na mangueira vertical, desliga, e a água volta toda porque a válvula de retenção não veda — acionando a boia sem parar até queimar!',
-            },
-          ],
-        },
-        {
-          id: 'b',
-          texto: 'O cabo autoaquecedor (*Heat Tracing*) está com isolamento de **25 mm** muito grosso.',
-          correta: false,
-          feedback: [
-            {
-              quem: 'bia',
-              emocao: 'didatico',
-              texto: 'O isolamento de **25 mm** serve para drenos em câmaras frias abaixo de **0°C**; o *short-cycling* da minibomba é falha na válvula de retenção!',
-              fonte: {
-                campo: 'conteudo_html',
-                trecho: 'Tubulações que percorrem áreas abaixo de 0°C devem dispor de **cabos de aquecimento autorreguláveis** [44]. O cabo HT deve ser fixado ao longo da geratriz inferior e recoberto com **fita de alumínio autoadesiva** para distribuir uniformemente o calor antes de aplicar o isolamento de espuma elastomérica de célula fechada de **25 mm (1")** [44].',
-              },
-            },
-          ],
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'isolamento de espuma elastomérica de célula fechada de **25 mm (1")** [44].',
-          },
-        },
-        {
-          id: 'c',
-          texto: 'Falta de água sanitária (hipoclorito) dentro do reservatório da bomba.',
-          correta: false,
-          feedback: [
-            {
-              quem: 'marta',
-              emocao: 'alerta',
-              texto: 'Nunca use hipoclorito! Higienize o reservatório, a boia magnética e a válvula de retenção com água limpa e biocida neutro.',
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: 'quiz-2',
-      tipo: 'quiz',
-      enunciado: 'Onde o contato normalmente fechado (NF) do alarme de nível alto da bomba de condensado deve ser conectado para evitar transbordamento e arraste de água pela turbina?',
-      opcoes: [
-        {
-          id: 'a',
-          texto: 'Em série com o condutor de **24V** vindo do transformador (borne R) antes do termostato, desligando compressor e ventilador.',
-          correta: true,
-          feedback: [
-            {
-              quem: 'bia',
-              emocao: 'aprovando',
-              texto: 'Perfeito! Cortar o borne R de **24V** interrompe todo o sistema imediatamente quando o nível sobe.',
-              fonte: {
-                campo: 'infobox_campo',
-                trecho: 'Identifique o condutor de 24V vindo do transformador (borne R) antes de conectar ao termostato. Ligue o contato normalmente fechado (NF) do alarme de nível alto da bomba em série com este condutor R.',
-              },
-            },
-          ],
-          fonte: {
-            campo: 'infobox_campo',
-            trecho: 'Identifique o condutor de 24V vindo do transformador (borne R) antes de conectar ao termostato. Ligue o contato normalmente fechado (NF) do alarme de nível alto da bomba em série com este condutor R.',
-          },
-        },
-        {
-          id: 'b',
-          texto: 'Apenas no fio Y do compressor, mantendo o ventilador interno em velocidade máxima.',
-          correta: false,
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'alerta',
-              texto: 'Se o ventilador continuar rodando com a bandeja cheia, ele joga água para dentro do ambiente climatizado!',
-            },
-          ],
-        },
-      ],
-    },
-
-    // ── 7. FILOSOFIA ────────────────────────────────────────────────────────
     {
       id: 'filosofia-1',
       tipo: 'filosofia',
-      titulo: 'Drenagem É Hidráulica de Precisão',
-      principio: 'Água condensada não sobe ladeira nem atravessa bolsão de ar: declividade constante, sifão único e intertravamento elétrico evitam desastres patrimoniais.',
+      titulo: 'Leonardo da Vinci e a Teimosia da Gravidade',
       falas: [
         {
-          quem: 'simon',
-          emocao: 'serio',
-          texto: 'Antes de fechar qualquer ordem de serviço, façam o teste real: despejem água na bandeja, vejam o escoamento livre e levantem a boia de nível alto com o dedo para confirmar que a máquina inteira desliga.',
-        },
-        {
           quem: 'bia',
-          emocao: 'confiante',
-          texto: 'Com isso concluímos o Módulo 03 de Fluxo de Ar e Drenagem! O lado do ar e da água estão blindados.',
+          emocao: 'filosofico',
+          texto: 'Leonardo da Vinci passou décadas desenhando canais, sifões e redemoinhos nos seus cadernos. Ele dizia que *"a água é a força motriz de toda a natureza"* — e nunca perdoa quem ignora uma curva errada.',
         },
         {
-          quem: 'juninho',
-          emocao: 'animado',
-          texto: 'Agora venha o Desafio do Módulo 03 e depois o Módulo 04 de Circuito Frigorífico!',
+          quem: 'simon',
+          emocao: 'filosofico',
+          texto: 'Você pode instalar o VRF mais caro do planeta: se deixar barriga no PVC criando *air lock*, esquecer o **Borne R** da bomba ou pular a fita de alumínio no **Heat Trace**, uma gota d’água derruba a reputação da obra inteira.',
+        },
+      ],
+      principio: 'Leonardo da Vinci no entreforro: respeite a gravidade — declive de 2%, zero air lock, alarme no Borne R e amônio quaternário.',
+    },
+    {
+      id: 'desafio-1',
+      tipo: 'quiz',
+      enunciado: 'Você está montando a linha de dreno de uma câmara de congelados (-10°C a -30°C) onde o tubo cruza o ambiente abaixo de zero. Qual é a sequência correta de montagem do Heat Tracing?',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'Em recintos com temperaturas de -10°C a -30°C, a umidade congela nas aletas do evaporador',
+      },
+      opcoes: [
+        {
+          id: 'a',
+          texto: 'Fixar cabo autoaquecedor na geratriz inferior (fundo) do tubo, envolver tudo em fita de alumínio autoadesiva (difusor térmico) e cobrir com espuma elastomérica de célula fechada de **25 mm (1")**, estendendo o aquecimento à bandeja.',
+          correta: true,
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'O cabo HT deve ser fixado ao longo da geratriz inferior e recoberto com **fita de alumínio autoadesiva** para distribuir uniformemente o calor antes de aplicar o isolamento de espuma elastomérica de célula fechada de **25 mm (1")**',
+          },
+          feedback: [
+            {
+              quem: 'simon',
+              emocao: 'animado',
+              texto: 'Montagem de manual! O alumínio espalha o calor sem derreter o PVC, e o elastomérico de **25 mm** segura o calor lá dentro evitando recongelamento!',
+              fonte: {
+                campo: 'conteudo_html',
+                trecho: 'isolamento de espuma elastomérica de célula fechada de **25 mm (1")**',
+              },
+            },
+          ],
+        },
+        {
+          id: 'b',
+          texto: 'Enrolar o cabo diretamente sobre o isolamento externo de espuma para facilitar a visualização na manutenção.',
+          feedback: [
+            {
+              quem: 'bia',
+              emocao: 'alerta',
+              texto: 'Do lado de fora do isolamento o cabo só aquece o ar frio da câmara enquanto o tubo de PVC congela por dentro!',
+            },
+          ],
+        },
+        {
+          id: 'c',
+          texto: 'Colar o cabo direto no PVC sem fita de alumínio e sem isolamento, usando potência fixa máxima.',
+          feedback: [
+            {
+              quem: 'simon',
+              emocao: 'serio',
+              texto: 'Sem cabo autorregulável nem difusor de alumínio, o calor concentrado num ponto deforma e derrete o PVC!',
+            },
+          ],
         },
       ],
     },
-
-    // ── 8. FECHAMENTO ───────────────────────────────────────────────────────
     {
       id: 'ref-1',
       tipo: 'referencia',
-      texto: 'Consulte a Tabela 3.4.1 (Razão de Calor Sensível SHR e Carga Latente) e a Tabela 3.4.2 (Checklist de Manutenção Preventiva do Sistema de Condensado).',
-      alvo: {
-        aba: 'tabelas',
+      texto: 'Consulte a Tabela 3.4.1 (**SHR por Aplicação**: **0,59** a **0,98** a **90%** UR) e a Tabela 3.4.2 (**Checklist CMMS de Condensado ENG-03-04**) na aba **Bancada** (Tabelas).',
+      alvo: { aba: 'tabelas' },
+      fonte: {
+        campo: 'tabelas_html',
+        trecho: 'indicando a razão de calor sensível (SHR) estimada em ambientes saturados com 90% de umidade relativa.',
       },
     },
     {
       id: 'saideira',
       tipo: 'saideira',
       pontos: [
-        'Garantir declividade mínima de **1%** (1/8 pol./pé), suporte a cada 1,2 m, sifão único (Dimensão A mín. **50 mm**) e intertravamento da boia no borne R (**24V**).',
-        'Usar biocidas de amônio quaternário neutro (proibido hipoclorito/água sanitária) e blindar tubos de PVC contra luz UV-C com fita de alumínio.',
-        'Inspecionar a válvula de retenção da bomba contra *short-cycling* e instalar *Heat Tracing* na geratriz inferior com isolamento de **25 mm** em câmaras abaixo de **0°C**.',
+        '**Gravidade & Air Lock:** declive mínimo **1%** (Simon **2%**), suportes a cada 1,2 m, *cleanout* a cada 3 m, P-Trap (mín **50 mm**) ou **Air-Trap** seco (UMC 2024).',
+        '**Bombas & Borne R:** limpe a *check valve* contra *short-cycling* e ligue o alarme NF no **Borne R** (**24V** geral) pra desligar tudo na hora.',
+        '**Química, UV-C & Congelados:** zero hipoclorito (use **amônio quaternário**), alumínio protegendo PVC sob UV-C e **Heat Trace** + alumínio + **25 mm** abaixo de **0°C**.',
       ],
-      proxima: 'Concluímos o Módulo 03! No Módulo 04 (Aula 4.1), avançaremos para detecção científica de vazamentos, brasagem com nitrogênio passante e torques de flange!',
+      proxima: 'Módulo 3 fechado! No Módulo 4 (Aula m04-01) entramos no Circuito de Refrigerante pra dominar Detecção de Vazamentos, SCC em latão e Gay-Lussac!',
       fonte: [
         {
-          campo: 'tabelas_html',
-          trecho: 'Confirmar declividade (Mín. 1/8" por pé / 1% de inclinação)',
+          campo: 'conteudo_html',
+          trecho: 'inclinação mínima horizontal de 1/8" por pé (1% de declividade) [15]. As boas práticas Simon recomendam 1/4" por pé (2%)',
         },
         {
           campo: 'conteudo_html',
-          trecho: 'O sifão exige uma **Dimensão A** (altura da saída) igual à pressão estática do ventilador mais 0,5" (mínimo de 2" ou 50 mm)',
+          trecho: 'mínimo de 2" ou 50 mm',
         },
         {
           campo: 'infobox_campo',
-          trecho: 'Identifique o condutor de 24V vindo do transformador (borne R) antes de conectar ao termostato.',
+          trecho: 'Identifique o condutor de 24V vindo do transformador (borne R)',
         },
         {
           campo: 'conteudo_html',
-          trecho: 'Tubulações que percorrem áreas abaixo de 0°C devem dispor de **cabos de aquecimento autorreguláveis** [44]. O cabo HT deve ser fixado ao longo da geratriz inferior e recoberto com **fita de alumínio autoadesiva** para distribuir uniformemente o calor antes de aplicar o isolamento de espuma elastomérica de célula fechada de **25 mm (1")** [44].',
+          trecho: 'Tubulações que percorrem áreas abaixo de 0°C devem dispor de **cabos de aquecimento autorreguláveis** [44]. O cabo HT deve ser fixado ao longo da geratriz inferior e recoberto com **fita de alumínio autoadesiva** para distribuir uniformemente o calor antes de aplicar o isolamento de espuma elastomérica de célula fechada de **25 mm (1")**',
         },
       ],
     },

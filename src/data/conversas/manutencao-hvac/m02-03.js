@@ -1,477 +1,497 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// CONVERSA — manutencao-hvac / m02-03
-// Diagnóstico Elétrico para Manutenção
-// Cenário: Bancada da Oficina (queda de tensão, megômetro IEEE 43, teste IPM, rede VRF)
-// ═══════════════════════════════════════════════════════════════════════════
+// src/data/conversas/manutencao-hvac/m02-03.js
+// Roteiro "Papo de Balcão" (Padrão C.A.F.É. v2) — Curso de Manutenção Avançada HVAC · Aula m02-03
+// Todos os dados numéricos possuem âncora literal verificada por `npm run validar:conversas`.
 
 export default {
   schema: 1,
   cursoId: 'manutencao-hvac',
   aulaId: 'm02-03',
-  versao: 1,
   status: 'publicado',
   revisao: {
     tecnica: 'Simon Souza — Revisão Técnica Integral',
-    data: '2026-10-14',
+    data: '2026-12-05',
   },
   cenario: 'bancada-oficina',
-  elenco: ['simon', 'juninho', 'bia', 'marta'],
-  estimativaMin: 12,
-
+  duracaoMin: 12,
   beats: [
-    // ── 1. ABERTURA ─────────────────────────────────────────────────────────
     {
-      id: 'abertura-1',
+      id: 'cena-1',
       tipo: 'cena',
-      texto: 'Sobre a bancada da oficina estão uma placa inversora de VRF com módulo IPM exposto, um contator trifásico chamuscado e um megômetro digital.',
+      texto: 'Terça-feira, 8h00. Bancada elétrica da oficina. Simon segura um megômetro de quinhentos volts e uma placa inversora de VRF enquanto Juninho tenta lixar os contatos pretos de um contator velho com lixa d’água.',
     },
     {
-      id: 'abertura-2',
+      id: 'fala-1',
       tipo: 'fala',
       quem: 'simon',
-      emocao: 'serio',
-      texto: 'Turma, a eletricidade é implacável com motores: para cada **10°C** de aumento na temperatura do enrolamento acima do limite térmico, a vida útil do motor cai pela metade!',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'Pelas leis físicas, para cada 10°C de aumento na temperatura do enrolamento acima do limite térmico do motor, sua vida útil operacional é cortada pela metade.',
-      },
+      emocao: 'ironico',
+      texto: 'Larga essa lixa antes que eu te cobre o compressor novo, Ju! Lixar contator arranca a liga de prata-cádmio, expõe o cobre macio e faz os contatos soldarem travados em poucos dias!',
     },
     {
-      id: 'abertura-3',
-      tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'curioso',
-      texto: 'Mestre, e como a gente pega um contator ruim antes dele derreter o painel inteiro?',
-    },
-
-    // ── 2. CONFLITO E APOSTA ────────────────────────────────────────────────
-    {
-      id: 'conflito-1',
+      id: 'fala-2',
       tipo: 'fala',
       quem: 'bia',
       emocao: 'didatico',
-      texto: 'Medindo a queda de tensão em carga, Juninho! O ideal é **0,0 V**, e contatos saudáveis dão menos de **0,1 V** CA. Passou de **0,5 V** CA, a resistência já é crítica!',
+      texto: 'Contator se julga sob carga pela **Queda de Tensão**: bom marca abaixo de **0,1 V** CA; passou de **0,5 V** CA, troca na hora! Em **30 A**, só **1 V** de queda vira uma torradeira de 30 watts derretendo o bloco plástico!',
       fonte: [
         {
           campo: 'conteudo_html',
-          trecho: 'A leitura ideal é de **0,0 V**.',
-        },
-        {
-          campo: 'conteudo_html',
-          trecho: 'Contatos saudáveis sob carga nominal apresentam quedas inferiores a **0,1 V CA** [8].',
-        },
-        {
-          campo: 'conteudo_html',
-          trecho: 'Se a queda de tensão for superior a **0,5 V CA**, a resistência elétrica atingiu nível crítico [9].',
+          trecho: 'Contatos saudáveis sob carga nominal apresentam quedas inferiores a **0,1 V CA** [8]. Se a queda de tensão for superior a **0,5 V CA**, a resistência elétrica atingiu nível crítico [9]. Sob 30 A, uma queda de 1 V gera 30 W de calor concentrado no bloco plástico',
         },
       ],
     },
     {
-      id: 'conflito-2',
+      id: 'fala-3',
       tipo: 'fala',
       quem: 'simon',
+      emocao: 'serio',
+      texto: 'E na leitura de corrente, nunca confunda **RLA** (cálculo de projeto), **FLA** (teto contínuo — cada **10°C** acima do limite corta a vida do motor pela metade!) e **LRA** (rotor bloqueado, 5 a 7 vezes a FLA)!',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'para cada 10°C de aumento na temperatura do enrolamento acima do limite térmico do motor, sua vida útil operacional é cortada pela metade.',
+      },
+    },
+    {
+      id: 'fala-4',
+      tipo: 'fala',
+      quem: 'bia',
       emocao: 'alerta',
-      texto: 'Pensa na física: sob **30 A**, uma queda de apenas **1 V** gera 30 W de calor concentrado no polo do contator! Já nos relés de estado sólido (SSRs), a queda normal é de **1,0 V** a **2,5 V**.',
+      texto: 'No trifásico (**NEMA MG 1**), míseros **3%** de desequilíbrio de tensão disparam **15%** a **30%** de desequilíbrio de corrente; com **5%** precisa derrubar a potência pra **75%**, e acima de **10%** na corrente exige parada e correção!',
       fonte: [
         {
           campo: 'conteudo_html',
-          trecho: 'Sob 30 A, uma queda de 1 V gera 30 W de calor concentrado no bloco plástico, provocando derretimento e queda na tensão fornecida ao compressor [9].',
+          trecho: 'Um desequilíbrio de tensão de mero 3% pode desencadear desequilíbrios de corrente de 15% a 30% nos enrolamentos do motor',
         },
         {
           campo: 'conteudo_html',
-          trecho: 'Contudo, apresentam quedas de tensão operacionais normais de 1,0 V a 2,5 V devido à física das barreiras P-N [8].',
+          trecho: 'A NEMA MG 1 dita que um motor submetido a um desequilíbrio de tensão de 5% deve ter sua capacidade reduzida (derating) para aproximadamente 75% da sua potência nominal [2]. Um desequilíbrio de corrente acima de 10% exige correção imediata',
         },
       ],
     },
     {
-      id: 'conflito-3',
+      id: 'fala-5',
       tipo: 'fala',
       quem: 'marta',
-      emocao: 'alerta',
-      texto: 'E cuidado redobrado nos sistemas inverter: nunca aplique os **500 V** CC do megômetro nos cabos do compressor sem desconectá-los totalmente da placa inversora!',
-      fonte: {
-        campo: 'infobox_campo',
-        trecho: 'Ao realizar o teste de resistência de isolamento fase-terra com o megômetro, a aplicação da alta tensão de 500 V CC nos enrolamentos do compressor exige a desconexão prévia completa de todos os cabos de ligação conectados à placa eletrônica do inversor.',
-      },
+      emocao: 'bem-humorado',
+      texto: 'E capacitor de marcha (**EIA-456**) também não tem meio-termo: tolerância é **±6%** (um de 45 µF abaixo de 42,3 µF vai pro lixo!), enquanto o de partida tolera **±20%** — sempre descarregado com resistor, nunca chave de fenda!',
+      fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'São componentes de precisão com tolerância de ±6% [6]. Substitua se estiver fora da faixa (ex. capacitor de 45 µF lendo menos que 42,3 µF). Capacitores de Partida (Start): Fornecem torque de partida e são desconectados em seguida. Tolerância de ±20%.',
+        },
+      ],
     },
     {
       id: 'aposta-1',
       tipo: 'escolha',
-      pergunta: 'Por que o uso de disjuntores diferenciais residenciais (DR) comuns do Tipo AC ou Tipo A é proibido pela NBR 5410 em circuitos de compressores inverter trifásicos?',
+      pergunta: 'Um compressor VRF desarmou por falha de sobrecorrente (Daikin L5 / Mitsubishi 4250) e você vai testar a isolação fase-terra com megômetro a 500 V CC (IEEE Std 43). Qual passo obrigatório salva a placa inversora?',
+      fonte: [
+        {
+          campo: 'infobox_campo',
+          trecho: 'a aplicação da alta tensão de 500 V CC nos enrolamentos do compressor exige a desconexão prévia completa de todos os cabos de ligação conectados à placa eletrônica do inversor.',
+        },
+        {
+          campo: 'tabelas_html',
+          trecho: 'Daikin (VRV) L5 Sobrecorrente instantânea na saída do inversor (CC).',
+        },
+        {
+          campo: 'tabelas_html',
+          trecho: 'Mitsubishi 4250 Erro do módulo IPM (pico de sobrecorrente de saída). Medir resistência dielétrica fase-terra do compressor com megômetro',
+        },
+      ],
       opcoes: [
         {
           id: 'a',
-          texto: 'Porque o DR Tipo AC desarma à toa a cada partida do ventilador.',
+          texto: 'Desconectar totalmente os cabos U, V e W do compressor da placa inversora antes de injetar 500 V CC, exigindo mínimo de 1 MΩ/kV + 1 MΩ (ex.: 1,46 MΩ em 460V) e IP > 2,0.',
+          ideal: true,
+          fonte: [
+            {
+              campo: 'infobox_campo',
+              trecho: 'a aplicação da alta tensão de 500 V CC nos enrolamentos do compressor exige a desconexão prévia completa de todos os cabos de ligação conectados à placa eletrônica do inversor.',
+            },
+            {
+              campo: 'conteudo_html',
+              trecho: 'Para um compressor trifásico de 460V (0,46 kV), a isolação mínima é de:',
+            },
+            {
+              campo: 'conteudo_html',
+              trecho: '0,46 kV × 1 MΩ/kV + 1 MΩ = 1,46 MΩ',
+            },
+          ],
           reacao: [
             {
               quem: 'simon',
-              emocao: 'alerta',
-              texto: 'O perigo é muito pior que desarme falso: o DR comum fica "cego" e NÃO desarma quando alguém leva um choque!',
+              emocao: 'animado',
+              texto: 'Salvou milhares de reais! Injetar **500 V** CC com os cabos na placa frita os drivers e o **IPM** no instante em que você aperta o botão! E acima de **1,46 MΩ** (em **460V**) com `IP > 2,0` prova bobina seca!',
+              fonte: [
+                {
+                  campo: 'infobox_campo',
+                  trecho: 'a aplicação da alta tensão de 500 V CC nos enrolamentos do compressor exige a desconexão prévia completa',
+                },
+                {
+                  campo: 'conteudo_html',
+                  trecho: 'Para um compressor trifásico de 460V (0,46 kV), a isolação mínima é de:',
+                },
+                {
+                  campo: 'conteudo_html',
+                  trecho: '0,46 kV × 1 MΩ/kV + 1 MΩ = 1,46 MΩ',
+                },
+              ],
             },
           ],
         },
         {
           id: 'b',
-          texto: 'Porque inversores geram pequenas correntes de fuga CC lisas que saturam magneticamente o núcleo do DR comum (cegueira de DR), exigindo DR do Tipo B.',
-          ideal: true,
+          texto: 'Testar direto pelos bornes da placa com o disjuntor desligado pra economizar tempo soltando os terminais U, V e W.',
           reacao: [
             {
               quem: 'bia',
-              emocao: 'animado',
-              texto: 'Na mosca! A fuga CC lisa cega os DRs Tipo AC e Tipo A; só o Dispositivo DR do Tipo B protege acionamentos inverter trifásicos.',
+              emocao: 'alerta',
+              texto: 'Os **500 V** CC do megômetro voltam pelos cabos e pulverizam instantaneamente o módulo **IPM** e o microprocessador da placa inversora!',
+              fonte: {
+                campo: 'infobox_campo',
+                trecho: 'a aplicação da alta tensão de 500 V CC nos enrolamentos do compressor exige a desconexão prévia completa de todos os cabos de ligação conectados à placa eletrônica do inversor. Se o teste for executado com a placa acoplada, a tensão destrutiva retornará pelos cabos, danificando os drivers de gate, os diodos e o microprocessador do módulo IPM de forma imediata.',
+              },
+            },
+          ],
+        },
+        {
+          id: 'c',
+          texto: 'Usar apenas um multímetro comum na escala de continuidade, porque 500 V CC é exagerado pra compressores modernos.',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'Para compressores de AVAC operando abaixo de 1000V, aplica-se uma tensão contínua de **500 V CC**',
+          },
+          reacao: [
+            {
+              quem: 'simon',
+              emocao: 'serio',
+              texto: 'Multímetro comum usa pilha fraca e não enxerga fissura microscópica nem óleo ácido! Só **500 V** CC da **IEEE Std 43** revela fuga real de isolação!',
+              fonte: {
+                campo: 'conteudo_html',
+                trecho: 'Para compressores de AVAC operando abaixo de 1000V, aplica-se uma tensão contínua de **500 V CC**',
+              },
             },
           ],
         },
       ],
     },
-
-    // ── 3. CAUSO ────────────────────────────────────────────────────────────
     {
-      id: 'causo-1',
-      tipo: 'causo',
-      titulo: 'O Loop de Terra que Travava o VRF Inteiro no Código U4',
-      falas: [
-        {
-          quem: 'simon',
-          emocao: 'serio',
-          texto: 'Num prédio comercial, o VRF travava toda semana com erro de comunicação (U4 na Daikin / 7100 na Mitsubishi). O instalador tinha aterrado a malha do cabo blindado em todas as evaporadoras e na condensadora!',
-        },
-        {
-          quem: 'bia',
-          emocao: 'didatico',
-          texto: 'Como cada evaporadora está ligada num ponto diferente do prédio, existem diferenças de potencial de terra que fazem circular corrente parasita pela malha!',
-        },
-        {
-          quem: 'simon',
-          emocao: 'confiante',
-          texto: 'Exato! Na rede Daikin D-III (**16 V** CC) usa-se cabo 16 a 18 AWG sem blindagem; e quando se usa cabo blindado (Mitsubishi/Samsung), aterra-se a malha exclusivamente na condensadora!',
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'rede Daikin D-III de 16 V CC) e sofrem com loops de terra e induções magnéticas [32]: Daikin (VRV): Exige fiação flexível de 16 a 18 AWG multifilar **sem blindagem** [33].',
-          },
-        },
-      ],
-    },
-
-    // ── 4. INSIGHT ──────────────────────────────────────────────────────────
-    {
-      id: 'insight-1',
-      tipo: 'fala',
-      quem: 'bia',
-      emocao: 'confiante',
-      texto: 'Pela Tabela 2.3.2 (IEEE 81), para sistemas comerciais de AVAC e VRF a resistência de terra recomendada é de **1,0 a 5,0** Ω, e em hospitais e data centers abaixo de **1,0** Ω!',
-      fonte: {
-        campo: 'tabelas_html',
-        trecho: 'Hospitais / Salas de Servidores (Data Centers) < 1,0 Proteção de equipamentos médicos vitais e eletrônica digital complexa [31]. Sistemas Comerciais de AVAC / VRF 1,0 a 5,0 Minimizar ruído e loop de terra na rede de comunicação (D-III, RS-485) [29].',
-      },
-    },
-    {
-      id: 'insight-2',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'didatico',
-      texto: 'Para medir o Barramento CC, multiplicamos a tensão CA por 1,414: rede **220 V** CA produz **311 V** CC; rede **380 V** CA produz **537 V** CC; e rede **460 V** CA produz **650 V** CC!',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'VCC_Barramento = VCA_RMS × 1,414 Rede 220 V CA: produz barramento de aproximadamente 311 V CC. Rede 380 V CA: produz barramento de aproximadamente 537 V CC. Rede 460 V CA: produz barramento de aproximadamente 650 V CC.',
-      },
-    },
-    {
-      id: 'insight-3',
+      id: 'fala-6',
       tipo: 'fala',
       quem: 'bia',
       emocao: 'didatico',
-      texto: 'E no teste estático do IPM (erros Daikin L5, Mitsubishi 4250, LG 21): solte U, V, W e meça na escala de Diodo entre P+, N- e as saídas. Deve indicar OL num sentido e queda de **0,4V a 0,5V** no inverso!',
+      texto: 'Com U, V e W soltos e capacitores descarregados, roda o **Teste de 12 Passos do IPM** na escala de diodo: 6 medidas de bloqueio (`P+ → U/V/W` e `U/V/W → N-`) dão **OL**, e as 6 inversas dão **0,4V a 0,5V**!',
       fonte: {
         campo: 'infobox_campo',
-        trecho: 'Com o multímetro em escala de Diodo, meça de P+ para U, V, W e de U, V, W para N- (deve indicar OL). Em seguida, meça as inversas (deve indicar queda de 0,4V a 0,5V). Se qualquer medição acusar curto-circuito (0,0V) ou circuito aberto (OL nas duas polaridades), a placa inversora está queimada e deve ser trocada por completo.',
+        trecho: 'Com o multímetro em escala de Diodo, meça de P+ para U, V, W e de U, V, W para N- (deve indicar OL). Em seguida, meça as inversas (deve indicar queda de 0,4V a 0,5V).',
       },
     },
     {
-      id: 'insight-4',
+      id: 'fala-7',
       tipo: 'fala',
-      quem: 'marta',
-      emocao: 'confiante',
-      texto: 'Já na resistência de isolamento pelo megômetro a **500 V** CC (IEEE 43), a regra é **1 MΩ/kV** + **1 MΩ**: num compressor de **460V** (**0,46 kV**), o mínimo aceitável é **1,46 MΩ**.',
+      quem: 'simon',
+      emocao: 'alerta',
+      texto: 'E atenção redobrada no quadro de proteção de inversores trifásicos (**ABNT NBR 5410**): a fuga CC lisa do inversor causa **cegueira do DR Tipo AC ou Tipo A**! Só **DR Tipo B** desarma e protege vidas!',
+    },
+    {
+      id: 'fala-8',
+      tipo: 'fala',
+      quem: 'bia',
+      emocao: 'didatico',
+      texto: 'Na malha de terra (**IEEE Std 81**), sistemas VRF pedem **1,0 Ω a 5,0 Ω** (medidos na **Regra dos 62%**: haste Y a **62%** da distância até Z). E na rede de dados (**16 V** CC no Daikin D-III), malha só aterra num único ponto pra evitar **U4 / 7100**!',
       fonte: [
         {
           campo: 'conteudo_html',
-          trecho: 'Para compressores de AVAC operando abaixo de 1000V, aplica-se uma tensão contínua de **500 V CC** [11].',
+          trecho: 'exige uma haste de potencial posicionada exatamente a **62% da distância** entre a haste de aterramento sob teste (X) e a haste de corrente auxiliar externa (Z)',
         },
         {
           campo: 'conteudo_html',
-          trecho: 'Para um compressor trifásico de 460V (0,46 kV), a isolação mínima é de: Risolamento_min = 0,46 kV × 1 MΩ/kV + 1 MΩ = 1,46 MΩ',
+          trecho: 'Para indústrias e sistemas comerciais com redes VRF, a resistência de terra recomendada deve estar entre **1,0 Ω e 5,0 Ω**',
         },
-      ],
-    },
-    {
-      id: 'mito-1',
-      tipo: 'mitoVerdade',
-      afirmacao: 'Os capacitores de partida possuem resistores de sangria (15.000 a 20.000 Ω) projetados para descarregar a tensão residual para menos de 50V em até um minuto após desligado.',
-      verdade: true,
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'Os capacitores de partida possuem resistores de sangria (15.000 a 20.000 Ω a 2 W) para descarregar a tensão residual para menos de 50V em até um minuto após desligado [7].',
-      },
-      explicacao: [
         {
-          quem: 'simon',
-          emocao: 'aprovando',
-          texto: 'Verdade! Mas se o resistor de sangria (**15.000 a 20.000 Ω**) estiver aberto, o capacitor mantém a carga alta — por isso sempre medimos antes de tocar!',
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'Os capacitores de partida possuem resistores de sangria (15.000 a 20.000 Ω a 2 W) para descarregar a tensão residual para menos de 50V em até um minuto após desligado [7].',
-          },
+          campo: 'conteudo_html',
+          trecho: 'operam em baixas tensões (ex. rede Daikin D-III de 16 V CC)',
         },
       ],
     },
     {
-      id: 'insight-5',
+      id: 'fala-9',
+      tipo: 'fala',
+      quem: 'simon',
+      emocao: 'curioso',
+      texto: 'Agora uma conta que assusta muito técnico experiente: a ponte retificadora multiplica a tensão eficaz da rede por `√2` (`1,414`)! Em **220 V** CA o barramento vai a **311 V** CC — e numa rede comercial de **380 V** CA, pra quanto ele dispara?',
+      fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'Rede 220 V CA: produz barramento de aproximadamente 311 V CC. Rede 380 V CA: produz barramento de aproximadamente 537 V CC.',
+        },
+      ],
+    },
+    {
+      id: 'fala-10',
       tipo: 'fala',
       quem: 'juninho',
-      emocao: 'curioso',
-      texto: 'Mestre, vamos fazer na prática agora o cálculo da tensão do barramento CC para uma rede trifásica!',
+      emocao: 'bem-humorado',
+      texto: 'Vixe! Eu achava que em trezentos e oitenta volts o barramento ficava igualzinho! Deixa eu multiplicar por `1,414` pra nunca mais subestimar essa placa!',
     },
-
-    // ── 5. PRÁTICA ──────────────────────────────────────────────────────────
     {
-      id: 'pratica-1',
+      id: 'calc-1',
       tipo: 'calculadora',
-      titulo: 'Cálculo da Tensão do Barramento CC (Link DC)',
-      formula: 'VCC_Barramento = VCA_RMS × 1,414',
-      enunciado: 'Você está diagnosticando um VRF trifásico alimentado por uma rede de 380 V CA (código de falha de subtensão no link CC). Qual é a tensão contínua nominal esperada no barramento CC após a ponte retificadora?',
+      titulo: 'Susto no Barramento CC — Quanto a Ponte Retificadora Carrega em 380 V CA',
+      formula: 'V_CC_Barramento = V_CA_RMS × 1,414',
+      enunciado: 'Em um inversor alimentado por rede trifásica comercial de **380 V** CA, a ponte retificadora e os capacitores elevam a tensão pelo fator `√2` (`1,414`). Qual é a tensão contínua aproximada (**V** CC) presente no barramento DC?',
+      leituras: [
+        { rotulo: 'Tensão de Rede Trifásica', valor: '380 V CA' },
+        { rotulo: 'Fator de Pico (√2)', valor: '× 1,414' },
+        { rotulo: 'Referência em 220 V CA', valor: '311 V CC' },
+      ],
       unidade: 'V CC',
       respostaCorreta: 537,
       tolerancia: 2,
-      leituras: [
-        { rotulo: 'Tensão eficaz da rede trifásica (VCA_RMS)', valor: '380 V CA' },
-        { rotulo: 'Fator de pico da retificação (√2)', valor: '1,414' },
-      ],
       opcoesRapidas: [311, 380, 537, 650],
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'Rede 220 V CA: produz barramento de aproximadamente 311 V CC. Rede 380 V CA: produz barramento de aproximadamente 537 V CC. Rede 460 V CA: produz barramento de aproximadamente 650 V CC.',
+      },
       explicacaoSucesso: [
         {
-          quem: 'bia',
+          quem: 'simon',
           emocao: 'animado',
-          texto: 'Exato! **380 V** CA multiplicados por 1,414 entregam aproximadamente **537 V** CC no barramento!',
+          texto: 'Olha o respeito que isso impõe: `380 × 1,414 =` **537 V** CC (e em **460 V** CA bate **650 V** CC)! Se marcar bem abaixo disso com rede normal, desconfie de ponte retificadora aberta ou capacitor seco!',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'Rede 380 V CA: produz barramento de aproximadamente 537 V CC. Rede 460 V CA: produz barramento de aproximadamente 650 V CC.',
+          },
+        },
+      ],
+      explicacaoErro: [
+        {
+          quem: 'bia',
+          emocao: 'didatico',
+          texto: 'Multiplica **380 V** por `1,414`: o barramento CC de um inversor trifásico comercial trabalha em torno de **537 V** CC!',
           fonte: {
             campo: 'conteudo_html',
             trecho: 'Rede 380 V CA: produz barramento de aproximadamente 537 V CC.',
           },
         },
       ],
-      explicacaoErro: [
+    },
+    {
+      id: 'causo-1',
+      tipo: 'causo',
+      titulo: 'O Loop de Terra que Travava o VRF Toda Tarde com Erro U4 / 7100',
+      falas: [
         {
           quem: 'simon',
-          emocao: 'didatico',
-          texto: 'Multiplique **380 V** CA por 1,414: o barramento CC nominal para **380 V** CA é de **537 V** CC (**311 V** CC é para **220 V** CA e **650 V** CC para **460 V** CA).',
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'VCC_Barramento = VCA_RMS × 1,414 Rede 220 V CA: produz barramento de aproximadamente 311 V CC. Rede 380 V CA: produz barramento de aproximadamente 537 V CC. Rede 460 V CA: produz barramento de aproximadamente 650 V CC.',
-          },
-        },
-      ],
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'VCC_Barramento = VCA_RMS × 1,414 Rede 220 V CA: produz barramento de aproximadamente 311 V CC. Rede 380 V CA: produz barramento de aproximadamente 537 V CC. Rede 460 V CA: produz barramento de aproximadamente 650 V CC.',
-      },
-    },
-    {
-      id: 'pratica-2',
-      tipo: 'inspecao',
-      titulo: 'Inspeção Elétrica Avançada em Sistemas VRF e Inverter',
-      enunciado: 'Selecione o ÚNICO procedimento tecnicamente correto durante o diagnóstico elétrico de um sistema VRF comercial:',
-      pontos: [
-        {
-          id: 'p1',
-          rotulo: 'Desconectar completamente os cabos U, V, W da placa inversora antes de injetar 500 V CC com o megômetro no compressor.',
-          correta: true,
+          emocao: 'serio',
+          texto: 'Num edifício de doze andares, o VRF travava toda tarde acusando erro de comunicação (**U4** / **7100**). Já tinham trocado duas placas caríssimas sem resolver nada.',
           fonte: {
             campo: 'infobox_campo',
-            trecho: 'a aplicação da alta tensão de 500 V CC nos enrolamentos do compressor exige a desconexão prévia completa de todos os cabos de ligação conectados à placa eletrônica do inversor.',
+            trecho: 'erros de comunicação (como o código U4 da Daikin ou 7100 da Mitsubishi).',
           },
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'aprovando',
-              texto: 'Obrigatório! Se injetar **500 V** CC com os cabos ligados na placa, você queima os IGBTs e o microprocessador na hora.',
-              fonte: {
-                campo: 'conteudo_html',
-                trecho: 'A injeção de 500 V CC retornará pelas conexões de potência e destruirá instantaneamente o módulo IPM e os circuitos integrados do inversor.',
-              },
-            },
-          ],
         },
         {
-          id: 'p2',
-          rotulo: 'Instalar disjuntor DR comum do Tipo AC em compressores inverter trifásicos.',
-          correta: false,
-          feedback: [
-            {
-              quem: 'marta',
-              emocao: 'alerta',
-              texto: 'Proibido pela NBR 5410! Correntes de fuga CC lisas cegam o DR Tipo AC/A; exija sempre DR do Tipo B.',
-            },
-          ],
+          quem: 'bia',
+          emocao: 'animado',
+          texto: 'Quando abrimos as evaporadoras, descobrimos o clássico erro: aterraram a blindagem do cabo STP em vários andares! Como o potencial de terra muda entre pavimentos, circulava corrente parasita na malha!',
         },
         {
-          id: 'p3',
-          rotulo: 'Aterrar a malha do cabo de comunicação em todas as evaporadoras e condensadoras para melhorar o sinal.',
-          correta: false,
-          feedback: [
-            {
-              quem: 'bia',
-              emocao: 'alerta',
-              texto: 'Proibido! Isso cria loop de terra e trava a rede (erros U4 / 7100). Quando houver blindagem, aterre apenas na unidade externa!',
-            },
-          ],
+          quem: 'marta',
+          emocao: 'risada',
+          texto: 'Bastou emendar a malha isolada nas internas e aterrar exclusivamente na carcaça da condensadora externa (ou seguir cabo sem blindagem no Daikin) — e o fantasma sumiu pra sempre!',
         },
+      ],
+    },
+    {
+      id: 'mito-1',
+      tipo: 'mitoVerdade',
+      afirmacao: 'Disjuntores diferenciais residenciais comuns (DR Tipo AC ou Tipo A) oferecem proteção suficiente em circuitos de inversores trifásicos e centrais VRF comerciais.',
+      verdade: false,
+      explicacao: [
         {
-          id: 'p4',
-          rotulo: 'Manter em operação normal um contator mecânico cuja queda de tensão em carga seja de 1 V CA (acima de 0,5 V CA).',
-          correta: false,
+          quem: 'simon',
+          emocao: 'alerta',
+          texto: 'Mito letal! A fuga CC lisa do inversor satura o núcleo toroidal do DR Tipo AC/A (cegueira do DR) e ele simplesmente não desarma! A ABNT NBR 5410 exige **DR Tipo B**!',
+        },
+      ],
+    },
+    {
+      id: 'mito-2',
+      tipo: 'mitoVerdade',
+      afirmacao: 'A instalação de um **Reator de Linha CA** (3% ou 5% de impedância) em série com a alimentação do inversor ajuda a mitigar distorções harmônicas (3ª, 5ª e 7ª) e proteger contra picos de rede.',
+      verdade: true,
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'instala-se um **Reator de Linha CA** (3% ou 5% de impedância) em série com a alimentação principal do equipamento inverter',
+      },
+      explicacao: [
+        {
+          quem: 'bia',
+          emocao: 'aprovando',
+          texto: 'Verdade! Como inversores são cargas não lineares que geram THD (aquecendo neutros e transformadores), o reator de **3%** ou **5%** filtra harmônicas e alonga a vida dos capacitores!',
           fonte: {
             campo: 'conteudo_html',
-            trecho: 'Se a queda de tensão for superior a **0,5 V CA**, a resistência elétrica atingiu nível crítico [9]. Sob 30 A, uma queda de 1 V gera 30 W de calor concentrado no bloco plástico',
+            trecho: '**Reator de Linha CA** (3% ou 5% de impedância)',
           },
-          feedback: [
+        },
+      ],
+    },
+    {
+      id: 'filosofia-1',
+      tipo: 'filosofia',
+      titulo: 'Georg Simon Ohm e a Verdade Invisível nos Bornes',
+      falas: [
+        {
+          quem: 'bia',
+          emocao: 'filosofico',
+          texto: 'Quando Georg Simon Ohm publicou `V = I × R` em 1827, os acadêmicos da época riram dele dizendo que eletricidade era misteriosa demais pra uma regra tão simples. Ele perdeu o emprego, mas entrou pra história.',
+        },
+        {
+          quem: 'simon',
+          emocao: 'filosofico',
+          texto: 'Hoje, quase duzentos anos depois, a lei do velho Ohm desmascara tudo sem adivinhação: o contator perdendo **0,5 V**, a isolação caindo abaixo de **1,46 MΩ** e o IPM em **0,0V** falam com clareza pra quem sabe medir.',
+          fonte: [
             {
-              quem: 'simon',
-              emocao: 'serio',
-              texto: 'Errado! Acima de **0,5 V** CA o contator já está crítico; **1 V** sob **30 A** gera 30 W de calor e derrete o bloco!',
-              fonte: {
-                campo: 'conteudo_html',
-                trecho: 'Se a queda de tensão for superior a **0,5 V CA**, a resistência elétrica atingiu nível crítico [9]. Sob 30 A, uma queda de 1 V gera 30 W de calor concentrado no bloco plástico',
-              },
+              campo: 'conteudo_html',
+              trecho: 'Se a queda de tensão for superior a **0,5 V CA**, a resistência elétrica atingiu nível crítico',
+            },
+            {
+              campo: 'conteudo_html',
+              trecho: '0,46 kV × 1 MΩ/kV + 1 MΩ = 1,46 MΩ',
+            },
+            {
+              campo: 'infobox_campo',
+              trecho: 'Se qualquer medição acusar curto-circuito (0,0V) ou circuito aberto (OL nas duas polaridades), a placa inversora está queimada',
             },
           ],
         },
       ],
+      principio: 'Georg Simon Ohm no painel: corrente, tensão e resistência não mentem — nunca lixe contato nem troque placa antes de medir.',
     },
-
-    // ── 6. TESTE ────────────────────────────────────────────────────────────
     {
-      id: 'pergunta-1',
+      id: 'desafio-1',
       tipo: 'quiz',
-      enunciado: 'Um sistema VRV Daikin exibe o código de falha L4 no painel, enquanto outro módulo exibe o código L5. Consultando a Tabela 2.3.1, o que significam esses dois códigos?',
+      enunciado: 'Você desligou a rede, aguardou os capacitores descarregarem, soltou U, V e W e executou o Teste de 12 Passos do IPM na escala de diodo. Qual resultado condena definitivamente a placa inversora?',
       opcoes: [
         {
           id: 'a',
-          texto: 'L4 indica superaquecimento no dissipador de alumínio do módulo IPM (limpar dissipador/pasta térmica) e L5 indica sobrecorrente instantânea na saída do inversor CC.',
+          texto: 'Curto-circuito (0,0V) em qualquer par ou leitura OL (aberto) na medição direta que deveria marcar 0,4V a 0,5V.',
           correta: true,
+          fonte: {
+            campo: 'infobox_campo',
+            trecho: 'Em seguida, meça as inversas (deve indicar queda de 0,4V a 0,5V). Se qualquer medição acusar curto-circuito (0,0V) ou circuito aberto (OL nas duas polaridades), a placa inversora está queimada e deve ser trocada por completo.',
+          },
           feedback: [
             {
               quem: 'simon',
-              emocao: 'aprovando',
-              texto: 'Na mosca! L4 é temperatura alta na aleta do IPM e L5 é pico de sobrecorrente na saída CC (curto no enrolamento ou compressor travado).',
+              emocao: 'animado',
+              texto: 'Diagnóstico incontestável! Um único IGBT em **0,0V** ou diodo aberto (OL nos dois sentidos) condena o módulo IPM — e antes de botar a placa nova, confira a isolação do compressor no megômetro!',
+              fonte: {
+                campo: 'infobox_campo',
+                trecho: 'qualquer medição acusar curto-circuito (0,0V)',
+              },
             },
           ],
         },
         {
           id: 'b',
-          texto: 'L4 e L5 indicam apenas falta de gás refrigerante na linha de líquido.',
-          correta: false,
+          texto: 'Obter OL de P+ para U/V/W e 0,4V a 0,5V na polaridade inversa.',
+          fonte: {
+            campo: 'infobox_campo',
+            trecho: 'meça de P+ para U, V, W e de U, V, W para N- (deve indicar OL). Em seguida, meça as inversas (deve indicar queda de 0,4V a 0,5V).',
+          },
           feedback: [
             {
               quem: 'bia',
               emocao: 'didatico',
-              texto: 'Errado! L4 e L5 são proteções diretas do módulo inversor IPM (temperatura do dissipador e sobrecorrente CC).',
+              texto: 'Essa é justamente a assinatura de um **IPM saudável**! Bloqueio (OL) de um lado e queda de silício (**0,4V a 0,5V**) do outro!',
+              fonte: {
+                campo: 'infobox_campo',
+                trecho: 'deve indicar queda de 0,4V a 0,5V',
+              },
             },
           ],
         },
         {
           id: 'c',
-          texto: 'L4 indica fusível de **24 V** CA aberto e L5 indica erro de comunicação RS-485.',
-          correta: false,
+          texto: 'Medir 537 V CC no barramento com a placa ligada em rede trifásica de 380 V CA.',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'Rede 380 V CA: produz barramento de aproximadamente 537 V CC.',
+          },
           feedback: [
             {
               quem: 'simon',
-              emocao: 'serio',
-              texto: 'Erro de comunicação na Daikin é U4! L4 é superaquecimento do dissipador do IPM e L5 é sobrecorrente de saída do inversor.',
-            },
-          ],
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'Se cair abaixo do limite (geralmente 19 V CA em sistemas de 24 V CA), a bobina perde a retenção.',
-          },
-        },
-      ],
-    },
-
-    // ── 7. FILOSOFIA ────────────────────────────────────────────────────────
-    {
-      id: 'filosofia-1',
-      tipo: 'filosofia',
-      titulo: 'Trocador de Placa Adivinha; Engenheiro de Campo Mede',
-      principio: 'Antes de condenar uma placa inverter de milhares de reais, separe os cabos U-V-W, faça o teste de diodo no IPM e meça a isolação do compressor com o megômetro.',
-      falas: [
-        {
-          quem: 'simon',
-          emocao: 'serio',
-          texto: 'Se o compressor estiver com isolação baixa para a carcaça e você apenas trocar a placa queimada, a placa nova explode no primeiro acionamento!',
-        },
-        {
-          quem: 'bia',
-          emocao: 'confiante',
-          texto: 'Teste de diodo no IPM (**0,4V a 0,5V**) + megômetro no compressor solto (**1 MΩ/kV** + **1 MΩ**): diagnóstico elétrico à prova de balas!',
-          fonte: [
-            {
-              campo: 'infobox_campo',
-              trecho: 'Em seguida, meça as inversas (deve indicar queda de 0,4V a 0,5V).',
-            },
-            {
-              campo: 'conteudo_html',
-              trecho: 'Risolamento_min = 0,46 kV × 1 MΩ/kV + 1 MΩ = 1,46 MΩ',
+              emocao: 'bem-humorado',
+              texto: '**537 V** CC é a tensão certinha de uma ponte retificadora saudável em **380 V** CA (`380 × 1,414`)!',
+              fonte: {
+                campo: 'conteudo_html',
+                trecho: 'Rede 380 V CA: produz barramento de aproximadamente 537 V CC.',
+              },
             },
           ],
         },
-        {
-          quem: 'juninho',
-          emocao: 'empolgado',
-          texto: 'E nunca mais aterro malha de comunicação nos dois lados! Que aula, turma!',
-        },
       ],
     },
-
-    // ── 8. SAIDEIRA ─────────────────────────────────────────────────────────
     {
       id: 'ref-1',
       tipo: 'referencia',
-      texto: 'Consulte na aba **Tabelas & Parâmetros** as Tabelas 2.3.1 (Códigos de Falha IPM Daikin, Mitsubishi, LG, Samsung e Midea) e 2.3.2 (Limites de Aterramento IEEE 81).',
+      texto: 'Consulte a Tabela 2.3.1 (**Códigos de Falha IPM**: Daikin L5/L4/E5, Mitsubishi 4250/4220, LG 21/23/26, Samsung 364/365, Midea P0/P6) e a Tabela 2.3.2 (**Terra IEEE 81**) na aba **Bancada** (Tabelas).',
       alvo: { aba: 'tabelas' },
+      fonte: {
+        campo: 'tabelas_html',
+        trecho: 'Tabela 2.3.1 — Códigos de Falha de Inversores e Módulos IPM por Fabricante',
+      },
     },
     {
       id: 'saideira',
       tipo: 'saideira',
       pontos: [
-        '**Contator e Megômetro:** queda de tensão acima de **0,5 V** CA condena o contator; megômetro a **500 V** CC exige cabos U-V-W soltos da placa e mínimo de **1,46 MΩ** em **460V**.',
-        '**Barramento CC e IPM:** **220 V** CA → **311 V** CC, **380 V** CA → **537 V** CC, **460 V** CA → **650 V** CC; diodos do IPM devem medir **0,4V a 0,5V**.',
-        '**Proteção e Redes VRF:** exigir DR Tipo B (evita cegueira por fuga CC lisa), aterramento de **1,0 a 5,0** Ω e malha blindada aterrada só na condensadora.',
+        '**Motor, Contator & Capacitor:** **3%** de desequilíbrio gera **15%** a **30%** na corrente; contator acima de **0,5 V** troca (nunca lixa!); capacitor marcha = **±6%**, partida = **±20%**.',
+        '**Megômetro & IPM:** solte U/V/W da placa antes dos **500 V** CC (**1,46 MΩ** em **460V**; `IP > 2,0`); nos 12 passos do IPM, 6 dão **OL** e 6 dão **0,4V a 0,5V**.',
+        '**Barramento, Terra & DR:** **380 V** CA = **537 V** CC; terra VRF entre ****1,0 Ω e 5,0 Ω**** (**Regra dos 62%**), blindagem em ponto único e **DR Tipo B** obrigatório!',
       ],
-      proxima: 'Prepare-se para o Desafio do Módulo 02 e, na sequência, vamos entrar no Módulo 03 com a Manutenção Preventiva da Serpentina da Evaporadora!',
+      proxima: 'Módulo 2 fechado com chave de ouro! Na próxima etapa (Módulo 3) vamos pra Manutenção Preventiva: serpentinas, microchannel, filtros MERV e drenagem!',
       fonte: [
         {
           campo: 'conteudo_html',
-          trecho: 'Se a queda de tensão for superior a **0,5 V CA**, a resistência elétrica atingiu nível crítico [9].',
+          trecho: 'Um desequilíbrio de tensão de mero 3% pode desencadear desequilíbrios de corrente de 15% a 30% nos enrolamentos do motor',
         },
         {
           campo: 'conteudo_html',
-          trecho: 'Para compressores de AVAC operando abaixo de 1000V, aplica-se uma tensão contínua de **500 V CC** [11].',
+          trecho: 'Se a queda de tensão for superior a **0,5 V CA**, a resistência elétrica atingiu nível crítico',
         },
         {
           campo: 'conteudo_html',
-          trecho: 'Para um compressor trifásico de 460V (0,46 kV), a isolação mínima é de: Risolamento_min = 0,46 kV × 1 MΩ/kV + 1 MΩ = 1,46 MΩ',
-        },
-        {
-          campo: 'conteudo_html',
-          trecho: 'VCC_Barramento = VCA_RMS × 1,414 Rede 220 V CA: produz barramento de aproximadamente 311 V CC. Rede 380 V CA: produz barramento de aproximadamente 537 V CC. Rede 460 V CA: produz barramento de aproximadamente 650 V CC.',
+          trecho: 'tolerância de ±6% [6]. Substitua se estiver fora da faixa (ex. capacitor de 45 µF lendo menos que 42,3 µF). Capacitores de Partida (Start): Fornecem torque de partida e são desconectados em seguida. Tolerância de ±20%.',
         },
         {
           campo: 'infobox_campo',
-          trecho: 'Em seguida, meça as inversas (deve indicar queda de 0,4V a 0,5V).',
+          trecho: 'a aplicação da alta tensão de 500 V CC nos enrolamentos do compressor exige a desconexão prévia completa',
         },
         {
-          campo: 'tabelas_html',
-          trecho: 'Sistemas Comerciais de AVAC / VRF 1,0 a 5,0 Minimizar ruído e loop de terra na rede de comunicação (D-III, RS-485) [29].',
+          campo: 'conteudo_html',
+          trecho: 'Para um compressor trifásico de 460V (0,46 kV), a isolação mínima é de:',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: '0,46 kV × 1 MΩ/kV + 1 MΩ = 1,46 MΩ',
+        },
+        {
+          campo: 'infobox_campo',
+          trecho: 'deve indicar queda de 0,4V a 0,5V',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'Rede 380 V CA: produz barramento de aproximadamente 537 V CC.',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'a resistência de terra recomendada deve estar entre **1,0 Ω e 5,0 Ω**',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'exige uma haste de potencial posicionada exatamente a **62% da distância**',
         },
       ],
     },

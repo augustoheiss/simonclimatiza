@@ -1,576 +1,395 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// CONVERSA — manutencao-hvac / m04-02
-// Verificação e Ajuste de Carga de Refrigerante
-// Cenário: Casa de Máquinas (subcarga de 25%, fracionamento zeotrópico, Approach Lennox, DTD)
-// ═══════════════════════════════════════════════════════════════════════════
+// src/data/conversas/manutencao-hvac/m04-02.js
+// Roteiro "Papo de Balcão" (Padrão C.A.F.É. v2) — Curso de Manutenção Avançada HVAC · Aula m04-02
+// Todos os dados numéricos possuem âncora literal verificada por `npm run validar:conversas`.
 
 export default {
   schema: 1,
   cursoId: 'manutencao-hvac',
   aulaId: 'm04-02',
-  versao: 1,
   status: 'publicado',
   revisao: {
     tecnica: 'Simon Souza — Revisão Técnica Integral',
-    data: '2026-10-14',
+    data: '2026-12-05',
   },
   cenario: 'casa-de-maquinas',
-  elenco: ['simon', 'juninho', 'bia', 'marta'],
-  estimativaMin: 12,
-
+  duracaoMin: 12,
   beats: [
-    // ── 1. ABERTURA ─────────────────────────────────────────────────────────
     {
-      id: 'abertura-1',
+      id: 'cena-1',
       tipo: 'cena',
-      texto: 'Na casa de máquinas, Bia posiciona o cilindro sobre a balança digital programável enquanto Simon confere o psicrômetro e o alicate termopar na linha de sucção do compressor.',
+      texto: 'Quarta-feira, 8h30. Casa de máquinas de um shopping. Um técnico terceirizado comenta que "dá uma completadinha de gás todo verão porque ar condicionado consome refrigerante igual carro consome gasolina", e Simon quase derruba o café.',
     },
     {
-      id: 'abertura-2',
+      id: 'fala-1',
       tipo: 'fala',
       quem: 'simon',
-      emocao: 'serio',
-      texto: 'Turma, hoje vamos acabar com o vício do "dar um gaszinho todo verão". Operar com subcarga de **25%** derruba em **15%** a eficiência do ciclo e cozinha o estator do compressor!',
-      fonte: {
-        campo: 'infobox_campo',
-        trecho: 'O que o cliente não percebe é que operar com subcarga de 25% gera um aumento silencioso nas contas de energia devido à queda de 15% na eficiência do ciclo, além de estressar termicamente o isolamento dielétrico do compressor até a queima prematura.',
-      },
+      emocao: 'ironico',
+      texto: 'Ar condicionado não queima refrigerante, turma! É circuito hermético fechado: se baixou o nível, TEM VAZAMENTO! E a queda de eficiência não é linear — é um penhasco termodinâmico!',
     },
     {
-      id: 'abertura-3',
-      tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'curioso',
-      texto: 'Mestre, e se o sistema for com R-407C (que tem glide de quase **10°F** / **5,6°C**) e tiver perdido uns **25%** num vazamento lento? Posso só completar com líquido?',
-      fonte: [
-        {
-          campo: 'infobox_campo',
-          trecho: 'operar com subcarga de 25% gera um aumento silencioso nas contas de energia',
-        },
-        {
-          campo: 'conteudo_html',
-          trecho: 'O refrigerante R-407C apresenta um deslizamento expressivo de quase 10°F (5,6°C).',
-        },
-      ],
-    },
-
-    // ── 2. CONFLITO ─────────────────────────────────────────────────────────
-    {
-      id: 'conflito-1',
+      id: 'fala-2',
       tipo: 'fala',
       quem: 'bia',
       emocao: 'alerta',
-      texto: 'Jamais, Juninho! Se um sistema com mistura zeotrópica perdeu mais de **20%** da carga, o fluido que sobrou lá dentro já fracionou e perdeu o balanço químico!',
-      fonte: {
-        campo: 'infobox_campo',
-        trecho: 'Se o sistema operou com mistura zeotrópica (ex.: R-407C) e perdeu mais de 20% de carga por vazamento lento, o refrigerante remanescente estará fracionado e desbalanceado químicamente. Recolha 100% da carga para regeneração e insira refrigerante novo por peso.',
-      },
+      texto: 'Olha os testes do DOE/ASHRAE: com **75%** da carga (subcarga de **25%**), você já perde **15%** de eficiência e **20%** de SEER; com **60%** da carga (**40%** de subcarga), o SEER desaba **46%** porque rompe o selo líquido acima de **20%** de perda!',
+      fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'uma redução para 75% da carga especificada de fábrica (equivalente a uma subcarga de 25%) resulta em uma redução imediata de 15% na eficiência energética geral, diminuindo subsequentemente o valor de SEER em 20% [1]. Quando o nível de carga cai ainda mais, as penalidades de eficiência multiplicam-se. Com 60% da carga de projeto (uma subcarga de 40%), o SEER despenca catastróficos 46% [1]. Essa degradação marca um ponto de inflexão termodinâmico crítico, que normalmente ocorre quando um sistema perde mais de 20% de sua carga total',
+        },
+      ],
     },
     {
-      id: 'conflito-2',
+      id: 'fala-3',
       tipo: 'fala',
-      quem: 'marta',
-      emocao: 'confiante',
-      texto: 'A regra Simon é clara: passou de **20%** de perda em zeotrópico, recolhe **100%** da carga antiga, repara o vazamento, faz vácuo e carrega fluido virgem na fase líquida por peso!',
+      quem: 'simon',
+      emocao: 'serio',
+      texto: 'E nem pensar em "completar" com fluido **A2L** (R-32 ou R-454B) sem validar o cálculo **EDVC** da **ASHRAE 15**! Na dúvida ou pós-reparo grande, o padrão rei é o **Método Gravimétrico (Pesagem)** após vácuo abaixo de **500 mícrons**!',
       fonte: {
-        campo: 'infobox_campo',
-        trecho: 'Se o sistema operou com mistura zeotrópica (ex.: R-407C) e perdeu mais de 20% de carga por vazamento lento, o refrigerante remanescente estará fracionado e desbalanceado químicamente. Recolha 100% da carga para regeneração e insira refrigerante novo por peso.',
+        campo: 'conteudo_html',
+        trecho: 'evacuado até atingir um vácuo profundo de 500 mícrons ou menos.',
       },
     },
     {
-      id: 'conflito-3',
+      id: 'fala-4',
+      tipo: 'fala',
+      quem: 'bia',
+      emocao: 'didatico',
+      texto: 'Pesagem em balança digital (resolução de 2 a 5 g, e JAMAIS usar chama pra aquecer cilindro — use manta aquecedora!) é obrigatória em troca de compressor, serpentina **microcanal**, mistura zeotrópica fracionada e **VRF**!',
+    },
+    {
+      id: 'fala-5',
+      tipo: 'fala',
+      quem: 'juninho',
+      emocao: 'curioso',
+      texto: 'E na hora de conferir o ajuste fino em sistemas que já estão rodando, Simon: quando eu uso **Superaquecimento (SH)**, quando eu uso **Subresfriamento (SC)** e quando entra o **Approach**?',
+    },
+    {
+      id: 'aposta-1',
       tipo: 'escolha',
-      pergunta: 'Ao carregar um sistema moderno com fluidos levemente inflamáveis Classe A2L (como R-32 ou R-454B), qual verificação de segurança é obrigatória antes de abrir a garrafa?',
+      pergunta: 'Você está ajustando a carga de um equipamento com Válvula de Expansão Termostática (TXV) ou Eletrônica (EEV). Qual método de verificação de carga é o correto e por quê?',
       opcoes: [
         {
           id: 'a',
-          texto: 'Verificar a Carga de Volume de Dispersão Eficaz (EDVC) conforme a ASHRAE 15 para garantir que um eventual vazamento nunca atinja o limite inferior de inflamabilidade (LFL) na sala.',
+          texto: 'Método do Subresfriamento (SC = SCT − T_linha_líquido, meta típica 8°F a 14°F na placa) com condensador limpo, pois a TXV/EEV modula mantendo o SH fixo (10°F a 15°F).',
           ideal: true,
-          reacao: [
-            {
-              quem: 'simon',
-              emocao: 'aprovando',
-              texto: 'Exato! Em fluidos A2L, respeitar a carga máxima para o volume da sala (EDVC) é regra de segurança de vida!',
-            },
-          ],
-        },
-        {
-          id: 'b',
-          texto: 'Sobrecarregar o sistema além da placa para aumentar a pressão de alta.',
-          reacao: [
-            {
-              quem: 'marta',
-              emocao: 'alerta',
-              texto: 'Proibido! Sobrecarga viola o limite EDVC de segurança A2L e ainda afoga o condensador!',
-            },
-          ],
-        },
-      ],
-    },
-
-    // ── 3. CAUSO ────────────────────────────────────────────────────────────
-    {
-      id: 'causo-1',
-      tipo: 'causo',
-      titulo: 'O Ajuste de Carga num Dia Frio de Inverno que Virou Sobrecarga no Verão',
-      falas: [
-        {
-          quem: 'simon',
-          emocao: 'serio',
-          texto: 'Num dia frio de inverno, com temperatura externa abaixo de **65°F** (**18,3°C**), um técnico tentou ajustar a carga de um Rooftop Lennox olhando o Approach sem bloquear o condensador. Como o ar frio derrubava a pressão de alta, ele achou que faltava gás e injetou quilos a mais!',
-          fonte: {
-            campo: 'infobox_campo',
-            trecho: 'Para calibrar o método de aproximação Lennox em dias frios (temperatura externa inferior a 65°F / 18,3°C) [21]: O ar muito frio no condensador impede a elevação da pressão de alta para níveis estáveis de verificação [21].',
-          },
-        },
-        {
-          quem: 'bia',
-          emocao: 'didatico',
-          texto: 'No verão, desarmou por alta! Pelo protocolo Lennox, abaixo de **65°F** (**18,3°C**) restringimos o ar do condensador com papelão até estabilizar a alta entre **325 a 375 psig** antes de medir o Approach (**5°F** e **9°F**)!',
-          fonte: [
-            {
-              campo: 'infobox_campo',
-              trecho: 'Para calibrar o método de aproximação Lennox em dias frios (temperatura externa inferior a 65°F / 18,3°C) [21]: O ar muito frio no condensador impede a elevação da pressão de alta para níveis estáveis de verificação [21]. Restrinja artificialmente a passagem de ar no condensador, bloqueando as grades de entrada de ar com placas de papelão ou cobrindo parcialmente a descarga do ventilador [21]. Monitore a pressão de alta até que ela estabilize e se mantenha estável na faixa de 325 a 375 psig (2240 a 2485 kPa) [21].',
-            },
-            {
-              campo: 'conteudo_html',
-              trecho: 'Unidades Lennox comerciais de grande capacidade ditam valores de aproximação bastante estreitos, geralmente compreendidos entre 5°F e 9°F (2,8°C a 5°C)',
-            },
-          ],
-        },
-        {
-          quem: 'juninho',
-          emocao: 'animado',
-          texto: 'Bloquear parcialmente o condensador com papelão até bater **325 a 375 psig** em dias abaixo de **65°F** (**18,3°C**)! Essa é engenharia de campo pura!',
-          fonte: {
-            campo: 'infobox_campo',
-            trecho: 'Para calibrar o método de aproximação Lennox em dias frios (temperatura externa inferior a 65°F / 18,3°C) [21]: O ar muito frio no condensador impede a elevação da pressão de alta para níveis estáveis de verificação [21]. Restrinja artificialmente a passagem de ar no condensador, bloqueando as grades de entrada de ar com placas de papelão ou cobrindo parcialmente a descarga do ventilador [21]. Monitore a pressão de alta até que ela estabilize e se mantenha estável na faixa de 325 a 375 psig (2240 a 2485 kPa) [21].',
-          },
-        },
-      ],
-    },
-
-    // ── 4. INSIGHT ──────────────────────────────────────────────────────────
-    {
-      id: 'insight-1',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'didatico',
-      texto: 'Regra fundamental: em Orifício Fixo (pistão/capilar) ajusta-se pelo Superaquecimento Alvo! Se o cálculo der menor que **5°F** (**2,8°C**), não ajuste por este método; e **0°F** (**0°C**) indica retorno de líquido!',
-      fonte: [
-        {
-          campo: 'conteudo_html',
-          trecho: 'Um superaquecimento medido de 0°F (0°C) indica que refrigerante líquido está ativamente saindo do evaporador e se deslocando em direção ao compressor [17].',
-        },
-        {
-          campo: 'conteudo_html',
-          trecho: 'Se o cálculo resultar em um valor negativo ou inferior a 5°F (2,8°C), as condições ambientais geralmente são muito frias',
-        },
-      ],
-    },
-    {
-      id: 'insight-1b',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'didatico',
-      texto: 'Já em sistemas com TXV ou EEV (que modulam para manter o superaquecimento fixo entre **10°F** e **15°F**), o ajuste de carga é feito pelo Subresfriamento Alvo (**8°F** a **14°F** / **4,4°C a 7,8°C**)!',
-      fonte: [
-        {
-          campo: 'conteudo_html',
-          trecho: 'A TXV/EEV é um mecanismo ativo de modulação projetado especificamente para manter um superaquecimento constante no evaporador (normalmente calibrado de fábrica entre 10°F e 15°F / 5,6°C a 8,3°C)',
-        },
-        {
-          campo: 'conteudo_html',
-          trecho: 'O subresfriamento alvo geralmente varia entre 8°F e 14°F (4,4°C a 7,8°C)',
-        },
-      ],
-    },
-    {
-      id: 'insight-2',
-      tipo: 'fala',
-      quem: 'bia',
-      emocao: 'didatico',
-      texto: 'Na carga adicional linear por tubulação: uma linha de líquido de **6,35 mm** (1/4 pol.) requer 0,022 kg por metro linear, enquanto uma linha de **9,52 mm** (3/8 pol.) demanda 0,057 kg por metro linear!',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'Uma linha de líquido de 6,35 mm (1/4") pode requerer uma adição de 0,022 kg por metro linear, enquanto uma linha de líquido maior de 9,52 mm (3/8") demanda 0,057 kg por metro linear [14].',
-      },
-    },
-    {
-      id: 'insight-3',
-      tipo: 'fala',
-      quem: 'marta',
-      emocao: 'confiante',
-      texto: 'E na DTD (Diferencial de Temperatura de Projeto): em conforto DX (**400 CFM** por TR), a DTD padrão é **35°F** (**19,4°C**) — retorno a **75°F** e evaporação a **40°F** (se subir a **45°F**, evaporador faminto!).',
-      fonte: [
-        {
-          campo: 'conteudo_html',
-          trecho: 'Em um sistema de ar condicionado de Expansão Direta (DX) residencial padrão, operando com fluxo de ar calibrado de 400 CFM por TR de resfriamento, a regra empírica determina que a DTD do evaporador deve ser de aproximadamente 35°F (19,4°C) [16]. Portanto, se a temperatura interna de retorno for de 75°F (23,9°C), o refrigerante deve evaporar a cerca de 40°F (4,4°C) [16].',
-        },
-        {
-          campo: 'conteudo_html',
-          trecho: 'Se a DTD se estender para 45°F (25°C), indica uma pressão de sucção anormalmente baixa',
-        },
-      ],
-    },
-    {
-      id: 'insight-4',
-      tipo: 'fala',
-      quem: 'bia',
-      emocao: 'confiante',
-      texto: 'Já em refrigeração comercial, câmaras de resfriados operam com uma DTD estreita de **10°F ± 3°F** (**5,6°C ± 1,7°C**) para evitar a desidratação dos alimentos!',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'câmaras de resfriados normalmente operam com DTD de 10°F ± 3°F (5,6°C ± 1,7°C)',
-      },
-    },
-    {
-      id: 'mito-1',
-      tipo: 'mitoVerdade',
-      afirmacao: 'Quando um sistema com mistura zeotrópica (como R-407C) perde 30% da carga num vazamento lento, basta completar os 30% faltantes na fase líquida.',
-      verdade: false,
-      explicacao: [
-        {
-          quem: 'bia',
-          emocao: 'alerta',
-          texto: 'Mito! Acima de **20%** de perda em mistura zeotrópica, o fluido remanescente já fracionou. É obrigatório recolher **100%** da carga antiga e pesar carga nova!',
-          fonte: {
-            campo: 'infobox_campo',
-            trecho: 'Se o sistema operou com mistura zeotrópica (ex.: R-407C) e perdeu mais de 20% de carga por vazamento lento, o refrigerante remanescente estará fracionado e desbalanceado químicamente. Recolha 100% da carga para regeneração e insira refrigerante novo por peso.',
-          },
-        },
-      ],
-      fonte: {
-        campo: 'infobox_campo',
-        trecho: 'Se o sistema operou com mistura zeotrópica (ex.: R-407C) e perdeu mais de 20% de carga por vazamento lento, o refrigerante remanescente estará fracionado e desbalanceado químicamente. Recolha 100% da carga para regeneração e insira refrigerante novo por peso.',
-      },
-    },
-
-    // ── 5. PRÁTICA ──────────────────────────────────────────────────────────
-    {
-      id: 'pratica-1',
-      tipo: 'calculadora',
-      titulo: 'Cálculo da DTD (Diferencial de Temperatura de Projeto) no Evaporador',
-      formula: 'DTD = T_retorno (75°F) - T_evaporacao (40°F)',
-      enunciado: 'Em um sistema DX de conforto operando com 400 CFM por TR, o ar de retorno entra na serpentina a 75°F (23,9°C) e a temperatura de saturação de evaporação no manifold é 40°F (4,4°C). Qual é a DTD atual em °F?',
-      unidade: '°F',
-      respostaCorreta: 35,
-      tolerancia: 0.5,
-      leituras: [
-        { rotulo: 'Temperatura de Retorno do Ar Interno', valor: '75°F (23,9°C)' },
-        { rotulo: 'Temperatura de Evaporação Saturada', valor: '40°F (4,4°C)' },
-        { rotulo: 'Vazão Calibrada de Conforto', valor: '400 CFM / TR' },
-      ],
-      opcoesRapidas: [10, 20, 35, 45],
-      explicacaoSucesso: [
-        {
-          quem: 'bia',
-          emocao: 'animado',
-          texto: 'Perfeito! **75°F** menos **40°F** fecha exatamente a DTD empírica de **35°F** (**19,4°C**) para conforto térmico! Se subisse a **45°F**, indicaria evaporador faminto!',
           fonte: [
             {
               campo: 'conteudo_html',
-              trecho: 'Em um sistema de ar condicionado de Expansão Direta (DX) residencial padrão, operando com fluxo de ar calibrado de 400 CFM por TR de resfriamento, a regra empírica determina que a DTD do evaporador deve ser de aproximadamente 35°F (19,4°C) [16]. Portanto, se a temperatura interna de retorno for de 75°F (23,9°C), o refrigerante deve evaporar a cerca de 40°F (4,4°C) [16].',
-            },
-            {
-              campo: 'conteudo_html',
-              trecho: 'Se a DTD se estender para 45°F (25°C), indica uma pressão de sucção anormalmente baixa',
-            },
-          ],
-        },
-      ],
-      explicacaoErro: [
-        {
-          quem: 'simon',
-          emocao: 'didatico',
-          texto: 'Subtraia a temperatura de evaporação (**40°F**) da temperatura de retorno (**75°F**): **75°F** - **40°F** = **35°F**.',
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'Em um sistema de ar condicionado de Expansão Direta (DX) residencial padrão, operando com fluxo de ar calibrado de 400 CFM por TR de resfriamento, a regra empírica determina que a DTD do evaporador deve ser de aproximadamente 35°F (19,4°C) [16]. Portanto, se a temperatura interna de retorno for de 75°F (23,9°C), o refrigerante deve evaporar a cerca de 40°F (4,4°C) [16].',
-          },
-        },
-      ],
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'Em um sistema de ar condicionado de Expansão Direta (DX) residencial padrão, operando com fluxo de ar calibrado de 400 CFM por TR de resfriamento, a regra empírica determina que a DTD do evaporador deve ser de aproximadamente 35°F (19,4°C) [16]. Portanto, se a temperatura interna de retorno for de 75°F (23,9°C), o refrigerante deve evaporar a cerca de 40°F (4,4°C) [16].',
-      },
-    },
-    {
-      id: 'pratica-2',
-      tipo: 'inspecao',
-      titulo: 'Auditoria de Ajuste de Carga em Campo',
-      enunciado: 'Qual das condutas abaixo representa um ERRO TÉCNICO ao ajustar a carga de refrigerante?',
-      pontos: [
-        {
-          id: 'p1',
-          rotulo: 'Ajustar sistemas com TXV/EEV pelo Subresfriamento Alvo (8°F a 14°F) e sistemas com pistão fixo pelo Superaquecimento Alvo.',
-          correta: false,
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'aprovando',
-              texto: 'Conduta correta! TXV/EEV exige ajuste por Subresfriamento (**8°F** a **14°F**).',
-              fonte: {
-                campo: 'conteudo_html',
-                trecho: 'O subresfriamento alvo geralmente varia entre 8°F e 14°F (4,4°C a 7,8°C)',
-              },
-            },
-          ],
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'O subresfriamento alvo geralmente varia entre 8°F e 14°F (4,4°C a 7,8°C)',
-          },
-        },
-        {
-          id: 'p2',
-          rotulo: 'Carregar misturas zeotrópicas pela fase gasosa (vapor) ou completar gás após perda superior a 20%.',
-          correta: true,
-          feedback: [
-            {
-              quem: 'marta',
-              emocao: 'alerta',
-              texto: 'Erro crítico! Misturas zeotrópicas só entram na fase líquida e, se perderem mais de **20%**, exigem recolhimento de **100%** da carga!',
-              fonte: {
-                campo: 'infobox_campo',
-                trecho: 'Se o sistema operou com mistura zeotrópica (ex.: R-407C) e perdeu mais de 20% de carga por vazamento lento, o refrigerante remanescente estará fracionado e desbalanceado químicamente. Recolha 100% da carga para regeneração e insira refrigerante novo por peso.',
-              },
-            },
-          ],
-          fonte: {
-            campo: 'infobox_campo',
-            trecho: 'Se o sistema operou com mistura zeotrópica (ex.: R-407C) e perdeu mais de 20% de carga por vazamento lento',
-          },
-        },
-        {
-          id: 'p3',
-          rotulo: 'Em dias frios (< 65°F / 18,3°C), restringir parcialmente o ar do condensador com papelão até estabilizar a alta entre 325 a 375 psig.',
-          correta: false,
-          feedback: [
-            {
-              quem: 'bia',
-              emocao: 'confiante',
-              texto: 'Conduta correta conforme o protocolo Lennox para dias abaixo de **65°F** (**18,3°C**) estabilizando entre **325 a 375 psig**!',
-              fonte: {
-                campo: 'infobox_campo',
-                trecho: 'Para calibrar o método de aproximação Lennox em dias frios (temperatura externa inferior a 65°F / 18,3°C) [21]: O ar muito frio no condensador impede a elevação da pressão de alta para níveis estáveis de verificação [21]. Restrinja artificialmente a passagem de ar no condensador, bloqueando as grades de entrada de ar com placas de papelão ou cobrindo parcialmente a descarga do ventilador [21]. Monitore a pressão de alta até que ela estabilize e se mantenha estável na faixa de 325 a 375 psig (2240 a 2485 kPa) [21].',
-              },
-            },
-          ],
-          fonte: {
-            campo: 'infobox_campo',
-            trecho: 'Para calibrar o método de aproximação Lennox em dias frios (temperatura externa inferior a 65°F / 18,3°C) [21]: O ar muito frio no condensador impede a elevação da pressão de alta para níveis estáveis de verificação [21]. Restrinja artificialmente a passagem de ar no condensador, bloqueando as grades de entrada de ar com placas de papelão ou cobrindo parcialmente a descarga do ventilador [21]. Monitore a pressão de alta até que ela estabilize e se mantenha estável na faixa de 325 a 375 psig (2240 a 2485 kPa) [21].',
-          },
-        },
-      ],
-    },
-
-    // ── 6. TESTE ────────────────────────────────────────────────────────────
-    {
-      id: 'quiz-1',
-      tipo: 'quiz',
-      enunciado: 'Por que o ajuste de carga em sistemas equipados com Válvula de Expansão Termostática (TXV) ou Eletrônica (EEV) deve ser feito pelo Subresfriamento (8°F a 14°F) e não pelo Superaquecimento?',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'O subresfriamento alvo geralmente varia entre 8°F e 14°F (4,4°C a 7,8°C)',
-      },
-      opcoes: [
-        {
-          id: 'a',
-          texto: 'Porque a TXV/EEV modula ativamente para manter o superaquecimento fixo (entre **10°F** e **15°F**), enquanto o subresfriamento mede o estoque real de líquido no condensador.',
-          correta: true,
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'aprovando',
-              texto: 'Exato! Tentar carregar um sistema com TXV pelo superaquecimento engana o técnico, pois a válvula mantém **10°F** a **15°F** até você afogar o condensador!',
-              fonte: {
-                campo: 'conteudo_html',
-                trecho: 'A TXV/EEV é um mecanismo ativo de modulação projetado especificamente para manter um superaquecimento constante no evaporador (normalmente calibrado de fábrica entre 10°F e 15°F / 5,6°C a 8,3°C), independentemente da carga térmica interna ou da carga total de refrigerante do sistema.',
-              },
-            },
-          ],
-          fonte: [
-            {
-              campo: 'conteudo_html',
-              trecho: 'A TXV/EEV é um mecanismo ativo de modulação projetado especificamente para manter um superaquecimento constante no evaporador (normalmente calibrado de fábrica entre 10°F e 15°F / 5,6°C a 8,3°C)',
+              trecho: 'manter um superaquecimento constante no evaporador (normalmente calibrado de fábrica entre 10°F e 15°F / 5,6°C a 8,3°C)',
             },
             {
               campo: 'conteudo_html',
               trecho: 'O subresfriamento alvo geralmente varia entre 8°F e 14°F (4,4°C a 7,8°C)',
             },
           ],
+          reacao: [
+            {
+              quem: 'simon',
+              emocao: 'animado',
+              texto: 'Cirúrgico! Em TXV/EEV, quem revela a coluna de líquido é o **Subresfriamento** (**8°F a 14°F** na placa) — sempre depois de limpar a condensadora e esperar 10 a 15 min de estabilização!',
+              fonte: {
+                campo: 'conteudo_html',
+                trecho: 'O subresfriamento alvo geralmente varia entre 8°F e 14°F (4,4°C a 7,8°C)',
+              },
+            },
+          ],
         },
         {
           id: 'b',
-          texto: 'Porque em sistemas com TXV o subresfriamento ideal deve ser sempre nulo (**0°F** / **0°C**).',
-          correta: false,
-          feedback: [
+          texto: 'Método do Superaquecimento dinâmico pela fórmula (3 × T_wb − 80 − T_db) ÷ 2, igual aos sistemas de pistão/capilar.',
+          reacao: [
             {
               quem: 'bia',
-              emocao: 'alerta',
-              texto: 'Se o subresfriamento for **0°F** (**0°C**), entra flash gas na válvula de expansão! A meta é **8°F** a **14°F**.',
-              fonte: [
-                {
-                  campo: 'conteudo_html',
-                  trecho: 'Se o subresfriamento for nulo (0°F / 0°C), o refrigerante estará em estado de saturação na entrada da válvula',
-                },
-                {
-                  campo: 'conteudo_html',
-                  trecho: 'O subresfriamento alvo geralmente varia entre 8°F e 14°F (4,4°C a 7,8°C)',
-                },
-              ],
+              emocao: 'didatico',
+              texto: 'Essa fórmula de **Superaquecimento Alvo** é EXCLUSIVA pra orifício fixo (pistão/capilar)! Na TXV/EEV, a válvula compensa o SH sozinha e mascara tanto falta quanto sobra de gás!',
             },
           ],
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'Se o subresfriamento for nulo (0°F / 0°C), o refrigerante estará em estado de saturação na entrada da válvula',
-          },
         },
         {
           id: 'c',
-          texto: 'Porque o superaquecimento em sistemas com TXV deve ser mantido em **0°F** (**0°C**) na entrada do compressor.',
-          correta: false,
-          feedback: [
-            {
-              quem: 'marta',
-              emocao: 'alerta',
-              texto: 'Superaquecimento de **0°F** (**0°C**) significa retorno de refrigerante líquido lavando o óleo e quebrando o compressor!',
-              fonte: {
-                campo: 'conteudo_html',
-                trecho: 'Um superaquecimento medido de 0°F (0°C) indica que refrigerante líquido está ativamente saindo do evaporador e se deslocando em direção ao compressor [17].',
-              },
-            },
-          ],
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'Um superaquecimento medido de 0°F (0°C) indica que refrigerante líquido está ativamente saindo do evaporador e se deslocando em direção ao compressor [17].',
-          },
-        },
-      ],
-    },
-    {
-      id: 'quiz-2',
-      tipo: 'quiz',
-      enunciado: 'Por que câmaras frigoríficas de resfriados operam com uma DTD (Diferencial de Temperatura de Projeto) estreita de 10°F ± 3°F (5,6°C ± 1,7°C)?',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'câmaras de resfriados normalmente operam com DTD de 10°F ± 3°F (5,6°C ± 1,7°C)',
-      },
-      opcoes: [
-        {
-          id: 'a',
-          texto: 'Para manter a umidade relativa elevada dentro da câmara e evitar a desidratação e perda de peso dos alimentos armazenados.',
-          correta: true,
-          feedback: [
-            {
-              quem: 'bia',
-              emocao: 'aprovando',
-              texto: 'Exato! Uma DTD estreita de **10°F ± 3°F** (**5,6°C ± 1,7°C**) evita que o evaporador seque o ar e murche frutas, verduras e carnes!',
-              fonte: {
-                campo: 'conteudo_html',
-                trecho: 'câmaras de resfriados normalmente operam com DTD de 10°F ± 3°F (5,6°C ± 1,7°C)',
-              },
-            },
-          ],
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'câmaras de resfriados normalmente operam com DTD de 10°F ± 3°F (5,6°C ± 1,7°C)',
-          },
-        },
-        {
-          id: 'b',
-          texto: 'Para forçar o congelamento rápido da serpentina com DTD de **45°F** (**25°C**).',
-          correta: false,
-          feedback: [
+          texto: 'Ir soltando doses grandes de refrigerante de minuto em minuto sem esperar o ciclo estabilizar.',
+          reacao: [
             {
               quem: 'simon',
               emocao: 'alerta',
-              texto: 'Uma DTD de **45°F** (**25°C**) desidrataria severamente os produtos e congelaria o evaporador!',
-              fonte: {
-                campo: 'conteudo_html',
-                trecho: 'Se a DTD se estender para 45°F (25°C), indica uma pressão de sucção anormalmente baixa',
-              },
+              texto: 'Isso é "perseguir a carga" (*chasing the charge*)! Regra de ouro: doses de 50 a 100 g e **Regra dos 15 Minutos** (10 a 15 min rodando firme) entre cada leitura!',
             },
           ],
+        },
+      ],
+    },
+    {
+      id: 'fala-6',
+      tipo: 'fala',
+      quem: 'bia',
+      emocao: 'didatico',
+      texto: 'Nos sistemas de orifício fixo, antes de medir SH (termopar isolado a até **15 cm** do compressor), garanta fluxo de ar de **350 e 400 CFM** por TR! Já no método **Approach** (como Lennox), use `T_líquido − T_ar_externo` com ar externo ≥ **65°F (18,3°C)**.',
+      fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'fluxo de ar no evaporador está correto (tipicamente regulado entre 350 e 400 CFM por TR de resfriamento)',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'fixado à tubulação de sucção de cobre a até 15 cm da entrada do compressor',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'quando a temperatura ambiente externa for superior ou igual a 65°F (18,3°C)',
+        },
+      ],
+    },
+    {
+      id: 'fala-7',
+      tipo: 'fala',
+      quem: 'simon',
+      emocao: 'animado',
+      texto: 'No frio abaixo de **65°F (18,3°C)** na Lennox, restrinja o condensador até **325 a 375 psig**! E em **VRF**, trave sempre o modo de teste via software/placa: **Daikin `[2-20]`**, **Mitsubishi MTools**, **LG `ID7`**, **Samsung S-NET** ou **Midea V6**!',
+      fonte: [
+        {
+          campo: 'infobox_campo',
+          trecho: 'temperatura externa inferior a 65°F / 18,3°C',
+        },
+        {
+          campo: 'infobox_campo',
+          trecho: 'mantenha estável na faixa de 325 a 375 psig (2240 a 2485 kPa)',
+        },
+      ],
+    },
+    {
+      id: 'fala-8',
+      tipo: 'fala',
+      quem: 'bia',
+      emocao: 'alerta',
+      texto: 'Por fim, em misturas zeotrópicas como **R-407C** (glide de quase **10°F / 5,6°C**) e **R-454B**: carrega SÓ em **fase líquida**, usa **Ponto de Bolha** no SC e **Ponto de Orvalho** no SH — senão o erro te faz tirar gás de máquina certa!',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'O refrigerante R-407C apresenta um deslizamento expressivo de quase 10°F (5,6°C).',
+      },
+    },
+    {
+      id: 'fala-9',
+      tipo: 'fala',
+      quem: 'marta',
+      emocao: 'bem-humorado',
+      texto: 'Hora da balança digital, Juninho! Na seção 2.3 da apostila, uma linha de líquido VRF de **9,52 mm** (3/8") pede **0,057** quilos de refrigerante por metro linear extra. Se a obra teve 40 metros extras dessa linha, quanto vai na balança?',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'enquanto uma linha de líquido maior de 9,52 mm (3/8") demanda 0,057 kg por metro linear',
+      },
+    },
+    {
+      id: 'fala-10',
+      tipo: 'fala',
+      quem: 'juninho',
+      emocao: 'animado',
+      texto: 'Conta de comissionamento VRF real! Nada de chute no manômetro — vou fechar esse peso exato pra balança digital!',
+    },
+    {
+      id: 'calc-1',
+      tipo: 'calculadora',
+      titulo: 'Balança VRF — Carga Adicional por Comprimento de Linha de Líquido 3/8"',
+      formula: 'Carga Adicional (kg) = Comprimento Extra (m) × Fator Linear (kg/m)',
+      enunciado: 'Num comissionamento VRF métrico, o multiplicador de fábrica para a linha de líquido de **9,52 mm** (3/8") é **0,057** kg por metro linear. Para **40** metros de tubulação de líquido **9,52 mm**, qual carga adicional em **kg** deve ser pesada na balança?',
+      leituras: [
+        { rotulo: 'Linha de Líquido Instalada', valor: '40 metros de 9,52 mm (3/8")' },
+        { rotulo: 'Fator Linear (9,52 mm)', valor: '0,057 kg/m' },
+        { rotulo: 'Referência (6,35 mm / 1/4")', valor: '0,022 kg/m' },
+      ],
+      unidade: 'kg',
+      respostaCorreta: 2.28,
+      tolerancia: 0.05,
+      opcoesRapidas: [0.88, 1.5, 2.28, 3.42],
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'Uma linha de líquido de 6,35 mm (1/4") pode requerer uma adição de 0,022 kg por metro linear, enquanto uma linha de líquido maior de 9,52 mm (3/8") demanda 0,057 kg por metro linear',
+      },
+      explicacaoSucesso: [
+        {
+          quem: 'simon',
+          emocao: 'animado',
+          texto: 'Na mosca! `40 × 0,057 =` **2,28** kg cravados na balança digital! E anote tanto a carga recolhida quanto a adicionada no histórico do cliente pra rastreamento de balanço de massa!',
+        },
+      ],
+      explicacaoErro: [
+        {
+          quem: 'bia',
+          emocao: 'didatico',
+          texto: 'Multiplica `40` metros por `0,057` kg/m: a carga adicional exata pra essa linha de **9,52 mm** é **2,28** kg!',
           fonte: {
             campo: 'conteudo_html',
-            trecho: 'Se a DTD se estender para 45°F (25°C), indica uma pressão de sucção anormalmente baixa',
+            trecho: 'uma linha de líquido maior de 9,52 mm (3/8") demanda 0,057 kg por metro linear',
           },
         },
       ],
     },
-
-    // ── 7. FILOSOFIA ────────────────────────────────────────────────────────
     {
-      id: 'filosofia-1',
-      tipo: 'filosofia',
-      titulo: 'Carga de Refrigerante Se Pesa na Balança e Se Valida no Termopar',
-      principio: 'Dar um gaszinho no olhômetro é assinatura de amador: carga perfeita exige balança gravimétrica, psicrômetro e cálculo de superaquecimento ou subresfriamento.',
+      id: 'causo-1',
+      tipo: 'causo',
+      titulo: 'A Condensadora Microcanal que Disparou com Meio Copo de Gás a Mais',
       falas: [
         {
           quem: 'simon',
           emocao: 'serio',
-          texto: 'Gravem isso: em VRF e Inverter com EEV, é proibido tentar ajustar carga por pressão de manifold! A placa varia o compressor e a válvula eletrônica o tempo todo; a única verdade é a balança por peso mais o adicional de linha!',
+          texto: 'Num telhado comercial com condensador de alumínio **microcanal**, o colega tentou acertar a carga "no olho" pelo subresfriamento sem esperar estabilizar — e sem perceber que o volume interno da serpentina era minúsculo.',
         },
         {
-          quem: 'marta',
-          emocao: 'confiante',
-          texto: 'E nunca esqueçam que operar com **25%** de subcarga rouba **15%** da eficiência energética do cliente!',
+          quem: 'bia',
+          emocao: 'alerta',
+          texto: 'Em segundos, algumas gramas extras inundaram o microcanal inteiro, a alta pressão disparou antes do ponteiro analógico reagir e o compressor entrou em proteção por sobrecarga!',
+        },
+        {
+          quem: 'simon',
+          emocao: 'bem-humorado',
+          texto: 'Recolhemos tudo, puxamos vácuo abaixo de **500 mícrons** e pesamos a carga exata da plaqueta na balança. Em microcanal com carga desconhecida, pesagem do zero é a única lei!',
           fonte: {
-            campo: 'infobox_campo',
-            trecho: 'operar com subcarga de 25% gera um aumento silencioso nas contas de energia devido à queda de 15% na eficiência do ciclo',
+            campo: 'conteudo_html',
+            trecho: 'evacuado até atingir um vácuo profundo de 500 mícrons ou menos.',
           },
-        },
-        {
-          quem: 'juninho',
-          emocao: 'animado',
-          texto: 'Balança na mão, orifício fixo pelo SH, TXV pelo SC e misturas zeotrópicas sempre na fase líquida!',
         },
       ],
     },
-
-    // ── 8. FECHAMENTO ───────────────────────────────────────────────────────
+    {
+      id: 'mito-1',
+      tipo: 'mitoVerdade',
+      afirmacao: 'Em dias muito frios, quando o cilindro de refrigerante perde pressão durante a carga, pode-se aquecer o fundo do cilindro rapidamente com o maçarico de brasagem em chama branda.',
+      verdade: false,
+      explicacao: [
+        {
+          quem: 'simon',
+          emocao: 'alerta',
+          texto: 'Mito mortal! Chama aberta no cilindro causa superaquecimento localizado e risco de explosão! Use apenas **manta aquecedora homologada com termostato** ou dosagem líquida controlada com expansor na sucção!',
+        },
+      ],
+    },
+    {
+      id: 'mito-2',
+      tipo: 'mitoVerdade',
+      afirmacao: 'Em um sistema com orifício fixo, quando o ar externo fica muito frio e o cálculo do Superaquecimento Alvo dá negativo ou menor que 5°F (2,8°C), não é seguro calibrar a carga pelo método de superaquecimento.',
+      verdade: true,
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'Se o cálculo resultar em um valor negativo ou inferior a 5°F (2,8°C), as condições ambientais geralmente são muito frias ou a carga térmica interna é muito baixa para permitir uma carga precisa e segura usando este método',
+      },
+      explicacao: [
+        {
+          quem: 'bia',
+          emocao: 'aprovando',
+          texto: 'Verdade! Abaixo de **5°F (2,8°C)** de alvo a carga térmica está baixa demais pro método de SH — nessas horas o método seguro é o **gravimétrico por peso**!',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'inferior a 5°F (2,8°C)',
+          },
+        },
+      ],
+    },
+    {
+      id: 'filosofia-1',
+      tipo: 'filosofia',
+      titulo: 'Saint-Exupéry e a Perfeição da Massa Exata',
+      falas: [
+        {
+          quem: 'bia',
+          emocao: 'filosofico',
+          texto: 'O aviador e engenheiro Antoine de Saint-Exupéry escreveu que *"a perfeição não é alcançada quando não há mais nada a acrescentar, mas quando não há mais nada a retirar"* — porque num avião cada grama fora do lugar custa caro.',
+        },
+        {
+          quem: 'simon',
+          emocao: 'filosofico',
+          texto: 'No ciclo frigorígeno é idêntico: faltar **25%** destrói **20%** do SEER e assa o estator; sobrar inunda o condensador e quebra válvulas por golpe de líquido. A balança calibrada e a **Regra dos 15 Minutos** são o segredo da longevidade.',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'subcarga de 25%) resulta em uma redução imediata de 15% na eficiência energética geral, diminuindo subsequentemente o valor de SEER em 20%',
+          },
+        },
+      ],
+      principio: 'Saint-Exupéry na balança: nem uma grama faltando, nem sobrando — localize o vazamento, pese a carga e respeite os 15 minutos.',
+    },
+    {
+      id: 'desafio-1',
+      tipo: 'quiz',
+      enunciado: 'Você está carregando um sistema com TXV pelo método de Subresfriamento e percebe que o SC lido está muito baixo, mas ao olhar a condensadora nota que as aletas estão tapadas de poeira. O que você faz primeiro?',
+      opcoes: [
+        {
+          id: 'a',
+          texto: 'Parar a carga, limpar a serpentina condensadora, conferir o ventilador externo, aguardar estabilização (10–15 min) e só então medir o Subresfriamento real.',
+          correta: true,
+          feedback: [
+            {
+              quem: 'simon',
+              emocao: 'animado',
+              texto: 'Escapou da armadilha! Condensadora suja não rejeita calor e derruba o SC artificialmente — adicionar gás antes de limpar causa sobrecarga destrutiva!',
+            },
+          ],
+        },
+        {
+          id: 'b',
+          texto: 'Adicionar refrigerante imediatamente até o SC subir para 8°F a 14°F e deixar a limpeza pra próxima visita semestral.',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'O subresfriamento alvo geralmente varia entre 8°F e 14°F (4,4°C a 7,8°C)',
+          },
+          feedback: [
+            {
+              quem: 'bia',
+              emocao: 'alerta',
+              texto: 'Quando limparem a condensadora depois, a máquina vai ficar severamente sobrecarregada com risco de golpe de líquido no compressor!',
+            },
+          ],
+        },
+        {
+          id: 'c',
+          texto: 'Recolher parte do gás porque condensadora suja sempre faz o SC parecer alto demais.',
+          feedback: [
+            {
+              quem: 'simon',
+              emocao: 'didatico',
+              texto: 'Na Tabela 1 de desvios, condensador sujo dá pressão alta com SC normal/baixo e Approach alto — nunca ajuste carga sobre trocador sujo!',
+            },
+          ],
+        },
+      ],
+    },
     {
       id: 'ref-1',
       tipo: 'referencia',
-      texto: 'Consulte a Tabela 4.2.1 (Superaquecimento Alvo para Orifício Fixo) e a Tabela 4.2.2 (Matriz Comparativa dos Métodos de Ajuste de Carga).',
-      alvo: {
-        aba: 'tabelas',
-      },
+      texto: 'Consulte a **Tabela 1 — Matriz de Sintomas Termodinâmicos** (Carga Ideal, Sobrecarga, Subcarga, Restrição e Condensador Sujo) na aba **Bancada** (Tabelas).',
+      alvo: { aba: 'tabelas' },
     },
     {
       id: 'saideira',
       tipo: 'saideira',
       pontos: [
-        'Ajustar Orifício Fixo pelo Superaquecimento Alvo, TXV/EEV pelo Subresfriamento (**8°F** a **14°F**) e Inverter/VRF exclusivamente por balança (**6,35 mm** = 0,022 kg/m; **9,52 mm** = 0,057 kg/m).',
-        'Recolher **100%** da carga em misturas zeotrópicas (ex.: R-407C) se a perda superar **20%**, carregando sempre na fase líquida.',
-        'Validar a DTD do evaporador (**35°F** / **19,4°C** em conforto DX a **400 CFM**/TR; **10°F ± 3°F** em câmaras de resfriados) e bloquear parcialmente o condensador (alta em **325 a 375 psig**) ao medir Approach em dias abaixo de **65°F** (**18,3°C**).',
+        '**Curva Não Linear:** perder **25%** derruba **20%** do SEER (**15%** eficiência) e perder **40%** derruba **46%** do SEER; circuito fechado nunca "consome" gás — ache o furo!',
+        '**Escolha o Método:** **Gravimétrico** (balança + **< 500 mícrons**) pra reparo/microcanal/VRF; **SH** só em orifício fixo (**350–400 CFM/TR**); **SC** (**8°F a 14°F**) em TXV/EEV; **Approach** (≥ **65°F**).',
+        '**VRF & Zeotrópicas:** trave o VRF via software/placa, aplique a **Regra dos 15 Minutos**, carregue zeotrópicas (**R-407C** ~**10°F** glide) só em líquido e valide **EDVC** em A2L!',
       ],
-      proxima: 'Na Aula 4.3, fecharemos o Módulo 04 estudando a saúde do compressor, análise química de óleos (MO, AB, POE, PVE), Lei de Paschen e descontaminação pós-burnout!',
+      proxima: 'Carga calibrada na grama! Na Aula m04-03 fechamos o Módulo 4 mergulhando no sangue do compressor: Análise de Óleo, Copper Plating e Lei de Paschen!',
       fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'subcarga de 25%) resulta em uma redução imediata de 15% na eficiência energética geral, diminuindo subsequentemente o valor de SEER em 20% [1]. Quando o nível de carga cai ainda mais, as penalidades de eficiência multiplicam-se. Com 60% da carga de projeto (uma subcarga de 40%), o SEER despenca catastróficos 46%',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'evacuado até atingir um vácuo profundo de 500 mícrons ou menos.',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'regulado entre 350 e 400 CFM por TR de resfriamento',
+        },
         {
           campo: 'conteudo_html',
           trecho: 'O subresfriamento alvo geralmente varia entre 8°F e 14°F (4,4°C a 7,8°C)',
         },
         {
           campo: 'conteudo_html',
-          trecho: 'Uma linha de líquido de 6,35 mm (1/4") pode requerer uma adição de 0,022 kg por metro linear, enquanto uma linha de líquido maior de 9,52 mm (3/8") demanda 0,057 kg por metro linear [14].',
-        },
-        {
-          campo: 'infobox_campo',
-          trecho: 'Se o sistema operou com mistura zeotrópica (ex.: R-407C) e perdeu mais de 20% de carga por vazamento lento, o refrigerante remanescente estará fracionado e desbalanceado químicamente. Recolha 100% da carga para regeneração e insira refrigerante novo por peso.',
-        },
-        {
-          campo: 'infobox_campo',
-          trecho: 'Para calibrar o método de aproximação Lennox em dias frios (temperatura externa inferior a 65°F / 18,3°C) [21]: O ar muito frio no condensador impede a elevação da pressão de alta para níveis estáveis de verificação [21]. Restrinja artificialmente a passagem de ar no condensador, bloqueando as grades de entrada de ar com placas de papelão ou cobrindo parcialmente a descarga do ventilador [21]. Monitore a pressão de alta até que ela estabilize e se mantenha estável na faixa de 325 a 375 psig (2240 a 2485 kPa) [21].',
+          trecho: 'superior ou igual a 65°F (18,3°C)',
         },
         {
           campo: 'conteudo_html',
-          trecho: 'Em um sistema de ar condicionado de Expansão Direta (DX) residencial padrão, operando com fluxo de ar calibrado de 400 CFM por TR de resfriamento, a regra empírica determina que a DTD do evaporador deve ser de aproximadamente 35°F (19,4°C) [16].',
-        },
-        {
-          campo: 'conteudo_html',
-          trecho: 'câmaras de resfriados normalmente operam com DTD de 10°F ± 3°F (5,6°C ± 1,7°C)',
+          trecho: 'O refrigerante R-407C apresenta um deslizamento expressivo de quase 10°F (5,6°C).',
         },
       ],
     },

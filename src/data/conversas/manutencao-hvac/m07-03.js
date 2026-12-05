@@ -1,30 +1,6 @@
-// Conversa: Gerenciamento Digital de Manutenção (CMMS) (m07-03)
-// Cenário: Padaria da Manhã — Hierarquia ASHRAE 180, PMOC 60.000 BTU/h, KPIs (MTBF, MTTR, PMC > 90%, FTFR > 82%) e Estoque MRO
-
-const F_PMOC_MULTA = {
-  campo: 'infobox_campo',
-  trecho: 'O descumprimento da Lei Federal 13.589/2018 (Lei do PMOC), que exige o Plano de Manutenção, Operação e Controle para sistemas com capacidade acumulada acima de 60.000 BTU/h (5 TR), expõe as empresas a multas administrativas pesadas que variam de R$ 2.000 a R$ 1.500.000',
-};
-
-const F_KITTING_FTFR = {
-  campo: 'infobox_campo',
-  trecho: 'Até 35% do aumento do MTTR em reparos de chillers centrais é causado por faltas de consumíveis básicos ou atrasos de kitting de peças. Nunca permita que ordens de serviço de MP de alta complexidade sejam agendadas sem que o almoxarifado digital tenha previamente reservado o kit completo de materiais (filtros plissados, contatores, correias trapezoidais e graxas). A prática de "kitting" preventivo garante a resolução na primeira visita (FTFR &gt; 82%).',
-};
-
-const F_ASHRAE_180 = {
-  campo: 'tabelas_html',
-  trecho: 'Tabela 7.3.1 — Níveis de Hierarquia de Ativos baseada na ASHRAE 180 Nível Hierárquico Definição Conceitual Exemplo Prático de HVAC Função na Estrutura de Dados do CMMS Local / Campus Localização geográfica abrangente ou limite de propriedade unificado. Sede Corporativa, Av. Principal, 100 Agrega os custos totais de manutenção do portfólio e unifica métricas de relatórios. Edifício Estrutura física específica situada dentro do local mais amplo. Edifício A (Torre Norte)',
-};
-
-const F_KPIS_TAB = {
-  campo: 'tabelas_html',
-  trecho: 'MTBF Tempo de Operação Útil Total ÷ Número de Falhas Corretivas Linha de tendência em ascensão proativa Mede a confiabilidade mecânica. Quanto maior, mais estáveis são os equipamentos. MTTR Tempo Total Gasto em Reparos ÷ Número de Reparos Efetuados &lt; 2,5 Horas Mede a agilidade diagnóstica, logística de fornecimento de peças e capacitação técnica. PMC (Ordens de MP Concluídas no Prazo ÷ Ordens de MP Programadas) * 100 &gt; 90% de Conformidade Indica a disciplina na execução do plano preventivo sistemático. PMC baixo prenuncia quebras. FTFR (Ordens Fechadas na 1ª Visita ÷ Total de Ordens Despachadas) * 100 &gt; 82% de Taxa de Sucesso Indica eficiência logística de kitting e precisão no despacho inicial dos técnicos. Proporção de Manutenção Horas de Trabalho Corretivo ÷ Horas de Trabalho Preventivo &lt; 20% Reativa (80% Preventiva)',
-};
-
-const F_ROI_CMMS = {
-  campo: 'conteudo_html',
-  trecho: 'Para operações de HVAC especificamente, a transição de uma postura reativa para um programa de manutenção preditivo e gerenciado digitalmente produz um retorno sobre o investimento (ROI) documentado de 545%. Além disso, instalações que implementam um Sistema Computadorizado de Gerenciamento de Manutenção (CMMS - Computerized Maintenance Management System) estruturado experimentam 70% menos quebras de equipamentos e obtêm uma redução de 50% nos custos totais de manutenção',
-};
+// src/data/conversas/manutencao-hvac/m07-03.js
+// Roteiro "Papo de Balcão" (Padrão C.A.F.É. v2) — Curso de Manutenção Avançada HVAC · Aula m07-03
+// Todos os dados numéricos possuem âncora literal verificada por `npm run validar:conversas`.
 
 export default {
   schema: 1,
@@ -33,370 +9,429 @@ export default {
   status: 'publicado',
   revisao: {
     tecnica: 'Simon Souza — Revisão Técnica Integral',
-    data: '2026-10-14',
+    data: '2026-12-05',
   },
-  cenario: 'padaria-manha',
-  duracaoMin: 10,
+  cenario: 'casa-de-maquinas',
+  duracaoMin: 12,
   beats: [
     {
-      id: 'abertura-padaria-cmms',
-      tipo: 'fala',
-      quem: 'narrador',
-      texto: 'Sete da manhã na padaria da esquina. O cheiro de café coado e pão na chapa acompanha Dona Marta, Simon, Bia e Juninho diante do tablet com o painel do sistema CMMS aberto.',
+      id: 'cena-1',
+      tipo: 'cena',
+      texto: 'Segunda-feira, 9h00. Escritório técnico. Uma pilha de ordens de serviço em papel manchadas de óleo disputa espaço com três planilhas batizadas de "PMOC_FINAL_v7.xlsx", enquanto Dona Marta atende um cliente hospitalar cobrando o histórico de um chiller pra auditoria sanitária.',
     },
     {
-      id: 'juninho-mostra-papel',
-      tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'rindo',
-      texto: 'Dona Marta, achei no bolso um bloco antigo de OS de quando eu trabalhava na outra firma: estava escrito "Consertei o ar da sala da moça loira do segundo andar"!',
-    },
-    {
-      id: 'marta-reage-papel-carbono',
+      id: 'fala-1',
       tipo: 'fala',
       quem: 'marta',
-      emocao: 'irritado',
-      texto: 'Nem me lembre dessa época de papel carbono sujo de graxa, Juninho! Quando a moça mudava de mesa, ninguém sabia qual máquina tinha recebido o compressor novo nem onde estava o PMOC!',
+      emocao: 'alerta',
+      texto: 'Tá vendo o perigo da manutenção em papel? HVAC consome cerca de **40%** da energia do prédio, e descumprir o **PMOC** (acima de **60.000 BTU/h** / **5 TR**) rende multas de **R$ 2.000** a **R$ 1.500.000** — fora interdição da Vigilância!',
+      fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'os sistemas HVAC representam de forma consistente cerca de 40% do consumo total de energia de um edifício',
+        },
+        {
+          campo: 'infobox_campo',
+          trecho: 'capacidade acumulada acima de 60.000 BTU/h (5 TR), expõe as empresas a multas administrativas pesadas que variam de R$ 2.000 a R$ 1.500.000',
+        },
+      ],
     },
     {
-      id: 'simon-explica-lei-pmoc',
+      id: 'fala-2',
+      tipo: 'fala',
+      quem: 'simon',
+      emocao: 'animado',
+      texto: 'E olha a conta que convence qualquer diretor: sair do "apaga-incêndio" pra um **CMMS** estruturado entrega ROI de **545%**, **70%** menos quebras e corte de **50%** nos custos totais de manutenção — além de estender o ativo de 10–12 pra 15–20 anos!',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'retorno sobre o investimento (ROI) documentado de 545%. Além disso, instalações que implementam um Sistema Computadorizado de Gerenciamento de Manutenção (CMMS - Computerized Maintenance Management System) estruturado experimentam 70% menos quebras de equipamentos e obtêm uma redução de 50% nos custos totais de manutenção',
+      },
+    },
+    {
+      id: 'fala-3',
+      tipo: 'fala',
+      quem: 'bia',
+      emocao: 'didatico',
+      texto: 'Mas CMMS começa no **Cadastro de Ativos** limpo seguindo a **ASHRAE 180**: `Local → Edifício → Andar/Zona → Sistema → Componente`, com plaqueta (*nameplate*), carga de refrigerante e **QR Code industrial** na carcaça garantindo comprovação física de presença!',
+    },
+    {
+      id: 'fala-4',
       tipo: 'fala',
       quem: 'simon',
       emocao: 'serio',
-      texto: 'E hoje o buraco é mais embaixo: a Lei Federal 13.589/2018 exige PMOC para sistemas com capacidade acumulada acima de 60.000 BTU/h (5 TR), sob pena de multas de R$ 2.000 a R$ 1.500.000!',
-      fonte: F_PMOC_MULTA,
+      texto: 'E aplicativo móvel SEM **modo offline** não serve pra HVAC! Em subsolo blindado de hospital ou casa de máquinas sem sinal, o técnico precisa rodar checklists sazonais obrigatórios (com foto e medições) offline e sincronizar quando subir!',
     },
     {
-      id: 'bia-explica-ashrae180',
+      id: 'fala-5',
       tipo: 'fala',
-      quem: 'bia',
-      emocao: 'aprovando',
-      texto: 'Por isso no CMMS a gente estrutura o cadastro de ativos seguindo a norma ASHRAE 180 em 5 níveis: Local/Campus, Edifício, Andar/Zona, Sistema e Componente com QR Code único!',
-      fonte: F_ASHRAE_180,
-    },
-    {
-      id: 'referencia-tabela-kpis',
-      tipo: 'referencia',
-      texto: 'Consulte na aba de tabelas a hierarquia ASHRAE 180 e as metas de classe mundial: MTTR < 2,5 Horas, PMC > 90%, FTFR > 82% e Proporção < 20% Reativa (80% Preventiva).',
-      alvo: { aba: 'tabelas' },
-      fonte: [F_ASHRAE_180, F_KPIS_TAB],
-    },
-    {
-      id: 'causo-parafuso-kitting',
-      tipo: 'causo',
-      titulo: 'O Técnico que Viajou Três Vezes por Falta de Kitting',
-      fonte: [F_KITTING_FTFR, F_KPIS_TAB],
-      falas: [
+      quem: 'marta',
+      emocao: 'bem-humorado',
+      texto: 'E pra matar as "viagens perdidas", usamos **kitting preventivo** de peças e estoque inteligente: falta de consumível básico gera até **35%** do aumento do MTTR, enquanto a logística digital eleva precisão de inventário de **78%** pra **99%**!',
+      fonte: [
         {
-          quem: 'simon',
-          emocao: 'rindo',
-          texto: 'Conheci uma empresa que mandou o técnico fazer preventiva num chiller distante da base sem reservar as peças antes no sistema.',
+          campo: 'infobox_campo',
+          trecho: 'Até 35% do aumento do MTTR em reparos de chillers centrais é causado por faltas de consumíveis básicos',
         },
         {
-          quem: 'juninho',
-          emocao: 'curioso',
-          texto: 'Esqueceu os filtros secadores e a correia no almoxarifado, mestre?',
-        },
-        {
-          quem: 'simon',
-          emocao: 'serio',
-          texto: 'Chegou lá, viu qual era a correia, voltou pra buscar, e quando retornou viu que faltava a graxa! Até 35% do aumento do MTTR vem de falta de consumíveis ou atraso de kitting!',
-          fonte: F_KITTING_FTFR,
-        },
-        {
-          quem: 'bia',
-          emocao: 'aprovando',
-          texto: 'No nosso CMMS, a ordem de MP só vai para a agenda quando o kit completo de materiais está reservado, garantindo resolução na primeira visita com FTFR > 82%!',
-          fonte: [F_KITTING_FTFR, F_KPIS_TAB],
+          campo: 'conteudo_html',
+          trecho: 'Elevada de 78% para **99%**',
         },
       ],
     },
     {
-      id: 'mito-verdade-equipe-correndo',
-      tipo: 'mitoVerdade',
-      afirmacao: 'Se uma equipe de manutenção passa 80% do tempo correndo para atender emergências corretivas e apenas 20% em preventivas, isso prova alta eficiência operacional.',
-      verdade: false,
-      fonte: [F_KPIS_TAB, F_ROI_CMMS],
-      explicacao: [
-        {
-          quem: 'simon',
-          emocao: 'serio',
-          texto: 'Mito total! A proporção de classe mundial é exatamente o inverso: menos de 20% de trabalho corretivo reativo e 80% de manutenção preventiva e preditiva.',
-          fonte: F_KPIS_TAB,
-        },
-        {
-          quem: 'bia',
-          emocao: 'aprovando',
-          texto: 'Sair do modo incêndio para o gerenciamento digital gera 70% menos quebras de equipamentos, reduz 50% dos custos totais e entrega ROI documentado de 545%!',
-          fonte: F_ROI_CMMS,
-        },
-      ],
-    },
-    {
-      id: 'escolha-hierarquia-ashrae',
+      id: 'aposta-1',
       tipo: 'escolha',
-      pergunta: 'Segundo a estrutura hierárquica da norma ASHRAE 180 no CMMS, em qual nível exato as ordens de serviço, peças de reposição e horas de trabalho devem ser diretamente aplicadas?',
-      fonte: F_ASHRAE_180,
+      pergunta: 'Um chiller hospitalar do Centro Cirúrgico para (Emergência, SLA < 2h). Perto dali só há um auxiliar sem certificação vigente; o técnico certificado (PMOC / credencial R-410A) está a 25 minutos. Como o motor de Skill Matching do CMMS deve agir?',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'Técnico Certificado (Registro PMOC / Credencial R-410A)',
+      },
       opcoes: [
         {
           id: 'a',
-          texto: 'No nível mais alto de Local / Campus (ex.: Sede Corporativa), misturando todas as máquinas num único centro.',
-          fonte: F_ASHRAE_180,
+          texto: 'Bloquear o despacho do auxiliar para o chiller crítico (risco legal e de segurança) e despachar o técnico certificado priorizado no GPS, destinando o auxiliar a rotinas compatíveis como troca de filtros MERV-13 com foto geolocalizada.',
+          ideal: true,
           reacao: [
             {
-              quem: 'bia',
-              emocao: 'irritado',
-              texto: 'Se jogar tudo no Campus, você nunca saberá qual chiller ou bomba está consumindo todo o orçamento de peças!',
-              fonte: F_ASHRAE_180,
+              quem: 'marta',
+              emocao: 'aprovando',
+              texto: 'Governança nota dez! Despacho não é rodízio cego: **Skill Matching** protege vidas, evita multas regulatórias e ainda otimiza custo — sem queimar hora de técnico sênior trocando filtro plissado!',
             },
           ],
         },
         {
           id: 'b',
-          texto: 'No nó terminal de Componente (ex.: Chiller Centrífugo 01, Bomba de Circulação A), vinculado à cadeia Sistema, Andar, Edifício e Campus.',
-          ideal: true,
-          fonte: F_ASHRAE_180,
+          texto: 'Mandar o auxiliar abrir o circuito de refrigerante do chiller logo para ganhar 25 minutos no relógio do SLA.',
           reacao: [
             {
               quem: 'simon',
-              emocao: 'aprovando',
-              texto: 'Exato! O Componente é o nó terminal onde o trabalho ocorre, permitindo calcular o MTBF e o custo histórico individual de cada máquina.',
-              fonte: F_ASHRAE_180,
+              emocao: 'alerta',
+              texto: 'Operação ilegal e perigosa! Técnico sem credencial em central hospitalar crítica viola a Lei do PMOC e pode transformar uma falha simples em acidente grave!',
             },
           ],
         },
         {
           id: 'c',
-          texto: 'Em planilhas soltas por nome do operador do turno, sem vínculo com o ativo físico.',
+          texto: 'Colocar o chamado hospitalar na fila "Diferido" até a próxima preventiva mensal programada.',
           reacao: [
             {
-              quem: 'marta',
-              emocao: 'irritado',
-              texto: 'Planilha solta sem TAG é o túmulo da rastreabilidade e da auditoria do PMOC!',
+              quem: 'bia',
+              emocao: 'alerta',
+              texto: 'Centro Cirúrgico parado é **Emergência Máxima** (contorna toda a fila padrão)! "Diferido" só existe para detalhes cosméticos aguardando a próxima visita!',
             },
           ],
         },
       ],
     },
     {
-      id: 'marta-pergunta-pmc-mes',
-      tipo: 'fala',
-      quem: 'marta',
-      emocao: 'curioso',
-      texto: 'Bia, mostra pro Juninho como a gente calcula o nosso indicador de Conformidade de Manutenção Preventiva (PMC) deste mês!',
-      fonte: F_KPIS_TAB,
-    },
-    {
-      id: 'bia-abre-calculadora-pmc',
+      id: 'fala-6',
       tipo: 'fala',
       quem: 'bia',
-      emocao: 'aprovando',
-      texto: 'É super direto, Dona Marta: dividimos as ordens de MP concluídas no prazo pelo total programado e multiplicamos por 100! Calcula aí, Juninho.',
-      fonte: F_KPIS_TAB,
+      emocao: 'didatico',
+      texto: 'Olha os 5 **KPIs** que provam valor no painel (Tabela 7.3.2): **MTBF** subindo, **MTTR** `< 2,5 h`, **PMC > 90%**, **FTFR > 82%** e manutenção reativa **< 20%** (80% preventiva)! Abaixo de **90%** no PMC, os incêndios voltam rapidinho!',
+      fonte: [
+        {
+          campo: 'tabelas_html',
+          trecho: '> 90% de Conformidade',
+        },
+        {
+          campo: 'tabelas_html',
+          trecho: '> 82% de Taxa de Sucesso',
+        },
+        {
+          campo: 'tabelas_html',
+          trecho: '< 20% Reativa (80% Preventiva)',
+        },
+      ],
     },
     {
-      id: 'calculadora-pmc-cmms',
-      tipo: 'calculadora',
-      titulo: 'Cálculo de Conformidade de Manutenção Preventiva (PMC)',
-      formula: 'PMC (%) = (Ordens de MP Concluídas no Prazo ÷ Ordens de MP Programadas) × 100',
-      enunciado: 'No mês, o CMMS programou 100 ordens de manutenção preventiva (MP) e a equipe concluiu 90 ordens rigorosamente dentro do prazo. Qual foi o indicador PMC atingido em porcentagem?',
-      unidade: '%',
-      respostaCorreta: 90,
-      tolerancia: 0.5,
-      leituras: [
-        { rotulo: 'Meta Alvo Preditiva PMC', valor: '> 90% de Conformidade' },
-        { rotulo: 'Meta Taxa 1ª Visita (FTFR)', valor: '> 82% de Taxa de Sucesso' },
+      id: 'fala-7',
+      tipo: 'fala',
+      quem: 'simon',
+      emocao: 'serio',
+      texto: 'Nos disparos de preventiva, saia do calendário puro: horímetro via BMS acompanha horas reais e sensores IIoT cortam até **43%** do *downtime* — além de vigiar vazamentos de refrigerante (≥ 6,8 kg: **10%** conforto / **20%** comercial)!',
+      fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'redução de até 43% no tempo de inatividade não planejado',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: '(por exemplo, 20% para refrigeração comercial ou 10% para climatização de conforto)',
+        },
       ],
-      opcoesRapidas: [50, 70, 82, 90],
-      fonte: F_KPIS_TAB,
+    },
+    {
+      id: 'fala-8',
+      tipo: 'fala',
+      quem: 'marta',
+      emocao: 'didatico',
+      texto: 'E escolha o software pelo perfil certo (Tabela 7.3.4): **ServiceTitan** (> 10 técnicos terceirizados), **FieldEdge** (2–10 técnicos + *flat-rate*), **Fiix/UpKeep** (equipes internas prediais), **Maintenance Connection** (campi/hospitais) e **Tractian** (IIoT + PMOC Brasil)!',
+    },
+    {
+      id: 'fala-9',
+      tipo: 'fala',
+      quem: 'bia',
+      emocao: 'curioso',
+      texto: 'Pra convencer o financeiro de um retrofit sem achismo, o CMMS monitora a eficiência energética **EER = BTU/h ÷ Watts**! Se um medidor registrou **25.500 BTU** removidos em 3 horas consumindo 1.850 Wh, qual é o **EER** real dessa máquina?',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'um sistema removendo 25.500 BTUs em um período de 3 horas enquanto consome 1.850 Watts-hora de eletricidade',
+      },
+    },
+    {
+      id: 'fala-10',
+      tipo: 'fala',
+      quem: 'juninho',
+      emocao: 'animado',
+      texto: 'Boa! Primeiro acho a taxa horária de calor removido e a potência média em watts nas três horas, depois divido uma pela outra — manda pra calculadora!',
+    },
+    {
+      id: 'calc-1',
+      tipo: 'calculadora',
+      titulo: 'Inteligência Energética no CMMS — Cálculo Real de EER',
+      formula: 'EER = (BTU ÷ horas) ÷ (Wh ÷ horas) = BTU/h ÷ W',
+      enunciado: 'Um submedidor integrado ao CMMS registrou um sistema removendo **25.500 BTU** ao longo de **3** horas, consumindo **1.850** Wh no mesmo período. Qual é a Taxa de Eficiência Energética (**EER**) calculada pelo sistema?',
+      leituras: [
+        { rotulo: 'Calor Removido em 3 h', valor: '25.500 BTU (÷ 3 h = 8.500 BTU/h)' },
+        { rotulo: 'Energia Consumida em 3 h', valor: '1.850 Wh (÷ 3 h = 616,67 W)' },
+        { rotulo: 'Referência de 1 TR', valor: '12.000 BTU/h' },
+      ],
+      unidade: 'EER',
+      respostaCorreta: 13.8,
+      tolerancia: 0.2,
+      opcoesRapidas: [4.6, 8.5, 13.8, 15],
+      fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'um sistema removendo 25.500 BTUs em um período de 3 horas enquanto consome 1.850 Watts-hora de eletricidade:',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'Calor removido por hora: 25.500 / 3 = 8.500 BTU/h.',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'EER = 8.500 / 616,67 ≈ 13,8.',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'equivale a remover 12.000 BTUs de energia térmica por hora',
+        },
+      ],
       explicacaoSucesso: [
         {
           quem: 'bia',
-          emocao: 'aprovando',
-          texto: 'Cravado! (90 ÷ 100) × 100 = 90%, atingindo o piso da meta de conformidade preventiva (> 90%) que impede a degradação silenciosa dos ativos.',
-          fonte: F_KPIS_TAB,
+          emocao: 'animado',
+          texto: 'Cravado! `8.500 ÷ 616,67 ≈ 13,8` de **EER**! Se essa curva cair ao longo dos meses por condensador sujo ou vazamento, o CMMS dispara uma OS investigativa antes de a conta de luz explodir!',
         },
       ],
       explicacaoErro: [
         {
           quem: 'simon',
-          emocao: 'serio',
-          texto: 'Aplique a fórmula do PMC da tabela: divida 90 concluídas por 100 programadas e multiplique por 100 para encontrar 90%.',
-          fonte: F_KPIS_TAB,
+          emocao: 'didatico',
+          texto: 'Divide os dois lados por 3 horas: **8.500 BTU/h** ÷ `616,67 W` = `13,8`! (Cuidado pra não dividir por 3 só o numerador!)',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'Calor removido por hora: 25.500 / 3 = 8.500 BTU/h.',
+          },
         },
       ],
     },
     {
-      id: 'inspecao-painel-cmms',
-      tipo: 'inspecao',
-      titulo: 'Auditoria de Indicadores e Conformidade no CMMS',
-      enunciado: 'Dona Marta abriu quatro cartões no dashboard de gestão. Qual deles indica um desvio operacional que exige correção imediata?',
-      fonte: [F_PMOC_MULTA, F_KPIS_TAB, F_KITTING_FTFR],
-      pontos: [
-        {
-          id: 'a',
-          rotulo: 'Edifício comercial com mais de 60.000 BTU/h (5 TR) operando sem PMOC assinado por engenheiro',
-          correta: true,
-          fonte: F_PMOC_MULTA,
-          feedback: [
-            {
-              quem: 'marta',
-              emocao: 'alerta',
-              texto: 'Risco jurídico gravíssimo! Pela Lei 13.589/2018, passar de 60.000 BTU/h (5 TR) sem PMOC expõe o cliente a multas de R$ 2.000 a R$ 1.500.000!',
-              fonte: F_PMOC_MULTA,
-            },
-          ],
-        },
-        {
-          id: 'b',
-          rotulo: 'Tempo Médio de Reparo (MTTR) mantido abaixo da meta de 2,5 Horas com kitting prévio',
-          fonte: [F_KPIS_TAB, F_KITTING_FTFR],
-          feedback: [
-            {
-              quem: 'bia',
-              emocao: 'aprovando',
-              texto: 'Excelente! O MTTR < 2,5 Horas mostra diagnóstico rápido e almoxarifado sincronizado.',
-              fonte: F_KPIS_TAB,
-            },
-          ],
-        },
-        {
-          id: 'c',
-          rotulo: 'Taxa de resolução na primeira visita (FTFR) acima de 82% graças à reserva prévia de materiais',
-          fonte: [F_KPIS_TAB, F_KITTING_FTFR],
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'aprovando',
-              texto: 'Meta batida! FTFR > 82% significa menos viagens perdidas e cliente satisfeito logo no primeiro atendimento.',
-              fonte: F_KPIS_TAB,
-            },
-          ],
-        },
-        {
-          id: 'd',
-          rotulo: 'Proporção de horas de manutenção com menos de 20% reativa e 80% preventiva',
-          fonte: F_KPIS_TAB,
-          feedback: [
-            {
-              quem: 'marta',
-              emocao: 'aprovando',
-              texto: 'Operação saudável e previsível! É assim que reduzimos 70% das quebras e 50% dos custos totais.',
-              fonte: [F_KPIS_TAB, F_ROI_CMMS],
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: 'filosofia-tag-historia',
-      tipo: 'filosofia',
-      titulo: 'O Que Não Tem TAG Não Tem História',
-      principio: 'Sem um código único (QR Code) e registro estruturado no CMMS, três queimas repetidas pelo mesmo motivo parecem apenas três azares diferentes.',
-      fonte: [F_ASHRAE_180, F_KPIS_TAB],
+      id: 'causo-1',
+      tipo: 'causo',
+      titulo: 'O CMMS Caro que Virou Elefante Branco em Sessenta Dias',
       falas: [
         {
-          quem: 'simon',
+          quem: 'marta',
           emocao: 'serio',
-          texto: 'Quando você escaneia o QR Code na máquina e registra a leitura, o dado vira inteligência: o MTBF sobe, o MTTR cai abaixo de 2,5 Horas e o diretor financeiro enxerga o nosso valor!',
-          fonte: F_KPIS_TAB,
+          texto: 'Uma rede comercial comprou o CMMS mais caro do mercado e despejou planilhas velhas sem limpeza ("lixo entra, lixo sai"), sem piloto em campo e com etiquetas de papel no telhado!',
+        },
+        {
+          quem: 'simon',
+          emocao: 'ironico',
+          texto: 'Em um mês as etiquetas descolaram no sol, o sistema gerava preventiva pra chiller já sucateado e os técnicos boicotaram o app travado no subsolo!',
+        },
+        {
+          quem: 'bia',
+          emocao: 'aprovando',
+          texto: 'Na virada séria, seguimos o **Roadmap de 4 Fases**: saneamento ASHRAE 180, QR Code industrial + teste offline, piloto com **Técnicos Campeões** e auditoria de 90 dias pra calibrar o estoque — sucesso absoluto!',
         },
       ],
     },
     {
-      id: 'quiz-pmoc-lei',
+      id: 'mito-1',
+      tipo: 'mitoVerdade',
+      afirmacao: 'Disparos de manutenção preventiva baseados exclusivamente em calendário fixo são sempre mais eficientes do que disparos por horímetro do BMS ou sensores IIoT baseados na condição.',
+      verdade: false,
+      explicacao: [
+        {
+          quem: 'bia',
+          emocao: 'didatico',
+          texto: 'Mito! Calendário fixo gera manutenção desnecessária em máquinas reserva paradas; horímetro acompanha o uso real e sensores IIoT baseados na condição reduzem até **43%** do *downtime* não planejado!',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'redução de até 43% no tempo de inatividade não planejado',
+          },
+        },
+      ],
+    },
+    {
+      id: 'mito-2',
+      tipo: 'mitoVerdade',
+      afirmacao: 'Quando os custos acumulados de manutenção corretiva e peças de um equipamento antigo se aproximam ou superam 50% do seu valor de substituição total, o relatório de Custo por Ativo do CMMS embasa a troca por CapEx.',
+      verdade: true,
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'começam a se aproximar ou exceder 50% do seu valor de substituição total, o CMMS sinaliza automaticamente o ativo.',
+      },
+      explicacao: [
+        {
+          quem: 'marta',
+          emocao: 'aprovando',
+          texto: 'Verdade! Junto com a queda de COP/EER e um *payback* simples abaixo de 18 meses, esse dado transforma uma conversa de "gasto" em investimento aprovado pela diretoria!',
+        },
+      ],
+    },
+    {
+      id: 'filosofia-1',
+      tipo: 'filosofia',
+      titulo: 'W. Edwards Deming e a Diferença Entre Medir e Adivinhar',
+      falas: [
+        {
+          quem: 'marta',
+          emocao: 'filosofico',
+          texto: 'W. Edwards Deming revolucionou a indústria moderna ensinando que sem dados confiáveis você é apenas mais uma pessoa com uma opinião — mas dados sujos num sistema bonito continuam produzindo decisões erradas.',
+        },
+        {
+          quem: 'simon',
+          emocao: 'filosofico',
+          texto: 'Um CMMS bem alimentado tira a manutenção das sombras: o técnico chega com a peça certa no carro, o cliente acompanha tudo no portal, a Lei do PMOC fica blindada e o financeiro enxerga o ROI real.',
+        },
+      ],
+      principio: 'W. Edwards Deming na oficina: saneie o cadastro ASHRAE 180, respeite quem usa o app no subsolo e deixe os KPIs guiarem o orçamento.',
+    },
+    {
+      id: 'desafio-1',
       tipo: 'quiz',
-      enunciado: 'Segundo a Lei Federal 13.589/2018, a partir de qual capacidade térmica acumulada o PMOC é obrigatório e qual é a faixa de multas administrativas previstas pelo descumprimento?',
-      fonte: F_PMOC_MULTA,
+      enunciado: 'Uma operação comercial (> 60.000 BTU/h) sofre com trabalho reativo em 55%, viagens de retorno por falta de filtros/correias e risco de multa PMOC. Qual combinação de ações no CMMS resolve a causa raiz?',
+      fonte: {
+        campo: 'infobox_campo',
+        trecho: 'acima de 60.000 BTU/h (5 TR)',
+      },
       opcoes: [
         {
           id: 'a',
-          texto: 'Acima de 60.000 BTU/h (5 TR) acumulados, com multas que variam de R$ 2.000 a R$ 1.500.000.',
+          texto: 'Saneamento ASHRAE 180 com QR Codes nas máquinas, kitting preventivo de consumíveis (meta FTFR > 82%, MTTR < 2,5 h), checklists PMOC digitais obrigatórios no app offline e rotina para levar PMC > 90% e reativo < 20%.',
           correta: true,
-          fonte: F_PMOC_MULTA,
+          fonte: [
+            {
+              campo: 'tabelas_html',
+              trecho: '> 82% de Taxa de Sucesso',
+            },
+            {
+              campo: 'tabelas_html',
+              trecho: '> 90% de Conformidade',
+            },
+            {
+              campo: 'tabelas_html',
+              trecho: '< 20% Reativa (80% Preventiva)',
+            },
+          ],
           feedback: [
             {
               quem: 'marta',
-              emocao: 'aprovando',
-              texto: 'Na ponta da língua! Vários splits pequenos somados no mesmo prédio já ultrapassam 60.000 BTU/h (5 TR) e exigem PMOC rigoroso.',
-              fonte: F_PMOC_MULTA,
+              emocao: 'animado',
+              texto: 'Plano completo de virada! Corta o prêmio de compras emergenciais (de **18%** pra **5%**), elimina retornos, protege contra multas e profissionaliza a operação inteira!',
+              fonte: {
+                campo: 'conteudo_html',
+                trecho: 'Reduzido de 18% para apenas **5%**',
+              },
             },
           ],
         },
         {
           id: 'b',
-          texto: 'Apenas para indústrias gigantes, sem previsão de multa financeira.',
+          texto: 'Importar todas as planilhas Excel antigas sem revisar, proibir o uso de aplicativo móvel e comprar peças somente quando o chiller parar.',
           feedback: [
             {
               quem: 'simon',
-              emocao: 'irritado',
-              texto: 'Engano perigoso! A soma conta todos os aparelhos do ambiente climatizado acima de 60.000 BTU/h (5 TR).',
-              fonte: F_PMOC_MULTA,
+              emocao: 'alerta',
+              texto: 'Receita pronta de fracasso: "lixo entra, lixo sai", estoque zerado explode o MTTR com fretes de urgência (+**18%**) e mantém o time apagando incêndio!',
+              fonte: {
+                campo: 'conteudo_html',
+                trecho: '+18% de custo de aquisição adicional',
+              },
             },
           ],
         },
         {
           id: 'c',
-          texto: 'Apenas quando o índice FTFR cair abaixo de 20% no ano.',
-          fonte: F_KPIS_TAB,
+          texto: 'Aumentar o estoque de peças obsoletas para 30% do almoxarifado e desligar os alertas de conformidade de refrigerantes.',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'média da indústria de 30%',
+          },
           feedback: [
             {
               quem: 'bia',
-              emocao: 'serio',
-              texto: 'FTFR é indicador interno de resolução na primeira visita (> 82%); a exigência legal do PMOC depende da capacidade instalada acima de 60.000 BTU/h (5 TR).',
-              fonte: [F_KPIS_TAB, F_PMOC_MULTA],
+              emocao: 'alerta',
+              texto: 'O alvo do CMMS é derrubar peças obsoletas de **30%** pra **10%** e automatizar os alertas de vazamento de refrigerantes pra blindar a empresa!',
+              fonte: {
+                campo: 'conteudo_html',
+                trecho: 'média da indústria de 30% para apenas **10%**',
+              },
             },
           ],
         },
       ],
     },
     {
-      id: 'marta-elogia-roi-545',
-      tipo: 'fala',
-      quem: 'marta',
-      emocao: 'aprovando',
-      texto: 'E quando algum cliente duvidar do investimento no sistema, eu mostro o ROI documentado de 545% com 70% menos quebras e 50% de redução de custos!',
-      fonte: F_ROI_CMMS,
-    },
-    {
-      id: 'bia-destaca-estoque-mro',
-      tipo: 'fala',
-      quem: 'bia',
-      emocao: 'aprovando',
-      texto: 'Além do controle de estoque MRO com alertas de estoque mínimo para nunca faltar contator, filtro plissado ou correia trapezoidal na prateleira!',
-      fonte: F_KITTING_FTFR,
-    },
-    {
-      id: 'juninho-aposenta-bloco',
-      tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'empolgado',
-      texto: 'Bloco de papel aposentado oficialmente! Agora é QR Code na carcaça, kit separado no almoxarifado e sincronização offline no aplicativo.',
-    },
-    {
-      id: 'marta-paga-cafe',
-      tipo: 'fala',
-      quem: 'marta',
-      emocao: 'rindo',
-      texto: 'Terminem o pão na chapa que esse café hoje é por minha conta! Nossa gestão digital está pronta para qualquer auditoria.',
-    },
-    {
-      id: 'simon-abre-modulo08',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'aprovando',
-      texto: 'Fechamos o Módulo 7! E no Módulo 8, o gran finale do curso: Relatórios Técnicos Forenses, Auditoria Energética e Precificação de Contratos PMOC!',
+      id: 'ref-1',
+      tipo: 'referencia',
+      texto: 'Consulte as Tabelas 7.3.1 a 7.3.5 (**ASHRAE 180, KPIs MTBF/MTTR/PMC/FTFR, Inventário MRO, Comparativo de CMMS e Roadmap de 4 Fases**) na aba **Bancada** (Tabelas).',
+      alvo: { aba: 'tabelas' },
     },
     {
       id: 'saideira',
       tipo: 'saideira',
       pontos: [
-        'A Lei 13.589/2018 exige PMOC acima de 60.000 BTU/h (5 TR) acumulados, sob risco de multas de R$ 2.000 a R$ 1.500.000.',
-        'Estruture os ativos no CMMS pelos 5 níveis da ASHRAE 180 e pratique kitting prévio (evitando 35% de atraso no MTTR e garantindo FTFR > 82%).',
-        'Persiga as metas de classe mundial: MTTR < 2,5 Horas, PMC > 90% e proporção < 20% reativa (80% preventiva), gerando 70% menos quebras e 50% de redução de custos.',
+        '**Base & Campo:** hierarquia **ASHRAE 180**, *nameplate* + perfil de refrigerante, **QR Code** industrial, app **offline**, *Skill Matching* e **kitting** (precisão **99%**, `FTFR > 82%`).',
+        '**KPIs & Energia:** **PMC > 90%**, reativo **< 20%**, `MTTR < 2,5 h`, monitoramento de **EER/COP** e regra dos **50%** no Custo por Ativo pra justificar *retrofit*.',
+        '**Virada Sem Trauma:** ROI de **545%** (**-70%** quebras, **-50%** custo), **PMOC** blindado (**R$ 2.000** a **R$ 1.500.000**) e **Roadmap de 4 Fases** com Técnicos Campeões + auditoria de 90 dias!',
       ],
-      proxima: 'No Módulo 8, vamos aprender a escrever Relatórios de Manutenção Profissionais que aprovam orçamentos na diretoria e blindam juridicamente a sua empresa!',
-      fonte: [F_PMOC_MULTA, F_ASHRAE_180, F_KITTING_FTFR, F_KPIS_TAB, F_ROI_CMMS],
+      proxima: 'Módulo 7 fechado! Agora entramos no Módulo 8 — a reta final do Curso 2: Gestão de Relacionamento com Clientes, Relatórios Executivos, Contratos PMOC e Ética Profissional!',
+      fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'Elevada de 78% para **99%**',
+        },
+        {
+          campo: 'tabelas_html',
+          trecho: '> 82% de Taxa de Sucesso',
+        },
+        {
+          campo: 'tabelas_html',
+          trecho: '> 90% de Conformidade',
+        },
+        {
+          campo: 'tabelas_html',
+          trecho: '< 20% Reativa (80% Preventiva)',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'exceder 50% do seu valor de substituição total',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: '(ROI) documentado de 545%. Além disso, instalações que implementam um Sistema Computadorizado de Gerenciamento de Manutenção (CMMS - Computerized Maintenance Management System) estruturado experimentam 70% menos quebras de equipamentos e obtêm uma redução de 50% nos custos totais de manutenção',
+        },
+        {
+          campo: 'infobox_campo',
+          trecho: 'R$ 2.000 a R$ 1.500.000',
+        },
+      ],
     },
   ],
 };

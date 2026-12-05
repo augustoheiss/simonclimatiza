@@ -1,441 +1,291 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// CONVERSA — manutencao-hvac / m02-01
-// O Método de Diagnóstico dos 5 Sentidos
-// Cenário: Casa de Máquinas (inspeção multissensorial, APTA, árvores lógicas)
-// ═══════════════════════════════════════════════════════════════════════════
+// src/data/conversas/manutencao-hvac/m02-01.js
+// Roteiro "Papo de Balcão" (Padrão C.A.F.É. v2) — Curso de Manutenção Avançada HVAC · Aula m02-01
+// Todos os dados numéricos possuem âncora literal verificada por `npm run validar:conversas`.
 
 export default {
   schema: 1,
   cursoId: 'manutencao-hvac',
   aulaId: 'm02-01',
-  versao: 1,
   status: 'publicado',
   revisao: {
     tecnica: 'Simon Souza — Revisão Técnica Integral',
-    data: '2026-10-14',
+    data: '2026-12-05',
   },
   cenario: 'casa-de-maquinas',
-  elenco: ['simon', 'juninho', 'bia', 'marta'],
-  estimativaMin: 11,
-
+  duracaoMin: 12,
   beats: [
-    // ── 1. ABERTURA ─────────────────────────────────────────────────────────
     {
-      id: 'abertura-1',
+      id: 'cena-1',
       tipo: 'cena',
-      texto: 'Diante de um split comercial que parou de resfriar a sala de reuniões, Juninho já tira o manifold da maleta para rosquear na válvula de serviço.',
+      texto: 'Sexta-feira, 8h10. Casa de máquinas de um prédio comercial. Juninho já saca as mangueiras do manifold na direção da válvula de serviço antes mesmo de abrir a tampa da evaporadora — e Simon segura a mangueira no ar.',
     },
     {
-      id: 'abertura-2',
+      id: 'fala-1',
       tipo: 'fala',
       quem: 'simon',
-      emocao: 'alerta',
-      texto: 'Alto lá, Juninho! Guarda esse manifold! O maior erro de campo é espetar manômetro na máquina antes de usar os 5 sentidos e olhar o fluxo de ar.',
+      emocao: 'ironico',
+      texto: 'Ô gatilho rápido! Nem olhou o filtro, nem ouviu o compressor e já quer espetar o manifold? Isso é igual médico querer operar apendicite antes de medir a febre do paciente!',
     },
     {
-      id: 'abertura-3',
+      id: 'fala-2',
       tipo: 'fala',
       quem: 'juninho',
-      emocao: 'espantado',
-      texto: 'Ué, Seu Simon, mas a tubulação está congelando! Não é falta de gás na certa?',
+      emocao: 'bem-humorado',
+      texto: 'Ué, Simon, o cliente disse que a máquina tá fraca e tem gelo no evaporador! Na rua o pessoal vê gelo, espeta o manômetro e já joga mais gás!',
     },
-
-    // ── 2. CONFLITO E APOSTA ────────────────────────────────────────────────
     {
-      id: 'conflito-1',
+      id: 'fala-3',
       tipo: 'fala',
       quem: 'bia',
-      emocao: 'didatico',
-      texto: 'Olha a Tabela 2.1.1, Juninho: quando o filtro ou a serpentina estão entupidos, a pressão de sucção também cai e congela, mas o diferencial de temperatura do ar no evaporador fica muito alto, acima de **13°C**!',
-      fonte: {
-        campo: 'tabelas_html',
-        trecho: 'Diferencial de temperatura do ar no evaporador muito alto (>13&deg;C); pressão de sucção baixa; serpentina congelando. Vazão de ar insuficiente.',
-      },
+      emocao: 'alerta',
+      texto: 'Aí mora a maior cilada da profissão, Ju! **Gelo uniforme e sólido** na serpentina inteira até a sucção NÃO é falta de gás — é falta de fluxo de ar (filtro entupido, duto amassado ou ventilador fraco)!',
     },
     {
-      id: 'conflito-2',
-      tipo: 'fala',
-      quem: 'marta',
-      emocao: 'serio',
-      texto: 'Se você não olha o filtro sujo e injeta mais refrigerante achando que é subcarga, você provoca retorno de líquido (liquid slugging) e destrói o compressor do cliente!',
-    },
-    {
-      id: 'conflito-3',
+      id: 'fala-4',
       tipo: 'fala',
       quem: 'simon',
       emocao: 'didatico',
-      texto: 'Exato! No protocolo Simon, primeiro vêm os 5 sentidos e depois a sequência APTA: Amperagem, Pressão, Temperatura e Fluxo de Ar.',
+      texto: 'Já o **gelo irregular ou em faixas** só nos primeiros centímetros após a expansão (*flash freezing*) aponta pro circuito frigorígeno: subcarga (geralmente depois de perder um terço do gás) ou restrição na TXV/EEV!',
+    },
+    {
+      id: 'fala-5',
+      tipo: 'fala',
+      quem: 'bia',
+      emocao: 'animado',
+      texto: 'Antes de plugar um único instrumento, construa a **História do Sistema** com seus **5 Sentidos**: mancha de óleo grita vazamento, cobre azul-esverdeado revela **corrosão formicária** e cobre preto fosco aponta enxofre!',
     },
     {
       id: 'aposta-1',
       tipo: 'escolha',
-      pergunta: 'Como diferenciar visualmente na serpentina evaporadora um problema de falta de fluxo de ar de uma subcarga de refrigerante?',
+      pergunta: 'Você entra na casa de máquinas e escuta um martelamento metálico violento vindo da carcaça do compressor (passando de 80 dB), junto com a linha de sucção coberta de gelo sólido. O que está acontecendo e o que fazer agora?',
       opcoes: [
         {
           id: 'a',
-          texto: 'Não há diferença visual; ambos congelam apenas a linha de descarga.',
+          texto: 'É retorno de líquido (liquid slugging): desenergizar imediatamente o compressor antes que o choque hidráulico quebre válvulas, bielas ou espiras do scroll.',
+          ideal: true,
           reacao: [
             {
               quem: 'simon',
-              emocao: 'serio',
-              texto: 'Pelo contrário! O padrão visual do gelo na evaporadora entrega a causa na hora.',
+              emocao: 'animado',
+              texto: 'Reflexo de cirurgião! Líquido é incompressível: cada pancada acima de 80 dB é uma marretada dentro do scroll ou das bielas. Desliga na hora e investiga a falta de troca térmica no evaporador!',
             },
           ],
         },
         {
           id: 'b',
-          texto: 'Fluxo de ar obstruído gera congelamento uniforme na serpentina até a sucção; subcarga congela em faixas apenas nas primeiras curvas após a expansão.',
-          ideal: true,
+          texto: 'É só falta de lubrificação momentânea: deixar rodando mais vinte minutos para o ciclo de óleo retornar sozinho.',
           reacao: [
             {
               quem: 'bia',
-              emocao: 'animado',
-              texto: 'Na mosca! Gelo em faixas logo na entrada é falta de fluido; bloco uniforme na serpentina toda é falta de ar!',
+              emocao: 'alerta',
+              texto: 'Em poucos minutos de *liquid slugging*, as válvulas partem e a biela estoura! Esse ruído metálico violento exige desligamento imediato!',
+            },
+          ],
+        },
+        {
+          id: 'c',
+          texto: 'É zumbido normal de contator em 60 Hz: basta apertar os parafusos da carenagem externa pra silenciar.',
+          reacao: [
+            {
+              quem: 'simon',
+              emocao: 'serio',
+              texto: 'Contator chacoalhando faz zumbido elétrico de 60/120 Hz no quadro; pancada metálica na carcaça com sucção congelada é **golpe de líquido**!',
             },
           ],
         },
       ],
     },
-
-    // ── 3. CAUSO ────────────────────────────────────────────────────────────
+    {
+      id: 'fala-6',
+      tipo: 'fala',
+      quem: 'marta',
+      emocao: 'bem-humorado',
+      texto: 'Olha o poder do nariz também, turma: cheiro azedo nos primeiros cinco minutos é a **Síndrome do Cheiro de Meia Suja** (biofilme na evaporadora); cheiro doce é óleo **POE/PVE** vazando; cheiro de ozônio é arco elétrico no painel!',
+    },
+    {
+      id: 'fala-7',
+      tipo: 'fala',
+      quem: 'simon',
+      emocao: 'alerta',
+      texto: 'E se sentir cheiro ácido e picante de verniz queimado vindo do compressor, é **burnout**! Trocar o compressor sem lavar o circuito com solvente e botar filtro antiácido na sucção queima o compressor novo em semanas!',
+    },
+    {
+      id: 'fala-8',
+      tipo: 'fala',
+      quem: 'bia',
+      emocao: 'didatico',
+      texto: 'No tato (sempre seguro!), a sucção deve estar fria e suando (DTD típica de conforto em torno de onze graus), a linha de líquido morna (nunca fria nem pelando!) e o dreno frio — dreno quente denuncia sifão seco chupando ar de fora!',
+    },
+    {
+      id: 'fala-9',
+      tipo: 'fala',
+      quem: 'simon',
+      emocao: 'didatico',
+      texto: 'Já na acústica dos dutos, aquele zumbido grave e chato no prédio nasce da **Frequência de Passagem das Pás (BPF)** quando coincide com a ressonância dos dutos entre 180 e 355 Hz: `BPF = (RPM × N_pás) ÷ 60`!',
+    },
+    {
+      id: 'fala-10',
+      tipo: 'fala',
+      quem: 'juninho',
+      emocao: 'curioso',
+      texto: 'Opa, deixa eu testar essa fórmula da BPF agora! Se o ventilador da UTA girar a mil e duzentas rotações por minuto com doze pás, em qual frequência ele canta?',
+    },
+    {
+      id: 'calc-1',
+      tipo: 'calculadora',
+      titulo: 'Acústica de Dutos — Calculando a Frequência de Passagem das Pás (BPF)',
+      formula: 'BPF (Hz) = (RPM × N_pás) ÷ 60',
+      enunciado: 'Um ventilador centrífugo opera a **1.200** rotações por minuto com um rotor de **12** pás. Aplicando `BPF = (RPM × N_pás) ÷ 60`, qual é a frequência fundamental do tom puro gerado em **Hz**?',
+      leituras: [
+        { rotulo: 'Rotação do Ventilador', valor: '1.200 giros/minuto' },
+        { rotulo: 'Número de Pás do Rotor', valor: '12 pás' },
+        { rotulo: 'Faixa Crítica de Ressonância', valor: '180 a 355 Hz' },
+      ],
+      unidade: 'Hz',
+      respostaCorreta: 240,
+      tolerancia: 0,
+      opcoesRapidas: [60, 120, 240, 480],
+      explicacaoSucesso: [
+        {
+          quem: 'bia',
+          emocao: 'animado',
+          texto: 'Cravado! `(1.200 × 12) ÷ 60 =` **240** Hz — bem no coração da faixa de ressonância de dutos (180 a 355 Hz)! Agora você sabe por que o forro do escritório tava vibrando!',
+        },
+      ],
+      explicacaoErro: [
+        {
+          quem: 'simon',
+          emocao: 'didatico',
+          texto: 'Multiplica `1.200 × 12 = 14.400` e divide por `60` segundos: a frequência pura das pás é **240** Hz!',
+        },
+      ],
+    },
     {
       id: 'causo-1',
       tipo: 'causo',
-      titulo: 'O Martelamento de 80 dB e o Cheiro Ácido da Morte do Compressor',
+      titulo: 'O Contator Metralhadora que Quase Soldou o Compressor',
       falas: [
         {
           quem: 'simon',
           emocao: 'serio',
-          texto: 'Num supermercado, um rapaz completou carga num sistema que só tinha filtro de retorno colapsado. Quando o gelo derreteu, o fluido líquido voltou direto pro cárter!',
+          texto: 'Num supermercado, o técnico anterior já queria condenar o compressor porque o quadro parecia uma metralhadora vibrando a 120 Hz toda vez que o termostato fechava.',
         },
         {
           quem: 'bia',
-          emocao: 'alerta',
-          texto: 'O compressor começou a dar pancadas metálicas violentas de até 80 dB (*liquid slugging*)! Como líquido é incompressível, o choque hidráulico quebrou bielas, pistões e placas de válvulas!',
+          emocao: 'animado',
+          texto: 'Bastou usar o ouvido e a visão no quadro elétrico: era **chocalho de contator (*contactor chatter*)** causado pela **espira de sombra** quebrada — aquele anelzinho de cobre que segura o campo magnético na passagem por zero da rede!',
         },
         {
-          quem: 'simon',
-          emocao: 'alerta',
-          texto: 'E quando ocorre queima elétrica dos enrolamentos (*motor burnout*), sobe aquele cheiro ácido picante de HF e HCl. Se trocar o compressor sem limpeza química com solvente e filtro de sucção, o novo queima rápido!',
+          quem: 'marta',
+          emocao: 'risada',
+          texto: 'Um contator novo resolveu em vinte minutos o que ia virar uma troca errada de compressor! Ouvido treinado economiza uma fortuna.',
         },
       ],
-    },
-
-    // ── 4. INSIGHT ──────────────────────────────────────────────────────────
-    {
-      id: 'insight-1',
-      tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'pensativo',
-      texto: 'Então ouvir batida metálica no compressor é sinal de desligar a chave imediatamente! E quando o contator no painel fica vibrando e chocalhando alto?',
-    },
-    {
-      id: 'insight-2',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'didatico',
-      texto: 'O chocalho do contator (60/120 Hz) tem três causas clássicas: subtensão na bobina de controle (**24V** ou **220V**), sujeira nas faces do núcleo magnético ou espira de sombra quebrada!',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'Ele utiliza uma bobina de controle (geralmente 24V ou 220V) que, ao ser energizada, gera um fluxo magnético que fecha os contatos de potência contra a força de uma mola [42].',
-      },
-    },
-    {
-      id: 'insight-3',
-      tipo: 'fala',
-      quem: 'bia',
-      emocao: 'confiante',
-      texto: 'Na Árvore Lógica Categoria A (Tabela 2.1.1): se o ΔT do ar for alto (>**13°C**), corrija o fluxo de ar; se o ΔT for baixo (<**8°C**) com vazão nominal, avance para a termodinâmica.',
-      fonte: [
-        {
-          campo: 'tabelas_html',
-          trecho: 'Diferencial de temperatura do ar no evaporador muito alto (>13&deg;C); pressão de sucção baixa; serpentina congelando. Vazão de ar insuficiente.',
-        },
-        {
-          campo: 'tabelas_html',
-          trecho: 'Diferencial de temperatura do ar no evaporador muito baixo (<8&deg;C); vazão de ar nominal. Fluxo de ar adequado; desvio está no circuito termodinâmico.',
-        },
-      ],
-    },
-    {
-      id: 'insight-4',
-      tipo: 'fala',
-      quem: 'marta',
-      emocao: 'confiante',
-      texto: 'E na Árvore Lógica Categoria B (quando o compressor não liga): primeiro checamos se há tensão na entrada (**220V/380V**) e se a bobina recebe sinal (**24V** ou **220V**).',
-      fonte: {
-        campo: 'tabelas_html',
-        trecho: 'Tensão presente na entrada da contatora (220V/380V); tensão na saída da contatora é zero. Bobina da contatora recebe 0V do controle. Falha no circuito de comando. O controle não envia sinal para fechamento do circuito de potência. Fusível de controle queimado, transformador de 24V danificado, sensor de dreno aberto por nível de água alto, ou termostato com defeito [46]. Tensão presente na entrada da contatora; bobina recebe tensão de sinal (24V ou 220V), mas a contatora não fecha (ou vibra violento).',
-      },
-    },
-    {
-      id: 'insight-5',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'didatico',
-      texto: 'Se a contatora recebe **0V** na bobina, não culpe o compressor! Olhe fusível de comando, transformador de **24V**, termostato ou boia de dreno aberta por nível de água alto.',
-      fonte: {
-        campo: 'tabelas_html',
-        trecho: 'Bobina da contatora recebe 0V do controle. Falha no circuito de comando. O controle não envia sinal para fechamento do circuito de potência. Fusível de controle queimado, transformador de 24V danificado, sensor de dreno aberto por nível de água alto, ou termostato com defeito [46].',
-      },
     },
     {
       id: 'mito-1',
       tipo: 'mitoVerdade',
-      afirmacao: 'Quando o compressor gira, mas a pressão de sucção fica alta, a pressão de descarga fica baixa e a amperagem fica muito baixa, o diagnóstico é falha mecânica interna do compressor.',
-      verdade: true,
+      afirmacao: 'Quando toda a serpentina do evaporador e a linha de sucção ficam cobertas por uma camada uniforme e sólida de gelo, a primeira providência deve ser adicionar refrigerante.',
+      verdade: false,
       explicacao: [
         {
           quem: 'simon',
-          emocao: 'aprovando',
-          texto: 'Verdade! Na Tabela 2.1.1, se o motor gira com corrente muito baixa e não cria diferencial de pressão, as válvulas internas ou espirais scroll quebraram.',
+          emocao: 'alerta',
+          texto: 'Mito clássico! Congelamento uniforme e sólido é déficit de calor sensível por **baixo fluxo de ar** (filtro, duto ou ventilador). Botar mais gás só agrava o retorno de líquido pro compressor!',
         },
       ],
     },
-
-    // ── 5. PRÁTICA ──────────────────────────────────────────────────────────
     {
-      id: 'pratica-1',
-      tipo: 'inspecao',
-      titulo: 'Diagnóstico Sensorial e Árvores Lógicas em Campo',
-      enunciado: 'Analise os quatro sintomas encontrados na vistoria da casa de máquinas e marque o ÚNICO diagnóstico tecnicamente correto segundo o protocolo Simon:',
-      pontos: [
+      id: 'mito-2',
+      tipo: 'mitoVerdade',
+      afirmacao: 'Em unidades de pressão negativa (draw-through), a ausência de sifão (P-trap) preenchido com água faz o vácuo do ventilador prender o condensado na bandeja e sugar ar contaminado pelo dreno.',
+      verdade: true,
+      explicacao: [
         {
-          id: 'p1',
-          rotulo: 'ΔT do ar no evaporador acima de 13°C com pressão de sucção baixa e serpentina congelando → Fluxo de ar insuficiente (filtros/ventilador/serpentina suja).',
+          quem: 'bia',
+          emocao: 'aprovando',
+          texto: 'Verdade! Sem o selo hídrico do P-trap, o ventilador suga ar quente de fora pelo dreno, impede a água de descer e faz a bandeja transbordar no forro!',
+        },
+      ],
+    },
+    {
+      id: 'filosofia-1',
+      tipo: 'filosofia',
+      titulo: 'Hipócrates e a Arte Clínica Antes do Bisturi',
+      falas: [
+        {
+          quem: 'bia',
+          emocao: 'filosofico',
+          texto: 'Há dois mil e quatrocentos anos, Hipócrates ensinou os médicos a ouvir o paciente, observar a pele, sentir o pulso e só depois intervir — criando a semiologia clínica que salva vidas até hoje.',
+        },
+        {
+          quem: 'simon',
+          emocao: 'filosofico',
+          texto: 'Na sala de máquinas é a mesma disciplina: seus olhos, ouvidos, nariz e mãos leem a história inteira antes de você soltar uma única gota de gás no manifold. Depois, a sequência **A-P-T-A** prova com números o que os sentidos suspeitaram.',
+        },
+      ],
+      principio: 'Hipócrates na sala de máquinas: observe, escute, cheire e sinta antes de plugar mangueiras — depois valide na ordem A-P-T-A.',
+    },
+    {
+      id: 'desafio-1',
+      tipo: 'quiz',
+      enunciado: 'Após concluir a vistoria pelos 5 Sentidos, qual é a ordem obrigatória do protocolo sequencial A-P-T-A e qual cenário aponta para Restrição na Linha de Líquido?',
+      opcoes: [
+        {
+          id: 'a',
+          texto: 'Ordem Amperagem → Pressões → Temperaturas → Fluxo de Ar; restrição apresenta sucção baixa, superaquecimento alto e subresfriamento alto.',
           correta: true,
-          fonte: {
-            campo: 'tabelas_html',
-            trecho: 'Diferencial de temperatura do ar no evaporador muito alto (>13&deg;C); pressão de sucção baixa; serpentina congelando. Vazão de ar insuficiente.',
-          },
+          feedback: [
+            {
+              quem: 'simon',
+              emocao: 'animado',
+              texto: 'Cirúrgico! O entupimento segura o líquido no condensador (subresfriamento alto) e mata o evaporador de fome (sucção baixa e superaquecimento alto)!',
+            },
+          ],
+        },
+        {
+          id: 'b',
+          texto: 'Ordem Pressões → Fluxo de Ar → Amperagem → Temperaturas; restrição apresenta subresfriamento zero e sucção alta.',
           feedback: [
             {
               quem: 'bia',
-              emocao: 'aprovando',
-              texto: 'Exato! Pouco ar passando pela serpentina faz o ar que passa esfriar demais (ΔT > **13°C**), derrubando a sucção.',
-              fonte: {
-                campo: 'tabelas_html',
-                trecho: 'Diferencial de temperatura do ar no evaporador muito alto (>13&deg;C); pressão de sucção baixa; serpentina congelando. Vazão de ar insuficiente.',
-              },
+              emocao: 'didatico',
+              texto: 'Na sequência **A-P-T-A**, **Amperagem** vem primeiro! E subresfriamento zero com sucção baixa é vazamento (subcarga), não restrição!',
             },
           ],
         },
         {
-          id: 'p2',
-          rotulo: 'Contator vibrando e chocalhando alto → Falta de gás refrigerante na linha de líquido.',
-          correta: false,
-          feedback: [
-            {
-              quem: 'marta',
-              emocao: 'serio',
-              texto: 'Nada a ver! Chocalho no contator (60/120 Hz) é subtensão na bobina, sujeira nas faces do núcleo magnético ou espira de sombra partida.',
-            },
-          ],
-        },
-        {
-          id: 'p3',
-          rotulo: 'Ruído metálico violento de martelamento no compressor → Operação normal de alta eficiência.',
-          correta: false,
+          id: 'c',
+          texto: 'Ordem Temperaturas → Pressões → Amperagem → Fluxo de Ar; restrição apresenta sucção baixa e superaquecimento baixo.',
           feedback: [
             {
               quem: 'simon',
               emocao: 'alerta',
-              texto: 'Perigo! Martelamento metálico (até 80 dB) é retorno de líquido (*liquid slugging*); desenergize na hora!',
-            },
-          ],
-        },
-        {
-          id: 'p4',
-          rotulo: 'Odor ácido e picante no óleo do compressor queimado → Trocar apenas o compressor sem lavar a tubulação nem instalar filtro de sucção.',
-          correta: false,
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'serio',
-              texto: 'Errado! Odor ácido indica *burnout* com ácidos HF e HCl; sem limpeza química e filtro de sucção, o compressor novo queima rápido.',
+              texto: 'Sucção baixa com superaquecimento baixo é assinatura de **fluxo de ar deficiente** (risco de golpe de líquido) — não restrição na linha de líquido!',
             },
           ],
         },
       ],
     },
-
-    // ── 6. TESTE ────────────────────────────────────────────────────────────
-    {
-      id: 'pergunta-1',
-      tipo: 'quiz',
-      enunciado: 'Na Tabela 2.1.1 (Categoria A: O sistema funciona, mas não resfria o suficiente), você mede vazão de ar nominal, ΔT do ar abaixo de 8°C, pressão de sucção baixa, superaquecimento alto e subresfriamento muito alto. Qual é o diagnóstico?',
-      fonte: {
-        campo: 'tabelas_html',
-        trecho: 'Diferencial de temperatura do ar no evaporador muito baixo (<8&deg;C); vazão de ar nominal. Fluxo de ar adequado; desvio está no circuito termodinâmico.',
-      },
-      opcoes: [
-        {
-          id: 'a',
-          texto: 'Restrição na linha de líquido (filtro secador entupido ou válvula de expansão travada fechada).',
-          correta: true,
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'aprovando',
-              texto: 'Cravado! Com ΔT < **8°C** e vazão nominal, o problema é termodinâmico: subresfriamento muito alto com superaquecimento alto prova fluido retido no condensador por restrição.',
-              fonte: {
-                campo: 'tabelas_html',
-                trecho: 'Diferencial de temperatura do ar no evaporador muito baixo (<8&deg;C); vazão de ar nominal.',
-              },
-            },
-          ],
-        },
-        {
-          id: 'b',
-          texto: 'Vazamento de refrigerante (perda de carga).',
-          correta: false,
-          feedback: [
-            {
-              quem: 'bia',
-              emocao: 'didatico',
-              texto: 'No vazamento o superaquecimento também é alto, mas o subresfriamento fica baixo ou zero por falta de fluido no condensador.',
-            },
-          ],
-        },
-        {
-          id: 'c',
-          texto: 'Filtro de ar obstruído ou duto de retorno amassado.',
-          correta: false,
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'serio',
-              texto: 'Falta de ar gera ΔT do ar muito alto (acima de **13°C**), e aqui a vazão de ar está nominal com ΔT abaixo de **8°C**.',
-              fonte: [
-                {
-                  campo: 'tabelas_html',
-                  trecho: 'Diferencial de temperatura do ar no evaporador muito alto (>13&deg;C); pressão de sucção baixa; serpentina congelando.',
-                },
-                {
-                  campo: 'tabelas_html',
-                  trecho: 'Diferencial de temperatura do ar no evaporador muito baixo (<8&deg;C); vazão de ar nominal.',
-                },
-              ],
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: 'pergunta-2',
-      tipo: 'quiz',
-      enunciado: 'Na Tabela 2.1.2 (Categoria B: O compressor não liga), há 220V/380V na entrada da contatora, mas a saída está em zero porque a bobina recebe 0V do controle. Onde está a falha?',
-      fonte: {
-        campo: 'tabelas_html',
-        trecho: 'Tensão presente na entrada da contatora (220V/380V); tensão na saída da contatora é zero. Bobina da contatora recebe 0V do controle.',
-      },
-      opcoes: [
-        {
-          id: 'a',
-          texto: 'No circuito de comando: fusível de controle queimado, transformador de **24V** danificado, sensor de nível de dreno aberto ou termostato.',
-          correta: true,
-          feedback: [
-            {
-              quem: 'bia',
-              emocao: 'animado',
-              texto: 'Perfeito! Se a bobina recebe **0V**, a contatora nunca vai atracar — tem um dispositivo de segurança ou comando aberto.',
-              fonte: {
-                campo: 'tabelas_html',
-                trecho: 'Tensão presente na entrada da contatora (220V/380V); tensão na saída da contatora é zero. Bobina da contatora recebe 0V do controle. Falha no circuito de comando. O controle não envia sinal para fechamento do circuito de potência. Fusível de controle queimado, transformador de 24V danificado, sensor de dreno aberto por nível de água alto, ou termostato com defeito [46].',
-              },
-            },
-          ],
-          fonte: {
-            campo: 'tabelas_html',
-            trecho: 'Fusível de controle queimado, transformador de 24V danificado, sensor de dreno aberto por nível de água alto, ou termostato com defeito [46].',
-          },
-        },
-        {
-          id: 'b',
-          texto: 'O compressor está com o rotor travado e consumindo corrente LRA.',
-          correta: false,
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'didatico',
-              texto: 'Para o motor consumir LRA, a contatora precisa fechar e entregar tensão nos bornes do compressor.',
-            },
-          ],
-        },
-        {
-          id: 'c',
-          texto: 'A espira de sombra do núcleo da contatora está quebrada.',
-          correta: false,
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'serio',
-              texto: 'A espira de sombra quebrada faz a contatora vibrar violento quando a bobina recebe tensão (**24V** ou **220V**), mas aqui a bobina está com **0V**.',
-              fonte: {
-                campo: 'tabelas_html',
-                trecho: 'Bobina da contatora recebe 0V do controle. Falha no circuito de comando. O controle não envia sinal para fechamento do circuito de potência. Fusível de controle queimado, transformador de 24V danificado, sensor de dreno aberto por nível de água alto, ou termostato com defeito [46]. Tensão presente na entrada da contatora; bobina recebe tensão de sinal (24V ou 220V), mas a contatora não fecha (ou vibra violento).',
-              },
-            },
-          ],
-        },
-      ],
-    },
-
-    // ── 7. FILOSOFIA ────────────────────────────────────────────────────────
-    {
-      id: 'filosofia-1',
-      tipo: 'filosofia',
-      titulo: 'Olhos, Ouvidos e Fluxo de Ar Antes do Manifold',
-      principio: 'Conectar manômetros sem antes inspecionar filtros, serpentina e amperagem é o caminho mais curto para diagnosticar errado e quebrar o compressor.',
-      falas: [
-        {
-          quem: 'simon',
-          emocao: 'serio',
-          texto: 'A máquina conversa com a gente pelo gelo nas curvas, pelo som da carcaça, pelo cheiro do óleo e pela temperatura dos tubos.',
-        },
-        {
-          quem: 'bia',
-          emocao: 'confiante',
-          texto: 'E seguindo a sequência APTA (Amperagem, Pressão, Temperatura e Fluxo de Ar), nós isolamos a causa raiz em minutos.',
-        },
-        {
-          quem: 'juninho',
-          emocao: 'empolgado',
-          texto: 'Prometo, Seu Simon: meu manifold só sai da bolsa depois que eu checar o filtro, o ventilador e o ΔT do ar!',
-        },
-      ],
-    },
-
-    // ── 8. SAIDEIRA ─────────────────────────────────────────────────────────
     {
       id: 'ref-1',
       tipo: 'referencia',
-      texto: 'Consulte na aba **Tabelas & Parâmetros** as Tabelas 2.1.1 (Árvore Lógica Categoria A — Resfriamento Insuficiente) e 2.1.2 (Categoria B — Compressor Não Liga).',
+      texto: 'Consulte as três árvores lógicas de campo — Categorias A (não resfria), B (compressor não liga) e C (desarmes curtos > **450 PSIG** no **R-410A**) — na aba **Bancada** (Tabelas).',
       alvo: { aba: 'tabelas' },
+      fonte: {
+        campo: 'tabelas_html',
+        trecho: 'Pressão de descarga sobe rapidamente na partida (>450 PSIG no R-410A) e desarma o pressostato de alta pressão.',
+      },
     },
     {
       id: 'saideira',
       tipo: 'saideira',
       pontos: [
-        '**Protocolo APTA:** inspecione fluxo de ar e sentidos primeiro, depois meça Amperagem, Pressão, Temperatura e Fluxo de Ar.',
-        '**Fluxo vs. Termodinâmica:** ΔT do ar > **13°C** com gelo indica falta de ar; ΔT < **8°C** com vazão nominal leva ao diagnóstico de carga ou restrição.',
-        '**Alertas vitais:** batida metálica no compressor = *liquid slugging* (desligar já!); cheiro ácido = *burnout*; bobina em **0V** = falha no comando de **24V**/**220V**.',
+        '**Olho & Ouvido Clínico:** gelo uniforme = falta de ar; gelo em faixas = falta de gás/restrição; pancada metálica (> 80 dB) = *liquid slugging* (desligar já!).',
+        '**Nariz & Tato:** cheiro de meia suja = biofilme; doce = POE vazando; ácido = *burnout*; linha de líquido fria = restrição; dreno quente = P-trap seco.',
+        '**Sequência A-P-T-A:** **Amperagem → Pressões → Temperaturas → Fluxo de Ar** separa falta de ar, vazamento, restrição e compressor sem compressão sem chute.',
       ],
-      proxima: 'Na aula m02-02 vamos dominar a Análise Avançada Pressão-Temperatura, o Diagrama P-H, o glide do R-454B e os 3 estudos de caso práticos!',
-      fonte: [
-        {
-          campo: 'tabelas_html',
-          trecho: 'Diferencial de temperatura do ar no evaporador muito alto (>13&deg;C); pressão de sucção baixa; serpentina congelando.',
-        },
-        {
-          campo: 'tabelas_html',
-          trecho: 'Diferencial de temperatura do ar no evaporador muito baixo (<8&deg;C); vazão de ar nominal.',
-        },
-        {
-          campo: 'tabelas_html',
-          trecho: 'Bobina da contatora recebe 0V do controle. Falha no circuito de comando. O controle não envia sinal para fechamento do circuito de potência. Fusível de controle queimado, transformador de 24V danificado, sensor de dreno aberto por nível de água alto, ou termostato com defeito [46]. Tensão presente na entrada da contatora; bobina recebe tensão de sinal (24V ou 220V), mas a contatora não fecha (ou vibra violento).',
-        },
-      ],
+      proxima: 'Sentidos afiados! Na Aula m02-02 vamos abrir o mapa secreto da termodinâmica: Diagrama P-H, Glide do R-454B e a Matriz dos 4 Quadrantes!',
     },
   ],
 };

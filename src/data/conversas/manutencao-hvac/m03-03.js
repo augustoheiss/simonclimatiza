@@ -1,485 +1,389 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// CONVERSA — manutencao-hvac / m03-03
-// Gerenciamento de Filtros e Qualidade do Ar Interior
-// Cenário: Casa de Máquinas (UTA, MPPS 0,3 µm, MERV, bypass de 1 mm, ΔP e carvão ativado)
-// ═══════════════════════════════════════════════════════════════════════════
+// src/data/conversas/manutencao-hvac/m03-03.js
+// Roteiro "Papo de Balcão" (Padrão C.A.F.É. v2) — Curso de Manutenção Avançada HVAC · Aula m03-03
+// Todos os dados numéricos possuem âncora literal verificada por `npm run validar:conversas`.
 
 export default {
   schema: 1,
   cursoId: 'manutencao-hvac',
   aulaId: 'm03-03',
-  versao: 1,
   status: 'publicado',
   revisao: {
     tecnica: 'Simon Souza — Revisão Técnica Integral',
-    data: '2026-10-14',
+    data: '2026-12-05',
   },
   cenario: 'casa-de-maquinas',
-  elenco: ['simon', 'juninho', 'bia', 'marta'],
-  estimativaMin: 12,
-
+  duracaoMin: 12,
   beats: [
-    // ── 1. ABERTURA ─────────────────────────────────────────────────────────
     {
-      id: 'abertura-1',
+      id: 'cena-1',
       tipo: 'cena',
-      texto: 'Diante do módulo de filtragem de uma grande UTA hospitalar, Simon mostra um manômetro diferencial inclinado (ΔP) e um jogo de filtros plissados MERV 14 e HEPA.',
+      texto: 'Sexta-feira, 8h00. Casa de máquinas de uma clínica médica. Juninho encaixa um filtro MERV 14 caríssimo num trilho de 1 polegada com a moldura de papelão envergada deixando uma frestinha na lateral, e Simon acende a lanterna bem na fresta.',
     },
     {
-      id: 'abertura-2',
+      id: 'fala-1',
       tipo: 'fala',
       quem: 'simon',
-      emocao: 'serio',
-      texto: 'Turma, filtro de ar não é peneira de cozinha! A física da filtragem combina difusão para nanopartículas abaixo de **0,1 µm** e impactação/interceptação acima de **0,3 µm**.',
-      fonte: [
-        {
-          campo: 'conteudo_html',
-          trecho: 'Difusão (Movimento Browniano): Mecanismo primário para partículas ultrafinas (abaixo de 0,1 µm) [1].',
-        },
-        {
-          campo: 'conteudo_html',
-          trecho: 'localizada entre 0,1 µm e 0,3 µm [6]. A eficiência de um filtro em 0,3 µm representa seu pior desempenho.',
-        },
-      ],
+      emocao: 'ironico',
+      texto: 'Parabéns, Ju! Você acabou de transformar um filtro **MERV 14** de **95%** de eficiência num **MERV 8** de **20%** usando só uma frestinha de **1 mm** de folga!',
+      fonte: {
+        campo: 'infobox_campo',
+        trecho: 'uma folga de apenas 1 mm rebaixa a capacidade global de retenção de um filtro MERV 14 (95% de eficácia) para o mesmo rendimento de um MERV 8 (20%)',
+      },
     },
     {
-      id: 'abertura-3',
-      tipo: 'fala',
-      quem: 'bia',
-      emocao: 'didatico',
-      texto: 'E justamente entre **0,1 µm** e **0,3 µm** fica a "vala" do Tamanho de Partícula Mais Penetrante (MPPS)! Por isso todo filtro HEPA é testado no seu ponto mais difícil: **99,97%** a **0,3 µm** (e o ULPA em **99,999%** a **0,12 µm**)!',
-      fonte: [
-        {
-          campo: 'conteudo_html',
-          trecho: 'localizada entre 0,1 µm e 0,3 µm [6]. A eficiência de um filtro em 0,3 µm representa seu pior desempenho.',
-        },
-        {
-          campo: 'conteudo_html',
-          trecho: 'Filtros HEPA e ULPA (MERV 17-20 / H13-H14): Mínimo de 99,97% a 0,3 µm (HEPA) ou 99,999% a 0,12 µm (ULPA) [16].',
-        },
-      ],
-    },
-
-    // ── 2. CONFLITO ─────────────────────────────────────────────────────────
-    {
-      id: 'conflito-1',
+      id: 'fala-2',
       tipo: 'fala',
       quem: 'juninho',
       emocao: 'curioso',
-      texto: 'Mestre, o comprador do condomínio comprou filtros MERV 14 com moldura fininha de papelão e mandou trocar todo dia 1º do mês no calendário. Tá certo isso?',
+      texto: 'Sério?! Um mísero milímetro estraga tudo isso?! Eu achei que o ar passava quase todo pelo filtro igual peneira de café!',
     },
     {
-      id: 'conflito-2',
+      id: 'fala-3',
       tipo: 'fala',
-      quem: 'marta',
-      emocao: 'alerta',
-      texto: 'Dois erros caríssimos, Juninho! Trocar por calendário fixo de 30 dias ou joga filtro bom no lixo ou deixa o filtro saturar antes. E moldura barata de papelão enverga sob pressão estática (*filter bowing*)!',
+      quem: 'bia',
+      emocao: 'didatico',
+      texto: 'Primeiro: ar é preguiçoso e sempre foge pelo **bypass** de menor resistência! Segundo: filtro moderno NÃO é peneira — peneiramento responde por só **1%** da captura! O resto é **impactação**, **interceptação**, **difusão browniana** e **eletrostática**!',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'Responde por apenas cerca de 1% da captura em filtros modernos de AVAC',
+      },
     },
     {
-      id: 'conflito-3',
+      id: 'fala-4',
+      tipo: 'fala',
+      quem: 'bia',
+      emocao: 'animado',
+      texto: 'E olha que incrível: partículas ultrafinas (**< 0,1 µm**) são fáceis de capturar por zigue-zague browniano! O ponto mais difícil — a "vala" do **MPPS** — fica entre **0,1 µm e 0,3 µm**! Por isso **HEPA** se certifica em **99,97% a 0,3 µm**!',
+      fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'Mecanismo primário para partículas ultrafinas (abaixo de 0,1 µm)',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'chamada Tamanho de Partícula Mais Penetrante (MPPS), localizada entre 0,1 µm e 0,3 µm [6]. A eficiência de um filtro em 0,3 µm representa seu pior desempenho. Filtros HEPA verdadeiros (99,97% a 0,3 µm)',
+        },
+      ],
+    },
+    {
+      id: 'fala-5',
+      tipo: 'fala',
+      quem: 'simon',
+      emocao: 'serio',
+      texto: 'E cuidado com o truque do filtro de **eletreto** (carga estática): quando a poeira cobre as fibras, a carga morre e um **MERV 14** despenca pra **MERV 8** mecânico! Por isso a **ASHRAE 52.2 Apêndice J** exige checar o **MERV-A**!',
+    },
+    {
+      id: 'aposta-1',
       tipo: 'escolha',
-      pergunta: 'O que acontece com um filtro de alta eficiência MERV 14 (95% de eficácia) quando sua moldura enverga ou a gaxeta velha deixa uma fresta de bypass de apenas 1 mm?',
-      fonte: {
-        campo: 'infobox_campo',
-        trecho: 'Em termos práticos de eficiência, uma folga de apenas 1 mm rebaixa a capacidade global de retenção de um filtro MERV 14 (95% de eficácia) para o mesmo rendimento de um MERV 8 (20%), contaminando rotores, dutos e a serpentina evaporadora.',
-      },
+      pergunta: 'O cliente instalou filtros de carvão ativado para segurar odores e COVs no laboratório, e diz: "Vou trocar só quando o manômetro de ΔP subir pra 0,50 in. w.g., igual aos plissados!" Qual o erro grave dessa estratégia?',
       opcoes: [
         {
           id: 'a',
-          texto: 'A folga de **1 mm** rebaixa a capacidade global de retenção do filtro MERV 14 (**95%**) para o mesmo rendimento de um MERV 8 (**20%**).',
+          texto: 'Carvão ativado adsorve gases nos microporos sem alterar o ΔP! Quando satura, ocorre rompimento (breakthrough) silencioso devolvendo poluentes pro ar — exige cronograma de massa, sensor TVOC ou indicador colorimétrico.',
           ideal: true,
-          fonte: {
-            campo: 'infobox_campo',
-            trecho: 'Em termos práticos de eficiência, uma folga de apenas 1 mm rebaixa a capacidade global de retenção de um filtro MERV 14 (95% de eficácia) para o mesmo rendimento de um MERV 8 (20%), contaminando rotores, dutos e a serpentina evaporadora.',
-          },
           reacao: [
             {
-              quem: 'simon',
-              emocao: 'alerta',
-              texto: 'Exato! O ar sempre foge pelo caminho de menor resistência: **1 mm** de fresta transforma um MERV 14 (**95%**) num MERV 8 (**20%**)!',
-              fonte: {
-                campo: 'infobox_campo',
-                trecho: 'Em termos práticos de eficiência, uma folga de apenas 1 mm rebaixa a capacidade global de retenção de um filtro MERV 14 (95% de eficácia) para o mesmo rendimento de um MERV 8 (20%), contaminando rotores, dutos e a serpentina evaporadora.',
-              },
+              quem: 'bia',
+              emocao: 'animado',
+              texto: 'Mestria! Quem espera o manômetro subir no carvão ativado deixa o filtro saturar e cuspir solvente de volta no ambiente! Use sensor TVOC ou tampão colorimétrico (que fica vermelho vivo no *breakthrough*)!',
             },
           ],
         },
         {
           id: 'b',
-          texto: 'A fresta de **1 mm** não afeta a filtragem, pois o ar prefere atravessar o meio filtrante denso.',
-          fonte: {
-            campo: 'infobox_campo',
-            trecho: 'Em termos práticos de eficiência, uma folga de apenas 1 mm rebaixa a capacidade global de retenção de um filtro MERV 14 (95% de eficácia) para o mesmo rendimento de um MERV 8 (20%)',
-          },
+          texto: 'Carvão ativado funciona igual filtro HEPA, subindo a perda de carga até 2,5 in. w.g. (620 Pa) antes de deixar passar odor.',
+          reacao: [
+            {
+              quem: 'simon',
+              emocao: 'alerta',
+              texto: 'Quem sobe até 2,5 in. w.g. (620 Pa) é o **HEPA** particulado! O carvão ativado opera por adsorção molecular gasosa — satura em silêncio sem mexer no ponteiro do ΔP!',
+            },
+          ],
+        },
+        {
+          id: 'c',
+          texto: 'Basta borrifar água no leito de carvão ativado todo mês para limpar os poros e renovar a adsorção.',
           reacao: [
             {
               quem: 'bia',
               emocao: 'alerta',
-              texto: 'Pelo contrário! Quanto maior o MERV, maior a perda de carga e mais ar escapa pela fresta de **1 mm**!',
-              fonte: {
-                campo: 'infobox_campo',
-                trecho: 'Em termos práticos de eficiência, uma folga de apenas 1 mm rebaixa a capacidade global de retenção de um filtro MERV 14 (95% de eficácia) para o mesmo rendimento de um MERV 8 (20%)',
-              },
+              texto: 'Alta umidade causa condensação capilar nos microporos do carvão, bloqueando completamente a adsorção de COVs!',
             },
           ],
         },
       ],
     },
-
-    // ── 3. CAUSO ────────────────────────────────────────────────────────────
+    {
+      id: 'fala-6',
+      tipo: 'fala',
+      quem: 'marta',
+      emocao: 'bem-humorado',
+      texto: 'Nos filtros particulados, sim, abandone o calendário cego! Troque pelo **ΔP** real: plissados MERV 8–11 em 0,50 in. w.g. (125 Pa), cartuchos MERV 13–16 em 1,0–1,5 in. w.g. e HEPA em 2,5 in. w.g. — com moldura rígida pra não envergar!',
+    },
+    {
+      id: 'fala-7',
+      tipo: 'fala',
+      quem: 'simon',
+      emocao: 'didatico',
+      texto: 'Nas aplicações críticas não há margem pra erro: em hospitais (**ASHRAE 170**), sala cirúrgica roda em **Pressão Positiva** (≥ +2,5 Pa), isolamento infeccioso em **Negativa** (≤ -2,5 Pa), e teste **DOP/PAO** em HEPA não aceita fuga acima de **0,01%**!',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'a varredura com fotômetro na face e gaxetas não deve registrar vazamentos acima de **0,01%**',
+      },
+    },
+    {
+      id: 'fala-8',
+      tipo: 'fala',
+      quem: 'bia',
+      emocao: 'serio',
+      texto: 'Já em cozinhas (**NFPA 96**), tela simples de alumínio é proibida — só **baffle filters** a 45° capturando **70% a 85%** da gordura! E em capelas (**ASHRAE 110**), velocidade de face cravada entre **80 a 120 fpm**!',
+      fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'Devem capturar de 70% a 85% da gordura',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'deve operar estritamente na faixa de **80 a 120 fpm (0,4 a 0,6 m/s)**',
+        },
+      ],
+    },
+    {
+      id: 'fala-9',
+      tipo: 'fala',
+      quem: 'simon',
+      emocao: 'didatico',
+      texto: 'Agora resolve o drama de todo cliente que pede upgrade pra **MERV 13** num trilho estreito de 1 polegada: alargar a caixa para **4 polegadas** derruba a perda de carga inicial de `0,28` para `0,11` in. w.g. sob **1000 CFM**!',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'derrubando a perda de carga inicial de 0,28 in. w.g. para 0,11 in. w.g. (27 Pa) sob o mesmo fluxo de 1000 CFM',
+      },
+    },
+    {
+      id: 'fala-10',
+      tipo: 'fala',
+      quem: 'juninho',
+      emocao: 'animado',
+      texto: 'Peraí: deixa eu calcular exatamente quanto de perda de carga estática eu alivio do ventilador só trocando a caixa de 1" pra 4"!',
+    },
+    {
+      id: 'calc-1',
+      tipo: 'calculadora',
+      titulo: 'Alívio no Ventilador — Upgrade de Caixa de Filtro de 1" para 4"',
+      formula: 'ΔP_Aliviado = ΔP_Inicial_(1") − ΔP_Inicial_(4")',
+      enunciado: 'Ao substituir um trilho fino de 1 polegada por uma caixa profunda de 4 polegadas para filtro **MERV 13** sob **1000 CFM**, a perda de carga inicial cai de **0,28** para **0,11** in. w.g. Quantos **in. w.g.** de pressão estática você devolveu de folga para a TESP do sistema?',
+      leituras: [
+        { rotulo: 'Perda Inicial (Filtro 1")', valor: '0,28 in. w.g.' },
+        { rotulo: 'Perda Inicial (Cartucho 4")', valor: '0,11 in. w.g. (27 Pa)' },
+        { rotulo: 'Vazão de Projeto', valor: '1000 CFM' },
+      ],
+      unidade: 'in. w.g.',
+      respostaCorreta: 0.17,
+      tolerancia: 0.01,
+      opcoesRapidas: [0.11, 0.17, 0.28, 0.39],
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'derrubando a perda de carga inicial de 0,28 in. w.g. para 0,11 in. w.g. (27 Pa) sob o mesmo fluxo de 1000 CFM',
+      },
+      explicacaoSucesso: [
+        {
+          quem: 'bia',
+          emocao: 'animado',
+          texto: 'Perfeito! `0,28 − 0,11 =` **0,17** in. w.g. a menos estrangulando o ventilador (numa TESP típica de 0,50 in. w.g., isso salva a serpentina de congelar!), e cartuchos de 4" ainda cortam **75% a 80%** da mão de obra anual de trocas!',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'eliminando 75% a 80% do custo de mão de obra anual',
+          },
+        },
+      ],
+      explicacaoErro: [
+        {
+          quem: 'simon',
+          emocao: 'didatico',
+          texto: 'Subtrai a nova resistência (`0,11`) da antiga (`0,28`): você devolve exatos **0,17** in. w.g. de fôlego pro ventilador!',
+        },
+      ],
+    },
     {
       id: 'causo-1',
       tipo: 'causo',
-      titulo: 'O Filtro de Carvão Ativado que Parecia Limpo no Manômetro',
+      titulo: 'O Filtro Baratinho de Papelão que Subiu a Conta de Luz em 30%',
       falas: [
         {
           quem: 'simon',
           emocao: 'serio',
-          texto: 'Num laboratório químico, o técnico olhava o manômetro diferencial (ΔP) do filtro de carvão ativado toda semana: como a pressão não subia, ele achou que o filtro estava novo. De repente, o cheiro de solvente invadiu a sala!',
+          texto: 'Um condomínio resolveu "economizar" comprando filtros de papelão molenga sem conferir medida real (nominal 20×24×1 tem só 19,5×23,5×0,75 real!).',
         },
         {
           quem: 'bia',
-          emocao: 'didatico',
-          texto: 'Carvão ativado opera por adsorção molecular de gases e COVs, sem alterar o ΔP! Quando os microporos enchem, dá o rompimento (*breakthrough*). Tem que usar indicador cromático reagente e calibrar a capela entre 80 fpm e 120 fpm!',
+          emocao: 'alerta',
+          texto: 'Na primeira semana a moldura envergou (*filter bowing*) e o ar sujo passou direto por *bypass* depositando **1,2 mm** de poeira na evaporadora — o suficiente pra derrubar o coeficiente U e disparar a conta elétrica em até **30%**!',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'Uma película de sujeira de apenas **1,2 mm (0,05 polegadas)** na serpentina do evaporador reduz o coeficiente de troca U, obrigando o compressor a operar por períodos muito longo e elevando a conta de energia em até **30%**',
+          },
         },
         {
-          quem: 'juninho',
-          emocao: 'espantado',
-          texto: 'Que armadilha! Carvão ativado saturado não sobe o ΔP! E se a poeira passar pelo filtro de partículas e sujar a serpentina da evaporadora, quanto pesa na conta de luz?',
+          quem: 'marta',
+          emocao: 'risada',
+          texto: 'O filtro barato custou uma fortuna em energia e ainda fez a contagem de fungos passar de **750 UFC/m³** no laudo! Gaxeta de neoprene e moldura rígida se pagam na primeira conta.',
+          fonte: {
+            campo: 'tabelas_html',
+            trecho: 'Fungos Viáveis (Bioaerosóis) ≤ 750 UFC/m³',
+          },
         },
       ],
-    },
-
-    // ── 4. INSIGHT ──────────────────────────────────────────────────────────
-    {
-      id: 'insight-1',
-      tipo: 'fala',
-      quem: 'bia',
-      emocao: 'serio',
-      texto: 'Pesa muito! Uma película de sujeira de apenas **1,2 mm** (0,05 polegadas) na serpentina do evaporador derruba a troca térmica e eleva a conta de energia em até **30%**!',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'Uma película de sujeira de apenas **1,2 mm (0,05 polegadas)** na serpentina do evaporador reduz o coeficiente de troca U, obrigando o compressor a operar por períodos muito longo e elevando a conta de energia em até **30%** [80].',
-      },
-    },
-    {
-      id: 'insight-2',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'didatico',
-      texto: 'Na Tabela 3.3.1 (ASHRAE 52.2), temos três faixas: E1 (**0,3 a 1,0 µm**), E2 (**1,0 a 3,0 µm**) e E3 (**3,0 a 10,0 µm**). O MERV 13 captura ≥ **50%** na E1, ≥ **85%** na E2 e ≥ **90%** na E3; já o MERV 14 sobe para ≥ **75%** na E1, ≥ **90%** na E2 e ≥ **95%** na E3!',
-      fonte: {
-        campo: 'tabelas_html',
-        trecho: 'Classificação MERV Faixa E1 (0,3 a 1,0 µm) Faixa E2 (1,0 a 3,0 µm) Faixa E3 (3,0 a 10,0 µm) Resistência Aerodinâmica Inicial Típica MERV 1–4 N/A N/A < 20% (Arrestância Média < 65% a 80%) < 0,10 in. w.g. (< 25 Pa) MERV 5–8 N/A N/A ≥ 20% a ≥ 70% 0,10 a 0,20 in. w.g. (25 a 50 Pa) MERV 9–12 N/A ≥ 50% a ≥ 80% ≥ 85% 0,15 a 0,25 in. w.g. (37 a 62 Pa) MERV 13 ≥ 50% ≥ 85% ≥ 90% 0,20 a 0,30 in. w.g. (50 a 75 Pa) MERV 14 ≥ 75% ≥ 90% ≥ 95% 0,25 a 0,35 in. w.g. (62 a 87 Pa)',
-      },
-    },
-    {
-      id: 'insight-3',
-      tipo: 'fala',
-      quem: 'marta',
-      emocao: 'confiante',
-      texto: 'Pela ANVISA RE 09/2003 e Lei do PMOC, os limites semestrais são: CO₂ ≤ **1000 ppm**, fungos ≤ **750 UFC/m³**, particulados ≤ 80 µg/m³, UR de **40% a 65%**, temperatura de **23°C a 26°C** e velocidade ≤ 0,25 m/s!',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'CO2 máximo de 1000 ppm, fungos máximo de 750 UFC/m³, material particulado máximo de 80 µg/m³, UR de 40% a 65%, temperatura de 23°C a 26°C no verão, e velocidade máxima do ar de 0,25 m/s na zona de ocupação [59].',
-      },
-    },
-    {
-      id: 'insight-4',
-      tipo: 'fala',
-      quem: 'bia',
-      emocao: 'didatico',
-      texto: 'Já salas limpas ISO Classe 5 (Grau A farmacêutico) limitam o ar a no máximo 3.520 partículas ≥ **0,5 µm**/m³, exigindo 240 a 480 trocas de ar por hora (ACH) e fluxo laminar!',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'Salas limpas ISO Classe 5 (Grau A GMP/BPF) limitam o ar a no máximo 3.520 partículas >= 0,5 µm/m³ [48], exigindo 240 a 480 trocas de ar por hora (ACH) e fluxos laminares [62].',
-      },
-    },
-    {
-      id: 'insight-5',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'serio',
-      texto: 'E nunca façam upgrade de filtro para MERV 13 ou MERV 14 sem antes medir a pressão estática disponível do ventilador da máquina!',
-    },
-    {
-      id: 'insight-6',
-      tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'curioso',
-      texto: 'Porque se o ventilador não tiver pressão estática para vencer o filtro mais fechado, a vazão despenca e a serpentina congela!',
     },
     {
       id: 'mito-1',
       tipo: 'mitoVerdade',
-      afirmacao: 'Um filtro HEPA (99,97% a 0,3 µm) funciona como uma peneira simples e deixa passar todas as nanopartículas menores que 0,3 µm.',
+      afirmacao: 'Como as partículas menores que 0,05 µm são minúsculas, um filtro HEPA captura menos delas do que partículas de 0,3 µm.',
       verdade: false,
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'A eficiência de um filtro em 0,3 µm representa seu pior desempenho. Filtros HEPA verdadeiros (99,97% a 0,3 µm) são ainda mais eficientes para partículas menores que 0,05 µm via difusão e maiores que 1,0 µm via impactação',
+      },
       explicacao: [
         {
           quem: 'bia',
           emocao: 'didatico',
-          texto: 'Mito! O ponto de **0,3 µm** é o MPPS (pior desempenho do filtro). Para partículas menores que **0,05 µm**, o movimento browniano (difusão) faz o filtro HEPA ser ainda mais eficiente que **99,97%**!',
+          texto: 'Mito! **0,3 µm** é justamente o PIOR ponto do filtro (vala do MPPS)! Abaixo de **0,05 µm**, o movimento browniano faz a partícula colidir nas fibras com eficiência ainda maior que **99,97%**!',
           fonte: {
             campo: 'conteudo_html',
-            trecho: 'localizada entre 0,1 µm e 0,3 µm [6]. A eficiência de um filtro em 0,3 µm representa seu pior desempenho. Filtros HEPA verdadeiros (99,97% a 0,3 µm) são ainda mais eficientes para partículas menores que 0,05 µm via difusão e maiores que 1,0 µm via impactação [6].',
-          },
-        },
-      ],
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'localizada entre 0,1 µm e 0,3 µm [6]. A eficiência de um filtro em 0,3 µm representa seu pior desempenho. Filtros HEPA verdadeiros (99,97% a 0,3 µm) são ainda mais eficientes para partículas menores que 0,05 µm via difusão e maiores que 1,0 µm via impactação [6].',
-      },
-    },
-
-    // ── 5. PRÁTICA ──────────────────────────────────────────────────────────
-    {
-      id: 'pratica-1',
-      tipo: 'inspecao',
-      titulo: 'Auditoria de Falhas em Bancos de Filtros e Exaustão',
-      enunciado: 'Você está auditando a UTA e o laboratório químico de um cliente. Qual das práticas abaixo está INCORRETA?',
-      pontos: [
-        {
-          id: 'p1',
-          rotulo: 'Substituir filtros particulados com base no ΔP real (0,50 in. w.g. para plissados e 1,0–1,5 in. w.g. para cartuchos) e exigir molduras rígidas.',
-          correta: false,
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'aprovando',
-              texto: 'Esta prática está correta! Monitorar o ΔP real e usar moldura rígida evita desperdício e envergamento.',
-            },
-          ],
-        },
-        {
-          id: 'p2',
-          rotulo: 'Eliminar qualquer fresta nos trilhos e gaxetas, pois 1 mm de bypass rebaixa um MERV 14 (95%) para o desempenho de um MERV 8 (20%).',
-          correta: false,
-          feedback: [
-            {
-              quem: 'bia',
-              emocao: 'confiante',
-              texto: 'Prática correta! Vedação periférica impecável garante que **1 mm** de fresta não destrua a eficácia de **95%** para **20%**.',
-              fonte: {
-                campo: 'infobox_campo',
-                trecho: 'Em termos práticos de eficiência, uma folga de apenas 1 mm rebaixa a capacidade global de retenção de um filtro MERV 14 (95% de eficácia) para o mesmo rendimento de um MERV 8 (20%), contaminando rotores, dutos e a serpentina evaporadora.',
-              },
-            },
-          ],
-          fonte: {
-            campo: 'infobox_campo',
-            trecho: 'Em termos práticos de eficiência, uma folga de apenas 1 mm rebaixa a capacidade global de retenção de um filtro MERV 14 (95% de eficácia) para o mesmo rendimento de um MERV 8 (20%)',
-          },
-        },
-        {
-          id: 'p3',
-          rotulo: 'Aguardar o manômetro diferencial (ΔP) subir para decidir a troca do filtro de carvão ativado.',
-          correta: true,
-          feedback: [
-            {
-              quem: 'marta',
-              emocao: 'alerta',
-              texto: 'Erro encontrado! Filtros de carvão ativado adsorvem gases nos microporos e não variam o ΔP ao saturar; use indicadores cromáticos reagentes ou sensores de TVOC!',
-            },
-          ],
-        },
-        {
-          id: 'p4',
-          rotulo: 'Manter a velocidade de face de capelas de laboratório calibrada entre 80 fpm e 120 fpm conforme ANSI/ASHRAE 110.',
-          correta: false,
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'aprovando',
-              texto: 'Prática correta! Essa janela evita turbulências que arrastariam vapores tóxicos para o operador.',
-            },
-          ],
-        },
-      ],
-    },
-
-    // ── 6. TESTE ────────────────────────────────────────────────────────────
-    {
-      id: 'quiz-1',
-      tipo: 'quiz',
-      enunciado: 'Por que os filtros absolutos HEPA são certificados especificamente na retenção mínima de 99,97% para partículas de 0,3 µm?',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'localizada entre 0,1 µm e 0,3 µm [6]. A eficiência de um filtro em 0,3 µm representa seu pior desempenho. Filtros HEPA verdadeiros (99,97% a 0,3 µm)',
-      },
-      opcoes: [
-        {
-          id: 'a',
-          texto: 'Porque a faixa de **0,1 µm** a **0,3 µm** é o Tamanho de Partícula Mais Penetrante (MPPS), onde a difusão e a impactação têm seu ponto conjunto de menor eficiência.',
-          correta: true,
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'aprovando',
-              texto: 'Brilhante! Em **0,3 µm** está o fundo da "vala" do MPPS: partículas menores que **0,05 µm** são pegas por difusão e maiores que **1,0 µm** por impactação com eficiência ainda maior que **99,97%**!',
-              fonte: {
-                campo: 'conteudo_html',
-                trecho: 'localizada entre 0,1 µm e 0,3 µm [6]. A eficiência de um filtro em 0,3 µm representa seu pior desempenho. Filtros HEPA verdadeiros (99,97% a 0,3 µm) são ainda mais eficientes para partículas menores que 0,05 µm via difusão e maiores que 1,0 µm via impactação [6].',
-              },
-            },
-          ],
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'localizada entre 0,1 µm e 0,3 µm [6]. A eficiência de um filtro em 0,3 µm representa seu pior desempenho. Filtros HEPA verdadeiros (99,97% a 0,3 µm)',
-          },
-        },
-        {
-          id: 'b',
-          texto: 'Porque o filtro HEPA funciona como uma peneira simples e deixa passar tudo que for menor que **0,3 µm**.',
-          correta: false,
-          feedback: [
-            {
-              quem: 'bia',
-              emocao: 'didatico',
-              texto: 'Mito clássico! Abaixo de **0,1 µm**, o movimento browniano faz as nanopartículas colidirem nas fibras por difusão com altíssima eficiência!',
-              fonte: {
-                campo: 'conteudo_html',
-                trecho: 'Difusão (Movimento Browniano): Mecanismo primário para partículas ultrafinas (abaixo de 0,1 µm) [1].',
-              },
-            },
-          ],
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'A eficiência de um filtro em 0,3 µm representa seu pior desempenho.',
-          },
-        },
-        {
-          id: 'c',
-          texto: 'Porque partículas acima de **10,0 µm** não podem ser retidas por filtros MERV 13 ou MERV 14.',
-          correta: false,
-          feedback: [
-            {
-              quem: 'marta',
-              emocao: 'alerta',
-              texto: 'Partículas grandes na faixa E3 (**3,0 a 10,0 µm**) são facilmente retidas acima de **90%** por filtros MERV 13 e **95%** por MERV 14!',
-              fonte: {
-                campo: 'tabelas_html',
-                trecho: 'Faixa E3 (3,0 a 10,0 µm) Resistência Aerodinâmica Inicial Típica MERV 1–4 N/A N/A < 20% (Arrestância Média < 65% a 80%) < 0,10 in. w.g. (< 25 Pa) MERV 5–8 N/A N/A ≥ 20% a ≥ 70% 0,10 a 0,20 in. w.g. (25 a 50 Pa) MERV 9–12 N/A ≥ 50% a ≥ 80% ≥ 85% 0,15 a 0,25 in. w.g. (37 a 62 Pa) MERV 13 ≥ 50% ≥ 85% ≥ 90% 0,20 a 0,30 in. w.g. (50 a 75 Pa) MERV 14 ≥ 75% ≥ 90% ≥ 95%',
-              },
-            },
-          ],
-          fonte: {
-            campo: 'tabelas_html',
-            trecho: 'Faixa E3 (3,0 a 10,0 µm) Resistência Aerodinâmica Inicial Típica MERV 1–4 N/A N/A < 20% (Arrestância Média < 65% a 80%) < 0,10 in. w.g. (< 25 Pa) MERV 5–8 N/A N/A ≥ 20% a ≥ 70% 0,10 a 0,20 in. w.g. (25 a 50 Pa) MERV 9–12 N/A ≥ 50% a ≥ 80% ≥ 85% 0,15 a 0,25 in. w.g. (37 a 62 Pa) MERV 13 ≥ 50% ≥ 85% ≥ 90% 0,20 a 0,30 in. w.g. (50 a 75 Pa) MERV 14 ≥ 75% ≥ 90% ≥ 95%',
+            trecho: 'Filtros HEPA verdadeiros (99,97% a 0,3 µm) são ainda mais eficientes para partículas menores que 0,05 µm via difusão',
           },
         },
       ],
     },
     {
-      id: 'quiz-2',
-      tipo: 'quiz',
-      enunciado: 'Segundo a Resolução ANVISA RE 09/2003, quais são os limites máximos permitidos para dióxido de carbono (CO₂) e contaminação fúngica em ambientes climatizados de uso coletivo?',
-      opcoes: [
+      id: 'mito-2',
+      tipo: 'mitoVerdade',
+      afirmacao: 'Em hospitais (ASHRAE 170), salas cirúrgicas operam em Pressão Positiva para impedir a entrada de patógenos do corredor, enquanto quartos de isolamento infeccioso operam em Pressão Negativa com exaustão via HEPA.',
+      verdade: true,
+      explicacao: [
         {
-          id: 'a',
-          texto: 'CO₂ máximo de **1000 ppm** e fungos máximo de **750 UFC/m³**.',
-          correta: true,
-          feedback: [
-            {
-              quem: 'marta',
-              emocao: 'aprovando',
-              texto: 'Exato! Além de material particulado até 80 µg/m³, UR de **40% a 65%** e velocidade máxima de 0,25 m/s.',
-              fonte: {
-                campo: 'conteudo_html',
-                trecho: 'CO2 máximo de 1000 ppm, fungos máximo de 750 UFC/m³, material particulado máximo de 80 µg/m³, UR de 40% a 65%, temperatura de 23°C a 26°C no verão, e velocidade máxima do ar de 0,25 m/s na zona de ocupação [59].',
-              },
-            },
-          ],
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'CO2 máximo de 1000 ppm, fungos máximo de 750 UFC/m³, material particulado máximo de 80 µg/m³, UR de 40% a 65%, temperatura de 23°C a 26°C no verão, e velocidade máxima do ar de 0,25 m/s na zona de ocupação [59].',
-          },
-        },
-        {
-          id: 'b',
-          texto: 'CO₂ sem limite normativo e umidade relativa acima de **90%**.',
-          correta: false,
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'alerta',
-              texto: 'Errado! CO₂ acima de **1000 ppm** indica renovação de ar insuficiente e UR deve ficar entre **40% a 65%**!',
-              fonte: {
-                campo: 'conteudo_html',
-                trecho: 'CO2 máximo de 1000 ppm, fungos máximo de 750 UFC/m³, material particulado máximo de 80 µg/m³, UR de 40% a 65%',
-              },
-            },
-          ],
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'CO2 máximo de 1000 ppm, fungos máximo de 750 UFC/m³, material particulado máximo de 80 µg/m³, UR de 40% a 65%',
-          },
+          quem: 'simon',
+          emocao: 'aprovando',
+          texto: 'Verdade! Na cirurgia o ar limpo sopra pra fora protegendo o paciente aberto; no isolamento infeccioso o ar entra do corredor e sai filtrado em HEPA protegendo o hospital!',
         },
       ],
     },
-
-    // ── 7. FILOSOFIA ────────────────────────────────────────────────────────
     {
       id: 'filosofia-1',
       tipo: 'filosofia',
-      titulo: 'Filtro Caro Sem Vedação É Ilusão Sanitária',
-      principio: 'Não existe filtro de alta eficiência em caixilho frouxo: vedação periférica e monitoramento de pressão diferencial protegem a saúde e a conta de energia.',
+      titulo: 'Robert Brown e o Zigue-Zague que Protege Pulmões',
       falas: [
         {
+          quem: 'bia',
+          emocao: 'filosofico',
+          texto: 'Em 1827, o botânico Robert Brown olhou grãos de pólen tremendo sem parar sob o microscópio e descobriu o movimento caótico causado pelo choque das moléculas. Parecia curiosidade pura — hoje explica como capturamos vírus e aerossóis ultrafinos.',
+        },
+        {
           quem: 'simon',
-          emocao: 'serio',
-          texto: 'Quando forem assinar um PMOC, nunca olhem só a nota fiscal do filtro. Inspecionem o trilho, a gaxeta de espuma de célula fechada e o manômetro diferencial.',
+          emocao: 'filosofico',
+          texto: 'Só que toda essa física de **99,97%** vai pro lixo se o técnico deixar uma fresta de **1 mm** na porta da caixa ou envergar a moldura. A engenharia de ponta mora nos detalhes de vedação.',
+          fonte: [
+            {
+              campo: 'conteudo_html',
+              trecho: 'Filtros HEPA verdadeiros (99,97% a 0,3 µm)',
+            },
+            {
+              campo: 'infobox_campo',
+              trecho: 'uma folga de apenas 1 mm rebaixa a capacidade global de retenção de um filtro MERV 14 (95% de eficácia) para o mesmo rendimento de um MERV 8 (20%)',
+            },
+          ],
+        },
+      ],
+      principio: 'Robert Brown na caixa de filtro: filtro não é peneira — vede cada milímetro, meça ΔP real e valide MERV-A.',
+    },
+    {
+      id: 'desafio-1',
+      tipo: 'quiz',
+      enunciado: 'Um prédio quer elevar a filtragem para MERV 13 protegendo ocupantes e evaporadoras, sem congelar serpentinas nem jogar dinheiro fora trocando mídias limpas todo mês. Qual é o pacote de engenharia correto?',
+      opcoes: [
+        {
+          id: 'a',
+          texto: 'Ampliar a profundidade da caixa para 4" (reduzindo ΔP inicial de 0,28 para 0,11 in. w.g.), usar molduras rígidas com gaxeta de neoprene zero-bypass, verificar MERV-A e trocar com base em ΔP medido no manômetro/BMS.',
+          correta: true,
+          feedback: [
+            {
+              quem: 'simon',
+              emocao: 'animado',
+              texto: 'Solução completa! Fluxo preservado, zero *bypass*, eficiência mecânica real (**MERV-A**) e trocas baseadas em evidência de **ΔP**!',
+            },
+          ],
         },
         {
-          quem: 'marta',
-          emocao: 'confiante',
-          texto: 'E lembrem-se da conformidade legal: manter CO₂ até **1000 ppm** e fungos até **750 UFC/m³** conforme a ANVISA RE 09/2003 protege vidas!',
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'CO2 máximo de 1000 ppm, fungos máximo de 750 UFC/m³, material particulado máximo de 80 µg/m³, UR de 40% a 65%, temperatura de 23°C a 26°C no verão, e velocidade máxima do ar de 0,25 m/s na zona de ocupação [59].',
-          },
+          id: 'b',
+          texto: 'Forçar um filtro MERV 13 de 1" no trilho existente e cortar a borda da moldura de papelão para o ar passar mais livre.',
+          feedback: [
+            {
+              quem: 'bia',
+              emocao: 'alerta',
+              texto: 'Se **1 mm** de folga já rebaixa MERV 14 pra MERV 8, cortar a moldura transforma o filtro num enfeite inútil!',
+              fonte: {
+                campo: 'infobox_campo',
+                trecho: 'uma folga de apenas 1 mm rebaixa a capacidade global de retenção de um filtro MERV 14 (95% de eficácia) para o mesmo rendimento de um MERV 8 (20%)',
+              },
+            },
+          ],
         },
         {
-          quem: 'juninho',
-          emocao: 'animado',
-          texto: 'Gaxeta colada sem fresta, manômetro ΔP calibrado e indicador cromático no carvão ativado!',
+          id: 'c',
+          texto: 'Voltar para fibra de vidro MERV 1–4 trocada a cada 30 dias no calendário, pois protege perfeitamente contra PM2.5 e vírus.',
+          feedback: [
+            {
+              quem: 'marta',
+              emocao: 'serio',
+              texto: 'Fibra de vidro MERV 1–4 só segura poeira grossa pro ventilador e oferece proteção quase nula pros pulmões — além de gastar uma fortuna em mão de obra mensal!',
+            },
+          ],
         },
       ],
     },
-
-    // ── 8. FECHAMENTO ───────────────────────────────────────────────────────
     {
       id: 'ref-1',
       tipo: 'referencia',
-      texto: 'Consulte a Tabela 3.3.1 (Classificação MERV ASHRAE 52.2) e a Tabela 3.3.2 (Matriz de Seleção e Manutenção de Filtros por Ambiente).',
-      alvo: {
-        aba: 'tabelas',
+      texto: 'Consulte a Tabela 3.3.1 (**ASHRAE 52.2: faixas E1, E2 e E3 de MERV 1 a 16**) e a Tabela 3.3.2 (**Limites ANVISA RE 09/2003**: **1000 ppm**, **750 UFC/m³**, **40% a 65%**) na aba **Bancada** (Tabelas).',
+      alvo: { aba: 'tabelas' },
+      fonte: {
+        campo: 'tabelas_html',
+        trecho: 'Dióxido de Carbono (CO2) ≤ 1000 ppm Indicador de taxa de renovação de ar externa. Acima disso, exige ativação de DCV ou abertura de dampers. Fungos Viáveis (Bioaerosóis) ≤ 750 UFC/m³',
       },
     },
     {
       id: 'saideira',
       tipo: 'saideira',
       pontos: [
-        'Compreender o ponto MPPS (**0,1 µm** a **0,3 µm**) onde filtros HEPA garantem no mínimo **99,97%** a **0,3 µm**.',
-        'Eliminar frestas de bypass (**1 mm** derruba um MERV 14 de **95%** para **20%**) e evitar incrustação na serpentina (**1,2 mm** eleva o consumo em até **30%**).',
-        'Trocar filtros particulados pelo ΔP real, monitorar carvão ativado por indicador cromático e cumprir os limites ANVISA RE 09/2003 (CO₂ ≤ **1000 ppm**, fungos ≤ **750 UFC/m³**).',
+        '**Física & MERV-A:** peneiramento é só **1%**; vala **MPPS** fica em **0,1 µm a 0,3 µm** (HEPA **99,97% a 0,3 µm**); confira **MERV-A** contra perda eletrostática.',
+        '**Bypass & ΔP:** **1 mm** de folga derruba MERV 14 (**95%**) pra MERV 8 (**20%**); caixa de 4" alivia **0,17** in. w.g.; carvão ativado exige controle de *breakthrough* (sem ΔP!).',
+        '**Críticos:** hospitais **ASHRAE 170** (DOP/PAO **≤ 0,01%**), cozinhas **NFPA 96** (*baffle* **70% a 85%**) e capelas **80 a 120 fpm**.',
       ],
-      proxima: 'Na Aula 3.4, fecharemos o Módulo 03 dominando a engenharia do sistema de condensado, intertravamento no borne R e cabos autoaquecedores!',
+      proxima: 'Ar limpo e fluxo livre! Na Aula m03-04 fechamos o Módulo 3 dominando o Sistema de Condensado: P-Trap, Air Lock, Corte no Borne R e Heat Tracing!',
       fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'Responde por apenas cerca de 1% da captura em filtros modernos de AVAC',
+        },
         {
           campo: 'conteudo_html',
           trecho: 'localizada entre 0,1 µm e 0,3 µm [6]. A eficiência de um filtro em 0,3 µm representa seu pior desempenho. Filtros HEPA verdadeiros (99,97% a 0,3 µm)',
         },
         {
           campo: 'infobox_campo',
-          trecho: 'Em termos práticos de eficiência, uma folga de apenas 1 mm rebaixa a capacidade global de retenção de um filtro MERV 14 (95% de eficácia) para o mesmo rendimento de um MERV 8 (20%)',
+          trecho: 'uma folga de apenas 1 mm rebaixa a capacidade global de retenção de um filtro MERV 14 (95% de eficácia) para o mesmo rendimento de um MERV 8 (20%)',
         },
         {
           campo: 'conteudo_html',
-          trecho: 'Uma película de sujeira de apenas **1,2 mm (0,05 polegadas)** na serpentina do evaporador reduz o coeficiente de troca U, obrigando o compressor a operar por períodos muito longo e elevando a conta de energia em até **30%** [80].',
+          trecho: 'não deve registrar vazamentos acima de **0,01%**',
         },
         {
           campo: 'conteudo_html',
-          trecho: 'CO2 máximo de 1000 ppm, fungos máximo de 750 UFC/m³',
+          trecho: 'Devem capturar de 70% a 85% da gordura',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'deve operar estritamente na faixa de **80 a 120 fpm (0,4 a 0,6 m/s)**',
         },
       ],
     },

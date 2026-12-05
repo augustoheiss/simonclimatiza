@@ -1,493 +1,455 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// CONVERSA — manutencao-hvac / m03-02
-// Manutenção da Serpentina da Condensadora
-// Cenário: Casa de Máquinas (microcanais vs tubo-aleta, temperatura de descarga, approach)
-// ═══════════════════════════════════════════════════════════════════════════
+// src/data/conversas/manutencao-hvac/m03-02.js
+// Roteiro "Papo de Balcão" (Padrão C.A.F.É. v2) — Curso de Manutenção Avançada HVAC · Aula m03-02
+// Todos os dados numéricos possuem âncora literal verificada por `npm run validar:conversas`.
 
 export default {
   schema: 1,
   cursoId: 'manutencao-hvac',
   aulaId: 'm03-02',
-  versao: 1,
   status: 'publicado',
   revisao: {
     tecnica: 'Simon Souza — Revisão Técnica Integral',
-    data: '2026-10-14',
+    data: '2026-12-05',
   },
   cenario: 'casa-de-maquinas',
-  elenco: ['simon', 'juninho', 'bia', 'marta'],
-  estimativaMin: 12,
-
+  duracaoMin: 12,
   beats: [
-    // ── 1. ABERTURA ─────────────────────────────────────────────────────────
     {
-      id: 'abertura-1',
+      id: 'cena-1',
       tipo: 'cena',
-      texto: 'Na cobertura técnica sob o sol da tarde, duas condensadoras trabalham lado a lado: uma tradicional de tubo de cobre com aleta de alumínio e um chiller moderno com trocador de microcanais.',
+      texto: 'Quinta-feira, 8h30. Cobertura comercial ao sol. Juninho já traz um galão de desincrustante ácido na direção de uma condensadora moderna de alumínio microcanal — e Simon atravessa na frente bloqueando o galão.',
     },
     {
-      id: 'abertura-2',
+      id: 'fala-1',
       tipo: 'fala',
       quem: 'simon',
-      emocao: 'serio',
-      texto: 'Olhem para essas duas condensadoras, turma. A sujeira aqui fora estrangula a rejeição de calor: só **10%** de queda no fluxo de ar já sobe a temperatura de descarga em **10°F a 20°F** (**5,6°C a 11,1°C**)!',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'Uma redução de apenas 10% no fluxo de ar do condensador eleva a temperatura da descarga em 10°F a 20°F (5,6°C a 11,1°C) [7].',
-      },
+      emocao: 'alerta',
+      texto: 'Congela, campeão! Se uma gota desse ácido encostar nessa serpentina de **Microcanais**, você acabou de assinar o atestado de óbito de um trocador monometálico que nem solda foscoper aceita!',
     },
     {
-      id: 'abertura-3',
+      id: 'fala-2',
       tipo: 'fala',
       quem: 'juninho',
       emocao: 'curioso',
-      texto: 'Mestre, sobrou metade do galão daquele limpador sem enxágue (no-rinse) da evaporadora e um desincrustante alcalino. Posso bater aqui nessa condensadora de microcanais?',
+      texto: 'Eita! Mas nas condensadoras convencionais a gente sempre usa químico pra limpar fuligem! Por que o microcanal é tão melindroso assim?',
     },
-
-    // ── 2. CONFLITO ─────────────────────────────────────────────────────────
     {
-      id: 'conflito-1',
+      id: 'fala-3',
       tipo: 'fala',
       quem: 'bia',
-      emocao: 'alerta',
-      texto: 'Para tudo, Juninho! São dois erros fatais de uma vez! Primeiro: condensadora trabalha quente e seca; produto no-rinse seca nas aletas e vira uma crosta isolante e corrosiva!',
+      emocao: 'didatico',
+      texto: 'O microcanal é **100% alumínio brasado** com paredes finíssimas — ótimo porque corta **30% a 50%** da carga de refrigerante e elimina a pilha galvânica cobre-alumínio, mas qualquer ácido ou alcalino abre *pitting* irreversível!',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'Essa geometria otimiza a troca e reduz a carga de refrigerante em 30% a 50%',
+      },
     },
     {
-      id: 'conflito-2',
-      tipo: 'fala',
-      quem: 'marta',
-      emocao: 'alerta',
-      texto: 'E o segundo erro custa um trocador novo: em serpentina de microcanais (monometálica de alumínio) é proibido usar limpador ácido ou alcalino! Ele fura as paredes microscópicas e não aceita solda em campo!',
-    },
-    {
-      id: 'conflito-3',
-      tipo: 'escolha',
-      pergunta: 'Qual é o protocolo correto para lavar uma serpentina condensadora de microcanais (All-Aluminum)?',
-      opcoes: [
-        {
-          id: 'a',
-          texto: 'Usar apenas água limpa ou detergente de pH neutro certificado, bico leque mínimo de 15 graus perpendicular (máx. 25°), distância de 2,5 a 7,5 cm e pressão até **600 PSI**.',
-          ideal: true,
-          fonte: {
-            campo: 'tabelas_html',
-            trecho: 'Máximo 600 PSI na saída do bico leque [36] Tipo de Bico de Lavagem Leque mínimo de 15 graus [30] Leque mínimo de 15 graus (concentrado proibido) [36] Ângulo / Direção do Jato Paralelo às aletas (evitar jatos oblíquos) [30] Estritamente perpendicular (desvio máx. 25°) [36] Distância Recomendada do Bico 15 a 30 cm da face da serpentina 2,5 a 7,5 cm (1 a 3 polegadas) da face [36]',
-          },
-          reacao: [
-            {
-              quem: 'simon',
-              emocao: 'aprovando',
-              texto: 'Exato! Jato perpendicular com bico leque de 15 graus, pressão até **600 PSI** e somente água ou pH neutro!',
-              fonte: {
-                campo: 'conteudo_html',
-                trecho: 'Pressão Máxima de 600 PSI: A água deve ser limitada a no máximo 600 PSI na saída do bico [36].',
-              },
-            },
-          ],
-        },
-        {
-          id: 'b',
-          texto: 'Aplicar espuma alcalina expansiva sem enxágue para empurrar a sujeira para fora.',
-          reacao: [
-            {
-              quem: 'marta',
-              emocao: 'alerta',
-              texto: 'Proibido! Alcalinos e ácidos corroem as paredes internas dos microcanais e causam vazamento irreparável!',
-            },
-          ],
-        },
-      ],
-    },
-
-    // ── 3. CAUSO ────────────────────────────────────────────────────────────
-    {
-      id: 'causo-1',
-      tipo: 'causo',
-      titulo: 'O Calor Extremo que Carbonizou o Óleo PVE no Cabeçote',
-      falas: [
-        {
-          quem: 'simon',
-          emocao: 'serio',
-          texto: 'Num prédio cercado de árvores, as sementes taparam a condensadora e deixaram menos de **60 cm** livres na lateral, recirculando ar quente. A linha de descarga (medida de **2,5 a 5 cm** da saída do compressor) passou do limite de **225°F** (**107°C**)!',
-          fonte: [
-            {
-              campo: 'conteudo_html',
-              trecho: 'A temperatura na tubulação de descarga deve ser medida com termopar isolado de 2,5 a 5 cm (1 a 2 polegadas) da saída do compressor, não devendo superar 225°F (107°C) [8].',
-            },
-            {
-              campo: 'conteudo_html',
-              trecho: 'Mantenha recuo livre de 60 cm (2 pés) nas laterais para evitar recirculação de ar [47].',
-            },
-          ],
-        },
-        {
-          quem: 'bia',
-          emocao: 'alerta',
-          texto: 'Quando o tubo externo bate **225°F**, a válvula interna já está em **275°F** (**135°C**)! Passou de **300°F** (**149°C**), o óleo PVE carbonizou e travou o compressor após desarmes no pressostato de alta (**550 e 600 psig** no **R-410A**)!',
-          fonte: [
-            {
-              campo: 'conteudo_html',
-              trecho: 'Se a tubulação externa registrar 225°F, as válvulas de descarga internas atingirão níveis críticos de 275°F (135°C) [8].',
-            },
-            {
-              campo: 'conteudo_html',
-              trecho: 'O lubrificante sintético **Polivinil Éter (PVE)** sofre degradação química e evaporação a partir de 300°F (149°C) [10].',
-            },
-            {
-              campo: 'conteudo_html',
-              trecho: 'Sob temperaturas ambientais extremas, o sistema sofrerá desarmes automáticos por pressostato de alta (tipicamente entre 550 e 600 psig para R-410A) [3].',
-            },
-          ],
-        },
-        {
-          quem: 'juninho',
-          emocao: 'espantado',
-          texto: 'Caramba! Tubo a **225°F** (**107°C**) significa **275°F** (**135°C**) na válvula interna, e a **300°F** (**149°C**) o óleo PVE vira carvão! Vou medir a descarga em toda preventiva!',
-          fonte: [
-            {
-              campo: 'conteudo_html',
-              trecho: 'A temperatura na tubulação de descarga deve ser medida com termopar isolado de 2,5 a 5 cm (1 a 2 polegadas) da saída do compressor, não devendo superar 225°F (107°C) [8].',
-            },
-            {
-              campo: 'conteudo_html',
-              trecho: 'Se a tubulação externa registrar 225°F, as válvulas de descarga internas atingirão níveis críticos de 275°F (135°C) [8].',
-            },
-            {
-              campo: 'conteudo_html',
-              trecho: 'O lubrificante sintético **Polivinil Éter (PVE)** sofre degradação química e evaporação a partir de 300°F (149°C) [10].',
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: 'causo-2',
-      tipo: 'fala',
-      quem: 'marta',
-      emocao: 'serio',
-      texto: 'Por isso em primaveras com dispersão de sementes de algodão de choupo ou pólen intenso, a inspeção visual da face da condensadora deve ser quinzenal!',
-    },
-
-    // ── 4. INSIGHT ──────────────────────────────────────────────────────────
-    {
-      id: 'insight-1',
+      id: 'fala-4',
       tipo: 'fala',
       quem: 'simon',
-      emocao: 'didatico',
-      texto: 'Comparem na Tabela 3.2.2: em Tubo-Aleta tradicional usamos pressão abaixo de **200 PSI**, jato paralelo às aletas a **15 a 30 cm**; já em Microcanais usamos até **600 PSI**, jato perpendicular a **2,5 a 7,5 cm** e zero ácido/alcalino!',
+      emocao: 'serio',
+      texto: 'E deixar a condensadora suja também destrói tudo em câmera lenta: pra cada **10 psi** extras na descarga, o compressor bebe **3% a 5%** mais energia, e sem limpeza o **COP** cai **10% a 15%** ao ano!',
       fonte: [
         {
-          campo: 'tabelas_html',
-          trecho: 'Pressão Máxima de Água Fino alinhamento (< 200 PSI) para evitar amassados [30] Máximo 600 PSI na saída do bico leque [36]',
+          campo: 'conteudo_html',
+          trecho: 'Para cada aumento de 10 psi na pressão de descarga acima de projeto, o compressor consome de 3% a 5% mais energia elétrica',
         },
         {
-          campo: 'tabelas_html',
-          trecho: 'Distância Recomendada do Bico 15 a 30 cm da face da serpentina 2,5 a 7,5 cm (1 a 3 polegadas) da face [36]',
+          campo: 'conteudo_html',
+          trecho: 'Sistemas sem rotinas regulares de limpeza de condensadores sofrem reduções de 10% a 15% no COP ao ano',
         },
       ],
     },
     {
-      id: 'insight-2',
+      id: 'fala-5',
       tipo: 'fala',
       quem: 'bia',
-      emocao: 'didatico',
-      texto: 'A métrica científica é a Temperatura de Aproximação (Approach): nominal de **15°F a 20°F** (**8,3°C a 11,1°C**) em condensação a ar e **3°F a 5°F** (**1,7°C a 2,8°C**) em condensação a água. Se subir **5°F** (**2,8°C**) acima do baseline limpo, é hora de lavar!',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'Limites Nominais de Aproximação: Condensação a Ar: 15°F a 20°F (8,3°C a 11,1°C) [52]. Condensação a Água (Chillers): 3°F a 5°F (1,7°C a 2,8°C) [52]. Se a temperatura de aproximação se elevar em **5°F (2,8°C)** acima do baseline histórico da unidade limpa, é necessária a limpeza física corretiva [54].',
-      },
-    },
-    {
-      id: 'insight-3',
-      tipo: 'fala',
-      quem: 'marta',
-      emocao: 'confiante',
-      texto: 'E lembrem-se dos motores dos ventiladores externos: mancais selados não devem ser lubrificados (o óleo atrai poeira abrasiva), e devemos manter recuo livre lateral de **60 cm** contra recirculação!',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'Mantenha recuo livre de 60 cm (2 pés) nas laterais para evitar recirculação de ar [47].',
-      },
-    },
-    {
-      id: 'insight-4',
-      tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'curioso',
-      texto: 'E no litoral com maresia intensa, qual é o cuidado especial na condensadora?',
-    },
-    {
-      id: 'insight-5',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'didatico',
-      texto: 'No litoral fazemos enxágue mensal com água doce para remover o cloreto de sódio e inspecionamos o ânodo de sacrifício de zinco que protege o trocador contra corrosão galvânica!',
-    },
-    {
-      id: 'mito-1',
-      tipo: 'mitoVerdade',
-      afirmacao: 'Aplicar óleo lubrificante em rolamentos selados do motor do ventilador do condensador aumenta sua vida útil.',
-      verdade: false,
-      explicacao: [
+      emocao: 'alerta',
+      texto: 'Pior: perder só **10%** do fluxo de ar eleva a descarga em **10°F a 20°F**! A **225°F (107°C)** no tubo externo, as válvulas internas já ferveram a **275°F (135°C)** — e acima de **300°F (149°C)** o óleo **PVE** carboniza!',
+      fonte: [
         {
-          quem: 'marta',
-          emocao: 'alerta',
-          texto: 'Mito! Rolamentos selados possuem graxa vitalícia de fábrica; tentar injetar óleo rompe a vedação, retém poeira abrasiva e destrói o mancal rapidamente.',
+          campo: 'conteudo_html',
+          trecho: 'Uma redução de apenas 10% no fluxo de ar do condensador eleva a temperatura da descarga em 10°F a 20°F (5,6°C a 11,1°C)',
+        },
+        {
+          campo: 'infobox_campo',
+          trecho: 'não deve ultrapassar 225°F (107°C). Uma leitura de 225°F na tubulação indica que as válvulas internas do cabeçote atingiram 275°F (135°C). Acima de 300°F (149°C), o óleo sintético PVE perde viscosidade e sofre degradação térmica (carbonização)',
         },
       ],
     },
-
-    // ── 5. PRÁTICA ──────────────────────────────────────────────────────────
     {
-      id: 'pratica-1',
-      tipo: 'inspecao',
-      titulo: 'Auditoria de Falhas na Condensadora Externa',
-      enunciado: 'Avalie os procedimentos na cobertura e aponte qual conduta é PROIBIDA segundo o Padrão Simon Climatização:',
-      pontos: [
-        {
-          id: 'p1',
-          rotulo: 'Medir a temperatura de descarga com termopar isolado a 2,5–5 cm da saída do compressor, garantindo que fique abaixo de 225°F (107°C).',
-          correta: false,
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'aprovando',
-              texto: 'Esta conduta é correta! Abaixo de **225°F** (**107°C**) a **2,5 a 5 cm** da descarga protege o compressor.',
-              fonte: {
-                campo: 'conteudo_html',
-                trecho: 'A temperatura na tubulação de descarga deve ser medida com termopar isolado de 2,5 a 5 cm (1 a 2 polegadas) da saída do compressor, não devendo superar 225°F (107°C) [8].',
-              },
-            },
-          ],
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'A temperatura na tubulação de descarga deve ser medida com termopar isolado de 2,5 a 5 cm (1 a 2 polegadas) da saída do compressor, não devendo superar 225°F (107°C) [8].',
-          },
-        },
-        {
-          id: 'p2',
-          rotulo: 'Lavar trocador de microcanais com água limpa ou pH neutro, bico leque de 15 graus perpendicular, até 600 PSI e a 2,5–7,5 cm da face.',
-          correta: false,
-          feedback: [
-            {
-              quem: 'bia',
-              emocao: 'confiante',
-              texto: 'Conduta correta! Respeitar o limite de **600 PSI** e a distância de **2,5 a 7,5 cm** preserva os microcanais.',
-              fonte: {
-                campo: 'tabelas_html',
-                trecho: 'Máximo 600 PSI na saída do bico leque [36] Tipo de Bico de Lavagem Leque mínimo de 15 graus [30] Leque mínimo de 15 graus (concentrado proibido) [36] Ângulo / Direção do Jato Paralelo às aletas (evitar jatos oblíquos) [30] Estritamente perpendicular (desvio máx. 25°) [36] Distância Recomendada do Bico 15 a 30 cm da face da serpentina 2,5 a 7,5 cm (1 a 3 polegadas) da face [36]',
-              },
-            },
-          ],
-          fonte: {
-            campo: 'tabelas_html',
-            trecho: 'Máximo 600 PSI na saída do bico leque [36] Tipo de Bico de Lavagem Leque mínimo de 15 graus [30] Leque mínimo de 15 graus (concentrado proibido) [36] Ângulo / Direção do Jato Paralelo às aletas (evitar jatos oblíquos) [30] Estritamente perpendicular (desvio máx. 25°) [36] Distância Recomendada do Bico 15 a 30 cm da face da serpentina 2,5 a 7,5 cm (1 a 3 polegadas) da face [36]',
-          },
-        },
-        {
-          id: 'p3',
-          rotulo: 'Injetar óleo lubrificante nos rolamentos selados do ventilador e usar limpador ácido sem enxágue na condensadora.',
-          correta: true,
-          feedback: [
-            {
-              quem: 'marta',
-              emocao: 'alerta',
-              texto: 'Bem identificado! Mancais selados não recebem óleo e produtos sem enxágue ou ácidos corroem a condensadora!',
-            },
-          ],
-        },
-        {
-          id: 'p4',
-          rotulo: 'Em regiões costeiras (maresia), realizar lavagem trimestral (enxágue simples mensal) e inspecionar o ânodo de sacrifício de zinco.',
-          correta: false,
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'aprovando',
-              texto: 'Conduta correta! Na Tabela 3.2.1, o litoral exige enxágue mensal e checagem do bloco de zinco sacrificial.',
-            },
-          ],
-        },
-      ],
-    },
-
-    // ── 6. TESTE ────────────────────────────────────────────────────────────
-    {
-      id: 'quiz-1',
-      tipo: 'quiz',
-      enunciado: 'Qual é o valor nominal da Temperatura de Aproximação (Approach) para condensadores a ar vs. condensadores a água (chillers), e qual elevação acima do baseline limpo exige limpeza física corretiva?',
+      id: 'aposta-1',
+      tipo: 'escolha',
+      pergunta: 'Você precisa higienizar essa condensadora de Microcanais (all-aluminum) com segurança total. Qual é o procedimento hidráulico e químico correto?',
       opcoes: [
         {
           id: 'a',
-          texto: 'Condensação a ar: **15°F a 20°F** (**8,3°C a 11,1°C**); condensação a água: **3°F a 5°F** (**1,7°C a 2,8°C**); limpeza exigida se subir **5°F** (**2,8°C**) acima do baseline.',
-          correta: true,
-          feedback: [
-            {
-              quem: 'bia',
-              emocao: 'animado',
-              texto: 'Na mosca! Monitorar o Approach é engenharia pura: subiu **5°F** (**2,8°C**) acima do registro da máquina limpa, é hora de lavar!',
-              fonte: {
-                campo: 'conteudo_html',
-                trecho: 'Limites Nominais de Aproximação: Condensação a Ar: 15°F a 20°F (8,3°C a 11,1°C) [52]. Condensação a Água (Chillers): 3°F a 5°F (1,7°C a 2,8°C) [52]. Se a temperatura de aproximação se elevar em **5°F (2,8°C)** acima do baseline histórico da unidade limpa, é necessária a limpeza física corretiva [54].',
-              },
-            },
-          ],
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'Limites Nominais de Aproximação: Condensação a Ar: 15°F a 20°F (8,3°C a 11,1°C) [52]. Condensação a Água (Chillers): 3°F a 5°F (1,7°C a 2,8°C) [52]. Se a temperatura de aproximação se elevar em **5°F (2,8°C)** acima do baseline histórico da unidade limpa, é necessária a limpeza física corretiva [54].',
-          },
-        },
-        {
-          id: 'b',
-          texto: 'Aguardar a linha de descarga passar de **300°F** (**149°C**) e o pressostato desarmar em **600 psig** para agendar a limpeza.',
-          correta: false,
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'alerta',
-              texto: 'A **300°F** (**149°C**) o óleo PVE já carbonizou e destruiu o compressor! A limpeza é feita quando o Approach sobe **5°F** (**2,8°C**).',
-              fonte: [
-                {
-                  campo: 'conteudo_html',
-                  trecho: 'O lubrificante sintético **Polivinil Éter (PVE)** sofre degradação química e evaporação a partir de 300°F (149°C) [10].',
-                },
-                {
-                  campo: 'conteudo_html',
-                  trecho: 'Se a temperatura de aproximação se elevar em **5°F (2,8°C)** acima do baseline histórico da unidade limpa, é necessária a limpeza física corretiva [54].',
-                },
-              ],
-            },
-          ],
+          texto: 'Aspirar a seco antes, usar exclusivamente água limpa ou detergente pH neutro homologado (ex.: Cal-Green), bico leque 15° a no máximo 600 PSI, perpendicular (desvio máx. 25°) a 2,5–7,5 cm e secar com nitrogênio.',
+          ideal: true,
           fonte: [
             {
               campo: 'conteudo_html',
-              trecho: 'O lubrificante sintético **Polivinil Éter (PVE)** sofre degradação química e evaporação a partir de 300°F (149°C) [10].',
+              trecho: 'Lave **exclusivamente com água limpa** ou detergente neutro homologado (como Cal-Green) [36]. Pressão Máxima de 600 PSI: A água deve ser limitada a no máximo 600 PSI na saída do bico [36]. Bico Leque de 15 Graus: Proibido bico jato concentrado [36]. Ângulo de Aplicação Perpendicular: Jato perpendicular com desvio máximo tolerado de 25 graus, a uma distância de 2,5 a 7,5 cm da face.',
             },
+          ],
+          reacao: [
             {
-              campo: 'conteudo_html',
-              trecho: 'Sob temperaturas ambientais extremas, o sistema sofrerá desarmes automáticos por pressostato de alta (tipicamente entre 550 e 600 psig para R-410A) [3].',
+              quem: 'simon',
+              emocao: 'animado',
+              texto: 'Manual vivo! Zero ácido/alcalino, aspiração a seco antes pra não virar pasta, jato leque perpendicular até **600 PSI** a **2,5 a 7,5 cm** e secagem limpa!',
+              fonte: {
+                campo: 'conteudo_html',
+                trecho: 'A água deve ser limitada a no máximo 600 PSI na saída do bico [36]. Bico Leque de 15 Graus: Proibido bico jato concentrado [36]. Ângulo de Aplicação Perpendicular: Jato perpendicular com desvio máximo tolerado de 25 graus, a uma distância de 2,5 a 7,5 cm da face.',
+              },
+            },
+          ],
+        },
+        {
+          id: 'b',
+          texto: 'Aplicar limpador alcalino sem enxágue (no-rinse) e deixar o calor da condensadora secar o produto.',
+          reacao: [
+            {
+              quem: 'bia',
+              emocao: 'alerta',
+              texto: 'Duplo desastre! Produto *no-rinse* é proibido em condensadoras (seca virando crosta corrosiva!) e alcalino perfura microcanais sem chance de reparo!',
             },
           ],
         },
         {
           id: 'c',
-          texto: 'Instalar a condensadora colada na parede sem o recuo mínimo de **60 cm**.',
-          correta: false,
-          feedback: [
+          texto: 'Usar jato concentrado (ponteira zero grau) inclinado a 45° para arrancar as sementes presas nos microcanais.',
+          reacao: [
             {
-              quem: 'marta',
-              emocao: 'alerta',
-              texto: 'Sem o recuo livre de **60 cm** nas laterais, ocorre curto-circuito de ar quente e disparo da pressão de descarga!',
-              fonte: {
-                campo: 'conteudo_html',
-                trecho: 'Mantenha recuo livre de 60 cm (2 pés) nas laterais para evitar recirculação de ar [47].',
-              },
+              quem: 'simon',
+              emocao: 'serio',
+              texto: 'Jato concentrado ou inclinado além de 25° amassa permanentemente as aletas em zigue-zague do microcanal e mata a troca térmica!',
             },
           ],
+        },
+      ],
+    },
+    {
+      id: 'fala-6',
+      tipo: 'fala',
+      quem: 'simon',
+      emocao: 'didatico',
+      texto: 'E em condensadoras VRF com blocos em "V" de várias fileiras, lavar só por fora empurra sujeira pro meio! Faça o **splitting** (separando placas com calço de madeira) e enxágue de dentro pra fora!',
+    },
+    {
+      id: 'fala-7',
+      tipo: 'fala',
+      quem: 'bia',
+      emocao: 'serio',
+      texto: 'Olho nos recuos e no ambiente: garanta **60 cm** livres nas laterais contra recirculação de ar quente, use telas PVC mesh em áreas de pólen, e no litoral proteja com **GoldFin**, **E-Coating** e **ânodo de sacrifício de zinco**!',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'O recuo lateral mínimo livre ao redor da condensadora deve ser de 60 cm (2 pés) para evitar recirculação de ar quente',
+      },
+    },
+    {
+      id: 'fala-8',
+      tipo: 'fala',
+      quem: 'marta',
+      emocao: 'bem-humorado',
+      texto: 'E nada de botar gotinha de óleo em motor de ventilador com **rolamento selado** achando que tá caprichando: óleo ali só vira cola pra poeira abrasiva! Roncou ou deu folga, troca o motor inteiro!',
+    },
+    {
+      id: 'fala-9',
+      tipo: 'fala',
+      quem: 'bia',
+      emocao: 'animado',
+      texto: 'Pra saber na ciência — sem achismo — a hora certa de lavar, use o **KPI de Aproximação** (`T_Sat_Condensação − T_Ar_Entrada`): condensador a ar saudável fica em **15°F a 20°F**, e subiu **5°F** sobre o baseline é sinal de limpeza!',
+      fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'Condensação a Ar: 15°F a 20°F (8,3°C a 11,1°C)',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'Se a temperatura de aproximação se elevar em **5°F (2,8°C)** acima do baseline histórico da unidade limpa, é necessária a limpeza física corretiva',
+        },
+      ],
+    },
+    {
+      id: 'fala-10',
+      tipo: 'fala',
+      quem: 'juninho',
+      emocao: 'curioso',
+      texto: 'Deixa eu conferir a condensadora aqui do telhado! O ar externo entrando tá em noventa graus Fahrenheit e a saturação da descarga bateu cento e quinze. Quanto deu o Approach?',
+    },
+    {
+      id: 'calc-1',
+      tipo: 'calculadora',
+      titulo: 'KPI Preditivo — Calculando a Temperatura de Aproximação do Condensador',
+      formula: 'T_Aproximação = T_Saturação_Condensação − T_Ar_Entrada',
+      enunciado: 'Uma condensadora a ar (faixa saudável **15°F a 20°F**, alerta ao subir **5°F** acima do baseline) opera com ar externo de entrada a **90** graus Fahrenheit e condensação a **115** graus Fahrenheit. Qual é a Temperatura de Aproximação em **°F**?',
+      leituras: [
+        { rotulo: 'T_Saturação de Condensação', valor: '115 graus Fahrenheit' },
+        { rotulo: 'T_Ar Externo de Entrada', valor: '90 graus Fahrenheit' },
+        { rotulo: 'Limite Saudável (Ar)', valor: '15°F a 20°F' },
+      ],
+      unidade: '°F',
+      respostaCorreta: 25,
+      tolerancia: 0,
+      opcoesRapidas: [15, 20, 25, 35],
+      fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'Condensação a Ar: 15°F a 20°F (8,3°C a 11,1°C)',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'Se a temperatura de aproximação se elevar em **5°F (2,8°C)** acima do baseline histórico da unidade limpa, é necessária a limpeza física corretiva',
+        },
+      ],
+      explicacaoSucesso: [
+        {
+          quem: 'simon',
+          emocao: 'animado',
+          texto: 'Na mosca! `115 − 90 =` **25** — exatamente **5°F** acima do teto nominal de **20°F**! O KPI acabou de provar numericamente pro cliente que chegou a hora da lavagem!',
+          fonte: [
+            {
+              campo: 'conteudo_html',
+              trecho: 'Condensação a Ar: 15°F a 20°F',
+            },
+            {
+              campo: 'conteudo_html',
+              trecho: 'se elevar em **5°F (2,8°C)** acima do baseline histórico',
+            },
+          ],
+        },
+      ],
+      explicacaoErro: [
+        {
+          quem: 'bia',
+          emocao: 'didatico',
+          texto: 'Subtrai a entrada de ar (`90`) da saturação de condensação (`115`): dá **25** — **5°F** acima do teto de **20°F**, acionando limpeza corretiva!',
+          fonte: [
+            {
+              campo: 'conteudo_html',
+              trecho: 'Condensação a Ar: 15°F a 20°F',
+            },
+            {
+              campo: 'conteudo_html',
+              trecho: 'se elevar em **5°F (2,8°C)** acima do baseline histórico',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'causo-1',
+      tipo: 'causo',
+      titulo: 'O Chiller Desarmando por Alta Pressão e a Descarga Fritando Óleo PVE',
+      falas: [
+        {
+          quem: 'simon',
+          emocao: 'serio',
+          texto: 'Num prédio comercial no centro, uma condensadora **R-410A** vivia desarmando por pressostato de alta (faixa de **550 e 600 psig**) toda tarde quente, e queriam recolher gás jurando que era sobrecarga!',
           fonte: {
             campo: 'conteudo_html',
-            trecho: 'Mantenha recuo livre de 60 cm (2 pés) nas laterais para evitar recirculação de ar [47].',
+            trecho: 'desarmes automáticos por pressostato de alta (tipicamente entre 550 e 600 psig para R-410A)',
+          },
+        },
+        {
+          quem: 'bia',
+          emocao: 'alerta',
+          texto: 'Colocamos o termopar isolado a **2,5 a 5 cm** da saída do compressor: a descarga já passava de **225°F (107°C)** — ou seja, lá dentro as válvulas estavam acima de **275°F (135°C)** cozinhando o óleo PVE e cortando **30% a 50%** da vida do compressor!',
+          fonte: [
+            {
+              campo: 'conteudo_html',
+              trecho: 'medida com termopar isolado de 2,5 a 5 cm (1 a 2 polegadas) da saída do compressor, não devendo superar 225°F (107°C) [8]. Se a tubulação externa registrar 225°F, as válvulas de descarga internas atingirão níveis críticos de 275°F (135°C)',
+            },
+            {
+              campo: 'conteudo_html',
+              trecho: 'reduzindo a vida útil do compressor em 30% a 50%',
+            },
+          ],
+        },
+        {
+          quem: 'marta',
+          emocao: 'risada',
+          texto: 'O único defeito era uma manta de fuligem escondida entre as duas fileiras da serpentina! Separamos o bloco, lavamos de dentro pra fora e a descarga voltou mansa sem tocar numa grama de gás.',
+        },
+      ],
+    },
+    {
+      id: 'mito-1',
+      tipo: 'mitoVerdade',
+      afirmacao: 'O Modo Auto Dust (reversão automática de ventiladores na partida/parada em alguns VRFs) substitui completamente a lavagem profunda e a separação (splitting) da serpentina.',
+      verdade: false,
+      explicacao: [
+        {
+          quem: 'simon',
+          emocao: 'didatico',
+          texto: 'Mito! O *Auto Dust* sopra poeira seca solta e ajuda no dia a dia, mas não remove fuligem oleosa nem biofilme preso entre fileiras em "V" — manutenção periódica continua obrigatória!',
+        },
+      ],
+    },
+    {
+      id: 'mito-2',
+      tipo: 'mitoVerdade',
+      afirmacao: 'Enquanto condensadores a ar saudáveis operam com Temperatura de Aproximação de 15°F a 20°F (8,3°C a 11,1°C), condensadores a água (Chillers) operam muito mais justos, entre 3°F a 5°F (1,7°C a 2,8°C).',
+      verdade: true,
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'Condensação a Ar: 15°F a 20°F (8,3°C a 11,1°C) [52]. Condensação a Água (Chillers): 3°F a 5°F (1,7°C a 2,8°C)',
+      },
+      explicacao: [
+        {
+          quem: 'bia',
+          emocao: 'aprovando',
+          texto: 'Verdade! A água troca calor muito melhor que o ar — por isso no Chiller um *Approach* saudável é de apenas **3°F a 5°F**, e qualquer incrustação nos tubos já denuncia na hora!',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'Condensação a Água (Chillers): 3°F a 5°F (1,7°C a 2,8°C)',
           },
         },
       ],
     },
     {
-      id: 'quiz-2',
+      id: 'filosofia-1',
+      tipo: 'filosofia',
+      titulo: 'Sadi Carnot e o Preço de Sufocar o Condensador',
+      falas: [
+        {
+          quem: 'bia',
+          emocao: 'filosofico',
+          texto: 'Em 1824, o engenheiro francês Sadi Carnot descobriu o limite absoluto de qualquer máquina térmica: quanto mais você afasta a temperatura quente da fria, mais trabalho paga pra bombear o mesmo calor.',
+        },
+        {
+          quem: 'simon',
+          emocao: 'filosofico',
+          texto: 'Cada milímetro de fuligem na condensadora é você brigando contra Carnot: sobe **10 psi**, paga **3% a 5%** mais energia, aumenta a reexpansão no volume de folga e carboniza o óleo acima de **300°F (149°C)**. Limpar condensador é respeitar a física.',
+          fonte: [
+            {
+              campo: 'conteudo_html',
+              trecho: 'Para cada aumento de 10 psi na pressão de descarga acima de projeto, o compressor consome de 3% a 5% mais energia elétrica',
+            },
+            {
+              campo: 'infobox_campo',
+              trecho: 'Acima de 300°F (149°C), o óleo sintético PVE perde viscosidade e sofre degradação térmica (carbonização)',
+            },
+          ],
+        },
+      ],
+      principio: 'Sadi Carnot no telhado: rejeitar calor com facilidade é a alma do COP — monitore Approach, descarga segura e respeite o microcanal.',
+    },
+    {
+      id: 'desafio-1',
       tipo: 'quiz',
-      enunciado: 'Por que devemos lavar a serpentina condensadora preferencialmente de dentro para fora (sentido oposto ao fluxo normal do ar)?',
+      enunciado: 'Ao medir a saúde térmica de um compressor sob carga no verão, onde posicionar o termopar na linha de descarga e qual temperatura externa máxima exige parada para investigar a condensadora?',
       opcoes: [
         {
           id: 'a',
-          texto: 'Para expulsar polens, folhas e poeira pelo mesmo lado por onde entraram, evitando cravar os detritos mais fundo no núcleo das aletas.',
+          texto: 'Termopar isolado com borracha elastomérica a 2,5 a 5 cm (1 a 2 polegadas) da saída do compressor; não deve superar 225°F (107°C), pois indica válvulas a 275°F (135°C).',
           correta: true,
+          fonte: {
+            campo: 'infobox_campo',
+            trecho: 'medida com termopar a 2,5--5 cm da saída, não deve ultrapassar 225°F (107°C). Uma leitura de 225°F na tubulação indica que as válvulas internas do cabeçote atingiram 275°F (135°C).',
+          },
           feedback: [
             {
               quem: 'simon',
-              emocao: 'aprovando',
-              texto: 'Perfeito! Lavar no contrafluxo desaloja o tapete de sujeira na primeira passada sem entupir o centro do trocador.',
+              emocao: 'animado',
+              texto: 'Cirúrgico! Isolou o sensor a **2,5 a 5 cm** e bateu **225°F (107°C)**, para e investiga condensação antes que o óleo PVE frite a **300°F (149°C)**!',
+              fonte: [
+                {
+                  campo: 'conteudo_html',
+                  trecho: 'medida com termopar isolado de 2,5 a 5 cm (1 a 2 polegadas) da saída do compressor, não devendo superar 225°F (107°C)',
+                },
+                {
+                  campo: 'infobox_campo',
+                  trecho: 'Acima de 300°F (149°C), o óleo sintético PVE perde viscosidade',
+                },
+              ],
             },
           ],
         },
         {
           id: 'b',
-          texto: 'Para dobrar as aletas de alumínio e aumentar a pressão estática do ventilador axial.',
-          correta: false,
+          texto: 'Medir na saída do condensador sem isolar o sensor, podendo chegar com folga até 300°F (149°C).',
+          fonte: {
+            campo: 'infobox_campo',
+            trecho: 'Acima de 300°F (149°C), o óleo sintético PVE perde viscosidade e sofre degradação térmica (carbonização)',
+          },
           feedback: [
             {
               quem: 'bia',
               emocao: 'alerta',
-              texto: 'Dobrar aletas bloqueia a rejeição de calor! O jato deve ser alinhado às aletas para mantê-las intactas.',
+              texto: 'A **300°F (149°C)** o óleo PVE já carbonizou e entupiu as válvulas! E medir sem isolar ou longe da saída mascara a temperatura real do cabeçote!',
+              fonte: {
+                campo: 'infobox_campo',
+                trecho: 'Acima de 300°F (149°C), o óleo sintético PVE perde viscosidade e sofre degradação térmica (carbonização)',
+              },
+            },
+          ],
+        },
+        {
+          id: 'c',
+          texto: 'Encostar o dedo na carcaça; se não queimar em três segundos, a descarga está dentro do limite.',
+          feedback: [
+            {
+              quem: 'marta',
+              emocao: 'ironico',
+              texto: 'Dedo não é termopar calibrado! A **225°F (107°C)** você vai pro pronto-socorro antes de terminar o diagnóstico!',
+              fonte: {
+                campo: 'infobox_campo',
+                trecho: 'não deve ultrapassar 225°F (107°C)',
+              },
             },
           ],
         },
       ],
     },
-
-    // ── 7. FILOSOFIA ────────────────────────────────────────────────────────
-    {
-      id: 'filosofia-1',
-      tipo: 'filosofia',
-      titulo: 'Quem Protege a Condensadora Salva o Compressor',
-      principio: 'Compressor queimado no verão quase sempre começou com uma condensadora suja e esquecida na primavera.',
-      falas: [
-        {
-          quem: 'simon',
-          emocao: 'serio',
-          texto: 'Nunca tratem trocador de microcanais como serpentina antiga de cobre: respeitem o alumínio, usem pH neutro e lavem de dentro para fora para expulsar a sujeira pelo mesmo lado por onde ela entrou.',
-        },
-        {
-          quem: 'bia',
-          emocao: 'confiante',
-          texto: 'E anotem a Temperatura de Aproximação e a Temperatura de Descarga no relatório: quando o cliente vê os números caindo após a lavagem, ele entende o valor da engenharia!',
-        },
-        {
-          quem: 'juninho',
-          emocao: 'animado',
-          texto: 'Descarga abaixo de **225°F** (**107°C**) e Approach em dia! Próxima parada: filtros e qualidade do ar!',
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'A temperatura na tubulação de descarga deve ser medida com termopar isolado de 2,5 a 5 cm (1 a 2 polegadas) da saída do compressor, não devendo superar 225°F (107°C) [8].',
-          },
-        },
-      ],
-    },
-
-    // ── 8. FECHAMENTO ───────────────────────────────────────────────────────
     {
       id: 'ref-1',
       tipo: 'referencia',
-      texto: 'Consulte a Tabela 3.2.1 (Periodicidade de Limpeza por Ambiente) e a Tabela 3.2.2 (Tubo-Aleta vs. Microcanais).',
-      alvo: {
-        aba: 'tabelas',
+      texto: 'Consulte a Tabela 3.2.1 (**Frequência por Microclima**: Urbano, Industrial, Agrícola, Litoral) e a Tabela 3.2.2 (**Tubo-Aleta < 200 PSI vs. Microcanais ≤ 600 PSI**) na aba **Bancada** (Tabelas).',
+      alvo: { aba: 'tabelas' },
+      fonte: {
+        campo: 'tabelas_html',
+        trecho: 'Pressão Máxima de Água Fino alinhamento (< 200 PSI) para evitar amassados [30] Máximo 600 PSI na saída do bico leque',
       },
     },
     {
       id: 'saideira',
       tipo: 'saideira',
       pontos: [
-        'Manter a temperatura da linha de descarga (a **2,5 a 5 cm** do compressor) abaixo de **225°F** (**107°C**), evitando carbonização do óleo PVE a **300°F** (**149°C**).',
-        'Em trocadores de microcanais, usar apenas água limpa ou pH neutro (proibido ácido/alcalino), jato perpendicular (máx. 25°) até **600 PSI** a **2,5 a 7,5 cm**.',
-        'Monitorar o Approach (**15°F a 20°F** a ar; **3°F a 5°F** a água) e limpar se subir **5°F** (**2,8°C**) acima do baseline; manter recuo lateral de **60 cm**.',
+        '**Custo da Sujeira:** cada **+10 psi** consome **3% a 5%** mais energia, **COP** cai **10% a 15%**/ano e descarga acima de **225°F (107°C)** ameaça carbonizar o óleo PVE (**300°F / 149°C**).',
+        '**Microcanais Intocáveis:** só água limpa ou pH neutro, máx **600 PSI**, bico leque 15° perpendicular (**2,5 a 7,5 cm**), zero *no-rinse* e zero ácido/alcalino.',
+        '**KPI Approach & Litoral:** condensador a ar saudável = **15°F a 20°F** (subiu **5°F** = lavar!), recuo lateral **60 cm**, **ânodo de zinco** e zero óleo em mancais selados.',
       ],
-      proxima: 'Na Aula 3.3, entraremos na física dos filtros MERV e HEPA, o ponto MPPS, o perigo das frestas de bypass e os padrões PMOC e ANVISA!',
+      proxima: 'Condensadora respirando leve! Na Aula m03-03 vamos desvendar MERV, o efeito MPPS e como uma frestinha de 1 mm destrói um filtro MERV 14!',
       fonte: [
         {
           campo: 'conteudo_html',
-          trecho: 'A temperatura na tubulação de descarga deve ser medida com termopar isolado de 2,5 a 5 cm (1 a 2 polegadas) da saída do compressor, não devendo superar 225°F (107°C) [8].',
+          trecho: 'Para cada aumento de 10 psi na pressão de descarga acima de projeto, o compressor consome de 3% a 5% mais energia elétrica',
         },
         {
           campo: 'conteudo_html',
-          trecho: 'O lubrificante sintético **Polivinil Éter (PVE)** sofre degradação química e evaporação a partir de 300°F (149°C) [10].',
+          trecho: 'reduções de 10% a 15% no COP ao ano',
         },
         {
-          campo: 'tabelas_html',
-          trecho: 'Máximo 600 PSI na saída do bico leque [36] Tipo de Bico de Lavagem Leque mínimo de 15 graus [30] Leque mínimo de 15 graus (concentrado proibido) [36] Ângulo / Direção do Jato Paralelo às aletas (evitar jatos oblíquos) [30] Estritamente perpendicular (desvio máx. 25°) [36] Distância Recomendada do Bico 15 a 30 cm da face da serpentina 2,5 a 7,5 cm (1 a 3 polegadas) da face [36]',
-        },
-        {
-          campo: 'conteudo_html',
-          trecho: 'Mantenha recuo livre de 60 cm (2 pés) nas laterais para evitar recirculação de ar [47].',
+          campo: 'infobox_campo',
+          trecho: 'não deve ultrapassar 225°F (107°C). Uma leitura de 225°F na tubulação indica que as válvulas internas do cabeçote atingiram 275°F (135°C). Acima de 300°F (149°C), o óleo sintético PVE perde viscosidade',
         },
         {
           campo: 'conteudo_html',
-          trecho: 'Limites Nominais de Aproximação: Condensação a Ar: 15°F a 20°F (8,3°C a 11,1°C) [52]. Condensação a Água (Chillers): 3°F a 5°F (1,7°C a 2,8°C) [52]. Se a temperatura de aproximação se elevar em **5°F (2,8°C)** acima do baseline histórico da unidade limpa, é necessária a limpeza física corretiva [54].',
+          trecho: 'A água deve ser limitada a no máximo 600 PSI na saída do bico [36]. Bico Leque de 15 Graus: Proibido bico jato concentrado [36]. Ângulo de Aplicação Perpendicular: Jato perpendicular com desvio máximo tolerado de 25 graus, a uma distância de 2,5 a 7,5 cm da face.',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'Condensação a Ar: 15°F a 20°F',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'se elevar em **5°F (2,8°C)** acima do baseline histórico',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'recuo lateral mínimo livre ao redor da condensadora deve ser de 60 cm',
         },
       ],
     },

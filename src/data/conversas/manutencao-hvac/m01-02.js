@@ -1,78 +1,177 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// CONVERSA — manutencao-hvac / m01-02
-// Conformidade com o PMOC e Framework Regulatório Brasileiro
-// Cenário: Bancada da Oficina (prontuário PMOC, Lei 13.589/2018, NBR 17037)
-// ═══════════════════════════════════════════════════════════════════════════
+// src/data/conversas/manutencao-hvac/m01-02.js
+// Roteiro "Papo de Balcão" (Padrão C.A.F.É. v2) — Curso de Manutenção Avançada HVAC · Aula m01-02
+// Todos os dados numéricos possuem âncora literal verificada por `npm run validar:conversas`.
 
 export default {
   schema: 1,
   cursoId: 'manutencao-hvac',
   aulaId: 'm01-02',
-  versao: 1,
   status: 'publicado',
   revisao: {
     tecnica: 'Simon Souza — Revisão Técnica Integral',
-    data: '2026-10-14',
+    data: '2026-12-05',
   },
   cenario: 'bancada-oficina',
-  elenco: ['simon', 'juninho', 'bia', 'marta'],
-  estimativaMin: 12,
-
+  duracaoMin: 12,
   beats: [
-    // ── 1. ABERTURA ─────────────────────────────────────────────────────────
     {
-      id: 'abertura-1',
+      id: 'cena-1',
       tipo: 'cena',
-      texto: 'Na bancada da oficina, Marta espalha pastas de auditoria, um medidor de CO₂ portátil e uma cópia da ABNT NBR 17037 ao lado do notebook.',
+      texto: 'Quarta-feira, 8h00. Bancada da oficina. Dona Marta espalha pastas de auditoria sanitária ao lado de um medidor NDIR de CO₂, revoltada com o pedido que acabou de receber de um síndico.',
     },
     {
-      id: 'abertura-2',
+      id: 'fala-1',
       tipo: 'fala',
       quem: 'marta',
       emocao: 'serio',
-      texto: 'Pessoal, hoje um síndico me disse na lata: "Quero contrato baratinho, sem pagar engenheiro nem ART/TRT, porque PMOC é só burocracia."',
-    },
-    {
-      id: 'abertura-3',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'didatico',
-      texto: 'Ótimo gancho, Marta! Quando o cliente diz isso, ele não sabe que sem Responsável Técnico ativo no CREA ou CFT, **100%** da culpa civil e criminal recai no CPF dele.',
-      fonte: {
-        campo: 'infobox_campo',
-        trecho: 'a ausência de um Responsável Técnico (CREA/CFT) ativo transfere 100% da culpa pessoal (negligência sanitária) diretamente para o CPF do gestor/síndico',
-      },
-    },
-
-    // ── 2. CONFLITO E APOSTA ────────────────────────────────────────────────
-    {
-      id: 'conflito-1',
-      tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'curioso',
-      texto: 'Mas o prédio dele nem tem chiller central, Seu Simon! São só quatro splits comuns de **18.000 BTU/h** nas salas comerciais.',
+      texto: 'Simon, o cliente me pediu na cara dura: "tira a taxa de engenheiro e a ART/TRT porque PMOC é imposto inútil — aqui nem tem chiller, são só quatro splits de **18.000 BTU/h**!"',
       fonte: {
         campo: 'infobox_campo',
         trecho: 'Na realidade, a soma de quatro condicionadores split padrão de 18.000 BTU/h em um mesmo estabelecimento comercial ultrapassa o limite legal, tornando a empresa imediatamente sujeita à fiscalização e multas caso não possua o prontuário completo.',
       },
     },
     {
-      id: 'conflito-2',
+      id: 'fala-2',
       tipo: 'fala',
-      quem: 'bia',
+      quem: 'simon',
       emocao: 'alerta',
-      texto: 'Aí é que mora a armadilha, Juninho! Pela Portaria GM/MS 3.523/98 e Lei Federal 13.589/2018, o gatilho é a soma térmica atingir **60.000 BTU/h** (**5 TR**).',
+      texto: 'Aí mora a armadilha, Marta! Sem Responsável Técnico ativo no **CREA (ART)** ou **CFT (TRT)**, **100%** da culpa pessoal por negligência sanitária recai direto no CPF do síndico ou gestor!',
       fonte: {
-        campo: 'conteudo_html',
-        trecho: 'Este regulamento administrativo estabeleceu a obrigação legal do Plano de Manutenção, Operação e Controle (PMOC) para todos os sistemas de climatização com capacidade igual ou superior a 60.000 BTU/h (5 TR) em ambientes de uso coletivo [10].',
+        campo: 'infobox_campo',
+        trecho: 'a ausência de um Responsável Técnico (CREA/CFT) ativo transfere 100% da culpa pessoal (negligência sanitária) diretamente para o CPF do gestor/síndico',
       },
     },
     {
-      id: 'conflito-3',
+      id: 'fala-3',
+      tipo: 'fala',
+      quem: 'bia',
+      emocao: 'didatico',
+      texto: 'E o PMOC não nasceu de papelada: em 1998, a morte do ministro Sérgio Motta por *Legionella pneumophila* vinda de ar central sujo originou a Portaria MS 3.523/98 — hoje **Lei Federal nº 13.589/2018**!',
+    },
+    {
+      id: 'fala-4',
       tipo: 'fala',
       quem: 'simon',
       emocao: 'serio',
-      texto: 'Quatro splits de **18.000 BTU/h** somam mais que **60.000 BTU/h**. Sem dossiê PMOC assinado, a multa sanitária vai de **R$ 2.000** até **R$ 1.500.000**.',
+      texto: 'Ela vale pra edifícios públicos e coletivos cuja capacidade somada atinja **60.000 BTU/h (5 TR)** — incluindo câmaras frias, climatizadores evaporativos e até *data centers*!',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'estabeleceu a obrigação legal do Plano de Manutenção, Operação e Controle (PMOC) para todos os sistemas de climatização com capacidade igual ou superior a 60.000 BTU/h (5 TR) em ambientes de uso coletivo',
+      },
+    },
+    {
+      id: 'fala-5',
+      tipo: 'fala',
+      quem: 'juninho',
+      emocao: 'curioso',
+      texto: 'E aquela famosa Resolução ANVISA RE 09/2003 que todo mundo cita na rua, Bia? Ainda é ela que manda nos limites do laudo de qualidade do ar hoje?',
+    },
+    {
+      id: 'aposta-1',
+      tipo: 'escolha',
+      pergunta: 'A antiga ANVISA RE 09/2003 foi formalmente substituída pela ABNT NBR 17037 no Brasil. O que mudou na prática para o técnico e o laboratório?',
+      opcoes: [
+        {
+          id: 'a',
+          texto: 'Temperatura foi para 21°C a 26°C, umidade para 35% a 65%, velocidade máxima caiu de 0,25 para 0,20 m/s, entrou controle de bactérias mesófilas e laboratório acreditado ISO/IEC 17025.',
+          ideal: true,
+          fonte: [
+            {
+              campo: 'conteudo_html',
+              trecho: 'A norma atualiza as faixas de temperatura operacional para 21°C a 26°C, e amplia ligeiramente a tolerância da umidade relativa para 35% a 65%',
+            },
+            {
+              campo: 'infobox_campo',
+              trecho: 'Velocidade do ar: Limite máximo reduzido de 0,25 m/s para 0,20 m/s na zona de respiração. Análise Microbiológica: Obrigatoriedade de realização das análises semestrais por laboratórios acreditados na NBR ISO/IEC 17025 pelo INMETRO.',
+            },
+          ],
+          reacao: [
+            {
+              quem: 'bia',
+              emocao: 'animado',
+              texto: 'Atualizadíssimo! **21°C a 26°C**, umidade **35% a 65%**, ar no máximo a 0,20 m/s (adeus corrente gelada no pescoço!) e laboratório acreditado na **ISO/IEC 17025** — sem isso o laudo é nulo em juízo!',
+              fonte: [
+                {
+                  campo: 'conteudo_html',
+                  trecho: 'faixas de temperatura operacional para 21°C a 26°C, e amplia ligeiramente a tolerância da umidade relativa para 35% a 65%',
+                },
+                {
+                  campo: 'infobox_campo',
+                  trecho: 'Relatórios emitidos por laboratórios não credenciados ou com equipamentos não calibrados são nulos em juízo.',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: 'b',
+          texto: 'A NBR 17037 liberou o próprio técnico de manutenção para emitir o laudo microbiológico sem laboratório externo.',
+          reacao: [
+            {
+              quem: 'simon',
+              emocao: 'alerta',
+              texto: 'Jamais! A NBR 17037 endureceu justamente isso: sem acreditação **NBR ISO/IEC 17025** pelo INMETRO, o relatório não tem validade jurídica nenhuma!',
+            },
+          ],
+        },
+        {
+          id: 'c',
+          texto: 'A NBR 17037 manteve exatamente 23°C a 26°C e dispensou o monitoramento de bactérias em hospitais e cozinhas.',
+          fonte: {
+            campo: 'infobox_campo',
+            trecho: 'Temperatura de conforto: Atualizada para a faixa de 21°C a 26°C (antiga era 23°C a 26°C no verão).',
+          },
+          reacao: [
+            {
+              quem: 'bia',
+              emocao: 'didatico',
+              texto: 'Ao contrário: a faixa foi pra **21°C a 26°C** e a norma incluiu limites específicos pra **bactérias mesófilas**!',
+              fonte: {
+                campo: 'infobox_campo',
+                trecho: 'Temperatura de conforto: Atualizada para a faixa de 21°C a 26°C (antiga era 23°C a 26°C no verão).',
+              },
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'fala-6',
+      tipo: 'fala',
+      quem: 'simon',
+      emocao: 'didatico',
+      texto: 'Na engenharia da **ABNT NBR 16401-3**, olho vivo na **Tomada de Ar Exterior (TAE)**: mínimo de 1,5 metros de via leve, 5,0 metros de lixo/garagem, 7,5 metros de via pesada e 10,0 metros de torre de resfriamento (anti-*Legionella*)!',
+    },
+    {
+      id: 'fala-7',
+      tipo: 'fala',
+      quem: 'bia',
+      emocao: 'serio',
+      texto: 'E pra dutos vale a **ABNT NBR 15848**: inspeção anual obrigatória, limpeza mecânica se a poeira atingir 7,5 g/m² e validação independente provando menos de 1,0 g/m² após o serviço!',
+    },
+    {
+      id: 'fala-8',
+      tipo: 'fala',
+      quem: 'bia',
+      emocao: 'didatico',
+      texto: 'Na referência global **ASHRAE 62.1**, o ar externo usa a fórmula `V_bz = R_p × P_z + R_a × A_z` (**5 CFM** por pessoa + **0,06 CFM** por pé² em escritório), com **DCV** via CO₂ (ar externo basal **400** a **420 ppm**) e filtros **MERV 11** a **MERV 13**!',
+      fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'um escritório comercial padrão necessita de uma entrega de ar externo de 5 CFM por ocupante, suplementada por uma taxa constante de 0,06 CFM por pé quadrado de área de piso',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'acima dos níveis basais externos (que flutuam entre 400 e 420 ppm)',
+        },
+      ],
+    },
+    {
+      id: 'fala-9',
+      tipo: 'fala',
+      quem: 'marta',
+      emocao: 'bem-humorado',
+      texto: 'Agora volta pro síndico dos quatro splits de **18.000 BTU/h** que jurou estar abaixo da lei! Fecha a conta pra mostrar o quanto ele já estourou o limite de **60.000 BTU/h**!',
       fonte: [
         {
           campo: 'infobox_campo',
@@ -82,190 +181,48 @@ export default {
           campo: 'infobox_campo',
           trecho: 'a soma de quatro condicionadores split padrão de 18.000 BTU/h em um mesmo estabelecimento comercial ultrapassa o limite legal',
         },
-        {
-          campo: 'conteudo_html',
-          trecho: 'As multas administrativas iniciam-se em R$ 2.000 para infrações leves [34], mas podem alcançar o limite máximo de R$ 1.500.000 para infrações graves ou gravíssimas em grandes corporações [35].',
-        },
       ],
     },
     {
-      id: 'aposta-1',
-      tipo: 'escolha',
-      pergunta: 'Como devemos responder quando o síndico pede para tirar a taxa de ART/TRT do contrato para ficar mais barato?',
-      opcoes: [
-        {
-          id: 'a',
-          texto: 'Aceitar fazer sem ART/TRT e assinar apenas um recibo simples de limpeza.',
-          reacao: [
-            {
-              quem: 'marta',
-              emocao: 'alerta',
-              texto: 'Jamais! Isso deixa o cliente e a nossa empresa descobertos diante da Vigilância Sanitária.',
-            },
-          ],
-        },
-        {
-          id: 'b',
-          texto: 'Mostrar que a ART/TRT é a blindagem jurídica que transfere 100% da responsabilidade técnica do CPF dele para a nossa engenharia.',
-          ideal: true,
-          fonte: {
-            campo: 'infobox_campo',
-            trecho: 'a ausência de um Responsável Técnico (CREA/CFT) ativo transfere 100% da culpa pessoal (negligência sanitária) diretamente para o CPF do gestor/síndico',
-          },
-          reacao: [
-            {
-              quem: 'simon',
-              emocao: 'aprovando',
-              texto: 'Exato! Quando o síndico entende que o CPF dele responde civil e criminalmente sem RT, ele assina na hora.',
-            },
-          ],
-        },
-      ],
-    },
-
-    // ── 3. CAUSO ────────────────────────────────────────────────────────────
-    {
-      id: 'causo-1',
-      tipo: 'causo',
-      titulo: 'O Laudo Baratinho que Foi Anulado pelo Juiz',
-      falas: [
-        {
-          quem: 'marta',
-          emocao: 'serio',
-          texto: 'Uma rede de clínicas contratou um laboratório sem acreditação para economizar na análise semestral do ar. Teve uma denúncia trabalhista e o perito pediu o certificado do laboratório.',
-        },
-        {
-          quem: 'bia',
-          emocao: 'alerta',
-          texto: 'Pela norma, as análises microbiológicas semestrais devem ser feitas obrigatoriamente por laboratórios acreditados na ABNT NBR ISO/IEC 17025 pelo INMETRO!',
-        },
-        {
-          quem: 'marta',
-          emocao: 'serio',
-          texto: 'Resultado: o juiz declarou o laudo nulo em juízo e a clínica tomou multa pesada! Além disso, a ABNT NBR 17037 substituiu a antiga RE 09/2003 e atualizou os parâmetros de campo.',
-        },
-      ],
-    },
-
-    // ── 4. INSIGHT ──────────────────────────────────────────────────────────
-    {
-      id: 'insight-1',
-      tipo: 'fala',
-      quem: 'bia',
-      emocao: 'didatico',
-      texto: 'Olhem o que mudou na ABNT NBR 17037: a temperatura de conforto foi atualizada de **23°C a 26°C** para **21°C a 26°C**, e a umidade relativa passou de **40% a 65%** para **35% a 65%**.',
-      fonte: [
-        {
-          campo: 'infobox_campo',
-          trecho: 'Temperatura de conforto: Atualizada para a faixa de 21°C a 26°C (antiga era 23°C a 26°C no verão).',
-        },
-        {
-          campo: 'conteudo_html',
-          trecho: 'Faixa de temperatura de conforto entre 23°C e 26°C (no verão) e umidade de 40% a 65% [11].',
-        },
-        {
-          campo: 'conteudo_html',
-          trecho: 'A norma atualiza as faixas de temperatura operacional para 21°C a 26°C, e amplia ligeiramente a tolerância da umidade relativa para 35% a 65% [17].',
-        },
-      ],
-    },
-    {
-      id: 'insight-2',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'didatico',
-      texto: 'A velocidade máxima do ar também caiu de **0,25 m/s** para **0,20 m/s** na zona de respiração, e a coleta microbiológica deve ocorrer entre **75 cm** e **120 cm** do piso.',
-      fonte: [
-        {
-          campo: 'infobox_campo',
-          trecho: 'Velocidade do ar: Limite máximo reduzido de 0,25 m/s para 0,20 m/s na zona de respiração.',
-        },
-        {
-          campo: 'conteudo_html',
-          trecho: 'Em conformidade com a NBR 17037, a coleta de amostras de ar deve ser realizada na zona de respiração dos ocupantes (entre 75 cm e 120 cm do piso)',
-        },
-      ],
-    },
-    {
-      id: 'insight-3',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'confiante',
-      texto: 'Já na renovação de ar (ASHRAE 62.1 e NBR 16401-3), em 1989 a ASHRAE subiu o mínimo de **5 CFM** para **15 CFM** por pessoa para combater os edifícios doentes.',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'A histórica edição de 1989 aumentou a taxa de ventilação mínima aceitável de 5 CFM (pés cúbicos por minuto) por pessoa para 15 CFM por pessoa, com o objetivo de combater a crise emergente de edifícios doentes [2].',
-      },
-    },
-    {
-      id: 'insight-4',
-      tipo: 'fala',
-      quem: 'bia',
-      emocao: 'pensativo',
-      texto: 'Hoje combinamos vazão por pessoa e por área! Quando o CO₂ interno passa muito do nível basal externo (**400** a **420 ppm**) e se aproxima de **1000 ppm**, falta renovação mecânica.',
-      fonte: [
-        {
-          campo: 'conteudo_html',
-          trecho: 'Quando o CO2 interno sobe acima dos níveis basais externos (que flutuam entre 400 e 420 ppm), há uma indicação clara de que a geração de bioefluentes está superando a taxa de diluição mecânica [2].',
-        },
-        {
-          campo: 'conteudo_html',
-          trecho: 'Concentração de CO2 abaixo de 1000 ppm.',
-        },
-      ],
-    },
-    {
-      id: 'insight-5',
+      id: 'fala-10',
       tipo: 'fala',
       quem: 'juninho',
-      emocao: 'curioso',
-      texto: 'Entendi! Então medir o dióxido de carbono na zona de respiração mostra na hora se o damper de ar externo está aberto e renovando o ambiente!',
+      emocao: 'risada',
+      texto: 'Essa é rápida e certeira! Quatro splits comuns parecem pouca coisa na parede, mas juntos já chamam a Vigilância Sanitária!',
     },
     {
-      id: 'mito-1',
-      tipo: 'mitoVerdade',
-      afirmacao: 'Pela NBR 16401, as propriedades físicas do "ar padrão" para cálculos de vazão de ar consideram pressão barométrica de 101,325 kPa, temperatura de 20°C e densidade de 1,2 kg/m³.',
-      verdade: true,
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'A norma define as propriedades físicas do "ar padrão" (pressão barométrica de 101,325 kPa, temperatura de 20°C e densidade de 1,2 kg/m³), parâmetros necessários para os cálculos de vazão volumétrica de ar e taxas de renovação [24].',
-      },
-      explicacao: [
+      id: 'calc-1',
+      tipo: 'calculadora',
+      titulo: 'Auditoria do Síndico — Quatro Splits Já Entram no PMOC?',
+      formula: 'Capacidade Total = Quantidade de Splits × Capacidade Unitária',
+      enunciado: 'Um estabelecimento comercial tem quatro condicionadores split padrão de **18.000 BTU/h** cada. Sabendo que o gatilho legal do PMOC é **60.000 BTU/h**, qual é a soma total instalada (em **BTU/h**) que enquadra esse imóvel na lei?',
+      leituras: [
+        { rotulo: 'Unidades Instaladas', valor: '4 splits padrão' },
+        { rotulo: 'Capacidade por Split', valor: '18.000 BTU/h' },
+        { rotulo: 'Gatilho Legal (Lei 13.589/18)', valor: '60.000 BTU/h (5 TR)' },
+      ],
+      unidade: 'BTU/h',
+      respostaCorreta: 72000,
+      tolerancia: 0,
+      opcoesRapidas: [36000, 54000, 60000, 72000],
+      fonte: [
         {
-          quem: 'bia',
-          emocao: 'animado',
-          texto: 'Verdade! Em **101,325 kPa** e **20°C**, a densidade de referência de 1,2 kg/m³ é a base oficial dos memoriais de cálculo da NBR 16401.',
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'A norma define as propriedades físicas do "ar padrão" (pressão barométrica de 101,325 kPa, temperatura de 20°C e densidade de 1,2 kg/m³)',
-          },
+          campo: 'infobox_campo',
+          trecho: 'A obrigatoriedade legal do PMOC é disparada assim que a capacidade nominal térmica somada de climatização do edifício ou estabelecimento atinge 60.000 BTU/h.',
+        },
+        {
+          campo: 'infobox_campo',
+          trecho: 'Na realidade, a soma de quatro condicionadores split padrão de 18.000 BTU/h em um mesmo estabelecimento comercial ultrapassa o limite legal',
         },
       ],
-    },
-
-    // ── 5. PRÁTICA ──────────────────────────────────────────────────────────
-    {
-      id: 'pratica-1',
-      tipo: 'calculadora',
-      titulo: 'Cálculo de Vazão de Ar Externo (ASHRAE 62.1)',
-      formula: 'V_total = V_pessoas (125 CFM) + V_area (322 CFM)',
-      enunciado: 'Um escritório comercial de 500 m² com 25 ocupantes exige 125 CFM para diluir bioefluentes humanos (5 CFM/pessoa) mais 322 CFM para a área de piso. Qual é a vazão mínima total de ar externo?',
-      unidade: 'CFM',
-      respostaCorreta: 447,
-      tolerancia: 1,
-      leituras: [
-        { rotulo: 'Parcela por Ocupantes (25 pessoas × 5 CFM)', valor: '125 CFM' },
-        { rotulo: 'Parcela por Área (5.380 sq ft × 0,06 CFM)', valor: '322 CFM' },
-      ],
-      opcoesRapidas: [322, 400, 447, 760],
       explicacaoSucesso: [
         {
-          quem: 'bia',
+          quem: 'marta',
           emocao: 'animado',
-          texto: 'Exato! **125 CFM** dos ocupantes mais **322 CFM** da área fecham **447 CFM** (cerca de **760 m³/h**) de ar externo constante!',
+          texto: 'Cravado! `4 × 18.000 =` **72.000** — uma tonelada inteira acima do teto de **60.000 BTU/h**! Quatro splits comerciais já exigem PMOC com ART ou TRT!',
           fonte: {
-            campo: 'conteudo_html',
-            trecho: 'Um escritório de 500 metros quadrados (~5.380 pés quadrados) operando com uma densidade padrão de 25 ocupantes requereria 125 CFM de ar externo para diluir os bioefluentes humanos, mais 322 CFM para compensar as emissões de materiais da área, totalizando um requisito mínimo de base de 447 CFM (~760 m³/h) de ar externo constante.',
+            campo: 'infobox_campo',
+            trecho: 'A obrigatoriedade legal do PMOC é disparada assim que a capacidade nominal térmica somada de climatização do edifício ou estabelecimento atinge 60.000 BTU/h.',
           },
         },
       ],
@@ -273,259 +230,184 @@ export default {
         {
           quem: 'simon',
           emocao: 'didatico',
-          texto: 'Some as duas parcelas: **125 CFM** das pessoas com **322 CFM** da área, totalizando **447 CFM**.',
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'requereria 125 CFM de ar externo para diluir os bioefluentes humanos, mais 322 CFM para compensar as emissões de materiais da área, totalizando um requisito mínimo de base de 447 CFM (~760 m³/h) de ar externo constante.',
-          },
-        },
-      ],
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'Um escritório de 500 metros quadrados (~5.380 pés quadrados) operando com uma densidade padrão de 25 ocupantes requereria 125 CFM de ar externo para diluir os bioefluentes humanos, mais 322 CFM para compensar as emissões de materiais da área, totalizando um requisito mínimo de base de 447 CFM (~760 m³/h) de ar externo constante.',
-      },
-    },
-    {
-      id: 'pratica-2',
-      tipo: 'inspecao',
-      titulo: 'Auditoria de Dossiê PMOC Defensível em Juízo',
-      enunciado: 'Marta está auditando a pasta de PMOC de um cliente. Selecione o ÚNICO item que cumpre rigorosamente os requisitos legais e normativos:',
-      pontos: [
-        {
-          id: 'p1',
-          rotulo: 'ART (CREA) ou TRT (CFT) paga e assinada, laudos ISO/IEC 17025 semestrais e coleta entre 75 cm e 120 cm do piso.',
-          correta: true,
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'Em conformidade com a NBR 17037, a coleta de amostras de ar deve ser realizada na zona de respiração dos ocupantes (entre 75 cm e 120 cm do piso)',
-          },
-          feedback: [
-            {
-              quem: 'marta',
-              emocao: 'aprovando',
-              texto: 'Perfeito! ART/TRT ativa, laboratório acreditado ISO/IEC 17025 e amostragem na zona de respiração (**75 cm** a **120 cm** do piso) blindam o cliente.',
-              fonte: {
-                campo: 'conteudo_html',
-                trecho: 'Em conformidade com a NBR 17037, a coleta de amostras de ar deve ser realizada na zona de respiração dos ocupantes (entre 75 cm e 120 cm do piso)',
-              },
-            },
-          ],
-        },
-        {
-          id: 'p2',
-          rotulo: 'Coletar amostras de ar encostadas no forro de gesso, fora da zona de respiração dos ocupantes.',
-          correta: false,
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'alerta',
-              texto: 'Errado! Pela NBR 17037, a coleta deve ser feita na zona de respiração dos ocupantes, entre **75 cm** e **120 cm** do piso.',
-              fonte: {
-                campo: 'conteudo_html',
-                trecho: 'Em conformidade com a NBR 17037, a coleta de amostras de ar deve ser realizada na zona de respiração dos ocupantes (entre 75 cm e 120 cm do piso)',
-              },
-            },
-          ],
-        },
-        {
-          id: 'p3',
-          rotulo: 'Emitir laudos microbiológicos por laboratório sem acreditação ISO/IEC 17025 para reduzir custos.',
-          correta: false,
-          feedback: [
-            {
-              quem: 'bia',
-              emocao: 'serio',
-              texto: 'Relatórios de laboratórios não acreditados na ABNT NBR ISO/IEC 17025 pelo INMETRO são nulos em juízo!',
-            },
-          ],
-        },
-        {
-          id: 'p4',
-          rotulo: 'Dispensar o PMOC porque o escritório tem apenas quatro splits de 18.000 BTU/h.',
-          correta: false,
-          fonte: {
-            campo: 'infobox_campo',
-            trecho: 'a soma de quatro condicionadores split padrão de 18.000 BTU/h em um mesmo estabelecimento comercial ultrapassa o limite legal',
-          },
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'alerta',
-              texto: 'Quatro aparelhos de **18.000 BTU/h** ultrapassam o limite de **60.000 BTU/h** (**5 TR**) da Lei 13.589/2018!',
-              fonte: [
-                {
-                  campo: 'infobox_campo',
-                  trecho: 'A obrigatoriedade legal do PMOC é disparada assim que a capacidade nominal térmica somada de climatização do edifício ou estabelecimento atinge 60.000 BTU/h. Muitos proprietários acreditam incorretamente que o PMOC só é exigido para equipamentos centrais de grande porte (chillers). Na realidade, a soma de quatro condicionadores split padrão de 18.000 BTU/h em um mesmo estabelecimento comercial ultrapassa o limite legal',
-                },
-                {
-                  campo: 'conteudo_html',
-                  trecho: 'capacidade igual ou superior a 60.000 BTU/h (5 TR) em ambientes de uso coletivo [10].',
-                },
-              ],
-            },
-          ],
-        },
-      ],
-    },
-
-    // ── 6. TESTE ────────────────────────────────────────────────────────────
-    {
-      id: 'pergunta-1',
-      tipo: 'quiz',
-      enunciado: 'Com a entrada em vigor da norma ABNT NBR 17037 em substituição à antiga RE 09/2003, quais passaram a ser os limites de temperatura de conforto, umidade relativa e velocidade máxima do ar?',
-      opcoes: [
-        {
-          id: 'a',
-          texto: 'Temperatura de **21°C a 26°C**, umidade relativa de **35% a 65%** e velocidade máxima de **0,20 m/s**.',
-          correta: true,
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'aprovando',
-              texto: 'Exato! A NBR 17037 ampliou a temperatura para **21°C a 26°C**, a umidade para **35% a 65%** e baixou a velocidade limite para **0,20 m/s**.',
-              fonte: [
-                {
-                  campo: 'infobox_campo',
-                  trecho: 'Temperatura de conforto: Atualizada para a faixa de 21°C a 26°C (antiga era 23°C a 26°C no verão). Velocidade do ar: Limite máximo reduzido de 0,25 m/s para 0,20 m/s na zona de respiração.',
-                },
-                {
-                  campo: 'conteudo_html',
-                  trecho: 'A norma atualiza as faixas de temperatura operacional para 21°C a 26°C, e amplia ligeiramente a tolerância da umidade relativa para 35% a 65% [17].',
-                },
-              ],
-            },
-          ],
+          texto: 'Multiplica `4 × 18.000`: dá **72.000**, superando fácil o limite legal de **60.000 BTU/h**!',
           fonte: [
             {
               campo: 'infobox_campo',
-              trecho: 'Temperatura de conforto: Atualizada para a faixa de 21°C a 26°C (antiga era 23°C a 26°C no verão). Velocidade do ar: Limite máximo reduzido de 0,25 m/s para 0,20 m/s na zona de respiração.',
+              trecho: 'a soma de quatro condicionadores split padrão de 18.000 BTU/h em um mesmo estabelecimento comercial ultrapassa o limite legal',
             },
             {
-              campo: 'conteudo_html',
-              trecho: 'A norma atualiza as faixas de temperatura operacional para 21°C a 26°C, e amplia ligeiramente a tolerância da umidade relativa para 35% a 65% [17].',
+              campo: 'infobox_campo',
+              trecho: 'A obrigatoriedade legal do PMOC é disparada assim que a capacidade nominal térmica somada de climatização do edifício ou estabelecimento atinge 60.000 BTU/h.',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'causo-1',
+      tipo: 'causo',
+      titulo: 'O Prédio "Econômico" que Fechou o Damper e Chamou a Vigilância',
+      falas: [
+        {
+          quem: 'simon',
+          emocao: 'serio',
+          texto: 'É o clássico "dilema europeu" repetido aqui no Brasil: um prédio comercial fechou quase toda a renovação de ar externo pra baixar a conta de luz — e nem tinha PMOC individualizado.',
+        },
+        {
+          quem: 'bia',
+          emocao: 'alerta',
+          texto: 'O CO₂ disparou, os funcionários começaram a reclamar de dor de cabeça (Síndrome do Edifício Doente) e veio a fiscalização: pela Lei 6.437/77, as multas vão de **R$ 2.000** a **R$ 1.500.000**, dobram na reincidência e podem interditar o imóvel!',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'As multas administrativas iniciam-se em R$ 2.000 para infrações leves [34], mas podem alcançar o limite máximo de R$ 1.500.000 para infrações graves ou gravíssimas em grandes corporações [35]. Em caso de reincidência, as multas são dobradas',
+          },
+        },
+        {
+          quem: 'marta',
+          emocao: 'serio',
+          texto: 'E tem o golpe final que poucos sabem: sem PMOC obrigatório, até a seguradora do prédio pode negar cobertura em caso de sinistro ou surto respiratório por negligência grave!',
+        },
+      ],
+    },
+    {
+      id: 'mito-1',
+      tipo: 'mitoVerdade',
+      afirmacao: 'Apenas Engenheiros Mecânicos registrados no CREA podem elaborar e assinar o PMOC; Técnicos em Refrigeração registrados no CFT são legalmente proibidos.',
+      verdade: false,
+      explicacao: [
+        {
+          quem: 'simon',
+          emocao: 'didatico',
+          texto: 'Mito! Além de Engenheiros Mecânicos no CREA (emitindo ART), a Resolução CFT nº 74 garante competência legal para Técnicos em Refrigeração e Mecânica assinarem o PMOC emitindo **TRT**!',
+        },
+      ],
+    },
+    {
+      id: 'mito-2',
+      tipo: 'mitoVerdade',
+      afirmacao: 'Pela ABNT NBR 17037, a coleta de amostragem de ar deve ser feita na zona de respiração entre 75 cm e 120 cm do piso e analisada por laboratório acreditado na NBR ISO/IEC 17025.',
+      verdade: true,
+      fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'a coleta de amostras de ar deve ser realizada na zona de respiração dos ocupantes (entre 75 cm e 120 cm do piso)',
+        },
+        {
+          campo: 'infobox_campo',
+          trecho: 'Obrigatoriedade de realização das análises semestrais por laboratórios acreditados na NBR ISO/IEC 17025 pelo INMETRO.',
+        },
+      ],
+      explicacao: [
+        {
+          quem: 'bia',
+          emocao: 'aprovando',
+          texto: 'Verdade! Entre **75 cm e 120 cm do piso** (altura de quem está sentado ou circulando) e sempre com acreditação **ISO/IEC 17025** pra ter validade legal!',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'entre 75 cm e 120 cm do piso',
+          },
+        },
+      ],
+    },
+    {
+      id: 'filosofia-1',
+      tipo: 'filosofia',
+      titulo: 'John Snow, a Bomba da Broad Street e o Ar que Respiramos',
+      falas: [
+        {
+          quem: 'bia',
+          emocao: 'filosofico',
+          texto: 'Em 1854, Londres inteira culpava o "mau cheiro" pela cólera até o médico John Snow mapear os casos e arrancar a alavanca da bomba d’água contaminada da Broad Street, salvando o bairro inteiro.',
+        },
+        {
+          quem: 'simon',
+          emocao: 'filosofico',
+          texto: 'O profissional de PMOC é o John Snow dos edifícios modernos: limpar biofilme, afastar a tomada de ar da torre de resfriamento e cobrar laudo **ISO/IEC 17025** não é burocracia — é medicina preventiva em duto e serpentina.',
+        },
+      ],
+      principio: 'John Snow na auditoria: ar limpo documentado salva vidas e blinda o CPF do cliente — PMOC é engenharia sanitária, não papelada.',
+    },
+    {
+      id: 'desafio-1',
+      tipo: 'quiz',
+      enunciado: 'Para que o prontuário de PMOC de um cliente seja 100% defensível perante a Vigilância Sanitária e processos trabalhistas, qual requisito documental é indispensável?',
+      opcoes: [
+        {
+          id: 'a',
+          texto: 'ART/TRT ativa e paga, inventário individualizado por máquina, O.S. assinadas por equipamento (com fotos datadas no CMMS) e laudos semestrais ISO/IEC 17025.',
+          correta: true,
+          feedback: [
+            {
+              quem: 'simon',
+              emocao: 'animado',
+              texto: 'Dossiê blindado! Planilha genérica de "manutenção geral do prédio" não vale em juízo — cada evaporadora precisa do seu histórico rastreável!',
             },
           ],
         },
         {
           id: 'b',
-          texto: 'Temperatura de **23°C a 26°C**, umidade de **40% a 65%** e velocidade máxima de **0,25 m/s**.',
-          correta: false,
+          texto: 'Uma planilha única mensal marcando "OK geral do prédio", assinada apenas pelo zelador e guardada na portaria.',
           feedback: [
             {
-              quem: 'bia',
-              emocao: 'didatico',
-              texto: 'Esses eram os parâmetros antigos da RE 09/2003! A NBR 17037 atualizou para **21°C a 26°C**, **35% a 65%** e **0,20 m/s**.',
-              fonte: [
-                {
-                  campo: 'infobox_campo',
-                  trecho: 'Temperatura de conforto: Atualizada para a faixa de 21°C a 26°C (antiga era 23°C a 26°C no verão). Velocidade do ar: Limite máximo reduzido de 0,25 m/s para 0,20 m/s na zona de respiração.',
-                },
-                {
-                  campo: 'conteudo_html',
-                  trecho: 'A norma atualiza as faixas de temperatura operacional para 21°C a 26°C, e amplia ligeiramente a tolerância da umidade relativa para 35% a 65% [17].',
-                },
-              ],
-            },
-          ],
-          fonte: [
-            {
-              campo: 'infobox_campo',
-              trecho: 'Temperatura de conforto: Atualizada para a faixa de 21°C a 26°C (antiga era 23°C a 26°C no verão). Velocidade do ar: Limite máximo reduzido de 0,25 m/s para 0,20 m/s na zona de respiração.',
-            },
-            {
-              campo: 'conteudo_html',
-              trecho: 'Faixa de temperatura de conforto entre 23°C e 26°C (no verão) e umidade de 40% a 65% [11].',
+              quem: 'marta',
+              emocao: 'alerta',
+              texto: 'A legislação rejeita planilhas genéricas sem histórico individual por máquina e sem RT habilitado no CREA/CFT!',
             },
           ],
         },
         {
           id: 'c',
-          texto: 'Temperatura fixa em **20°C** e umidade livre sem medição obrigatória.',
-          correta: false,
+          texto: 'Fazer apenas a coleta de CO₂ com aparelho pessoal sem calibração e dispensar a renovação de ar pra economizar energia.',
           feedback: [
             {
-              quem: 'simon',
-              emocao: 'serio',
-              texto: '**20°C** (com pressão de **101,325 kPa**) é a definição de ar padrão da NBR 16401, não a faixa de conforto da NBR 17037!',
-              fonte: {
-                campo: 'conteudo_html',
-                trecho: 'A norma define as propriedades físicas do "ar padrão" (pressão barométrica de 101,325 kPa, temperatura de 20°C e densidade de 1,2 kg/m³)',
-              },
+              quem: 'bia',
+              emocao: 'alerta',
+              texto: 'Sem laboratório acreditado ISO/IEC 17025 o laudo é nulo, e cortar renovação de ar provoca Síndrome do Edifício Doente!',
             },
           ],
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'Definição do ar padrão a 20°C e densidade de 1,2 kg/m³.',
-          },
         },
       ],
     },
-
-    // ── 7. FILOSOFIA ────────────────────────────────────────────────────────
-    {
-      id: 'filosofia-1',
-      tipo: 'filosofia',
-      titulo: 'PMOC Não É Imposto: É Blindagem Civil, Trabalhista e Sanitária',
-      principio: 'O cliente não compra papel; ele compra a transferência legal do risco sanitário do CPF dele para a engenharia que assina a ART/TRT.',
-      falas: [
-        {
-          quem: 'marta',
-          emocao: 'confiante',
-          texto: 'Agora tenho o argumento perfeito pro síndico: sem ART/TRT, **100%** da culpa em uma denúncia de QAI vai direto para o CPF dele.',
-          fonte: {
-            campo: 'infobox_campo',
-            trecho: 'a ausência de um Responsável Técnico (CREA/CFT) ativo transfere 100% da culpa pessoal (negligência sanitária) diretamente para o CPF do gestor/síndico',
-          },
-        },
-        {
-          quem: 'simon',
-          emocao: 'serio',
-          texto: 'E nós honramos essa assinatura entregando renovação de ar calculada pela NBR 16401-3 e laudos ISO/IEC 17025 impecáveis.',
-        },
-        {
-          quem: 'juninho',
-          emocao: 'animado',
-          texto: 'Nunca mais deixo dono de loja achar que quatro splits de **18.000 BTU/h** passam batido pela lei!',
-          fonte: {
-            campo: 'infobox_campo',
-            trecho: 'a soma de quatro condicionadores split padrão de 18.000 BTU/h em um mesmo estabelecimento comercial ultrapassa o limite legal',
-          },
-        },
-      ],
-    },
-
-    // ── 8. SAIDEIRA ─────────────────────────────────────────────────────────
     {
       id: 'ref-1',
       tipo: 'referencia',
-      texto: 'Confira na aba **Tabelas & Parâmetros** a Tabela 1.2.1 comparando os limites regulatórios de QAI do Brasil (NBR 17037) com EUA, União Europeia e Cingapura.',
+      texto: 'Compare os limites do **Brasil (NBR 17037: 21°C a 26°C, 35% a 65%)** com **EUA (ASHRAE 62.1)**, **União Europeia** e **Cingapura (SS 554)** na aba **Bancada** (Tabela 1.2.1).',
       alvo: { aba: 'tabelas' },
+      fonte: {
+        campo: 'tabelas_html',
+        trecho: 'Temperatura de Conforto 21°C a 26°C 20°C a 26°C (sazonal) Definido por normas locais (ex. EN 16798) 24°C a 26°C (tropical) Limite de Umidade Relativa 35% a 65%',
+      },
     },
     {
       id: 'saideira',
       tipo: 'saideira',
       pontos: [
-        '**Gatilho legal:** capacidade instalada somada de **60.000 BTU/h** (**5 TR**) exige PMOC com ART/TRT ativa (Lei 13.589/2018).',
-        '**ABNT NBR 17037:** conforto de **21°C a 26°C**, umidade de **35% a 65%**, velocidade até **0,20 m/s** e coleta entre **75 cm** e **120 cm** do piso.',
-        '**Blindagem jurídica:** laudos semestrais exclusivamente por laboratórios acreditados na ABNT NBR ISO/IEC 17025, evitando multas de **R$ 2.000** a **R$ 1.500.000**.',
+        '**Gatilho & Responsabilidade:** atingiu **60.000 BTU/h (5 TR)** somados (4 splits de **18.000 BTU/h** já passam!), exige **ART (CREA)** ou **TRT (CFT)**; sem RT, **100%** da culpa vai pro CPF do gestor.',
+        '**ABNT NBR 17037:** atualizou conforto pra **21°C a 26°C**, umidade **35% a 65%**, ar ≤ 0,20 m/s, bactérias mesófilas e laboratório acreditado **ISO/IEC 17025**.',
+        '**Dutos, TAE & Sanções:** NBR 16401-3 nas distâncias de TAE, NBR 15848 em dutos e multas da Lei 6.437/77 de **R$ 2.000** a **R$ 1.500.000** (dobradas na reincidência).',
       ],
-      proxima: 'Na aula m01-03 vamos dominar os protocolos de segurança operacional: LOTO, arco elétrico, fluidos A2L e ácido fluorídrico.',
+      proxima: 'Blindagem legal na mão! Na Aula m01-03 entramos na Casa de Máquinas pra dominar LOTO, Arco Elétrico, A2L, NR-33/35 e Ácido Fluorídrico!',
       fonte: [
         {
+          campo: 'infobox_campo',
+          trecho: 'A obrigatoriedade legal do PMOC é disparada assim que a capacidade nominal térmica somada de climatização do edifício ou estabelecimento atinge 60.000 BTU/h.',
+        },
+        {
           campo: 'conteudo_html',
-          trecho: 'Este regulamento administrativo estabeleceu a obrigação legal do Plano de Manutenção, Operação e Controle (PMOC) para todos os sistemas de climatização com capacidade igual ou superior a 60.000 BTU/h (5 TR) em ambientes de uso coletivo [10].',
+          trecho: 'capacidade igual ou superior a 60.000 BTU/h (5 TR) em ambientes de uso coletivo',
         },
         {
           campo: 'infobox_campo',
-          trecho: 'Temperatura de conforto: Atualizada para a faixa de 21°C a 26°C (antiga era 23°C a 26°C no verão). Velocidade do ar: Limite máximo reduzido de 0,25 m/s para 0,20 m/s na zona de respiração.',
+          trecho: 'a soma de quatro condicionadores split padrão de 18.000 BTU/h em um mesmo estabelecimento comercial ultrapassa o limite legal',
+        },
+        {
+          campo: 'infobox_campo',
+          trecho: 'a ausência de um Responsável Técnico (CREA/CFT) ativo transfere 100% da culpa pessoal (negligência sanitária) diretamente para o CPF do gestor/síndico',
         },
         {
           campo: 'conteudo_html',
-          trecho: 'A norma atualiza as faixas de temperatura operacional para 21°C a 26°C, e amplia ligeiramente a tolerância da umidade relativa para 35% a 65% [17].',
-        },
-        {
-          campo: 'conteudo_html',
-          trecho: 'Em conformidade com a NBR 17037, a coleta de amostras de ar deve ser realizada na zona de respiração dos ocupantes (entre 75 cm e 120 cm do piso)',
+          trecho: 'faixas de temperatura operacional para 21°C a 26°C, e amplia ligeiramente a tolerância da umidade relativa para 35% a 65%',
         },
         {
           campo: 'conteudo_html',

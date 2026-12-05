@@ -1,60 +1,6 @@
-// Conversa: Manutenção de Sistemas VRF/VRV (m06-02)
-// Cenário: Casa de Máquinas — Carga Adicional g/m, Compensação Térmica 550 PSI, Rede 60Ω (U4/A3) e EEVMate
-
-const F_INFO_VRF = {
-  campo: 'infobox_campo',
-  trecho: 'Sempre execute reapertos preventivos e exija o uso de manifolds com regulador de vazão de nitrogênio ajustado a 2 PSI durante qualquer intervenção de solda frigorífica. Certifique-se de que os alçapões respeitem a janela de acesso de pelo menos 600 mm x 600 mm recomendada pelos fabricantes.',
-};
-
-const F_GROUND_LOOP = {
-  campo: 'infobox_campo',
-  trecho: 'A malha ou blindagem trançada (shield) do cabo de comunicação do barramento lógica RS-485 deve ter continuidade em toda a rede de evaporadoras e ser conectada à terra física do chassi exclusivamente no condensador mestre.',
-};
-
-const F_EEVMATE = {
-  campo: 'infobox_campo',
-  trecho: 'Quando a bobina da EEV ou da solenoide apresenta leitura de resistência adequada, mas o cursor está preso mecanicamente por carepas ou oxidação de solda: Desenergize a caixa BS correspondente e remova a bobina estatora [23]. Conecte um testador portátil do tipo *EEVMate* no terminal de controle de motor de passo de 5 ou 6 vias [23].',
-};
-
-const F_TAB_CARGA = {
-  campo: 'tabelas_html',
-  trecho: 'Tabela 6.2.1 — Peso de Carga Adicional de Refrigerante R-410A por Diâmetro de Linha de Líquido Diâmetro Nominal da Linha de Líquido Multiplicador de Carga (Métrico - g/m) Multiplicador de Carga (Imperial - lbs/ft) 1/4" 22 0.015 3/8" 60 0.040 1/2" 120 0.081 5/8" 180 0.121 3/4" 260 0.175',
-};
-
-const F_SUMP_SH = {
-  campo: 'tabelas_html',
-  trecho: 'Superaquecimento do Cárter (Sump Superheat) &gt; 10 K (10°C) Diluição do óleo lubrificante POE/PVE por refrigerante líquido condensado, resultando em quebra dos mancais.',
-};
-
-const F_MEM_1120 = {
-  campo: 'conteudo_html',
-  trecho: 'Memorial: (15m x 60g) + (10m x 22g) = 1.120g Carga Adicional Recomendada: 1,12 kg (R-410A) Instruções: Carga padrão para ciclos de climatização convencionais de pequeno porte.',
-};
-
-const F_NIT_550 = {
-  campo: 'conteudo_html',
-  trecho: 'Noite Fria (15°C) / 536 PSI Dia Quente (35°C) / 564 PSI Noite Fria (15°C) / 520 PSI Fixo (25°C) / 540 PSI Laudo de Compensação Física Fórmula Aplicada: P_corr = 536 + 0.8 x (77°F - 59°F) Pressão Corrigida: 550.4 PSI Status: ✔ Aprovado - Sem Vazamento',
-};
-
-const F_NIT_540 = {
-  campo: 'conteudo_html',
-  trecho: 'Fórmula Aplicada: P_corr = 540 + 0.8 x (77°F - 77°F) Pressão Corrigida: 540.0 PSI (Abaixo de 550 PSI) Status: ❌ Reprovado - Vazamento Físico Detectado A temperatura se manteve idêntica à do momento do teste inicial, logo, a queda de 10 PSI indica perda física direta de gás.',
-};
-
-const F_BUS_60OHM = {
-  campo: 'conteudo_html',
-  trecho: 'Rede Saudável Ligação Estrela Curto-Circuito Interferência EMI Status de Telemetria e Diagnóstico Tensão nos Terminais: 16,2 Vcc estável Resistência da Linha: 60,2 Ω (Dois resistores de 120Ω em paralelo) Diagnóstico: ✔ Integridade física atestada.',
-};
-
-const F_ERRO_U4_A3 = {
-  campo: 'conteudo_html',
-  trecho: 'Código Exibido: U4 (Falha Geral de Transmissão) Causa Provável: Fiação F1/F2 interrompida, topologia não-seriada ou curto. Passos de Reparo: Verifique a tensão Vcc (ideal: 16Vcc estável) e meça a impedância do barramento (aprox. 60 ohms com energia desligada). Código Exibido: A3 (Anomalia no Nível de Dreno)',
-};
-
-const F_BS_OHM = {
-  campo: 'conteudo_html',
-  trecho: 'Resistência Lida (Comum para Fase): 46.5 Ω (Faixa normal: 26Ω a 750Ω) Comportamento: Agulha se move sob micropassos lineares para controlar o fluxo de refrigerante.',
-};
+// src/data/conversas/manutencao-hvac/m06-02.js
+// Roteiro "Papo de Balcão" (Padrão C.A.F.É. v2) — Curso de Manutenção Avançada HVAC · Aula m06-02
+// Todos os dados numéricos possuem âncora literal verificada por `npm run validar:conversas`.
 
 export default {
   schema: 1,
@@ -63,362 +9,455 @@ export default {
   status: 'publicado',
   revisao: {
     tecnica: 'Simon Souza — Revisão Técnica Integral',
-    data: '2026-10-14',
+    data: '2026-12-05',
   },
   cenario: 'casa-de-maquinas',
-  duracaoMin: 10,
+  duracaoMin: 12,
   beats: [
     {
-      id: 'abertura-vrf',
-      tipo: 'fala',
-      quem: 'narrador',
-      texto: 'No terraço técnico do edifício corporativo, três condensadoras VRF alimentam dezenas de evaporadoras. Juninho olha preocupado para o manômetro do teste de estanqueidade com nitrogênio.',
+      id: 'cena-1',
+      tipo: 'cena',
+      texto: 'Terça-feira, 8h00. Entreforro de um prédio corporativo com VRF de Recuperação de Calor. Simon aponta pro forro de gesso fechado sem alçapão de acesso enquanto Juninho mede o barramento de comunicação e estranha o alarme U4 intermitente.',
     },
     {
-      id: 'juninho-assusta-536psi',
-      tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'assustado',
-      texto: 'Mestre Simon, lascou! Ontem à tarde pressurizamos a rede com 550 PSI a 25°C (77°F). Agora na manhã fria de 15°C o manômetro caiu para 536 PSI! Tem vazamento na solda?',
-      fonte: F_NIT_550,
-    },
-    {
-      id: 'simon-explica-compensacao-nit',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'rindo',
-      texto: 'Respira e faz a conta antes de quebrar o forro, Juninho! O nitrogênio contrai no frio. Aplicando a correção térmica, 536 PSI a 15°C equivalem a 550.4 PSI corrigidos a 25°C. Zero vazamento!',
-      fonte: F_NIT_550,
-    },
-    {
-      id: 'juninho-aliviado-nit',
+      id: 'fala-1',
       tipo: 'fala',
       quem: 'juninho',
-      emocao: 'aprovando',
-      texto: 'Que alívio! Então só seria vazamento real se a pressão corrigida pela temperatura caísse abaixo dos 550 PSI, como 540.0 PSI a 25°C!',
-      fonte: [F_NIT_550, F_NIT_540],
+      emocao: 'curioso',
+      texto: 'Simon, coisa esquisita! Com o sistema desligado, o barramento deu **118,5 Ω** em vez dos **60,2 Ω** normais, e a tensão tá oscilando com erro **U4** indo e voltando! Cabo partido?',
+      fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'Resistência da Linha: 60,2 Ω (Dois resistores de 120Ω em paralelo)',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'Resistência da Linha: 118,5 Ω (Indica ausência de resistor paralelo terminal) Diagnóstico: ⚠️ Erro U4/6607 Intermitente',
+        },
+      ],
     },
     {
-      id: 'bia-explica-carga-adicional',
+      id: 'fala-2',
       tipo: 'fala',
       quem: 'bia',
-      emocao: 'serio',
-      texto: 'Exato! E depois do vácuo, nada de completar gás R-410A no olhômetro! No VRF pesamos a carga adicional exata pelo comprimento de cada bitola da linha de líquido.',
-      fonte: F_TAB_CARGA,
-    },
-    {
-      id: 'referencia-tabela-vrf',
-      tipo: 'referencia',
-      texto: 'Consulte a Tabela 6.2.1 de carga adicional R-410A por metro de linha de líquido (1/4" = 22 g/m, 3/8" = 60 g/m, 1/2" = 120 g/m) e o superaquecimento mínimo do cárter (> 10°C).',
-      alvo: { aba: 'tabelas' },
-      fonte: [F_TAB_CARGA, F_SUMP_SH],
-    },
-    {
-      id: 'calculadora-carga-vrf',
-      tipo: 'calculadora',
-      titulo: 'Cálculo de Carga Adicional R-410A por Bitola de Líquido',
-      formula: 'Carga = (L_3/8 × 60 g/m) + (L_1/4 × 22 g/m)',
-      enunciado: 'Um ramal VRF possui 15 metros de linha de líquido de 3/8" (fator 60 g/m) e 10 metros de linha de 1/4" (fator 22 g/m). Qual é a carga adicional total recomendada em gramas?',
-      unidade: 'g',
-      respostaCorreta: 1120,
-      tolerancia: 5,
-      leituras: [
-        { rotulo: 'Trecho 3/8" (15m × 60g)', valor: '900 g' },
-        { rotulo: 'Trecho 1/4" (10m × 22g)', valor: '220 g' },
+      emocao: 'animado',
+      texto: 'Fácil de decifrar! Dois resistores de **120Ω** em paralelo nas pontas medem ~**60,2 Ω**; **118,5 Ω** acusa falta de terminador ou **ligação em estrela / T-Tap** dando eco de onda! Já **0,8 Ω** seria curto no chassi!',
+      fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'Resistência da Linha: 60,2 Ω (Dois resistores de 120Ω em paralelo)',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'Resistência da Linha: 118,5 Ω (Indica ausência de resistor paralelo terminal)',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'Resistência da Linha: 0,8 Ω Diagnóstico: ❌ Curto-circuito Total',
+        },
       ],
-      opcoesRapidas: [680, 900, 1120, 1800],
-      fonte: [F_TAB_CARGA, F_MEM_1120],
+    },
+    {
+      id: 'fala-3',
+      tipo: 'fala',
+      quem: 'simon',
+      emocao: 'serio',
+      texto: 'Rede VRF só aceita **Daisy-Chain** em série — nunca estrela! E a malha blindada no RS-485 vai contínua nas evaporadoras e aterra EXCLUSIVAMENTE no chassi da condensadora mestre, ou vira **loop de terra** disparando **U4 / CH05**!',
+    },
+    {
+      id: 'fala-4',
+      tipo: 'fala',
+      quem: 'marta',
+      emocao: 'bem-humorado',
+      texto: 'E aproveita pra cobrar o arquiteto da obra: caixa seletora **BS / MCU** escondida no gesso sem alçapão mínimo de **600 mm x 600 mm** transforma um teste elétrico de dez minutos em demolição de teto!',
+      fonte: {
+        campo: 'infobox_campo',
+        trecho: 'respeitem a janela de acesso de pelo menos 600 mm x 600 mm recomendada pelos fabricantes.',
+      },
+    },
+    {
+      id: 'fala-5',
+      tipo: 'fala',
+      quem: 'simon',
+      emocao: 'alerta',
+      texto: 'E lembra da maior assassina silenciosa de VRF: soldar cobre sem purga de nitrogênio a **2 PSI**! A carepa de óxido viaja pela rede inteira travando dezenas de **EEVs** e válvulas de caixas **BS** ao mesmo tempo!',
+      fonte: {
+        campo: 'infobox_campo',
+        trecho: 'exija o uso de manifolds com regulador de vazão de nitrogênio ajustado a 2 PSI durante qualquer intervenção de solda frigorífica.',
+      },
+    },
+    {
+      id: 'aposta-1',
+      tipo: 'escolha',
+      pergunta: 'Você desconfiou de uma EEV auxiliar travada dentro de uma Caixa BS. O multímetro leu 46.5 Ω nas fases (dentro da faixa saudável de 26Ω a 750Ω), mas a válvula não modula. Qual é o próximo passo inteligente?',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'Resistência Lida (Comum para Fase): 46.5 Ω (Faixa normal: 26Ω a 750Ω)',
+      },
+      opcoes: [
+        {
+          id: 'a',
+          texto: 'Desenergizar a caixa BS, retirar a bobina e conectar um testador portátil EEVMate em modo overdrive para destravar o rotor preso por carepa; só trocar o corpo mecânico se continuar travado.',
+          ideal: true,
+          reacao: [
+            {
+              quem: 'simon',
+              emocao: 'animado',
+              texto: 'Jogada de mestre! Bobina boa (**46.5 Ω**) com rotor parado aponta travamento mecânico por resíduo — o *EEVMate* em *overdrive* salva a válvula sem precisar recolher a carga do prédio inteiro!',
+              fonte: {
+                campo: 'conteudo_html',
+                trecho: 'Resistência Lida (Comum para Fase): 46.5 Ω',
+              },
+            },
+          ],
+        },
+        {
+          id: 'b',
+          texto: 'Trocar imediatamente a bobina plástica e a placa da Caixa BS antes de testar o corpo mecânico.',
+          reacao: [
+            {
+              quem: 'bia',
+              emocao: 'didatico',
+              texto: 'Se a bobina marcou **46.5 Ω** (nem **OL** aberta nem **8.2 Ω** em curto), o problema é travamento mecânico do rotor, não elétrico! Trocar placa não solta carepa!',
+              fonte: [
+                {
+                  campo: 'conteudo_html',
+                  trecho: 'Resistência Lida (Comum para Fase): 46.5 Ω',
+                },
+                {
+                  campo: 'conteudo_html',
+                  trecho: 'Resistência Lida: 8.2 Ω em enrolamento',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: 'c',
+          texto: 'Bater com martelo pesado na bobina energizada e religar o compressor em carga máxima.',
+          reacao: [
+            {
+              quem: 'simon',
+              emocao: 'alerta',
+              texto: 'Martelo amassa o corpo de latão e mata a válvula de vez! Em solenoide (`26Ω a 47Ω`) só pancadinha leve; em EEV use o gerador de pulsos *EEVMate*!',
+              fonte: {
+                campo: 'conteudo_html',
+                trecho: 'Faixa normal: 26Ω a 47Ω',
+              },
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'fala-6',
+      tipo: 'fala',
+      quem: 'bia',
+      emocao: 'didatico',
+      texto: 'Nos códigos universais (Tabela 6.2.2): comunicação é **U4** (Daikin), **6607** (Mitsubishi) e **CH05** (LG); dreno é **A3**, **2500** e **CH04**; e no compressor/IPM temos **L5**, **1102** (descarga quente) e **CH62/CH65** (pasta térmica seca no dissipador)!',
+    },
+    {
+      id: 'fala-7',
+      tipo: 'fala',
+      quem: 'simon',
+      emocao: 'serio',
+      texto: 'Na estanqueidade VRF: **550 PSI** por 24h (mangueira **800 PSI**) compensando temperatura! Começando a **25°C**, em noite fria (**15°C**), **536 PSI** corrige pra **550.4 PSI** (aprovado); já **520 PSI** corrige pra **534.4 PSI** (vazamento real)!',
+      fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'após 24 horas a 550 PSI (Pressurização Inicial a 25°C / 77°F). Noite Fria (15°C) / 536 PSI Dia Quente (35°C) / 564 PSI Noite Fria (15°C) / 520 PSI',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'Pressão Corrigida: 550.4 PSI Status: ✔ Aprovado',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'Pressão Corrigida: 534.4 PSI (Abaixo do mínimo de 550 PSI) Status: ❌ Reprovado',
+        },
+        {
+          campo: 'infobox_campo',
+          trecho: 'utilizar conexões e mangueiras classificadas para 800 PSI.',
+        },
+      ],
+    },
+    {
+      id: 'fala-8',
+      tipo: 'fala',
+      quem: 'bia',
+      emocao: 'alerta',
+      texto: 'E pra proteger os compressores no retorno de óleo (Tabela 6.2.3), o **Superaquecimento do Cárter (*Sump Superheat*)** precisa ficar acima de **10°C** (10 K) — abaixo disso o refrigerante dilui o óleo POE/PVE e destrói os mancais!',
+      fonte: {
+        campo: 'tabelas_html',
+        trecho: 'Superaquecimento do Cárter (Sump Superheat) > 10 K (10°C) Diluição do óleo lubrificante POE/PVE por refrigerante líquido condensado',
+      },
+    },
+    {
+      id: 'fala-9',
+      tipo: 'fala',
+      quem: 'simon',
+      emocao: 'animado',
+      texto: 'Agora a conta sagrada de quem dá manutenção em VRF: carga adicional de **R-410A** se pesa SÓ pelas **linhas de líquido**! Pela Tabela 6.2.1: 1/2" = 120 g/m, 3/8" = 60 g/m e 1/4" = 22 g/m. Vamos fechar o Layout B comercial?',
+      fonte: {
+        campo: 'tabelas_html',
+        trecho: 'Peso de Carga Adicional de Refrigerante R-410A por Diâmetro de Linha de Líquido',
+      },
+    },
+    {
+      id: 'fala-10',
+      tipo: 'fala',
+      quem: 'juninho',
+      emocao: 'bem-humorado',
+      texto: 'Manda as metragens do Layout B! Nunca mais tento adivinhar carga de VRF olhando pra mangueira — aqui a balança manda!',
+    },
+    {
+      id: 'calc-1',
+      tipo: 'calculadora',
+      titulo: 'Memorial VRF — Carga Adicional de R-410A (Layout B Bomba de Calor)',
+      formula: 'Carga (kg) = [(m_1/2" × 120) + (m_3/8" × 60) + (m_1/4" × 22)] ÷ 1.000',
+      enunciado: 'Um escritório com VRF Bomba de Calor (**R-410A**) tem **50** m de linha de líquido 1/2" (`120` g/m), **30** m de 3/8" (`60` g/m) e **20** m de 1/4" (`22` g/m). Qual é a carga adicional total em **kg** para pesar na balança?',
+      leituras: [
+        { rotulo: 'Linha de Líquido 1/2" (50 m)', valor: '50 × 120 g/m = 6.000 g' },
+        { rotulo: 'Linha de Líquido 3/8" (30 m)', valor: '30 × 60 g/m = 1.800 g' },
+        { rotulo: 'Linha de Líquido 1/4" (20 m)', valor: '20 × 22 g/m = 440 g' },
+      ],
+      unidade: 'kg',
+      respostaCorreta: 8.24,
+      tolerancia: 0.05,
+      opcoesRapidas: [4.24, 6.8, 8.24, 10.4],
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'Memorial: (50m x 120g) + (30m x 60g) + (20m x 22g) = 8.240g Carga Adicional Recomendada: 8,24 kg (R-410A)',
+      },
       explicacaoSucesso: [
         {
           quem: 'bia',
-          emocao: 'aprovando',
-          texto: 'Cálculo exato! (15m x 60g) + (10m x 22g) = 1.120g, ou seja, 1,12 kg de R-410A injetados na balança eletrônica.',
-          fonte: F_MEM_1120,
+          emocao: 'animado',
+          texto: 'Na mosca! `6.000 + 1.800 + 440 = 8.240 g =` **8,24 kg**! E se esse mesmo prédio fosse **Recuperação de Calor (HR)** com caixas BS, multiplicava ainda por `1,02` → **8,40 kg**!',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'Carga Adicional Recomendada: 8,24 kg (R-410A) Instruções: Adequado para escritórios comerciais multizona sob bomba de calor estável. Memorial: ((50m x 120g) + (30m x 60g) + (20m x 22g)) x 1,02 = 8.404,8g Carga Adicional Recomendada: 8,40 kg (R-410A)',
+          },
         },
       ],
       explicacaoErro: [
         {
           quem: 'simon',
-          emocao: 'serio',
-          texto: 'Some os dois trechos da linha de líquido: 15m multiplicados por 60g (900g) mais 10m multiplicados por 22g (220g) fecham em 1.120g.',
-          fonte: F_MEM_1120,
+          emocao: 'didatico',
+          texto: 'Soma as três parcelas (`6.000 + 1.800 + 440 = 8.240 g`) e divide por `1.000`: dá exatamente **8,24 kg** na balança digital!',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'Carga Adicional Recomendada: 8,24 kg (R-410A)',
+          },
         },
       ],
     },
     {
-      id: 'marta-pergunta-erro-u4',
-      tipo: 'fala',
-      quem: 'marta',
-      emocao: 'curioso',
-      texto: 'Simon, e quando o controle centralizado apita código U4 e para o andar inteiro? O orçamento que nos mandaram mês passado queria trocar a placa principal da condensadora!',
-      fonte: F_ERRO_U4_A3,
-    },
-    {
-      id: 'causo-faxineiro-u4',
+      id: 'causo-1',
       tipo: 'causo',
-      titulo: 'O Erro U4 Fantasma e a Placa Condenada à Toa',
-      fonte: [F_ERRO_U4_A3, F_BUS_60OHM, F_GROUND_LOOP],
+      titulo: 'O Alarme CH62 / CH65 que Ia Virar Troca de Placa Caríssima',
       falas: [
         {
           quem: 'simon',
-          emocao: 'rindo',
-          texto: 'Dona Marta, código U4 é falha de transmissão no barramento F1/F2. Nesse mesmo prédio, um técnico quase trocou a placa mestre porque não sabia medir a rede!',
-          fonte: F_ERRO_U4_A3,
-        },
-        {
-          quem: 'juninho',
-          emocao: 'curioso',
-          texto: 'E qual era o defeito real, mestre? Fio cortado por rato no forro?',
-        },
-        {
-          quem: 'simon',
           emocao: 'serio',
-          texto: 'Dois erros clássicos: uma evaporadora estava com o disjuntor local desligado e a malha blindada do cabo foi aterrada em vários pontos, criando laços de terra e ruído EMI!',
-          fonte: F_GROUND_LOOP,
+          texto: 'Num VRF LG Multi V, o painel acusava **CH62 / CH65** (temperatura excessiva no dissipador do módulo IPM) todo início de tarde, e o orçamento concorrente já pedia placa inversora nova!',
         },
         {
           quem: 'bia',
-          emocao: 'aprovando',
-          texto: 'Bastava aterrar a blindagem exclusivamente no condensador mestre e conferir no multímetro os 16,2 Vcc estáveis e a resistência de linha de 60,2 Ω (dois resistores de 120Ω em paralelo).',
-          fonte: [F_GROUND_LOOP, F_BUS_60OHM],
+          emocao: 'animado',
+          texto: 'Retiramos a placa do chassi: o ventilador estava ótimo, mas a **pasta térmica** nas costas do IPM estava seca e rachada igual barro de seca! O módulo não conseguia transferir calor pro alumínio!',
+        },
+        {
+          quem: 'marta',
+          emocao: 'risada',
+          texto: 'Limpamos a graxa velha, aplicamos pasta térmica nova de alta condutividade e reapertamos o dissipador — o alarme sumiu e ganhamos um contrato anual de manutenção!',
         },
       ],
     },
     {
-      id: 'mito-verdade-malha-vrf',
+      id: 'mito-1',
       tipo: 'mitoVerdade',
-      afirmacao: 'Para melhorar a proteção contra ruídos elétricos em redes VRF, a malha blindada (shield) do cabo de comunicação deve ser aterrada na carcaça metálica de todas as evaporadoras do prédio.',
+      afirmacao: 'No cálculo da carga adicional de um sistema VRF, somam-se tanto os comprimentos das linhas de líquido quanto os comprimentos das linhas de gás de sucção.',
       verdade: false,
-      fonte: F_GROUND_LOOP,
+      explicacao: [
+        {
+          quem: 'bia',
+          emocao: 'didatico',
+          texto: 'Mito! Pela Tabela 6.2.1, a carga adicional é calculada **exclusivamente pelas linhas de líquido** (aplicando o fator `1,02` apenas nos sistemas de Recuperação de Calor)!',
+        },
+      ],
+    },
+    {
+      id: 'mito-2',
+      tipo: 'mitoVerdade',
+      afirmacao: 'Em uma Caixa BS, uma bobina solenoide saudável de 24VDC mede tipicamente entre 26Ω e 47Ω; se medir 1.8 Ω (curto interno), jamais religue a placa antes de trocar a bobina para não queimar o transistor de saída.',
+      verdade: true,
+      fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'Resistência Lida: 38.4 Ω (Faixa normal: 26Ω a 47Ω)',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'Resistência Lida: 1.8 Ω (Curto-circuito interno) Comportamento: Nenhum ruído metálico. Risco de queimar o transistor de chaveamento da placa da Caixa BS.',
+        },
+      ],
       explicacao: [
         {
           quem: 'simon',
-          emocao: 'serio',
-          texto: 'Mito! Aterrar a blindagem em múltiplos pontos cria diferenças de potencial entre andares, gerando laços de terra (Ground Loops) que injetam ruído e derrubam a rede.',
-          fonte: F_GROUND_LOOP,
-        },
-        {
-          quem: 'bia',
           emocao: 'aprovando',
-          texto: 'A malha deve ter continuidade em toda a linha Daisy-Chain, mas ser conectada à terra física exclusivamente no chassi do condensador mestre.',
-          fonte: F_GROUND_LOOP,
+          texto: 'Verdade! Bobina em curto (**1.8 Ω**) queima o driver da placa no primeiro acionamento — sempre teste a resistência antes de condenar ou trocar a placa da Caixa BS!',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'Resistência Lida: 1.8 Ω (Curto-circuito interno)',
+          },
         },
       ],
     },
     {
-      id: 'simon-explica-carepa-nitro',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'serio',
-      texto: 'Outro vilão em VRF é soldar tubulação sem fluxo contínuo de nitrogênio a 2 PSI: a carepa de óxido corre pela linha e trava as agulhas das EEVs nas caixas seletoras BS!',
-      fonte: [F_INFO_VRF, F_EEVMATE],
-    },
-    {
-      id: 'escolha-eev-travada-bs',
-      tipo: 'escolha',
-      pergunta: 'Uma válvula de expansão (EEV) numa caixa BS Box apresenta bobina saudável (46.5 Ω), mas o rotor interno travou por carepa de solda sem nitrogênio. Como tentar destravá-la sem abrir o circuito frigorífico?',
-      fonte: [F_EEVMATE, F_BS_OHM, F_INFO_VRF],
-      opcoes: [
-        {
-          id: 'a',
-          texto: 'Aquecer o corpo da válvula EEV com maçarico até o metal ficar rubro.',
-          reacao: [
-            {
-              quem: 'simon',
-              emocao: 'assustado',
-              texto: 'Jamais! O calor excessivo deforma o assento micrométrico de teflon e degrada o óleo sintético.',
-            },
-          ],
-        },
-        {
-          id: 'b',
-          texto: 'Desenergizar a caixa BS, remover a bobina e usar um pulsador magnético portátil (EEVMate) em modo overdrive.',
-          ideal: true,
-          fonte: F_EEVMATE,
-          reacao: [
-            {
-              quem: 'simon',
-              emocao: 'aprovando',
-              texto: 'Cirúrgico! O ciclo de avanço e recuo de alta potência do EEVMate força o rotor interno a girar e expulsa a partícula sem recolher o gás.',
-              fonte: F_EEVMATE,
-            },
-          ],
-        },
-        {
-          id: 'c',
-          texto: 'Ligar a bobina de passo diretamente na rede de potência alternada para dar um tranco magnético.',
-          reacao: [
-            {
-              quem: 'bia',
-              emocao: 'irritado',
-              texto: 'Isso torra o enrolamento da bobina em menos de um segundo e não destrava a agulha mecânica!',
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: 'inspecao-rede-vrf',
-      tipo: 'inspecao',
-      titulo: 'Inspeção de Campo: Rede VRF, Caixa BS e Cárter',
-      enunciado: 'Analise quatro parâmetros medidos durante a manutenção de um sistema VRF. Qual deles revela uma falha que exige intervenção corretiva?',
-      fonte: [F_BUS_60OHM, F_BS_OHM, F_SUMP_SH, F_NIT_550, F_NIT_540],
-      pontos: [
-        {
-          id: 'a',
-          rotulo: 'Barramento de comunicação F1/F2 medindo 16,2 Vcc estável e impedância desligada de 60,2 Ω',
-          fonte: F_BUS_60OHM,
-          feedback: [
-            {
-              quem: 'bia',
-              emocao: 'aprovando',
-              texto: 'Rede perfeita! Os 60,2 Ω confirmam os dois resistores terminais de 120Ω em paralelo nas extremidades do Daisy-Chain.',
-              fonte: F_BUS_60OHM,
-            },
-          ],
-        },
-        {
-          id: 'b',
-          rotulo: 'Pressão de nitrogênio a 540 PSI após 24h com temperatura fixa em 25°C (queda real de 10 PSI)',
-          correta: true,
-          fonte: [F_NIT_550, F_NIT_540],
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'alerta',
-              texto: 'Reprovado! Como a temperatura permaneceu fixa em 25°C (77°F), a queda de 550 PSI para 540.0 PSI (perda de 10 PSI) comprova vazamento físico de gás.',
-              fonte: [F_NIT_550, F_NIT_540],
-            },
-          ],
-        },
-        {
-          id: 'c',
-          rotulo: 'Bobina da EEV auxiliar da BS Box apresentando 46.5 Ω (dentro da faixa de 26Ω a 750Ω)',
-          fonte: F_BS_OHM,
-          feedback: [
-            {
-              quem: 'bia',
-              emocao: 'aprovando',
-              texto: 'Bobina saudável! A leitura de 46.5 Ω atesta a integridade elétrica das espiras.',
-              fonte: F_BS_OHM,
-            },
-          ],
-        },
-        {
-          id: 'd',
-          rotulo: 'Superaquecimento do cárter (Sump Superheat) mantido acima de 10°C em operação contínua',
-          fonte: F_SUMP_SH,
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'aprovando',
-              texto: 'Seguro! Manter o cárter mais de 10°C acima da saturação evita diluição do óleo POE/PVE por refrigerante líquido.',
-              fonte: F_SUMP_SH,
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: 'filosofia-nitro-busca',
+      id: 'filosofia-1',
       tipo: 'filosofia',
-      titulo: 'O Nitrogênio na Solda Economiza Semanas no Telhado',
-      principio: 'Purgar nitrogênio a 2 PSI durante a brasagem custa centavos; esquecer o nitrogênio cria a carepa que trava dezenas de EEVs no entreforro.',
-      fonte: [F_INFO_VRF, F_EEVMATE],
+      titulo: 'Norbert Wiener e a Rede VRF como Organismo Vivo',
       falas: [
         {
+          quem: 'bia',
+          emocao: 'filosofico',
+          texto: 'Em 1948, Norbert Wiener criou a Cibernética estudando como redes complexas se autorregulam por realimentação. Se um nervo falha ou um vaso entope, o organismo inteiro sente.',
+        },
+        {
           quem: 'simon',
-          emocao: 'serio',
-          texto: 'Em VRF, capricho não é opcional: solda sempre com nitrogênio fluindo a 2 PSI, alçapão de visita de pelo menos 600 mm x 600 mm e busca metódica no barramento.',
-          fonte: F_INFO_VRF,
+          emocao: 'filosofico',
+          texto: 'Um VRF é exatamente assim: uma solda sem nitrogênio a **2 PSI** ou um T-Tap malfeito derrubam vinte salas de uma vez. Quem enxerga a rede inteira — da carepa ao resistor de **120Ω** — domina o topo do mercado.',
+          fonte: [
+            {
+              campo: 'infobox_campo',
+              trecho: 'regulador de vazão de nitrogênio ajustado a 2 PSI',
+            },
+            {
+              campo: 'conteudo_html',
+              trecho: 'Dois resistores de 120Ω em paralelo',
+            },
+          ],
         },
       ],
+      principio: 'Norbert Wiener no VRF: rede limpa com N₂, barramento em Daisy-Chain, carga pesada só na linha de líquido e cárter > 10°C.',
+      fonte: {
+        campo: 'tabelas_html',
+        trecho: 'Superaquecimento do Cárter (Sump Superheat) > 10 K (10°C)',
+      },
     },
     {
-      id: 'quiz-codigos-vrf',
+      id: 'desafio-1',
       tipo: 'quiz',
-      enunciado: 'Em um sistema Daikin VRV, o que indicam respectivamente os códigos de falha clássicos U4 e A3, e qual é a leitura de impedância esperada no barramento desligado saudável?',
-      fonte: [F_ERRO_U4_A3, F_BUS_60OHM],
+      enunciado: 'Um VRF apresenta ruído EMI no barramento (tensão saltando de 14,2 Vcc a 22,5 Vcc) com cabo de sinal correndo colado nos cabos de força 220V/380V e malha aterrada em todas as evaporadoras. Como eliminar o problema definitivamente?',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'Tensão nos Terminais: 14,2 Vcc a 22,5 Vcc com forte ruído Resistência da Linha: 60,8 Ω Diagnóstico: ❌ Ruído Induzido de Alta Frequência (EMI) - Linha de sinal paralela a cabos de alimentação elétrica de 220V/380V.',
+      },
       opcoes: [
         {
           id: 'a',
-          texto: 'U4 indica falha de transmissão (fiação F1/F2), A3 indica anomalia no nível de dreno/bomba, e o barramento saudável mede cerca de 60,2 Ω.',
+          texto: 'Separar os cabos de sinal dos cabos de potência, manter continuidade da blindagem isolada nas evaporadoras e aterrar a malha exclusivamente no chassi da condensadora mestre para romper o loop de terra.',
           correta: true,
-          fonte: [F_ERRO_U4_A3, F_BUS_60OHM],
           feedback: [
             {
               quem: 'simon',
-              emocao: 'aprovando',
-              texto: 'Domínio total! U4 é comunicação, A3 é nível de condensado na bandeja e os 60,2 Ω vêm dos dois terminadores de 120Ω em paralelo.',
-              fonte: [F_ERRO_U4_A3, F_BUS_60OHM],
+              emocao: 'animado',
+              texto: 'Cirúrgico! Rompeu o loop de terra, afastou da potência e garantiu sinal estável em torno de **16,2 Vcc** sem colisão de pacotes!',
+              fonte: {
+                campo: 'conteudo_html',
+                trecho: 'Tensão nos Terminais: 16,2 Vcc estável',
+              },
             },
           ],
         },
         {
           id: 'b',
-          texto: 'U4 indica filtro de ar sujo, A3 indica falta de fluido no compressor e a linha deve medir zero.',
+          texto: 'Reforçar o aterramento conectando a malha também na tubulação de cobre de água gelada de cada andar.',
           feedback: [
             {
               quem: 'bia',
-              emocao: 'irritado',
-              texto: 'Errado! Leitura próxima de zero no barramento indica curto-circuito total nos cabos de comunicação.',
+              emocao: 'alerta',
+              texto: 'Aterrar em vários pontos agrava ainda mais os potenciais diferentes e transforma a malha num captador de ruído!',
             },
           ],
         },
         {
           id: 'c',
-          texto: 'Ambos indicam queima do compressor scroll, exigindo recolhimento imediato do fluido refrigerante.',
+          texto: 'Retirar os resistores de 120Ω das pontas para baixar a corrente do barramento.',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'Dois resistores de 120Ω em paralelo',
+          },
           feedback: [
             {
               quem: 'simon',
               emocao: 'serio',
-              texto: 'Sobrecorrente no inversor Daikin é código L5; U4 é comunicação e A3 é sistema de dreno.',
+              texto: 'Sem os dois resistores de **120Ω** (~**60,2 Ω** total), você cria reflexão de onda e gera alarmes intermitentes **U4 / 6607**!',
+              fonte: {
+                campo: 'conteudo_html',
+                trecho: 'Resistência da Linha: 60,2 Ω (Dois resistores de 120Ω em paralelo)',
+              },
             },
           ],
         },
       ],
     },
     {
-      id: 'marta-aprova-alcapao',
-      tipo: 'fala',
-      quem: 'marta',
-      emocao: 'aprovando',
-      texto: 'Já anotei a exigência dos alçapões de 600 mm x 600 mm para a equipe de arquitetura nunca mais trancar uma caixa BS no gesso!',
-      fonte: F_INFO_VRF,
-    },
-    {
-      id: 'bia-reforca-sump-sh',
-      tipo: 'fala',
-      quem: 'bia',
-      emocao: 'pensativo',
-      texto: 'E na telemetria do notebook, sempre olho o superaquecimento do cárter acima de 10°C para garantir que o óleo POE não esteja diluído por retorno de líquido.',
-      fonte: F_SUMP_SH,
-    },
-    {
-      id: 'juninho-comemora-eevmate',
-      tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'empolgado',
-      texto: 'Esse pulsador magnético EEVMate salvou nosso dia, mestre! Destravar a válvula pela bobina de passo sem abrir o sistema é mágica de engenheiro.',
-      fonte: F_EEVMATE,
-    },
-    {
-      id: 'simon-chama-chillers',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'empolgado',
-      texto: 'E agora que dominamos o VRF, preparem os protetores auriculares: na próxima aula vamos descer para a Central de Água Gelada encarar os Chillers!',
+      id: 'ref-1',
+      tipo: 'referencia',
+      texto: 'Consulte as Tabelas 6.2.1 (**Multiplicadores R-410A de 1/4" a 7/8"**), 6.2.2 (**Códigos Daikin / Mitsubishi / LG**) e 6.2.3 (**Sump Superheat > 10°C**) na aba **Bancada** (Tabelas).',
+      alvo: { aba: 'tabelas' },
+      fonte: [
+        {
+          campo: 'tabelas_html',
+          trecho: 'Peso de Carga Adicional de Refrigerante R-410A por Diâmetro de Linha de Líquido',
+        },
+        {
+          campo: 'tabelas_html',
+          trecho: 'Superaquecimento do Cárter (Sump Superheat) > 10 K (10°C)',
+        },
+      ],
     },
     {
       id: 'saideira',
       tipo: 'saideira',
       pontos: [
-        'Calcule a carga adicional de R-410A pela metragem exata da linha de líquido (ex.: 60 g/m em 3/8" e 22 g/m em 1/4") e compense a temperatura no teste de 550 PSI.',
-        'No barramento RS-485 (erro U4), confirme 16,2 Vcc estável, 60,2 Ω desligado e aterre a malha exclusivamente no condensador mestre.',
-        'Use nitrogênio a 2 PSI na brasagem para evitar carepas e utilize pulsador magnético (EEVMate) para destravar EEVs.',
+        '**Carga & Estanqueidade:** pese só pelas linhas de líquido (× `1,02` em HR), solde com N₂ a **2 PSI**, teste **550 PSI** (24h, mangueira **800 PSI**) compensando temperatura e mantenha cárter **> 10°C**.',
+        '**Rede & BS Box:** só **Daisy-Chain** (~**60,2 Ω** com dois **120Ω**), malha aterrada só na condensadora mestre e alçapões **600 mm x 600 mm**.',
+        '**Diagnóstico Rápido:** decodifique **U4/A3/L5**, **6607/2500/1102**, **CH05/CH04/CH62-65**; teste solenoides (**26Ω a 47Ω**) e destrave EEVs com **EEVMate**!',
       ],
-      proxima: 'Na próxima aula, entramos na manutenção pesada de Chillers: escovas de Nylon vs Inox, análise de óleo POE, Surge centrífugo e vibração ISO 10816-3!',
-      fonte: [F_TAB_CARGA, F_NIT_550, F_BUS_60OHM, F_GROUND_LOOP, F_INFO_VRF, F_EEVMATE],
+      proxima: 'VRF dominado! Na Aula m06-03 entramos nos gigantes das centrais de água gelada: Manutenção de Chillers, Anti-Surge, ECT e Nitrogen Blanketing!',
+      fonte: [
+        {
+          campo: 'infobox_campo',
+          trecho: 'regulador de vazão de nitrogênio ajustado a 2 PSI',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'O teste de pressão estática deve durar pelo menos 24 horas sob 550 PSI',
+        },
+        {
+          campo: 'infobox_campo',
+          trecho: 'utilizar conexões e mangueiras classificadas para 800 PSI.',
+        },
+        {
+          campo: 'tabelas_html',
+          trecho: 'Superaquecimento do Cárter (Sump Superheat) > 10 K (10°C)',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'Resistência da Linha: 60,2 Ω (Dois resistores de 120Ω em paralelo)',
+        },
+        {
+          campo: 'infobox_campo',
+          trecho: 'pelo menos 600 mm x 600 mm recomendada pelos fabricantes.',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'Faixa normal: 26Ω a 47Ω',
+        },
+      ],
     },
   ],
 };

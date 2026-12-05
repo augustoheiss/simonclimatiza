@@ -1,35 +1,6 @@
-// Conversa: Auditoria Energética (m08-02)
-// Cenário: Casa de Máquinas — Leis de Afinidade VFD (P ∝ N³), Limite Mínimo 35Hz/25Hz, kW/TR vs IPLV e Regra dos 10% IPMVP
-
-const F_VFD_35HZ = {
-  campo: 'infobox_campo',
-  trecho: 'O gestor de facilidades tenta maximizar economias de energia ajustando a frequência mínima da bomba para 20Hz (33% da rotação) em dias amenos. A bomba entra em pane térmica e os selos mecânicos derretem por falta de fluxo de refrigeração." Como Resolver (Padrão Simon Climatização): Sempre limite a frequência mínima dos VFDs em bombas a 35Hz (60% da rotação) e ventiladores a 25Hz (40% da rotação)',
-};
-
-const F_MV_10PCT = {
-  campo: 'infobox_campo',
-  trecho: 'Propomos um projeto de eficiência energética com contrato de performance para chiller de 100 TR projetando economia de R$ 30.000 ao ano. Ao fim, o custo de contratação de analista credenciado IPMVP e calibração de simulações em software consumiu R$ 25.000, anulando 83% do ganho." Como Resolver (Padrão Simon Climatização): Aplique a regra áurea de orçamento de M&V: os custos de instrumentação e monitoramento nunca devem ultrapassar 10% da economia anualizada',
-};
-
-const F_AVAC_40_60 = {
-  campo: 'conteudo_html',
-  trecho: 'as operações de AVAC normalmente representam de 40% a 60% do consumo total de energia de edifícios comerciais',
-};
-
-const F_CONV_TR = {
-  campo: 'conteudo_html',
-  trecho: 'uma tonelada de refrigeração (TR ou ton, equivalente a 12.000 BTU/h ou 3,517 kW térmicos). Valores mais baixos denotam eficiência superior. Chillers centrífugos de mancal magnético refrigerados a água de alta eficiência podem alcançar valores de IPLV ≤ 0.500 kW/TR, enquanto chillers alternativos mais antigos refrigerados a ar podem exceder 1,2 kW/TR.',
-};
-
-const F_LEI_CUBICA_70 = {
-  campo: 'conteudo_html',
-  trecho: 'Considere uma bomba centrífuga de água gelada de 100 HP (que consome 79.36 kW de potência ativa de entrada, assumindo eficiência do motor de 94%) operando continuamente a uma frequência fixa de 60 Hz. &gt; Se for instalado um VFD e a velocidade da bomba for reduzida em apenas 30%, operando a 70% de rotação (42 Hz) em períodos de baixa carga térmica, a nova demanda elétrica ativa não será de 70% do consumo original. Ela seguirá a lei cúbica: &gt; &gt; P_2 = 79,36 kW imes (0,7)^3 = 79,36 kW imes 0,343 = 27,22 kW [51] &gt; &gt; Portanto, uma redução de 30% na velocidade resulta em uma redução de 65,7% no consumo de energia elétrica!',
-};
-
-const F_LEI_80PCT = {
-  campo: 'conteudo_html',
-  trecho: 'destacando o potencial de economia de energia (ex: a 80% da rotação, consome-se apenas 51,2% da potência nominal).',
-};
+// src/data/conversas/manutencao-hvac/m08-02.js
+// Roteiro "Papo de Balcão" (Padrão C.A.F.É. v2) — Curso de Manutenção Avançada HVAC · Aula m08-02
+// Todos os dados numéricos possuem âncora literal verificada por `npm run validar:conversas`.
 
 export default {
   schema: 1,
@@ -38,370 +9,461 @@ export default {
   status: 'publicado',
   revisao: {
     tecnica: 'Simon Souza — Revisão Técnica Integral',
-    data: '2026-10-14',
+    data: '2026-12-05',
   },
   cenario: 'casa-de-maquinas',
-  duracaoMin: 10,
+  duracaoMin: 12,
   beats: [
     {
-      id: 'abertura-auditoria',
-      tipo: 'fala',
-      quem: 'narrador',
-      texto: 'Diante do quadro de inversores de frequência (VFDs) das bombas de água gelada de 100 HP, Simon, Bia e Dona Marta analisam o registrador de grandezas elétricas com Juninho.',
-      fonte: F_LEI_CUBICA_70,
+      id: 'cena-1',
+      tipo: 'cena',
+      texto: 'Quarta-feira, 8h30. Casa de máquinas de um edifício comercial com conta elétrica nas alturas. O zelador acaba de baixar o inversor VFD da bomba de água gelada pra vinte hertz "pra economizar mais" — enquanto o selo mecânico já esquenta sem fluxo nenhum!',
     },
     {
-      id: 'marta-destaca-peso-avac',
+      id: 'fala-1',
+      tipo: 'fala',
+      quem: 'simon',
+      emocao: 'alerta',
+      texto: 'SOBE ESSA FREQUÊNCIA AGORA! Baixar bomba centrífuga pra 20 Hz (**33%** da rotação) deixa a bomba em **estol hidráulico** abaixo da perda estática do prédio: a água ferve dentro da carcaça e derrete o selo mecânico!',
+      fonte: {
+        campo: 'infobox_campo',
+        trecho: 'ajustando a frequência mínima da bomba para 20Hz (33% da rotação)',
+      },
+    },
+    {
+      id: 'fala-2',
+      tipo: 'fala',
+      quem: 'bia',
+      emocao: 'didatico',
+      texto: 'Trava de ouro no BAS: limite VFD em no mínimo 35 Hz (**60%** da rotação) pra bombas e 25 Hz (**40%** da rotação) pra ventiladores! E lembre: AVAC consome **40% a 60%** da energia do prédio — toda preventiva é uma auditoria energética pronta!',
+      fonte: [
+        {
+          campo: 'infobox_campo',
+          trecho: 'limite a frequência mínima dos VFDs em bombas a 35Hz (60% da rotação) e ventiladores a 25Hz (40% da rotação)',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'as operações de AVAC normalmente representam de 40% a 60% do consumo total de energia de edifícios comerciais',
+        },
+      ],
+    },
+    {
+      id: 'fala-3',
       tipo: 'fala',
       quem: 'marta',
       emocao: 'serio',
-      texto: 'Olhem o peso da nossa responsabilidade financeira: as operações de AVAC representam de 40% a 60% do consumo total de energia dos edifícios comerciais!',
-      fonte: F_AVAC_40_60,
+      texto: 'Começamos pelo **EUI** (Tabela 8.2.1): Hospital tem mediana de 426,9 e Escritório de 167,0 kBtu/ft²/ano — se um escritório bate 250, tem desperdício grave! E pra medir potência real, use **True RMS** (`V × I × PF × √3 ÷ 1000`), nunca só alicate amperímetro!',
     },
     {
-      id: 'juninho-acha-linear',
-      tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'pensativo',
-      texto: 'Mestre Simon, se a gente usar o inversor VFD para baixar a rotação dessa bomba em 20%, rodando a 80% da rotação nominal, a potência elétrica cai para 80% também?',
-      fonte: F_LEI_80PCT,
-    },
-    {
-      id: 'simon-revela-lei-cubica',
+      id: 'fala-4',
       tipo: 'fala',
       quem: 'simon',
-      emocao: 'empolgado',
-      texto: 'Muito melhor que isso, Juninho! Em bombas centrífugas e ventiladores vale a 3ª Lei de Afinidade: a potência varia com o cubo da rotação! A 80% da rotação, consome-se apenas 51,2% da potência!',
-      fonte: F_LEI_80PCT,
+      emocao: 'alerta',
+      texto: 'Olha os maiores ladrões silenciosos de kWh: **1,07 mm** de sujeira na serpentina eleva o consumo em até **21%** (e subir condensação de **35°C para 40°C** corta **7%** da capacidade e soma **10%** no compressor); dutos sem vedação perdem **10% a 30%**!',
+      fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'elevar a temperatura de condensação de 95°F para 105°F (35°C para 40°C) devido à sujeira reduz a capacidade de refrigeração em 7%, enquanto aumenta o consumo elétrico do compressor em 10%.',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'apenas 0,042 polegada (1,07 mm) de espessura de sujeira pode elevar o consumo anual de energia do equipamento em até 21%.',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'redes de dutos sem vedação adequada podem desperdiçar de 10% a 30% da energia',
+        },
+      ],
     },
     {
-      id: 'bia-mostra-exemplo-70pct',
+      id: 'fala-5',
       tipo: 'fala',
       quem: 'bia',
-      emocao: 'empolgado',
-      texto: 'E se reduzirmos a velocidade da bomba de 100 HP (79,36 kW) em 30%, operando a 70% da rotação, a demanda cai para 27,22 kW — uma redução de 65,7% no consumo de energia elétrica!',
-      fonte: F_LEI_CUBICA_70,
+      emocao: 'didatico',
+      texto: 'Na psicrometria de campo você mede a capacidade real entregue sem depender de plaqueta: sensível `Qs = 1,08 × CFM × ΔT`, latente `Ql = 0,68 × CFM × ΔW` e total `Qt = 4,5 × CFM × Δh` — dividindo por **12.000 BTU/h** sai a tonelagem real!',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'Dividindo a capacidade total calculada (Q_t em BTU/h) por 12.000 BTU/h/TR',
+      },
     },
     {
-      id: 'calculadora-afinidade-vfd',
-      tipo: 'calculadora',
-      titulo: '3ª Lei de Afinidade em Bombas e Ventiladores (P₂ = P₁ × (N₂/N₁)³)',
-      formula: 'P_relativa (%) = (0,80)³ × 100 = 51,2%',
-      enunciado: 'Quando um inversor de frequência (VFD) reduz a velocidade de um ventilador ou bomba centrífuga para 80% da rotação nominal, qual porcentagem da potência nominal passa a ser consumida?',
-      unidade: '%',
-      respostaCorreta: 51.2,
-      tolerancia: 0.5,
-      leituras: [
-        { rotulo: 'Rotação Ajustada no VFD', valor: '80% da rotação' },
-        { rotulo: 'Demanda a 70% (Bomba 100 HP)', valor: '27,22 kW (redução de 65,7%)' },
+      id: 'aposta-1',
+      tipo: 'escolha',
+      pergunta: 'Num prédio de escritórios gastão, o ar central sai a 55°F (13°C), caixas VAV reaquecem eletricamente nas zonas periféricas com vazão mínima alta, e o damper do economizador não responde ao BAS (OAF divergente). Qual é o conjunto certo de medidas de baixo custo?',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'temperatura fixa de insuflamento (tipicamente 55°F / 13°C)',
+      },
+      opcoes: [
+        {
+          id: 'a',
+          texto: 'Corrigir o damper/atuador do economizador validando a Fração de Ar Externo (OAF), reduzir o mínimo das caixas VAV ao piso de ventilação (ASHRAE 90.1 — 20%) eliminando aquecimento/resfriamento simultâneos, calibrar sensores e limpar serpentinas.',
+          ideal: true,
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'frequentemente 20% do fluxo de projeto',
+          },
+          reacao: [
+            {
+              quem: 'simon',
+              emocao: 'animado',
+              texto: 'Cirurgia sem gastar fortuna! Pagar pro chiller gelar o ar e pagar de novo pra caixa VAV esquentar o mesmo ar é queimar dinheiro duas vezes — e sensores BAS desviam **1,1°C a 2,2°C** por ano sem calibração!',
+              fonte: {
+                campo: 'conteudo_html',
+                trecho: 'desvios de 2°F a 4°F (1,1°C a 2,2°C) ao ano',
+              },
+            },
+          ],
+        },
+        {
+          id: 'b',
+          texto: 'Superdimensionar o chiller em 40% para vencer o desperdício de reaquecimento e o economizador travado aberto.',
+          reacao: [
+            {
+              quem: 'bia',
+              emocao: 'alerta',
+              texto: 'Equipamento superdimensionado entra em *short-cycling*, deixa o ambiente frio e úmido, gera picos de partida e só mascara os vazamentos de duto e falhas de controle!',
+            },
+          ],
+        },
+        {
+          id: 'c',
+          texto: 'Travar o damper de ar externo permanentemente fechado o ano inteiro e ignorar a renovação de ar.',
+          reacao: [
+            {
+              quem: 'marta',
+              emocao: 'alerta',
+              texto: 'Além de perder o *free cooling* gratuito em dias amenos, zerar a renovação de ar viola a qualidade do ar interno e o PMOC!',
+            },
+          ],
+        },
       ],
-      opcoesRapidas: [34.3, 51.2, 65.7, 80.0],
-      fonte: [F_LEI_80PCT, F_LEI_CUBICA_70],
+    },
+    {
+      id: 'fala-6',
+      tipo: 'fala',
+      quem: 'bia',
+      emocao: 'didatico',
+      texto: 'Olha a diferença na falta de fluido (NIST TN 1848): em orifício fixo (**FXO**), o COP despenca linearmente na hora; com **TXV**, ela disfarça a subcarga até **70%** — mas abaixo disso abre no limite e desaba (**30%** de subcarga tira até **15%** da eficiência)!',
+      fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'até que a carga caia abaixo de 70% do valor nominal de fábrica.',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'enquanto uma subcarga de 30% pode reduzir a eficiência em até 15%',
+        },
+      ],
+    },
+    {
+      id: 'fala-7',
+      tipo: 'fala',
+      quem: 'marta',
+      emocao: 'animado',
+      texto: 'E pra financiar retrofits pesados (chiller de mancal magnético ≤ **0.500 kW**/TR, VRF inverter ou **ERV** com roda entálpica), use as **Chamadas Públicas do PEE/ANEEL**: distribuidoras chegam a subsidiar até **100%** a fundo perdido via ESCOs!',
+      fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'valores de IPLV ≤ 0.500 kW/TR',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'subsídios não reembolsáveis de até 100% do valor do investimento',
+        },
+      ],
+    },
+    {
+      id: 'fala-8',
+      tipo: 'fala',
+      quem: 'simon',
+      emocao: 'serio',
+      texto: 'Depois do retrofit, prove a economia pelo **IPMVP**: Opção A (parâmetro chave), Opção B (todos os parâmetros), Opção C (fatura total **> 10%** + normalização climática por **CDD/HDD** a **18°C** / **65°F**) e Opção D (simulação calibrada)!',
+      fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'as economias projetadas excedem 10% da fatura total de energia',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: '(tipicamente 65°F / 18°C)',
+        },
+      ],
+    },
+    {
+      id: 'fala-9',
+      tipo: 'fala',
+      quem: 'bia',
+      emocao: 'curioso',
+      texto: 'Agora a mágica das **Leis de Afinidade** em cargas centrífugas (`P2 = P1 × (N2 ÷ N1)³`)! Uma bomba de água gelada de **100 HP** consome **79.36 kW** a 60 Hz. Se o VFD reduzir a rotação em **30%** (rodando a **70%** / 42 Hz), pra quantos kW cai a potência?',
+      fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'Considere uma bomba centrífuga de água gelada de 100 HP (que consome 79.36 kW de potência ativa de entrada, assumindo eficiência do motor de 94%) operando continuamente a uma frequência fixa de 60 Hz.',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'velocidade da bomba for reduzida em apenas 30%, operando a 70% de rotação',
+        },
+      ],
+    },
+    {
+      id: 'fala-10',
+      tipo: 'fala',
+      quem: 'juninho',
+      emocao: 'animado',
+      texto: 'Opa! Vazão cai linear, pressão cai ao quadrado e potência despenca ao CUBO da rotação! Deixa eu elevar zero vírgula sete ao cubo e multiplicar agora!',
+    },
+    {
+      id: 'calc-1',
+      tipo: 'calculadora',
+      titulo: 'Leis de Afinidade em VFD — Potência Cúbica a 70% de Rotação',
+      formula: 'P2 = P1 × (N2 ÷ N1)³',
+      enunciado: 'Uma bomba centrífuga de **100 HP** consome **79.36 kW** a 100% de rotação (60 Hz). Com VFD reduzindo a velocidade para **70%** (42 Hz), qual é a nova demanda elétrica ativa (`P2`) em **kW** pela lei cúbica?',
+      leituras: [
+        { rotulo: 'Potência Nominal Medida (P1)', valor: '79.36 kW (100 HP, η = 94%)' },
+        { rotulo: 'Nova Rotação (N2 ÷ N1)', valor: '70% (0,70 — 42 Hz)' },
+        { rotulo: 'Alerta de Estol em Bombas', valor: 'Mínimo seguro: 60% (35 Hz)' },
+      ],
+      unidade: 'kW',
+      respostaCorreta: 27.22,
+      tolerancia: 0.25,
+      opcoesRapidas: [27.22, 38.89, 55.55, 79.36],
+      fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'bomba centrífuga de água gelada de 100 HP (que consome 79.36 kW de potência ativa de entrada, assumindo eficiência do motor de 94%)',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'P_2 = 79,36 kW imes (0,7)^3 = 79,36 kW imes 0,343 = 27,22 kW',
+        },
+        {
+          campo: 'infobox_campo',
+          trecho: 'bombas a 35Hz (60% da rotação)',
+        },
+      ],
       explicacaoSucesso: [
         {
           quem: 'simon',
-          emocao: 'aprovando',
-          texto: 'Matemática cúbica na veia! 0,8 × 0,8 × 0,8 = 0,512, ou seja, a 80% da rotação o motor consome apenas 51,2% da potência nominal (quase metade da energia economizada)!',
-          fonte: F_LEI_80PCT,
+          emocao: 'animado',
+          texto: 'Espetáculo da física! `79,36 × 0,7³ = 79,36 × 0,343 =` **27,22 kW** — só **30%** menos rotação cortou **65,7%** da potência elétrica! Com 3.000 h/ano reduzidas, esse VFD se paga em cerca de 16 meses (1,33 ano)!',
+          fonte: [
+            {
+              campo: 'conteudo_html',
+              trecho: 'P_2 = 79,36 kW imes (0,7)^3 = 79,36 kW imes 0,343 = 27,22 kW',
+            },
+            {
+              campo: 'conteudo_html',
+              trecho: 'uma redução de 30% na velocidade resulta em uma redução de 65,7% no consumo de energia elétrica!',
+            },
+          ],
         },
       ],
       explicacaoErro: [
         {
           quem: 'bia',
-          emocao: 'serio',
-          texto: 'Lembre-se de elevar 0,80 ao cubo (0,80 × 0,80 × 0,80 = 0,512), o que corresponde a 51,2% da potência nominal.',
-          fonte: F_LEI_80PCT,
+          emocao: 'didatico',
+          texto: 'Cuidado pra não fazer conta linear (`× 0,7`) nem quadrática (`× 0,49`)! Em carga centrífuga é ao CUBO: `0,7 × 0,7 × 0,7 = 0,343`; `79,36 × 0,343 =` **27,22 kW**!',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'P_2 = 79,36 kW imes (0,7)^3 = 79,36 kW imes 0,343 = 27,22 kW',
+          },
         },
       ],
     },
     {
-      id: 'causo-bomba-20hz',
+      id: 'causo-1',
       tipo: 'causo',
-      titulo: 'O Gestor "Mão de Vaca" que Derreteu os Selos a 20Hz',
-      fonte: F_VFD_35HZ,
+      titulo: 'O Projeto de Eficiência Onde a Medição Quase Engoliu Toda a Economia',
       falas: [
         {
-          quem: 'simon',
-          emocao: 'rindo',
-          texto: 'Num prédio comercial, o gestor de facilidades se empolgou tanto com a Lei Cúbica que resolveu ajustar a frequência mínima da bomba para 20Hz (33% da rotação) nos dias amenos!',
-          fonte: F_VFD_35HZ,
-        },
-        {
-          quem: 'juninho',
-          emocao: 'assustado',
-          texto: 'A conta de luz zerou ou a bomba pegou fogo, mestre?',
-        },
-        {
-          quem: 'simon',
+          quem: 'marta',
           emocao: 'serio',
-          texto: 'A bomba entrou em pane térmica e os selos mecânicos derreteram por falta de fluxo de refrigeração, além de derrubar a troca térmica no evaporador por fluxo laminar!',
-          fonte: F_VFD_35HZ,
+          texto: 'Num projeto de performance pra um chiller de **100 TR**, a economia anual projetada era de **R$ 30.000** — ótimo negócio até contratarem simulação pesada **IPMVP Opção D** por **R$ 25.000**, engolindo **83%** do ganho!',
+          fonte: {
+            campo: 'infobox_campo',
+            trecho: 'chiller de 100 TR projetando economia de R$ 30.000 ao ano. Ao fim, o custo de contratação de analista credenciado IPMVP e calibração de simulações em software consumiu R$ 25.000, anulando 83% do ganho.',
+          },
         },
         {
           quem: 'bia',
-          emocao: 'aprovando',
-          texto: 'Por isso no Padrão Simon nós travamos nos parâmetros do VFD a frequência mínima de bombas em 35Hz (60% da rotação) e de ventiladores em 25Hz (40% da rotação)!',
-          fonte: F_VFD_35HZ,
+          emocao: 'didatico',
+          texto: 'Lição que virou regra áurea na Simon: o custo de M&V nunca pode ultrapassar **10%** da economia anual estimada! Se passar, rebaixe o protocolo (ex.: pra Opção A ou B) pra preservar o retorno do cliente!',
+          fonte: {
+            campo: 'infobox_campo',
+            trecho: 'os custos de instrumentação e monitoramento nunca devem ultrapassar 10% da economia anualizada de energia estimada.',
+          },
+        },
+        {
+          quem: 'simon',
+          emocao: 'bem-humorado',
+          texto: 'Gastar vinte e cinco mil pra provar que economizou trinta mil é o retrato do exagero acadêmico sem senso de obra!',
         },
       ],
     },
     {
-      id: 'mito-verdade-vfd-20hz',
+      id: 'mito-1',
       tipo: 'mitoVerdade',
-      afirmacao: 'Para maximizar a economia de energia em bombas de água gelada com VFD, deve-se configurar a frequência mínima para 20Hz (33% da rotação) ou menos.',
+      afirmacao: 'As Leis de Afinidade (potência variando com o cubo da rotação) aplicam-se igualmente a bombas centrífugas e a bombas de deslocamento positivo.',
       verdade: false,
-      fonte: F_VFD_35HZ,
+      explicacao: [
+        {
+          quem: 'bia',
+          emocao: 'alerta',
+          texto: 'Mito! A lei cúbica vale estritamente para **cargas centrífugas** (bombas centrífugas e ventiladores); bombas de deslocamento positivo têm relação linear entre potência e rotação!',
+        },
+      ],
+    },
+    {
+      id: 'mito-2',
+      tipo: 'mitoVerdade',
+      afirmacao: 'Na Opção C do IPMVP (medição no medidor geral da concessionária), comparar faturas brutas de um ano para outro sem normalização climática por CDD/HDD produz economias falsas quando um verão é mais ameno.',
+      verdade: true,
       explicacao: [
         {
           quem: 'simon',
-          emocao: 'serio',
-          texto: 'Mito destrutivo! Rodar bombas a 20Hz (33% da rotação) derrete os selos mecânicos por falta de circulação e mata a pressão diferencial do sistema.',
-          fonte: F_VFD_35HZ,
-        },
-        {
-          quem: 'bia',
           emocao: 'aprovando',
-          texto: 'Trave sempre o limite inferior do VFD em 35Hz (60% da rotação) para bombas e 25Hz (40% da rotação) para ventiladores.',
-          fonte: F_VFD_35HZ,
+          texto: 'Verdade! Sem regressão linear contra **CDD/HDD** (validada por CV-RMSE e NDBE), você atribui à engenharia uma economia que na verdade veio do clima mais frio!',
         },
       ],
     },
     {
-      id: 'referencia-metricas-tr',
-      tipo: 'referencia',
-      texto: 'Revise as conversões fundamentais: 1 TR equivale a 12.000 BTU/h ou 3,517 kW térmicos; chillers magnéticos atingem IPLV ≤ 0.500 kW/TR contra > 1,2 kW/TR em alternativos antigos.',
-      alvo: { aba: 'conteudo' },
-      fonte: F_CONV_TR,
+      id: 'filosofia-1',
+      tipo: 'filosofia',
+      titulo: 'James Watt e o Princípio de Não Jogar Energia Pelo Ralo',
+      falas: [
+        {
+          quem: 'bia',
+          emocao: 'filosofico',
+          texto: 'No século XVIII, James Watt dobrou a eficiência da máquina a vapor sem aumentar o tamanho da caldeira — apenas parando de desperdiçar calor no cilindro errado. O Watt e o HP que usamos todo dia nasceram dessa obsessão por rendimento.',
+        },
+        {
+          quem: 'simon',
+          emocao: 'filosofico',
+          texto: 'A energia mais barata e limpa do mundo é o quilowatt-hora que você deixa de desperdiçar limpando uma serpentina, vedando um duto, ajustando uma caixa VAV ou instalando um VFD dentro dos limites seguros.',
+        },
+      ],
+      principio: 'James Watt na auditoria: meça em True RMS, ataque desperdícios de baixo custo primeiro, respeite o piso de rotação do VFD e prove o ganho com IPMVP proporcional.',
     },
     {
-      id: 'marta-alerta-ipmvp-10pct',
-      tipo: 'fala',
-      quem: 'marta',
-      emocao: 'alerta',
-      texto: 'E muita atenção nos contratos de performance energética (IPMVP): se o projeto economiza R$ 30.000 ao ano, você não pode gastar R$ 25.000 (83% do ganho) só medindo a economia!',
-      fonte: F_MV_10PCT,
-    },
-    {
-      id: 'simon-confirma-regra-10pct',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'aprovando',
-      texto: 'Bem lembrado, Dona Marta! A regra áurea de Medição e Verificação (M&V) determina que os custos de instrumentação e monitoramento nunca devem ultrapassar 10% da economia anualizada.',
-      fonte: F_MV_10PCT,
-    },
-    {
-      id: 'escolha-retrofit-chiller',
-      tipo: 'escolha',
-      pergunta: 'Ao avaliar o retrofit de um chiller alternativo antigo refrigerado a ar que consome mais de 1,2 kW/TR por um chiller centrífugo de mancal magnético refrigerado a água, qual meta de eficiência IPLV e orçamento de M&V você aplica?',
-      fonte: [F_CONV_TR, F_MV_10PCT],
+      id: 'desafio-1',
+      tipo: 'quiz',
+      enunciado: 'Você vai estruturar a Medição e Verificação (IPMVP) de dois projetos distintos: (1) instalação de VFD numa bomba centrífuga de carga altamente variável e (2) retrofit integrado de chiller + LED + isolamento reduzindo mais de 10% da fatura total. Quais opções escolher?',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'excedem 10% da fatura total de energia',
+      },
       opcoes: [
         {
           id: 'a',
-          texto: 'Chiller magnético com IPLV ≤ 0.500 kW/TR e custo de M&V limitado a no máximo 10% da economia anualizada.',
-          ideal: true,
-          fonte: [F_CONV_TR, F_MV_10PCT],
-          reacao: [
-            {
-              quem: 'simon',
-              emocao: 'aprovando',
-              texto: 'Projeto nota dez! Sair de > 1,2 kW/TR para IPLV ≤ 0.500 kW/TR corta o consumo mais que pela metade, mantendo o M&V abaixo de 10%.',
-              fonte: [F_CONV_TR, F_MV_10PCT],
-            },
-          ],
-        },
-        {
-          id: 'b',
-          texto: 'Gastar 83% da economia projetada contratando simulações complexas para um split residencial.',
-          fonte: F_MV_10PCT,
-          reacao: [
-            {
-              quem: 'marta',
-              emocao: 'irritado',
-              texto: 'Jamais! Gastar R$ 25.000 para medir R$ 30.000 de economia destrói a viabilidade financeira do projeto.',
-              fonte: F_MV_10PCT,
-            },
-          ],
-        },
-        {
-          id: 'c',
-          texto: 'Manter o chiller antigo consumindo mais de 1,2 kW/TR e travar a bomba em 20Hz.',
-          fonte: [F_CONV_TR, F_VFD_35HZ],
-          reacao: [
-            {
-              quem: 'bia',
-              emocao: 'serio',
-              texto: 'Além de continuar desperdiçando energia no compressor, travar a bomba em 20Hz vai queimar os selos mecânicos!',
-              fonte: [F_CONV_TR, F_VFD_35HZ],
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: 'inspecao-auditoria-energia',
-      tipo: 'inspecao',
-      titulo: 'Auditoria de Eficiência Energética e Parametrização VFD',
-      enunciado: 'Avalie quatro configurações encontradas em uma auditoria energética predial. Qual delas viola as boas práticas de engenharia?',
-      fonte: [F_VFD_35HZ, F_LEI_CUBICA_70, F_CONV_TR, F_MV_10PCT],
-      pontos: [
-        {
-          id: 'a',
-          rotulo: 'Bomba de água gelada de 100 HP modulando a 70% de rotação e reduzindo o consumo de 79,36 kW para 27,22 kW',
-          fonte: F_LEI_CUBICA_70,
+          texto: 'Opção B (isolamento medindo todos os parâmetros continuamente: kW True RMS e vazão) para o VFD variável, e Opção C (medidor geral da concessionária + normalização climática por CDD/HDD) para o pacote interativo de chiller + LED.',
+          correta: true,
           feedback: [
             {
               quem: 'bia',
-              emocao: 'aprovando',
-              texto: 'Excelente aplicação da lei cúbica! Reduzir 30% da velocidade economiza 65,7% de energia elétrica.',
-              fonte: F_LEI_CUBICA_70,
+              emocao: 'animado',
+              texto: 'Perfeito! Na bomba variável, estimar horas/vazão (Opção A) erraria o *payback*; já nas medidas interativas (> **10%** da conta), a Opção C captura o ganho combinado sem dupla contagem!',
+              fonte: {
+                campo: 'conteudo_html',
+                trecho: 'excedem 10% da fatura total de energia',
+              },
             },
           ],
         },
         {
           id: 'b',
-          rotulo: 'Frequência mínima do VFD da bomba ajustada para 20Hz (33% da rotação) em dias frios',
-          correta: true,
-          fonte: F_VFD_35HZ,
+          texto: 'Opção A para os dois projetos, dispensando medição de vazão no VFD e ignorando o clima no chiller.',
           feedback: [
             {
               quem: 'simon',
               emocao: 'alerta',
-              texto: 'Erro crítico! O limite mínimo em bombas deve ser travado em 35Hz (60% da rotação) para proteger os selos mecânicos e a transferência térmica.',
-              fonte: F_VFD_35HZ,
+              texto: 'A Opção A serve pra cargas constantes (ex.: motor de exaustão **10 HP** de horário fixo), nunca pra bomba variável ou retrofit interativo de edifício inteiro!',
+              fonte: {
+                campo: 'conteudo_html',
+                trecho: 'Motor Exaustão 10 HP',
+              },
             },
           ],
         },
         {
           id: 'c',
-          rotulo: 'Chiller centrífugo de mancal magnético operando com eficiência parcial IPLV ≤ 0.500 kW/TR',
-          fonte: F_CONV_TR,
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'aprovando',
-              texto: 'Alta performance! Cada TR (3,517 kW térmicos) sendo produzida com metade de um quilowatt elétrico.',
-              fonte: F_CONV_TR,
-            },
-          ],
-        },
-        {
-          id: 'd',
-          rotulo: 'Orçamento de medição e verificação (M&V) mantido abaixo de 10% da economia anualizada',
-          fonte: F_MV_10PCT,
+          texto: 'Opção D (simulação completa EnergyPlus) mesmo quando o custo de M&V atingir 83% da economia anual do projeto.',
+          fonte: {
+            campo: 'infobox_campo',
+            trecho: 'anulando 83% do ganho.',
+          },
           feedback: [
             {
               quem: 'marta',
-              emocao: 'aprovando',
-              texto: 'Governança financeira perfeita! Preserva 90% ou mais do ganho energético para pagar o investimento.',
-              fonte: F_MV_10PCT,
+              emocao: 'alerta',
+              texto: 'A Opção D é pra prédios novos sem histórico — e M&V nunca pode passar de **10%** da economia anual!',
+              fonte: {
+                campo: 'infobox_campo',
+                trecho: 'nunca devem ultrapassar 10% da economia anualizada de energia estimada.',
+              },
             },
           ],
         },
       ],
     },
     {
-      id: 'filosofia-natureza-cubica',
-      tipo: 'filosofia',
-      titulo: 'A Natureza Premia a Moderação em Escala Cúbica',
-      principio: 'Pela 3ª Lei de Afinidade, tirar 20% a 30% do exagero de velocidade numa turbomáquina economiza de metade a dois terços da energia elétrica, desde que respeitado o piso de 35Hz.',
-      fonte: [F_LEI_80PCT, F_LEI_CUBICA_70, F_VFD_35HZ],
-      falas: [
-        {
-          quem: 'simon',
-          emocao: 'serio',
-          texto: 'Engenheiro que domina a lei cúbica e sabe converter 1 TR (12.000 BTU/h ou 3,517 kW) em kW/TR não vende apenas mão de obra: vende lucro líquido na conta de energia!',
-          fonte: F_CONV_TR,
-        },
-      ],
-    },
-    {
-      id: 'quiz-conversao-tr-bomba',
-      tipo: 'quiz',
-      enunciado: 'Quanto vale 1 Tonelada de Refrigeração (TR) em unidades térmicas e qual é a redução percentual de consumo elétrico quando uma bomba centrífuga reduz sua velocidade em 30% (operando a 70% da rotação)?',
-      fonte: [F_CONV_TR, F_LEI_CUBICA_70],
-      opcoes: [
-        {
-          id: 'a',
-          texto: '1 TR equivale a 12.000 BTU/h (ou 3,517 kW térmicos), e rodar a bomba a 70% da rotação gera redução de 65,7% no consumo elétrico.',
-          correta: true,
-          fonte: [F_CONV_TR, F_LEI_CUBICA_70],
-          feedback: [
-            {
-              quem: 'bia',
-              emocao: 'aprovando',
-              texto: 'Exato! 0,7 ao cubo é 0,343 (consumindo 34,3% da potência original, o que significa 65,7% de economia de energia)!',
-              fonte: F_LEI_CUBICA_70,
-            },
-          ],
-        },
-        {
-          id: 'b',
-          texto: '1 TR equivale a 100 HP, e rodar a 70% da rotação economiza apenas 10% de energia.',
-          fonte: [F_LEI_CUBICA_70, F_MV_10PCT],
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'irritado',
-              texto: 'Não confunda potência mecânica de eixo (100 HP) com tonelada de refrigeração (12.000 BTU/h ou 3,517 kW térmicos)!',
-              fonte: [F_CONV_TR, F_LEI_CUBICA_70],
-            },
-          ],
-        },
-        {
-          id: 'c',
-          texto: 'A potência elétrica sobe ao reduzir a frequência do VFD para 70%.',
-          fonte: F_LEI_CUBICA_70,
-          feedback: [
-            {
-              quem: 'bia',
-              emocao: 'serio',
-              texto: 'Pela lei cúbica das turbomáquinas, reduzir a rotação reduz drasticamente a potência absorvida no eixo.',
-              fonte: F_LEI_CUBICA_70,
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: 'juninho-trava-vfd-35hz',
-      tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'aprovando',
-      texto: 'Já conferi os parâmetros de todos os inversores aqui do painel: bombas travadas no piso de 35Hz e ventiladores em 25Hz!',
-      fonte: F_VFD_35HZ,
-    },
-    {
-      id: 'bia-celebra-ipmvp',
-      tipo: 'fala',
-      quem: 'bia',
-      emocao: 'empolgado',
-      texto: 'E nosso relatório de M&V ficou enxuto e certeiro, custando menos de 10% da economia anualizada da planta!',
-      fonte: F_MV_10PCT,
-    },
-    {
-      id: 'marta-chama-aula-final',
-      tipo: 'fala',
-      quem: 'marta',
-      emocao: 'empolgado',
-      texto: 'Agora chegou a minha hora favorita! Vamos voltar para a mesa porque na última aula do curso eu vou ensinar vocês a precificar Contratos PMOC com Margem Bruta real!',
-    },
-    {
-      id: 'simon-anima-equipe-final',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'aprovando',
-      texto: 'Peguem o caderno e a calculadora, porque a aula de negócios da Dona Marta é o que transforma excelência técnica em patrimônio sólido!',
+      id: 'ref-1',
+      tipo: 'referencia',
+      texto: 'Consulte as Tabelas 8.2.1 a 8.2.3 (**EUI Mediano por Tipologia, Checklist de Auditoria Energética e Planilha de Viabilidade VFD**) na aba **Bancada** (Tabelas).',
+      alvo: { aba: 'tabelas' },
     },
     {
       id: 'saideira',
       tipo: 'saideira',
       pontos: [
-        'O AVAC consome de 40% a 60% da energia predial; 1 TR equivale a 12.000 BTU/h ou 3,517 kW térmicos (chillers magnéticos atingem IPLV ≤ 0.500 kW/TR).',
-        'Pela 3ª Lei de Afinidade (P ∝ N³), a 80% da rotação consome-se 51,2% da potência e a 70% economiza-se 65,7% (de 79,36 kW para 27,22 kW).',
-        'Trave a frequência mínima de VFDs em 35Hz (60%) para bombas e 25Hz (40%) para ventiladores, e limite o custo de M&V (IPMVP) a 10% da economia anual.',
+        '**Diagnóstico & Perdas:** AVAC = **40% a 60%** do prédio; meça em **True RMS** + psicrometria (`1,08`/`0,68`/`4,5`), limpe serpentinas (**1,07 mm** = **+21%**), vede dutos (**10%–30%**) e elimine reaquecimento VAV (**20%** mín.).',
+        '**VFDs & Financiamento:** lei cúbica `P2 = P1 × (N2/N1)³` (**70%** rotação = **-65,7%** potência!), trava mínima **60%** (35 Hz) em bombas / **40%** (25 Hz) em ventiladores e subsídios **PEE/ANEEL** até **100%**.',
+        '**Prova IPMVP:** Opções **A / B / C / D** (normalização **CDD/HDD** a **18°C** na Opção C) respeitando o teto de custo M&V **≤ 10%** da economia anual!',
       ],
-      proxima: 'Na última aula do curso, Dona Marta assume o comando para ensinar Contratos PMOC e Receita Recorrente: Margem Bruta vs Markup, diversificação de carteira e QBR!',
-      fonte: [F_AVAC_40_60, F_CONV_TR, F_LEI_80PCT, F_LEI_CUBICA_70, F_VFD_35HZ, F_MV_10PCT],
+      proxima: 'Agora chegamos à última aula do Curso 2 (Aula m08-03): Contratos PMOC, Precificação por Margem Bruta, Receita Diferida e Escala de Receita Recorrente!',
+      fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'representam de 40% a 60% do consumo total de energia',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: '0,042 polegada (1,07 mm) de espessura de sujeira pode elevar o consumo anual de energia do equipamento em até 21%.',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'desperdiçar de 10% a 30% da energia',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'frequentemente 20% do fluxo de projeto',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'operando a 70% de rotação',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'redução de 65,7% no consumo de energia elétrica!',
+        },
+        {
+          campo: 'infobox_campo',
+          trecho: 'bombas a 35Hz (60% da rotação) e ventiladores a 25Hz (40% da rotação)',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'subsídios não reembolsáveis de até 100%',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: '(tipicamente 65°F / 18°C)',
+        },
+        {
+          campo: 'infobox_campo',
+          trecho: 'nunca devem ultrapassar 10% da economia anualizada',
+        },
+      ],
     },
   ],
 };

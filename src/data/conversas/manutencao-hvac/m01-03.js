@@ -1,521 +1,449 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// CONVERSA — manutencao-hvac / m01-03
-// Protocolos de Segurança Operacional
-// Cenário: Casa de Máquinas (LOTO, arco elétrico, A2L, ácido fluorídrico, NR-33/35)
-// ═══════════════════════════════════════════════════════════════════════════
+// src/data/conversas/manutencao-hvac/m01-03.js
+// Roteiro "Papo de Balcão" (Padrão C.A.F.É. v2) — Curso de Manutenção Avançada HVAC · Aula m01-03
+// Todos os dados numéricos possuem âncora literal verificada por `npm run validar:conversas`.
 
 export default {
   schema: 1,
   cursoId: 'manutencao-hvac',
   aulaId: 'm01-03',
-  versao: 1,
   status: 'publicado',
   revisao: {
     tecnica: 'Simon Souza — Revisão Técnica Integral',
-    data: '2026-10-14',
+    data: '2026-12-05',
   },
   cenario: 'casa-de-maquinas',
-  elenco: ['simon', 'juninho', 'bia', 'marta'],
-  estimativaMin: 12,
-
+  duracaoMin: 12,
   beats: [
-    // ── 1. ABERTURA ─────────────────────────────────────────────────────────
     {
-      id: 'abertura-1',
+      id: 'cena-1',
       tipo: 'cena',
-      texto: 'Na casa de máquinas do edifício corporativo, Simon aponta para o quadro de força de um Rooftop enquanto segura um cadeado vermelho LOTO e um multímetro CAT IV.',
+      texto: 'Quinta-feira, 7h30. Casa de máquinas na cobertura. Simon coloca um cadeado vermelho LOTO no disjuntor de uma grande UTA enquanto segura Juninho pelo ombro antes que ele toque na correia do ventilador.',
     },
     {
-      id: 'abertura-2',
+      id: 'fala-1',
+      tipo: 'fala',
+      quem: 'juninho',
+      emocao: 'curioso',
+      texto: 'Ué, Simon, por que me segurou? Eu já vi você trancar o disjuntor com o cadeado LOTO e testar **0V** nos bornes! Essa polia aí não tá morta?',
+      fonte: {
+        campo: 'infobox_campo',
+        trecho: 'uma mostrando o cadeado LOTO físico travando o disjuntor com sua etiqueta visível, e outra mostrando o multímetro exibindo 0V de tensão nos bornes da máquina.',
+      },
+    },
+    {
+      id: 'fala-2',
       tipo: 'fala',
       quem: 'simon',
-      emocao: 'serio',
-      texto: 'Turma, nenhum diagnóstico vale a vida de vocês. Antes de encostar uma chave num painel comercial, segurança não é sugestão: é bloqueio físico e validação.',
+      emocao: 'alerta',
+      texto: 'Disjuntor desligado NÃO garante energia zero, Ju! Num caso real do DOE, um técnico fez LOTO elétrico perfeito na UTA, mas o fluxo de ar do duto girou as pás pelo **efeito catavento (*windmilling*)** e arrancou a mão dele na polia!',
     },
     {
-      id: 'abertura-3',
+      id: 'fala-3',
+      tipo: 'fala',
+      quem: 'bia',
+      emocao: 'serio',
+      texto: 'A **NR-12** e a **OSHA 1910.147** exigem travar TODA energia residual: pinos ou calços físicos nas pás do ventilador, alívio de pressão e medição dos capacitores de inversores que seguram **300V** a **800V** DC!',
+      fonte: {
+        campo: 'infobox_campo',
+        trecho: 'Os compressores inverter e ventiladores modulados por inversores de frequência (VFDs) utilizam capacitores que retêm tensões de até 300V a 800V DC mesmo após desligar o disjuntor principal.',
+      },
+    },
+    {
+      id: 'fala-4',
       tipo: 'fala',
       quem: 'marta',
       emocao: 'confiante',
-      texto: 'Por isso no nosso aplicativo CMMS o checklist nem abre enquanto o técnico não envia duas fotos: o cadeado LOTO travando o disjuntor e o multímetro exibindo **0V** nos bornes.',
+      texto: 'E pra não depender de memória ou pressa, nosso aplicativo **CMMS** bloqueia o início do serviço até o técnico subir duas fotos: o cadeado **LOTO** no disjuntor e o multímetro mostrando **0V**!',
       fonte: {
         campo: 'infobox_campo',
         trecho: 'O aplicativo de campo (CMMS) deve bloquear o início das rotinas e do checklist técnico até que o técnico seja obrigado a fazer o upload de duas fotos: uma mostrando o cadeado LOTO físico travando o disjuntor com sua etiqueta visível, e outra mostrando o multímetro exibindo 0V de tensão nos bornes da máquina.',
       },
     },
-
-    // ── 2. CONFLITO E APOSTA ────────────────────────────────────────────────
     {
-      id: 'conflito-1',
+      id: 'fala-5',
       tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'curioso',
-      texto: 'Mestre, e se o técnico tiver um multímetro simples CAT II de tomada residencial e for medir num painel trifásico de **380V/480V**?',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'Utilizar um multímetro de categoria inferior (como um medidor CAT II projetado para tomadas residenciais) em um painel elétrico comercial de 380V/480V é extremamente perigoso.',
-      },
-    },
-    {
-      id: 'conflito-2',
-      tipo: 'fala',
-      quem: 'bia',
+      quem: 'simon',
       emocao: 'alerta',
-      texto: 'Ele corre risco de explosão na mão! Um arco elétrico atinge até **19.000°C** (**35.000°F**). Em barramentos e inversores exigimos CAT III **600V** / **1000V**, e na entrada da concessionária CAT IV **600V**.',
+      texto: 'E em painel trifásico de **380V/480V**, nunca leve multímetro CAT II de tomada: um arco elétrico chega a **19.000°C** (**35.000°F**)! Só **CAT III 600V / 1000V** no painel, **CAT IV 600V** na entrada e zero roupa sintética por baixo do traje AR!',
       fonte: [
         {
           campo: 'conteudo_html',
-          trecho: 'Ele gera temperaturas extremas que podem atingir 19.000°C (35.000°F), além de radiação luminosa intensa e ondas de choque de pressão concussivas [15].',
+          trecho: 'Utilizar um multímetro de categoria inferior (como um medidor CAT II projetado para tomadas residenciais) em um painel elétrico comercial de 380V/480V é extremamente perigoso.',
         },
         {
           campo: 'conteudo_html',
-          trecho: 'CAT III 600V / 1000V: Exigido para medições em barramentos trifásicos, motores de chillers, inversores de frequência e painéis de distribuição predial [28].',
+          trecho: 'Ele gera temperaturas extremas que podem atingir 19.000°C (35.000°F)',
         },
         {
           campo: 'conteudo_html',
-          trecho: 'CAT IV 600V: Exigido para medições na entrada de energia da concessionária, transformadores externos e cabos de alimentação ao ar livre [28].',
+          trecho: 'CAT III 600V / 1000V: Exigido para medições em barramentos trifásicos, motores de chillers, inversores de frequência e painéis de distribuição predial',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'CAT IV 600V: Exigido para medições na entrada de energia da concessionária, transformadores externos e cabos de alimentação ao ar livre',
         },
       ],
     },
     {
-      id: 'conflito-3',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'alerta',
-      texto: 'E tem mais: mesmo desligando a rede, capacitores de compressores inverter e VFDs guardam de **300V** a **800V** DC! Jamais dê curto com chave de fenda; aguarde de 5 a 20 minutos e meça.',
-      fonte: {
-        campo: 'infobox_campo',
-        trecho: 'Os compressores inverter e ventiladores modulados por inversores de frequência (VFDs) utilizam capacitores que retêm tensões de até 300V a 800V DC mesmo após desligar o disjuntor principal. Aguarde o tempo de descarga especificado (5 a 20 min), meça com multímetro adequado (CAT III/IV) e nunca feche curto-circuito com chave de fenda',
-      },
-    },
-    {
       id: 'aposta-1',
       tipo: 'escolha',
-      pergunta: 'Ao realizar manutenção em altura numa cobertura com unidades Rooftop (NR-35), onde o técnico deve ancorar seu talabarte de segurança?',
+      pergunta: 'Você vai entrar numa casa de máquinas subterrânea (espaço confinado — NR-33) para reparar um vazamento de refrigerante. Com a PET e o Vigia fora, qual a sequência obrigatória do detector multigás?',
       opcoes: [
         {
           id: 'a',
-          texto: 'Na tubulação de cobre de sucção ou nos dutos de chapa galvanizada próximos.',
+          texto: '1º Oxigênio (19,5% a 23,5%), 2º Inflamáveis (< 10% do LEL) e 3º Gases Tóxicos (CO/H₂S abaixo do PEL), com monitoramento contínuo.',
+          ideal: true,
+          fonte: [
+            {
+              campo: 'conteudo_html',
+              trecho: 'Oxigênio (O₂): Deve estar entre 19,5% e 23,5% de concentração em volume',
+            },
+            {
+              campo: 'conteudo_html',
+              trecho: 'Combustíveis (LEL): A concentração de gases inflamáveis deve estar abaixo de 10% do LFL/LEL',
+            },
+          ],
           reacao: [
             {
-              quem: 'simon',
-              emocao: 'alerta',
-              texto: 'Jamais! Tubos de refrigerante e dutos leves cedem sob impacto dinâmico e causam queda fatal.',
+              quem: 'bia',
+              emocao: 'animado',
+              texto: 'Padrão ouro! Oxigênio vem sempre primeiro (**19,5% e 23,5%**) porque o sensor de inflamáveis (**< 10%**) precisa de O₂ pra reagir — sem O₂ ele mente marcando zero!',
+              fonte: [
+                {
+                  campo: 'conteudo_html',
+                  trecho: 'Oxigênio (O₂): Deve estar entre 19,5% e 23,5% de concentração em volume',
+                },
+                {
+                  campo: 'conteudo_html',
+                  trecho: 'Combustíveis (LEL): A concentração de gases inflamáveis deve estar abaixo de 10% do LFL/LEL',
+                },
+              ],
             },
           ],
         },
         {
           id: 'b',
-          texto: 'Exclusivamente em linhas de vida ou olhais certificados, tratando claraboias como aberturas abertas no piso.',
-          ideal: true,
+          texto: '1º Gases Tóxicos, 2º Inflamáveis e só no fim checar o Oxigênio, entrando já com máscara de cartucho químico.',
+          reacao: [
+            {
+              quem: 'simon',
+              emocao: 'alerta',
+              texto: 'Erro fatal! Se o refrigerante denso empurrou o oxigênio pra baixo de **19,5%**, o sensor de LEL falha e máscara de cartucho NÃO gera oxigênio — só ar mandado ou SCBA!',
+              fonte: {
+                campo: 'conteudo_html',
+                trecho: 'Em atmosferas com deficiência de oxigênio (< 19,5%), o uso de equipamentos de respiração autônoma (SCBA) ou linhas de ar mandado é obrigatório',
+              },
+            },
+          ],
+        },
+        {
+          id: 'c',
+          texto: 'Dispensar o detector se o cheiro no subsolo parecer normal e deixar a porta encostada.',
           reacao: [
             {
               quem: 'marta',
-              emocao: 'aprovando',
-              texto: 'Perfeito! Só pontos certificados aguentam a força de frenagem de uma queda, e nunca se pisa em domos de acrílico ou policarbonato.',
+              emocao: 'alerta',
+              texto: 'Refrigerantes densos deslocam o oxigênio do chão pra cima sem cheiro forte! Jamais entre sem PET, multigás e Vigia dedicado do lado de fora.',
             },
           ],
         },
       ],
     },
-
-    // ── 3. CAUSO ────────────────────────────────────────────────────────────
+    {
+      id: 'fala-6',
+      tipo: 'fala',
+      quem: 'simon',
+      emocao: 'didatico',
+      texto: 'Na altura (**NR-35**, acima de 2,0 metros), talabarte só vai em linha de vida ou olhal estrutural (mínimo 2.268 kg) — nunca em tubo de cobre ou duto! E claraboia de acrílico se trata como buraco aberto no piso.',
+    },
+    {
+      id: 'fala-7',
+      tipo: 'fala',
+      quem: 'bia',
+      emocao: 'alerta',
+      texto: 'Na química, dois alertas mortais: jamais misture limpador ácido com alcalino ou cloro, e olho no **Ácido Fluorídrico (HF)** — ele não arde na hora, rouba cálcio do sangue e pode parar o coração! Enxágue no máximo 5 min e passe gel de **Gluconato de Cálcio a 2,5%**!',
+      fonte: {
+        campo: 'infobox_campo',
+        trecho: 'Em caso de exposição, enxágue por no máximo 5 minutos e aplique imediatamente gel de Gluconato de Cálcio a 2,5%.',
+      },
+    },
+    {
+      id: 'fala-8',
+      tipo: 'fala',
+      quem: 'simon',
+      emocao: 'serio',
+      texto: 'Já em fluidos **A2L** (R-32 e R-454B), só entra ferramenta anti-faiscamento sem escovas (nada de recolhedora velha de R-410A!). E em salas com carga acima de **25%** do LFL, entra sensor **RDS** atuando em 15 a 30 segundos!',
+      fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'Fluidos tradicionais como o R-410A e o R-404A (da classe ASHRAE A1 - não inflamáveis)',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'Se a carga do sistema superar 25% do Limite Inferior de Inflamabilidade (LFL) do volume do ambiente atendido, é obrigatória a instalação de Sistemas de Detecção de Refrigerante (RDS)',
+        },
+      ],
+    },
+    {
+      id: 'fala-9',
+      tipo: 'fala',
+      quem: 'bia',
+      emocao: 'alerta',
+      texto: 'E pra qualquer recolhimento na balança, regra de ferro contra **expansão hidrostática**: nunca passe de **80%** da capacidade útil do cilindro — os outros **20%** são o colchão de vapor que impede o cilindro de explodir no sol!',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'Os cilindros de recuperação nunca devem ser preenchidos acima de 80% do seu volume útil líquido [2]. Caso ocorra um superaquecimento térmico do cilindro exposto ao sol, ocorre a expansão hidrostática. Como o refrigerante líquido é praticamente incompressível, a ausência de um colchão de vapor (os 20% livres de segurança) faz com que a pressão interna suba exponencialmente',
+      },
+    },
+    {
+      id: 'fala-10',
+      tipo: 'fala',
+      quem: 'juninho',
+      emocao: 'bem-humorado',
+      texto: 'Essa conta do cilindro na balança eu vou fazer agora mesmo, porque recolher gás no sol do telhado sem deixar colchão de vapor é brincar com bomba!',
+    },
+    {
+      id: 'calc-1',
+      tipo: 'calculadora',
+      titulo: 'Balança Segura — Limite de 80% no Cilindro de Recuperação',
+      formula: 'Carga Máxima Segura = Capacidade Útil × 0,80',
+      enunciado: 'Para evitar explosão por expansão hidrostática ao sol, um cilindro de recuperação nunca pode exceder **80%** da sua capacidade útil (deixando **20%** de colchão de vapor). Num cilindro com capacidade útil de **25** quilos, qual é a massa máxima segura em **quilos**?',
+      leituras: [
+        { rotulo: 'Capacidade Útil do Cilindro', valor: '25 quilos' },
+        { rotulo: 'Limite Máximo Seguro', valor: '80% do volume útil' },
+        { rotulo: 'Colchão de Vapor Livre', valor: '20% obrigatórios' },
+      ],
+      unidade: 'quilos',
+      respostaCorreta: 20,
+      tolerancia: 0,
+      opcoesRapidas: [15, 18, 20, 25],
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'Os cilindros de recuperação nunca devem ser preenchidos acima de 80% do seu volume útil líquido [2]. Caso ocorra um superaquecimento térmico do cilindro exposto ao sol, ocorre a expansão hidrostática. Como o refrigerante líquido é praticamente incompressível, a ausência de um colchão de vapor (os 20% livres de segurança)',
+      },
+      explicacaoSucesso: [
+        {
+          quem: 'simon',
+          emocao: 'animado',
+          texto: 'Perfeito! `25 × 0,80 =` **20** quilos no visor da balança — e fecha o registro na hora! Cinco quilos ficam livres pro colchão de vapor respirar no calor.',
+        },
+      ],
+      explicacaoErro: [
+        {
+          quem: 'bia',
+          emocao: 'didatico',
+          texto: 'Calcula **80%** de `25` (`25 × 0,80`): o teto seguro na balança é exatamente **20** quilos!',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'nunca devem ser preenchidos acima de 80% do seu volume útil líquido',
+          },
+        },
+      ],
+    },
     {
       id: 'causo-1',
       tipo: 'causo',
-      titulo: 'O Acidente no Rooftop e o Perigo Silencioso do Ácido Fluorídrico',
+      titulo: 'Dois Relatórios Reais que Ninguém da Oficina Pode Esquecer',
       falas: [
         {
           quem: 'simon',
           emocao: 'serio',
-          texto: 'No relatório NIOSH FACE, um técnico de 33 anos foi diagnosticar uma unidade na cobertura com a chave ligada: a mão esquerda tocou a carcaça aterrada e a direita pegou um borne de **480V** — foi fatal.',
+          texto: 'No relatório do FACE da Califórnia, um técnico de 33 anos foi diagnosticar um Rooftop de **480V** sozinho, sem luvas isolantes nem traje AR. Uma mão na carcaça aterrada e a outra no terminal energizado fechou o circuito pelo peito — fatal na hora.',
           fonte: {
             campo: 'conteudo_html',
-            trecho: 'A investigação concluiu que a chave de alimentação principal estava energizada e, ao manusear as pontas de prova do multímetro, o técnico acidentalmente encostou a mão esquerda na carcaça aterrada da máquina e a mão direita em um terminal energizado de 480V [31].',
+            trecho: 'um técnico de AVAC de 33 anos foi eletrocutado enquanto realizava o diagnóstico de falha em uma unidade de tratamento de ar (make-up air) de 480V instalada na cobertura de um edifício comercial',
           },
         },
         {
           quem: 'bia',
           emocao: 'alerta',
-          texto: 'E na química o perigo também é invisível: limpadores com Ácido Fluorídrico (HF) não geram dor inicial, mas penetram até os ossos roubando cálcio e magnésio do sangue.',
+          texto: 'No outro caso real de 2012, um técnico experiente de 44 anos só virou a cabeça pra falar com o colega carregando correias velhas, pisou numa claraboia sem grade e despencou 8 metros no concreto.',
         },
         {
-          quem: 'simon',
-          emocao: 'alerta',
-          texto: 'Isso provoca hipocalcemia e parada cardíaca! Se houver exposição, enxágue por no máximo 5 minutos e aplique imediatamente gel de Gluconato de Cálcio a **2,5%**!',
+          quem: 'marta',
+          emocao: 'serio',
+          texto: 'A lição é seca e direta: atenção humana cansa e distrai. Quem salva vida são barreiras físicas — grade na claraboia, luva isolante com apoio (*spotter*) e foto do **LOTO** com **0V**!',
           fonte: {
             campo: 'infobox_campo',
-            trecho: 'Em caso de exposição, enxágue por no máximo 5 minutos e aplique imediatamente gel de Gluconato de Cálcio a 2,5%.',
+            trecho: 'uma mostrando o cadeado LOTO físico travando o disjuntor com sua etiqueta visível, e outra mostrando o multímetro exibindo 0V de tensão nos bornes da máquina.',
           },
         },
       ],
-    },
-
-    // ── 4. INSIGHT ──────────────────────────────────────────────────────────
-    {
-      id: 'insight-1',
-      tipo: 'fala',
-      quem: 'bia',
-      emocao: 'didatico',
-      texto: 'Olhem também a transição para fluidos A2L moderadamente inflamáveis, como R-32 e R-454B. É proibido usar recolhedora comum de R-410A neles, pois faíscas nos contatores podem causar explosão!',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'Proibição de Equipamentos Padrão: O uso de recolhedoras projetadas para R-410A é proibido em sistemas com R-32 ou R-454B, sob risco de explosão caso haja faíscas nos contatores elétricos da ferramenta [32].',
-      },
-    },
-    {
-      id: 'insight-2',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'serio',
-      texto: 'E em salas subterrâneas ou UTAs fechadas (NR-33), qualquer fluido — inclusive R-410A, R-134a e R-404A — desloca o oxigênio e causa asfixia. Exijam PET, detector multigás e vigia dedicado!',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'Embora os riscos de inflamabilidade sejam associados aos gases A2L, a asfixia simples é um perigo presente em todas as classes de refrigerante (incluindo R-410A, R-134a, R-404A).',
-      },
-    },
-    {
-      id: 'insight-3',
-      tipo: 'fala',
-      quem: 'bia',
-      emocao: 'confiante',
-      texto: 'Na Tabela 1.3.2 (NFPA 70E / NR-10), as vestimentas contra arco elétrico vão da Categoria 1 (**4 cal/cm²**) e Categoria 2 (**8 cal/cm²**) até a Categoria 3 (**25 cal/cm²**) e Categoria 4 (**40 cal/cm²**).',
-      fonte: {
-        campo: 'tabelas_html',
-        trecho: 'Categoria 1 4 cal/cm² Painéis de iluminação de 127V/220V, painéis de controle padrão. Camisa e calça resistentes ao arco elétrico (AR), protetor facial AR, luvas de couro pesado. Categoria 2 8 cal/cm² Centro de Comando de Motores (CCM) de 220V-440V, disjuntores de RTUs de 380V/480V. Camisa e calça AR, capuz tipo balaclava AR com protetor facial envolvente AR, ou capuz completo AR. Categoria 3 25 cal/cm² Painéis de chillers industriais sem proteção de barreira física, painéis de entrada de alta corrente. Traje de proteção contra arco elétrico completo (flash suit) de duas peças (jaqueta e calça AR), capuz integrado AR. Categoria 4 40 cal/cm²',
-      },
-    },
-    {
-      id: 'insight-4',
-      tipo: 'fala',
-      quem: 'marta',
-      emocao: 'serio',
-      texto: 'E nas torres de resfriamento (ASHRAE 188), atenção total ao risco biológico: a bactéria *Legionella pneumophila* prolifera na água entre **25°C** e **45°C** (**77°F** a **113°F**).',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'A bactéria Legionella pneumophila prolifera em sistemas de água com temperaturas entre 25°C e 45°C (77°F a 113°F), comuns em bacias de torres de resfriamento de água industriais [50].',
-      },
-    },
-    {
-      id: 'insight-5',
-      tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'espantado',
-      texto: 'Ou seja: na manutenção de torres de resfriamento, o respirador PFF2/N95 é tão indispensável quanto o capacete e o cinto paraquedista!',
     },
     {
       id: 'mito-1',
       tipo: 'mitoVerdade',
-      afirmacao: 'Ao entrar em uma UTA fechada (Espaço Confinado NR-33), o vigia externo pode aproveitar o tempo para lavar filtros em outra sala enquanto o técnico trabalha lá dentro.',
+      afirmacao: 'Para descarregar rapidamente um capacitor de barramento DC (300V a 800V) de um inversor após desligar o disjuntor, basta encostar a lâmina de uma chave de fenda isolada nos terminais.',
       verdade: false,
+      fonte: {
+        campo: 'infobox_campo',
+        trecho: 'Os compressores inverter e ventiladores modulados por inversores de frequência (VFDs) utilizam capacitores que retêm tensões de até 300V a 800V DC mesmo após desligar o disjuntor principal. Aguarde o tempo de descarga especificado (5 a 20 min), meça com multímetro adequado (CAT III/IV) e nunca feche curto-circuito com chave de fenda (isso gera arco elétrico e explosão).',
+      },
       explicacao: [
         {
           quem: 'simon',
           emocao: 'alerta',
-          texto: 'Mito perigosíssimo! Pela NR-33, o vigia externo deve ser exclusivo e dedicado ao monitoramento e resgate do técnico, sem jamais desviar para outras tarefas.',
+          texto: 'Mito explosivo! Curto seco derrete a chave e explode o capacitor. Espere de 5 a 20 min, meça com CAT III/IV (< 50 VDC) e, se precisar descarregar, use resistor de descarga apropriado!',
         },
       ],
     },
-
-    // ── 5. PRÁTICA ──────────────────────────────────────────────────────────
     {
-      id: 'pratica-1',
-      tipo: 'inspecao',
-      titulo: 'Inspeção de Segurança Pré-Intervenção em Cobertura e Casa de Máquinas',
-      enunciado: 'Antes de liberar a equipe para intervir num Rooftop comercial e numa UTA fechada, marque a ÚNICA conduta 100% segura conforme o padrão Simon:',
-      pontos: [
+      id: 'mito-2',
+      tipo: 'mitoVerdade',
+      afirmacao: 'Ao higienizar torres de resfriamento (onde a Legionella prolifera entre 25°C e 45°C) ou evaporadoras muito sujas, máscaras cirúrgicas comuns não protegem contra esporos e aerossóis — é obrigatório respirador P100 ou N95/PFF2 ajustado.',
+      verdade: true,
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'A bactéria Legionella pneumophila prolifera em sistemas de água com temperaturas entre 25°C e 45°C (77°F a 113°F)',
+      },
+      explicacao: [
         {
-          id: 'p1',
-          rotulo: 'Aplicar LOTO elétrico, travar conjunto de polias/ventilador (NR-12) e enviar foto do multímetro CAT III/IV em 0V no app.',
-          correta: true,
-          fonte: {
-            campo: 'infobox_campo',
-            trecho: 'fazer o upload de duas fotos: uma mostrando o cadeado LOTO físico travando o disjuntor com sua etiqueta visível, e outra mostrando o multímetro exibindo 0V de tensão nos bornes da máquina.',
-          },
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'aprovando',
-              texto: 'Excelente! Isolamento multi-modal completo: elétrico, mecânico e validação fotográfica de **0V** no CMMS.',
-              fonte: {
-                campo: 'infobox_campo',
-                trecho: 'fazer o upload de duas fotos: uma mostrando o cadeado LOTO físico travando o disjuntor com sua etiqueta visível, e outra mostrando o multímetro exibindo 0V de tensão nos bornes da máquina.',
-              },
-            },
-          ],
-        },
-        {
-          id: 'p2',
-          rotulo: 'Ancorar o talabarte na tubulação de cobre de sucção e apoiar o pé sobre a claraboia de acrílico.',
-          correta: false,
-          feedback: [
-            {
-              quem: 'marta',
-              emocao: 'alerta',
-              texto: 'Risco fatal de queda! Nunca use tubulações ou dutos como ancoragem e trate claraboias como aberturas no piso.',
-            },
-          ],
-        },
-        {
-          id: 'p3',
-          rotulo: 'Fechar curto nos capacitores de 800V DC do inversor usando uma chave de fenda para descarregar rápido.',
-          correta: false,
-          fonte: {
-            campo: 'infobox_campo',
-            trecho: 'utilizam capacitores que retêm tensões de até 300V a 800V DC mesmo após desligar o disjuntor principal. Aguarde o tempo de descarga especificado (5 a 20 min), meça com multímetro adequado (CAT III/IV) e nunca feche curto-circuito com chave de fenda',
-          },
-          feedback: [
-            {
-              quem: 'bia',
-              emocao: 'alerta',
-              texto: 'Proibido! Dar curto com chave de fenda num barramento de **300V** a **800V** DC provoca arco elétrico e explosão!',
-              fonte: {
-                campo: 'infobox_campo',
-                trecho: 'utilizam capacitores que retêm tensões de até 300V a 800V DC mesmo após desligar o disjuntor principal.',
-              },
-            },
-          ],
-        },
-        {
-          id: 'p4',
-          rotulo: 'Recolher fluido R-32 ou R-454B usando uma recolhedora comum projetada apenas para R-410A.',
-          correta: false,
+          quem: 'bia',
+          emocao: 'aprovando',
+          texto: 'Verdade! Entre **25°C e 45°C** a torre vira estufa de *Legionella*, além de fungos e dejetos em coberturas. Máscara cirúrgica não veda — só **P100** ou **N95 (PFF2)** bem ajustada!',
           fonte: {
             campo: 'conteudo_html',
-            trecho: 'O uso de recolhedoras projetadas para R-410A é proibido em sistemas com R-32 ou R-454B, sob risco de explosão caso haja faíscas nos contatores elétricos da ferramenta [32].',
+            trecho: 'prolifera em sistemas de água com temperaturas entre 25°C e 45°C',
           },
-          feedback: [
+        },
+      ],
+    },
+    {
+      id: 'filosofia-1',
+      tipo: 'filosofia',
+      titulo: 'James Reason e o Modelo do Queijo Suíço na Casa de Máquinas',
+      falas: [
+        {
+          quem: 'bia',
+          emocao: 'filosofico',
+          texto: 'O psicólogo britânico James Reason explicou os grandes acidentes da aviação com o **Modelo do Queijo Suíço**: toda barreira humana tem um furo. A tragédia só acontece quando você corta fatias fora e deixa os furos se alinharem.',
+        },
+        {
+          quem: 'simon',
+          emocao: 'filosofico',
+          texto: 'Cada protocolo aqui é uma fatia inteira protegendo você: **LOTO** + **0V** + trava do ventilador + **CAT III/IV** + **Gluconato 2,5%** + **balança nos 80%**. Nenhuma O.S. com pressa vale voltar pra casa faltando um pedaço.',
+          fonte: [
             {
-              quem: 'simon',
-              emocao: 'alerta',
-              texto: 'Nunca! Fluidos A2L exigem recolhedoras certificadas à prova de faísca; usar equipamento de R-410A traz risco de explosão.',
-              fonte: {
-                campo: 'conteudo_html',
-                trecho: 'O uso de recolhedoras projetadas para R-410A é proibido em sistemas com R-32 ou R-454B',
-              },
+              campo: 'infobox_campo',
+              trecho: 'multímetro exibindo 0V de tensão nos bornes da máquina.',
+            },
+            {
+              campo: 'infobox_campo',
+              trecho: 'gel de Gluconato de Cálcio a 2,5%',
+            },
+            {
+              campo: 'conteudo_html',
+              trecho: 'nunca devem ser preenchidos acima de 80% do seu volume útil líquido',
             },
           ],
         },
       ],
+      principio: 'James Reason na NR-10/12/33/35: nunca confie só na atenção — empilhe bloqueios físicos, medição e EPI pra nenhum furo se alinhar.',
     },
-
-    // ── 6. TESTE ────────────────────────────────────────────────────────────
     {
-      id: 'pergunta-1',
+      id: 'desafio-1',
       tipo: 'quiz',
-      enunciado: 'Qual é o protocolo correto ao trabalhar com inversores de frequência (barramento DC de 300V a 800V) e ao sofrer exposição acidental a limpadores com Ácido Fluorídrico (HF)?',
-      fonte: {
-        campo: 'infobox_campo',
-        trecho: 'utilizam capacitores que retêm tensões de até 300V a 800V DC mesmo após desligar o disjuntor principal.',
-      },
+      enunciado: 'Um técnico respingou limpador de serpentina contendo Ácido Fluorídrico (HF) no antebraço e diz "nem tá ardendo, vou só jogar água depois que terminar o serviço". Qual é o protocolo médico de emergência imediato?',
       opcoes: [
         {
           id: 'a',
-          texto: 'Aguardar de 5 a 20 min para descarga dos capacitores medindo com multímetro CAT III/IV; e, no HF, enxaguar por até 5 min e aplicar gel de Gluconato de Cálcio a **2,5%**.',
+          texto: 'Enxaguar com água corrente por no máximo 5 minutos, massagear imediatamente gel de Gluconato de Cálcio a 2,5% (com luvas) e encaminhar ao pronto-socorro avisando que houve exposição a HF.',
           correta: true,
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'aprovando',
-              texto: 'Na mosca! Jamais dê curto com chave de fenda no capacitor DC e tenha sempre o gel de Gluconato de Cálcio a **2,5%** contra o HF.',
-              fonte: [
-                {
-                  campo: 'infobox_campo',
-                  trecho: 'Os compressores inverter e ventiladores modulados por inversores de frequência (VFDs) utilizam capacitores que retêm tensões de até 300V a 800V DC mesmo após desligar o disjuntor principal. Aguarde o tempo de descarga especificado (5 a 20 min), meça com multímetro adequado (CAT III/IV) e nunca feche curto-circuito com chave de fenda',
-                },
-                {
-                  campo: 'infobox_campo',
-                  trecho: 'Em caso de exposição, enxágue por no máximo 5 minutos e aplique imediatamente gel de Gluconato de Cálcio a 2,5%.',
-                },
-              ],
-            },
-          ],
           fonte: {
             campo: 'infobox_campo',
             trecho: 'Em caso de exposição, enxágue por no máximo 5 minutos e aplique imediatamente gel de Gluconato de Cálcio a 2,5%.',
           },
+          feedback: [
+            {
+              quem: 'simon',
+              emocao: 'animado',
+              texto: 'Salvou a vida do colega! O HF penetra sem dor e consome cálcio do sangue causando arritmia fatal — o **Gluconato de Cálcio a 2,5%** neutraliza o fluoreto antes de chegar ao coração!',
+              fonte: {
+                campo: 'infobox_campo',
+                trecho: 'aplique imediatamente gel de Gluconato de Cálcio a 2,5%.',
+              },
+            },
+          ],
         },
         {
           id: 'b',
-          texto: 'Descarregar os capacitores encostando uma chave de fenda nos terminais e lavar a pele apenas com sabão comum se não houver dor imediata.',
-          correta: false,
+          texto: 'Neutralizar o ácido na pele jogando limpador alcalino diluído por cima e continuar trabalhando se não aparecer vermelhidão.',
           feedback: [
             {
               quem: 'bia',
               emocao: 'alerta',
-              texto: 'Errado! Curto com chave de fenda gera arco explosivo, e o HF não causa dor inicial enquanto ataca cálcio e magnésio até o coração.',
+              texto: 'Nunca jogue base forte sobre ácido na pele (reação exotérmica violenta!), e falta de dor inicial é justamente a marca traiçoeira do HF!',
             },
           ],
         },
         {
           id: 'c',
-          texto: 'Medir o barramento de **800V** DC com multímetro residencial CAT II logo após desligar o disjuntor.',
-          correta: false,
+          texto: 'Lavar apenas com água por 40 minutos sem aplicar nada, pois água pura já neutraliza íons de fluoreto nos ossos.',
           feedback: [
             {
               quem: 'marta',
-              emocao: 'serio',
-              texto: 'Perigosíssimo! Painéis comerciais e inversores exigem instrumento CAT III **600V** / **1000V** e tempo de descarga.',
-              fonte: {
-                campo: 'conteudo_html',
-                trecho: 'CAT III 600V / 1000V: Exigido para medições em barramentos trifásicos, motores de chillers, inversores de frequência e painéis de distribuição predial [28].',
-              },
-            },
-          ],
-          fonte: {
-            campo: 'infobox_campo',
-            trecho: 'utilizam capacitores que retêm tensões de até 300V a 800V DC mesmo após desligar o disjuntor principal.',
-          },
-        },
-      ],
-    },
-    {
-      id: 'pergunta-2',
-      tipo: 'quiz',
-      enunciado: 'Sobre os fluidos A2L (R-32 e R-454B) e o controle biológico em torres de resfriamento (ASHRAE 188), qual afirmação está tecnicamente correta?',
-      opcoes: [
-        {
-          id: 'a',
-          texto: 'Recolhedoras comuns de R-410A são proibidas para R-32/R-454B por risco de ignição, e a *Legionella* prolifera na água entre **25°C** e **45°C**.',
-          correta: true,
-          feedback: [
-            {
-              quem: 'bia',
-              emocao: 'animado',
-              texto: 'Exato! Fluidos A2L exigem equipamentos intrinsecamente seguros (sem faísca nos contatores), e a faixa de **25°C** a **45°C** é o habitat crítico da *Legionella*.',
-              fonte: {
-                campo: 'conteudo_html',
-                trecho: 'A bactéria Legionella pneumophila prolifera em sistemas de água com temperaturas entre 25°C e 45°C (77°F a 113°F), comuns em bacias de torres de resfriamento de água industriais [50].',
-              },
-            },
-          ],
-          fonte: [
-            {
-              campo: 'conteudo_html',
-              trecho: 'O uso de recolhedoras projetadas para R-410A é proibido em sistemas com R-32 ou R-454B',
-            },
-            {
-              campo: 'conteudo_html',
-              trecho: 'A bactéria Legionella pneumophila prolifera em sistemas de água com temperaturas entre 25°C e 45°C (77°F a 113°F), comuns em bacias de torres de resfriamento de água industriais [50].',
-            },
-          ],
-        },
-        {
-          id: 'b',
-          texto: 'Fluidos A1 como o R-410A não oferecem risco de asfixia em salas subterrâneas fechadas.',
-          correta: false,
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'a asfixia simples é um perigo presente em todas as classes de refrigerante (incluindo R-410A, R-134a, R-404A).',
-          },
-          feedback: [
-            {
-              quem: 'simon',
               emocao: 'alerta',
-              texto: 'Errado! Todos os refrigerantes (incluindo R-410A, R-134a e R-404A) são mais densos que o ar e causam asfixia em locais confinados.',
+              texto: 'Água pura NÃO bloqueia o fluoreto que já atravessou a pele! Enxágue curto (máx. 5 min) pra aplicar logo o **Gluconato de Cálcio a 2,5%** e correr pro hospital!',
               fonte: {
-                campo: 'conteudo_html',
-                trecho: 'a asfixia simples é um perigo presente em todas as classes de refrigerante (incluindo R-410A, R-134a, R-404A).',
+                campo: 'infobox_campo',
+                trecho: 'Em caso de exposição, enxágue por no máximo 5 minutos e aplique imediatamente gel de Gluconato de Cálcio a 2,5%.',
               },
             },
           ],
         },
-        {
-          id: 'c',
-          texto: 'A mesma recolhedora de R-410A pode ser usada em R-32 desde que o disjuntor esteja desligado.',
-          correta: false,
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'O uso de recolhedoras projetadas para R-410A é proibido em sistemas com R-32 ou R-454B',
-          },
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'serio',
-              texto: 'Proibido! Os contatores internos da recolhedora comum geram faísca e podem explodir misturas A2L como R-32 e R-454B.',
-            },
-          ],
-        },
       ],
     },
-
-    // ── 7. FILOSOFIA ────────────────────────────────────────────────────────
-    {
-      id: 'filosofia-1',
-      tipo: 'filosofia',
-      titulo: 'A Pressa É Inimiga da Vida: Trava Digital contra Atalhos',
-      principio: 'Segurança de verdade não depende do humor do técnico na sexta-feira à tarde; ela é travada no processo com cadeado LOTO e validação de ausência de tensão.',
-      falas: [
-        {
-          quem: 'simon',
-          emocao: 'serio',
-          texto: 'O melhor técnico do mundo é aquele que volta inteiro pra casa todos os dias. Cadeado no disjuntor e chave no bolso!',
-        },
-        {
-          quem: 'marta',
-          emocao: 'confiante',
-          texto: 'E quando o cliente vê nossa equipe aplicando LOTO multi-modal e PET de espaço confinado, ele sabe que contratou engenharia de ponta.',
-        },
-        {
-          quem: 'juninho',
-          emocao: 'empolgado',
-          texto: 'Cadeado LOTO e foto do **0V** no app antes de qualquer ferramenta! Fechamos o Módulo 01 com chave de ouro!',
-          fonte: {
-            campo: 'infobox_campo',
-            trecho: 'fazer o upload de duas fotos: uma mostrando o cadeado LOTO físico travando o disjuntor com sua etiqueta visível, e outra mostrando o multímetro exibindo 0V de tensão nos bornes da máquina.',
-          },
-        },
-      ],
-    },
-
-    // ── 8. SAIDEIRA ─────────────────────────────────────────────────────────
     {
       id: 'ref-1',
       tipo: 'referencia',
-      texto: 'Veja na aba **Tabelas & Parâmetros** as Tabelas 1.3.1 (Isolamento Multi-Modal por Equipamento) e 1.3.2 (Categorias de EPI para Arco Elétrico NFPA 70E / NR-10).',
+      texto: 'Consulte a Tabela 1.3.1 (**Isolamento Multi-Modal** de RTU/UTA/VRF/Chiller) e a Tabela 1.3.2 (**Categorias 1 a 4 de Arco Elétrico NFPA 70E**) na aba **Bancada** (Tabelas).',
       alvo: { aba: 'tabelas' },
+      fonte: {
+        campo: 'tabelas_html',
+        trecho: 'Tabela 1.3.2 — Avaliação de Risco de Arco Elétrico e Categorização de EPIs (NFPA 70E / NR-10)',
+      },
     },
     {
       id: 'saideira',
       tipo: 'saideira',
       pontos: [
-        '**Trava no CMMS e Barramento DC:** foto obrigatória do cadeado LOTO + **0V**; aguardar descarga dos capacitores inverter (**300V** a **800V** DC).',
-        '**Arco Elétrico e Instrumentação:** arco chega a **19.000°C**; usar multímetro CAT III **600V** / **1000V** (painéis) ou CAT IV **600V** (entrada) e EPI de **4 cal/cm²** a **40 cal/cm²**.',
-        '**Riscos Químicos, A2L e Biológicos:** ferramentas A2L dedicadas para R-32/R-454B, gel de Gluconato de Cálcio a **2,5%** contra HF e controle de *Legionella* (**25°C** a **45°C**).',
+        '**LOTO Multi-Modal:** cadeado + foto **0V**, trava mecânica contra *windmilling*, descarga de capacitores (**300V** a **800V** DC) e multímetro **CAT III/IV** contra arcos de **19.000°C**.',
+        '**Fluidos, Altura & Confinado:** cilindro no máximo a **80%**, A2L anti-faiscamento, NR-35 em pontos certificados e NR-33 na ordem **O₂ (19,5% a 23,5%) → LEL (< 10%) → Tóxicos**.',
+        '**Química & Biologia:** **P100/N95** em torres (**25°C a 45°C**), zero mistura ácido+alcalino e **Gluconato de Cálcio a 2,5%** obrigatório onde existir HF.',
       ],
-      proxima: 'Prepare-se para o Desafio do Módulo 01 e, em seguida, vamos abrir o Módulo 02 com o Método de Diagnóstico dos 5 Sentidos!',
+      proxima: 'Módulo 1 fechado com segurança blindada! Vamos ao Módulo 2 (Aula m02-01) afiar os seus 5 Sentidos e o protocolo APTA!',
       fonte: [
         {
           campo: 'infobox_campo',
-          trecho: 'fazer o upload de duas fotos: uma mostrando o cadeado LOTO físico travando o disjuntor com sua etiqueta visível, e outra mostrando o multímetro exibindo 0V de tensão nos bornes da máquina.',
+          trecho: 'multímetro exibindo 0V de tensão nos bornes da máquina.',
         },
         {
           campo: 'infobox_campo',
-          trecho: 'Os compressores inverter e ventiladores modulados por inversores de frequência (VFDs) utilizam capacitores que retêm tensões de até 300V a 800V DC mesmo após desligar o disjuntor principal.',
+          trecho: 'retêm tensões de até 300V a 800V DC mesmo após desligar o disjuntor principal.',
         },
         {
           campo: 'conteudo_html',
-          trecho: 'Ele gera temperaturas extremas que podem atingir 19.000°C (35.000°F), além de radiação luminosa intensa e ondas de choque de pressão concussivas [15].',
+          trecho: 'temperaturas extremas que podem atingir 19.000°C (35.000°F)',
         },
         {
           campo: 'conteudo_html',
-          trecho: 'CAT III 600V / 1000V: Exigido para medições em barramentos trifásicos, motores de chillers, inversores de frequência e painéis de distribuição predial [28].',
+          trecho: 'nunca devem ser preenchidos acima de 80% do seu volume útil líquido',
         },
         {
           campo: 'conteudo_html',
-          trecho: 'CAT IV 600V: Exigido para medições na entrada de energia da concessionária',
+          trecho: 'Oxigênio (O₂): Deve estar entre 19,5% e 23,5% de concentração em volume',
         },
         {
-          campo: 'tabelas_html',
-          trecho: 'Categoria 1 4 cal/cm² Painéis de iluminação de 127V/220V, painéis de controle padrão. Camisa e calça resistentes ao arco elétrico (AR), protetor facial AR, luvas de couro pesado. Categoria 2 8 cal/cm² Centro de Comando de Motores (CCM) de 220V-440V, disjuntores de RTUs de 380V/480V. Camisa e calça AR, capuz tipo balaclava AR com protetor facial envolvente AR, ou capuz completo AR. Categoria 3 25 cal/cm² Painéis de chillers industriais sem proteção de barreira física, painéis de entrada de alta corrente. Traje de proteção contra arco elétrico completo (flash suit) de duas peças (jaqueta e calça AR), capuz integrado AR. Categoria 4 40 cal/cm²',
+          campo: 'conteudo_html',
+          trecho: 'abaixo de 10% do LFL/LEL',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'temperaturas entre 25°C e 45°C (77°F a 113°F)',
         },
         {
           campo: 'infobox_campo',
-          trecho: 'Em caso de exposição, enxágue por no máximo 5 minutos e aplique imediatamente gel de Gluconato de Cálcio a 2,5%.',
-        },
-        {
-          campo: 'conteudo_html',
-          trecho: 'A bactéria Legionella pneumophila prolifera em sistemas de água com temperaturas entre 25°C e 45°C (77°F a 113°F), comuns em bacias de torres de resfriamento de água industriais [50].',
+          trecho: 'gel de Gluconato de Cálcio a 2,5%',
         },
       ],
     },

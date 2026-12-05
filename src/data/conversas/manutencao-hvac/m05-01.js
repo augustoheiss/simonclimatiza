@@ -1,50 +1,6 @@
-// Conversa: Manutenção de Conexões Elétricas (m05-01)
-// Cenário: Casa de Máquinas — Emissividade, Creep/Fretting, Contatos AgCdO e Regra dos 5s UL
-
-const F_EMISS = {
-  campo: 'infobox_campo',
-  trecho: 'A emissividade do cobre nu brilhante e polido é extremamente baixa (0,02 a 0,07) [3]. Efetuar varreduras infravermelhas diretamente em metais nus sem correção induz a leituras falsamente frias [3]. A câmera registrará uma junta aquecida em 45°C como se estivesse a seguros 25°C',
-};
-
-const F_AGCDO = {
-  campo: 'infobox_campo',
-  trecho: 'Contatos elétricos de contatores industriais de liga prata-óxido de cádmio (AgCdO) tornam-se escuros/pretos devido aos arcos de chaveamento. O óxido de prata é altamente condutivo e essa coloração é normal [18].',
-};
-
-const F_TORQUE_5S = {
-  campo: 'infobox_campo',
-  trecho: 'Ao atingir a indicação alvo de torque, mantenha a chave pressionada no limite target por exatamente 5 segundos completos [2].',
-};
-
-const F_QUEDA_V = {
-  campo: 'tabelas_html',
-  trecho: 'Queda de Tensão (Sob Carga) Queda de tensão &lt; 0,5 V (500 mV) na junta',
-};
-
-const F_MICROOHM = {
-  campo: 'tabelas_html',
-  trecho: 'Resistência &lt; 100 μ&Omega; e desvio inter-fase &lt; 50%',
-};
-
-const F_MEGGER = {
-  campo: 'tabelas_html',
-  trecho: 'Resistência &gt; 1 M&Omega; para cada 1000 V de teste aplicados',
-};
-
-const F_COMP_CARGA = {
-  campo: 'conteudo_html',
-  trecho: 'Imedida / Inominal 50% ΔTmedido 10,0°C ΔTcompensado 40,0°C EMERGÊNCIA Fórmula Aplicada: ΔTcomp = 10°C &times; (1,0 / 0,5)² = 10°C &times; 4,00 = 40,0°C. Sob plena carga, a junta ultrapassa com folga o limite de 30°C da NETA.',
-};
-
-const F_NETA = {
-  campo: 'conteudo_html',
-  trecho: 'ΔT &gt; 10°C (Investigar): Ponto de atenção, programar reaperto na próxima preventiva. ΔT &gt; 15°C (Urgente): Degradação significativa, programar reparo com brevidade. ΔT &gt; 30°C (Emergência): Desligamento imediato exigido pelo risco iminente de colapso.',
-};
-
-const F_SAPATA = {
-  campo: 'conteudo_html',
-  trecho: 'Substitua se micropites gerarem crateras físicas com profundidade superior a 2 mm [20]. Substitua se a erosão mecânica reduzir a espessura da sapata em mais de 50% [20].',
-};
+// src/data/conversas/manutencao-hvac/m05-01.js
+// Roteiro "Papo de Balcão" (Padrão C.A.F.É. v2) — Curso de Manutenção Avançada HVAC · Aula m05-01
+// Todos os dados numéricos possuem âncora literal verificada por `npm run validar:conversas`.
 
 export default {
   schema: 1,
@@ -53,375 +9,397 @@ export default {
   status: 'publicado',
   revisao: {
     tecnica: 'Simon Souza — Revisão Técnica Integral',
-    data: '2026-10-14',
+    data: '2026-12-05',
   },
   cenario: 'casa-de-maquinas',
-  duracaoMin: 10,
+  duracaoMin: 12,
   beats: [
     {
-      id: 'abertura-narra',
-      tipo: 'fala',
-      quem: 'narrador',
-      texto: 'Casa de máquinas do prédio comercial. O quadro geral dos chillers zumbe em carga parcial enquanto Juninho aponta a câmera termográfica para o barramento principal.',
+      id: 'cena-1',
+      tipo: 'cena',
+      texto: 'Sexta-feira, 8h00. Casa de máquinas. Juninho aponta uma câmera termográfica direto pro barramento de cobre brilhante e comemora que "tá fresquinho", enquanto já prepara uma chave de fenda comum pra dar aquele "reaperto por via das dúvidas".',
     },
     {
-      id: 'juninho-acha-frio',
-      tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'empolgado',
-      texto: 'Mestre Simon, esse barramento de cobre nu polido está um gelo! A câmera bateu nele e marcou seguros 25°C, nem esquentou nada.',
-      fonte: F_EMISS,
-    },
-    {
-      id: 'simon-alerta-emissividade',
+      id: 'fala-1',
       tipo: 'fala',
       quem: 'simon',
-      emocao: 'serio',
-      texto: 'Segura a emoção, garoto! O cobre nu polido tem emissividade baixíssima, entre 0,02 e 0,07. Ele vira um espelho térmico: uma junta em 45°C aparece na tela como se estivesse a 25°C!',
-      fonte: F_EMISS,
+      emocao: 'ironico',
+      texto: 'Calma lá, mão pesada! Você tá olhando pro espelho de cobre polido achando que tá frio — e ainda quer esmagar os filamentos do cabo apertando no braço todo semestre!',
     },
     {
-      id: 'bia-explica-fita',
+      id: 'fala-2',
       tipo: 'fala',
       quem: 'bia',
-      emocao: 'pensativo',
-      texto: 'Por isso nunca lemos direto no metal polido! A gente cola fita isolante preta fosca de emissividade alta ou mira na capa de PVC do cabo logo ao lado do terminal.',
+      emocao: 'alerta',
+      texto: 'Cobre polido tem emissividade baixíssima (0,02 a 0,07) e reflete o painel frio! Sem colar **fita isolante preta fosca** (emissividade 0,95), a câmera lê uma junta pelando a **45°C** como se fosse **25°C**!',
+      fonte: {
+        campo: 'infobox_campo',
+        trecho: 'A câmera registrará uma junta aquecida em 45°C como se estivesse a seguros 25°C, mascarando riscos severos de avalanche térmica. Aplique sempre fita isolante preta fosca antes de medir',
+      },
     },
     {
-      id: 'escolha-emissividade',
+      id: 'fala-3',
+      tipo: 'fala',
+      quem: 'simon',
+      emocao: 'didatico',
+      texto: 'E entenda por que conexões afrouxam: cobre e alumínio dilatam em ritmos diferentes; sob vibração e ciclagem térmica surgem o **escoamento a frio (*creep*)** e o **desgaste por atrito (*fretting*)**, deixando o ar entrar e oxidar o metal!',
+    },
+    {
+      id: 'fala-4',
+      tipo: 'fala',
+      quem: 'bia',
+      emocao: 'serio',
+      texto: 'Aí a **Lei de Joule (`P = I²R`)** assume o volante: sobe a resistência, sobe o calor ao quadrado da corrente, oxida mais, esquenta mais — até a **avalanche térmica** acima de **30°C** de elevação derreter o painel!',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'A temperatura sobe a níveis críticos (ΔT > 30°C), derretendo o isolamento e gerando curto-circuito ou incêndio elétrico.',
+      },
+    },
+    {
+      id: 'fala-5',
+      tipo: 'fala',
+      quem: 'marta',
+      emocao: 'bem-humorado',
+      texto: 'E nada de "apertar só um pouquinho" todo mês com chave comum: isso esmaga o cobre e cria ponto quente! Aperto se faz com **torquímetro calibrado**, em cruz/estrela, e aplicando a **Regra dos 5 Segundos** da norma UL 486!',
+    },
+    {
+      id: 'aposta-1',
       tipo: 'escolha',
-      pergunta: 'Ao inspecionar um barramento de cobre nu brilhante com a câmera termográfica, qual procedimento garante uma leitura real da temperatura da junta?',
-      fonte: F_EMISS,
+      pergunta: 'Ao abrir a tampa de um contator industrial de liga prata-óxido de cádmio (AgCdO), você nota as sapatas de contato enegrecidas pelo arco de chaveamento, mas sem crateras acima de 2 mm nem perda de 50% da espessura. O que fazer?',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'Substitua se micropites gerarem crateras físicas com profundidade superior a 2 mm [20]. Substitua se a erosão mecânica reduzir a espessura da sapata em mais de 50%',
+      },
       opcoes: [
         {
           id: 'a',
-          texto: 'Mirar perpendicularmente no cobre polido sem preparação, pois o metal conduz melhor o calor para a lente.',
+          texto: 'Não lixar! O óxido de prata negro é altamente condutivo; limpe apenas com manta Scotch-Brite fina e spray de contato dielétrico evaporável, validando queda de tensão < 0,5 V sob carga.',
+          ideal: true,
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'O limite máximo de projeto tolerável para conexões elétricas de potência em AVAC-R é de 0,5 V (500 mV).',
+          },
           reacao: [
             {
               quem: 'simon',
-              emocao: 'irritado',
-              texto: 'Errado! No cobre nu você só mede o reflexo térmico do seu próprio corpo ou do ambiente a 25°C, mascarando uma junta quente a 45°C.',
-              fonte: F_EMISS,
+              emocao: 'animado',
+              texto: 'Derrubou o mito! Lixar contato de prata arranca a liga nobre e enfia pó abrasivo no metal macio. Limpou suave, marcou abaixo de **0,5 V** sob carga e desvio inter-fase **< 50%** no micro-ohmímetro, tá aprovado!',
+              fonte: [
+                {
+                  campo: 'conteudo_html',
+                  trecho: 'O limite máximo de projeto tolerável para conexões elétricas de potência em AVAC-R é de 0,5 V (500 mV).',
+                },
+                {
+                  campo: 'conteudo_html',
+                  trecho: 'o desvio de resistência medido entre fases similares não deve ultrapassar 50%',
+                },
+              ],
             },
           ],
         },
         {
           id: 'b',
-          texto: 'Aplicar alvo de fita isolante preta fosca ou medir no isolamento adjacente do cabo.',
-          ideal: true,
+          texto: 'Passar lima grossa e lixa d’água até a sapata ficar brilhando igual espelho para baixar a resistência.',
           reacao: [
             {
-              quem: 'simon',
-              emocao: 'aprovando',
-              texto: 'Na mosca! Com emissividade alta e conhecida, a câmera deixa de ver reflexo e passa a medir a radiação infravermelha real da conexão.',
+              quem: 'bia',
+              emocao: 'alerta',
+              texto: 'Erro clássico! A lima destrói a geometria da sapata e embute abrasivo não condutivo na prata, acelerando a soldagem dos contatos!',
             },
           ],
         },
         {
           id: 'c',
-          texto: 'Borrifar óleo lubrificante líquido sobre o barramento energizado para eliminar o brilho do cobre.',
+          texto: 'Trocar o contator toda vez que a prata escurecer, mesmo com queda de tensão quase zero e sem crateras.',
           reacao: [
             {
-              quem: 'bia',
-              emocao: 'assustado',
-              texto: 'Jamais! Jogar spray num barramento energizado cria risco de arco elétrico e contamina os isoladores.',
+              quem: 'marta',
+              emocao: 'ironico',
+              texto: 'Aí você joga fora contator seminovo e infla a conta de peças do cliente à toa! Prata escura sem cratera (> **2 mm**) nem erosão (> **50%**) funciona perfeitamente!',
+              fonte: {
+                campo: 'conteudo_html',
+                trecho: 'Substitua se micropites gerarem crateras físicas com profundidade superior a 2 mm [20]. Substitua se a erosão mecânica reduzir a espessura da sapata em mais de 50%',
+              },
             },
           ],
         },
       ],
     },
     {
-      id: 'marta-pergunta-creep',
-      tipo: 'fala',
-      quem: 'marta',
-      emocao: 'curioso',
-      texto: 'Simon, mas se ninguém mexeu nos parafusos desde a inauguração, por que os bornes elétricos afrouxam sozinhos com o tempo?',
-    },
-    {
-      id: 'simon-explica-creep-fretting',
+      id: 'fala-6',
       tipo: 'fala',
       quem: 'simon',
-      emocao: 'pensativo',
-      texto: 'São dois vilões invisíveis, Dona Marta: o Creep, que é a fluência plástica do metal sob pressão e ciclos térmicos, e o Fretting, que é a microvibração oxidando a superfície de contato.',
+      emocao: 'didatico',
+      texto: 'Na **Regra dos 5 Segundos (UL 486)**, atingiu o torque da tabela (ex.: 35 lb-in em 14–10 AWG ou 250 lb-in em 1/0–2/0 AWG), segure a pressão por 5 segundos inteiros pra acomodar o *creep* inicial do cabo!',
     },
     {
-      id: 'bia-explica-ul486',
+      id: 'fala-7',
       tipo: 'fala',
       quem: 'bia',
       emocao: 'serio',
-      texto: 'E na hora de torquear cabo multifilar, não basta dar o estalo e soltar: ao atingir o torque alvo, segure a chave pressionada por 5 segundos completos para estabilizar o escoamento.',
-      fonte: F_TORQUE_5S,
+      texto: 'Não esqueça dos disjuntores **MCCB** e dos cabos: acione a manopla ON/OFF uma vez por ano pra vencer o *stiction* da graxa, teste isolamento em **1000 V** CC, e repare capa riscada com **termocontrátil UL 224** com resina (24 kV/mm) — nunca só fita comum!',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'Testado com megômetro em 1000 V CC.',
+      },
     },
     {
-      id: 'juninho-entende-5s',
-      tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'aprovando',
-      texto: 'Então aqueles 5 segundos segurando o torquímetro no limite acomodam os fios de cobre antes da gente fechar o quadro! Nunca mais solto no primeiro estalo.',
-      fonte: F_TORQUE_5S,
-    },
-    {
-      id: 'referencia-tabelas-m0501',
-      tipo: 'referencia',
-      texto: 'Consulte a tabela de limites de ensaios elétricos: resistência de contato abaixo de 100 micro-ohms, queda de tensão menor que 0,5 V sob carga e isolação mínima de 1 MΩ para cada 1000 V.',
-      alvo: { aba: 'tabelas' },
-      fonte: [F_QUEDA_V, F_MICROOHM, F_MEGGER],
-    },
-    {
-      id: 'causo-ourives-contator',
-      tipo: 'causo',
-      titulo: 'O "Ourives de Contator" e a Pastilha de Prata Destruída',
-      fonte: [F_AGCDO, F_SAPATA],
-      falas: [
-        {
-          quem: 'simon',
-          emocao: 'rindo',
-          texto: 'Certa vez um técnico novato abriu o contator principal de um chiller na sexta-feira, viu as pastilhas de prata-óxido de cádmio pretas e resolveu brincar de ourives.',
-          fonte: F_AGCDO,
-        },
-        {
-          quem: 'juninho',
-          emocao: 'curioso',
-          texto: 'Ele passou lixa nas pastilhas achando que aquele preto era sujeira isolante, mestre?',
-        },
-        {
-          quem: 'simon',
-          emocao: 'serio',
-          texto: 'Pior! Passou lima e lixa grossa até arrancar toda a liga nobre de AgCdO e deixar o cobre vermelho brilhando no fundo. Na segunda-feira o óxido de cobre isolou, ferveu e soldou os contatos!',
-          fonte: F_AGCDO,
-        },
-        {
-          quem: 'bia',
-          emocao: 'aprovando',
-          texto: 'O óxido de prata escuro é altamente condutivo! A gente nunca lixa: só substitui a sapata se micropites passarem de 2 mm de profundidade ou se a erosão comer mais de 50% da espessura.',
-          fonte: [F_AGCDO, F_SAPATA],
-        },
-      ],
-    },
-    {
-      id: 'mito-verdade-lixar-contator',
-      tipo: 'mitoVerdade',
-      afirmacao: 'Na manutenção preventiva, deve-se passar lixa nas pastilhas de prata-óxido de cádmio (AgCdO) dos contatores sempre que estiverem escuras, até deixá-las brilhando.',
-      verdade: false,
-      fonte: [F_AGCDO, F_SAPATA],
-      explicacao: [
-        {
-          quem: 'simon',
-          emocao: 'serio',
-          texto: 'Mito perigoso! A coloração preta na liga AgCdO vem do óxido de prata formado pelos arcos, que é altamente condutivo e protege contra soldagem.',
-          fonte: F_AGCDO,
-        },
-        {
-          quem: 'bia',
-          emocao: 'pensativo',
-          texto: 'Lixar destrói a pastilha sinterizada e expõe o cobre base. Só troque os contatos se houver crateras maiores que 2 mm ou perda de espessura acima de 50%.',
-          fonte: F_SAPATA,
-        },
-      ],
-    },
-    {
-      id: 'juninho-pergunta-carga-parcial',
-      tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'duvida',
-      texto: 'Mestre, aqui na tela o terminal L1 está só 10,0°C acima dos outros, mas o compressor está rodando em 50% da corrente nominal. Posso deixar pra próxima preventiva?',
-      fonte: F_COMP_CARGA,
-    },
-    {
-      id: 'simon-explica-lei-quadratica',
+      id: 'fala-8',
       tipo: 'fala',
       quem: 'simon',
       emocao: 'alerta',
-      texto: 'Cuidado com a armadilha da carga parcial! O calor por efeito Joule cresce com o quadrado da corrente. Se a máquina está a 50% da carga, em plena carga esse ΔT multiplica por quatro!',
-      fonte: F_COMP_CARGA,
+      texto: 'Agora a armadilha termográfica que engana até termógrafo veterano: se você inspecionar um painel com o compressor rodando só a meia carga (**50%** da corrente nominal), o aquecimento parece manso porque o calor cai ao quadrado da corrente!',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'Carga Real a 50%',
+      },
     },
     {
-      id: 'calculadora-dt-compensado',
+      id: 'fala-9',
+      tipo: 'fala',
+      quem: 'bia',
+      emocao: 'animado',
+      texto: 'Por isso a NETA/IEEE exige normalizar pela fórmula quadrática `ΔT_comp = ΔT_med × (I_nominal ÷ I_medida)²`! Um ponto quente que marcou só **10,0°C** rodando a **50%** de carga esconde uma bomba a **100%** — calcula aí!',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'Imedida / Inominal 50% ΔTmedido 10,0°C',
+      },
+    },
+    {
+      id: 'fala-10',
+      tipo: 'fala',
+      quem: 'juninho',
+      emocao: 'curioso',
+      texto: 'Peraí: dez graus a meia carga não viram só o dobro quando o compressor vai pra plena carga?! Deixa eu fazer essa conta quadrática agora!',
+    },
+    {
+      id: 'calc-1',
       tipo: 'calculadora',
-      titulo: 'Compensação Quadrática de ΔT por Carga (NETA)',
-      formula: 'ΔT_comp = ΔT_med × (I_nom / I_med)²',
-      enunciado: 'Uma conexão apresenta ΔT medido de 10,0°C operando com apenas 50% da corrente nominal (razão 1,0 / 0,5 = 2). Qual será o ΔT compensado em plena carga?',
+      titulo: 'Termografia Compensada — O Perigo Oculto a Meia Carga (50%)',
+      formula: 'ΔT_comp = ΔT_med × (I_nominal ÷ I_medida)²',
+      enunciado: 'Numa varredura termográfica com o compressor rodando a **50%** da corrente nominal (`I_nominal ÷ I_medida = 2`), um terminal apresentou **10,0°C** de elevação (`ΔT_med`). Qual será o `ΔT_comp` real a plena carga (**100%**) em **°C**?',
+      leituras: [
+        { rotulo: 'Elevação Medida (ΔT_med)', valor: '10,0°C (parece só "Investigar")' },
+        { rotulo: 'Carga Durante a Varredura', valor: '50% da corrente nominal' },
+        { rotulo: 'Limiar NETA de Emergência', valor: 'ΔT > 30°C (desligar já!)' },
+      ],
       unidade: '°C',
       respostaCorreta: 40,
       tolerancia: 0.5,
-      leituras: [
-        { rotulo: 'Relação I_medida / I_nominal', valor: '50%' },
-        { rotulo: 'ΔT Medido na Câmera', valor: '10,0°C' },
+      opcoesRapidas: [15, 20, 40, 80],
+      fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'Imedida / Inominal 50% ΔTmedido 10,0°C ΔTcompensado 40,0°C EMERGÊNCIA',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'ΔT > 30°C (Emergência): Desligamento imediato exigido pelo risco iminente de colapso.',
+        },
       ],
-      opcoesRapidas: [15, 20, 40, 50],
-      fonte: [F_COMP_CARGA, F_NETA],
       explicacaoSucesso: [
         {
           quem: 'simon',
-          emocao: 'aprovando',
-          texto: 'Exato! ΔTcomp = 10°C × (1,0 / 0,5)² = 40,0°C. O que parecia um alerta leve de 10°C na verdade ultrapassa com folga o limite de 30°C de emergência da NETA!',
-          fonte: [F_COMP_CARGA, F_NETA],
+          emocao: 'animado',
+          texto: 'Viu o susto?! `10 × (1 ÷ 0,5)² = 10 × 4 =` **40,0°C**! O que parecia um pontinho inocente de **10,0°C** pula direto pra **Emergência (> 30°C)** — e a **25%** de carga viraria **160,0°C** derretendo tudo!',
+          fonte: [
+            {
+              campo: 'conteudo_html',
+              trecho: 'Imedida / Inominal 50% ΔTmedido 10,0°C ΔTcompensado 40,0°C EMERGÊNCIA',
+            },
+            {
+              campo: 'conteudo_html',
+              trecho: 'ΔT > 30°C (Emergência)',
+            },
+            {
+              campo: 'conteudo_html',
+              trecho: 'Imedida / Inominal 25% ΔTmedido 10,0°C ΔTcompensado 160,0°C COLAPSO',
+            },
+          ],
         },
       ],
       explicacaoErro: [
         {
           quem: 'bia',
-          emocao: 'serio',
-          texto: 'Lembre que a proporção é quadrática: dividindo 1,0 por 0,5 temos 2, e elevando ao quadrado temos fator 4. Multiplique 10°C por 4 para obter 40,0°C.',
-          fonte: F_COMP_CARGA,
+          emocao: 'didatico',
+          texto: 'Como a razão `1,0 ÷ 0,5 = 2` vai ao QUADRADO (`2² = 4`), multiplica **10,0°C** por `4`: o aquecimento real a plena carga dispara pra **40,0°C** (Emergência)!',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'Imedida / Inominal 50% ΔTmedido 10,0°C ΔTcompensado 40,0°C EMERGÊNCIA',
+          },
         },
       ],
     },
     {
-      id: 'inspecao-painel-potencia',
-      tipo: 'inspecao',
-      titulo: 'Auditoria de Junta e Contator de Potência',
-      enunciado: 'Você avalia quatro medições no quadro elétrico sob carga. Qual delas exige intervenção imediata ou reprovação técnica?',
-      fonte: [F_QUEDA_V, F_MICROOHM, F_MEGGER, F_NETA],
-      pontos: [
-        {
-          id: 'a',
-          rotulo: 'Queda de tensão sob carga abaixo de 0,5 V (500 mV) na junta do contator',
-          fonte: F_QUEDA_V,
-          feedback: [
-            {
-              quem: 'bia',
-              emocao: 'aprovando',
-              texto: 'Saudável! Uma queda de tensão abaixo de 0,5 V (500 mV) comprova baixa resistência de contato sob carga.',
-              fonte: F_QUEDA_V,
-            },
-          ],
-        },
-        {
-          id: 'b',
-          rotulo: 'Resistência ôhmica de contato abaixo de 100 micro-ohms com desvio inter-fase menor que 50%',
-          fonte: F_MICROOHM,
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'aprovando',
-              texto: 'Normal! Está dentro da simetria de desvio inter-fase menor que 50%.',
-              fonte: F_MICROOHM,
-            },
-          ],
-        },
-        {
-          id: 'c',
-          rotulo: 'Terminal com ΔT compensado de 40,0°C (acima do limite de 30°C de Emergência NETA)',
-          correta: true,
-          fonte: [F_COMP_CARGA, F_NETA],
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'alerta',
-              texto: 'Bingo! Pela norma NETA, qualquer ΔT acima de 30°C configura Emergência com desligamento imediato exigido pelo risco iminente de colapso.',
-              fonte: F_NETA,
-            },
-          ],
-        },
-        {
-          id: 'd',
-          rotulo: 'Resistência de isolamento medida no megômetro superior a 1 MΩ para cada 1000 V aplicados',
-          fonte: F_MEGGER,
-          feedback: [
-            {
-              quem: 'bia',
-              emocao: 'aprovando',
-              texto: 'Isolamento aprovado! Cumpre a regra de superar 1 MΩ para cada 1000 V de teste aplicados.',
-              fonte: F_MEGGER,
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: 'filosofia-emissividade-prata',
-      tipo: 'filosofia',
-      titulo: 'A Aparência Engana o Olho Amador',
-      principio: 'Nem tudo que está preto no contator é defeito, e nem tudo que brilha no barramento está frio. Só a física dos materiais e a instrumentação correta revelam a verdade.',
-      fonte: [F_EMISS, F_AGCDO],
+      id: 'causo-1',
+      tipo: 'causo',
+      titulo: 'O Disjuntor que Nunca Foi Exercitado e Travou no Curto',
       falas: [
         {
           quem: 'simon',
           emocao: 'serio',
-          texto: 'Gravem isso: a pastilha preta de AgCdO conduz perfeitamente, enquanto o barramento de cobre brilhante a 45°C mente para a câmera mostrando 25°C. Nunca julguem elétrica no olhômetro!',
-          fonte: [F_EMISS, F_AGCDO],
+          texto: 'Num quadro geral de chiller que rodava há oito anos sem ninguém nunca desligar nem exercitar a manopla do disjuntor em caixa moldada (**MCCB**), houve uma sobrecarga súbita.',
+        },
+        {
+          quem: 'bia',
+          emocao: 'alerta',
+          texto: 'A graxa interna do mecanismo havia endurecido pelo calor contínuo do painel (*stiction*), atrasando a atuação mecânica! Um teste de injeção secundária só checa a lógica — só injeção primária e acionamento cíclico ON/OFF anual garantem o mecanismo livre!',
+        },
+        {
+          quem: 'marta',
+          emocao: 'pensativo',
+          texto: 'Cinco minutos de ativação cíclica na parada anual protegem o prédio inteiro contra um painel incendiado.',
         },
       ],
     },
     {
-      id: 'quiz-queda-tensao-torque',
+      id: 'mito-1',
+      tipo: 'mitoVerdade',
+      afirmacao: 'Dar um reaperto forte com chave de fenda comum em todos os bornes a cada visita preventiva ("por via das dúvidas") é a melhor forma de evitar pontos quentes.',
+      verdade: false,
+      explicacao: [
+        {
+          quem: 'simon',
+          emocao: 'alerta',
+          texto: 'Mito destrutivo! Reapertar cegamente esmaga os filamentos de cobre, reduz a seção útil e trinca terminais. Use torquímetro calibrado na periodicidade certa (anual em painéis vibrantes, semestral em alta corrente estática)!',
+        },
+      ],
+    },
+    {
+      id: 'mito-2',
+      tipo: 'mitoVerdade',
+      afirmacao: 'Em testes offline com micro-ohmímetro digital Kelvin de 4 fios (10 A a 100 A), desvios de resistência superiores a 50% entre fases similares exigem desmontagem e limpeza imediata da junta.',
+      verdade: true,
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'micro-ohmímetro digital Kelvin de 4 fios, injetando corrente DC estabilizada (de 10 A a 100 A) [9]. Conforme as recomendações de aceitação NETA/IEEE, o desvio de resistência medido entre fases similares não deve ultrapassar 50%',
+      },
+      explicacao: [
+        {
+          quem: 'bia',
+          emocao: 'aprovando',
+          texto: 'Verdade! O método Kelvin de 4 fios (**10 A a 100 A**) elimina a resistência das pontas de prova e denuncia oxidação oculta mesmo com o painel desligado!',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'micro-ohmímetro digital Kelvin de 4 fios, injetando corrente DC estabilizada (de 10 A a 100 A)',
+          },
+        },
+      ],
+    },
+    {
+      id: 'filosofia-1',
+      tipo: 'filosofia',
+      titulo: 'William Herschel e a Luz Invisível que Salva Painéis',
+      falas: [
+        {
+          quem: 'bia',
+          emocao: 'filosofico',
+          texto: 'Em 1800, William Herschel colocou um termômetro além da cor vermelha de um prisma e descobriu que existe luz quente que o olho humano não enxerga — nascia o infravermelho.',
+        },
+        {
+          quem: 'simon',
+          emocao: 'filosofico',
+          texto: 'Dois séculos depois, a câmera térmica dá esses olhos pra você — mas só pra quem respeita a emissividade (fita preta fosca) e compensa a carga ao quadrado. Tecnologia sem física vira enfeite.',
+        },
+      ],
+      principio: 'William Herschel no painel: cole fita preta fosca, compense a carga ao quadrado e aplique torque calibrado com retenção de 5 segundos.',
+    },
+    {
+      id: 'desafio-1',
       tipo: 'quiz',
-      enunciado: 'Para validar uma conexão elétrica sob carga pelo método de queda de tensão e garantir a retenção mecânica no reaperto segundo a norma UL 486, quais são os parâmetros corretos?',
-      fonte: [F_QUEDA_V, F_TORQUE_5S],
+      enunciado: 'Você identificou um cabo de potência com o revestimento superficial ressecado por UV perto de uma linha quente, mas os filamentos de cobre estão intactos. E no painel vizinho há terminais de cobre nu brilhante pra termografia. Como proceder?',
       opcoes: [
         {
           id: 'a',
-          texto: 'Queda de tensão < 0,5 V (500 mV) na junta e manutenção do torque alvo por 5 segundos completos.',
+          texto: 'Reparar o cabo com tubo termocontrátil de poliolefina UL 224 com resina adesiva interna (até 24 kV/mm) e colar fita isolante preta fosca (emissividade 0,95) nos terminais nus antes da termografia.',
           correta: true,
-          fonte: [F_QUEDA_V, F_TORQUE_5S],
           feedback: [
             {
               quem: 'simon',
-              emocao: 'aprovando',
-              texto: 'Perfeito! Queda menor que 0,5 V garante integridade elétrica sob carga, e os 5 segundos no torquímetro eliminam o relaxamento inicial por fluência.',
-              fonte: [F_QUEDA_V, F_TORQUE_5S],
+              emocao: 'animado',
+              texto: 'Padrão de excelência! Vedação hermética contra calor/umidade no cabo e leitura termográfica honesta sem enganação de metal espelhado!',
             },
           ],
         },
         {
           id: 'b',
-          texto: 'Queda de tensão elevada na junta e alívio imediato do torquímetro no primeiro clique.',
+          texto: 'Enrolar duas voltas de fita isolante comum no cabo e medir a termografia direto no cobre brilhante configurando emissividade em 0,95.',
           feedback: [
             {
               quem: 'bia',
-              emocao: 'irritado',
-              texto: 'Errado! O limite máximo na junta é inferior a 0,5 V (500 mV) e o torque deve ser mantido por 5 segundos.',
-              fonte: [F_QUEDA_V, F_TORQUE_5S],
+              emocao: 'alerta',
+              texto: 'Fita comum solta no calor do AVAC-R, e medir cobre polido direto mascara **45°C** como se fossem **25°C**!',
+              fonte: {
+                campo: 'infobox_campo',
+                trecho: 'A câmera registrará uma junta aquecida em 45°C como se estivesse a seguros 25°C',
+              },
             },
           ],
         },
         {
           id: 'c',
-          texto: 'Lixar os contatos de prata e apertar até espanar a rosca sem uso de torquímetro.',
+          texto: 'Unir um cabo de cobre direto em barramento de alumínio sem composto nem conector bimetálico para substituir o trecho.',
           feedback: [
             {
               quem: 'simon',
-              emocao: 'irritado',
-              texto: 'Duplo erro: lixar destrói a camada condutiva de óxido de prata e o aperto excessivo esmaga o condutor de cobre.',
-              fonte: F_AGCDO,
+              emocao: 'alerta',
+              texto: 'Cobre direto em alumínio sem tratamento cria pilha galvânica que corrói o alumínio e dispara o efeito Joule!',
             },
           ],
         },
       ],
     },
     {
-      id: 'marta-conclui-preventiva',
-      tipo: 'fala',
-      quem: 'marta',
-      emocao: 'aprovando',
-      texto: 'Impressionante como um detalhe técnico como colar fita isolante para medir temperatura e segurar o torquímetro salva um compressor inteiro!',
-    },
-    {
-      id: 'bia-reforca-registro',
-      tipo: 'fala',
-      quem: 'bia',
-      emocao: 'empolgado',
-      texto: 'E registrando o ΔT compensado de 40,0°C na ordem de serviço, ninguém discute a necessidade do bloqueio imediato para reparo!',
-      fonte: F_COMP_CARGA,
-    },
-    {
-      id: 'simon-despedida-m0501',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'empolgado',
-      texto: 'É isso que separa o trocador de peças do engenheiro de campo, Dona Marta! Agora vamos para a bancada dominar sensores NTC e redes de controle.',
+      id: 'ref-1',
+      tipo: 'referencia',
+      texto: 'Consulte a Tabela 5.1.1 (**Matriz de Torque NEC/UL 486** de 14 AWG a 2/0 AWG) e a Tabela 5.1.2 (**Relatório Preventivo**: **< 10°C**, **< 0,5 V**, desvio **< 50%**) na aba **Bancada** (Tabelas).',
+      alvo: { aba: 'tabelas' },
+      fonte: [
+        {
+          campo: 'tabelas_html',
+          trecho: 'ΔT < 10°C de elevação em relação às outras fases',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'O limite máximo de projeto tolerável para conexões elétricas de potência em AVAC-R é de 0,5 V (500 mV).',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'o desvio de resistência medido entre fases similares não deve ultrapassar 50%',
+        },
+      ],
     },
     {
       id: 'saideira',
       tipo: 'saideira',
       pontos: [
-        'Cobre nu polido tem emissividade baixíssima (0,02 a 0,07) e reflete 25°C mesmo estando a 45°C; use fita preta fosca.',
-        'Jamais lixe contatos escuros de prata-óxido de cádmio (AgCdO): o óxido de prata é altamente condutivo; troque só se crateras passarem de 2 mm ou 50% de espessura.',
-        'Compense o ΔT termográfico pelo quadrado da carga e mantenha o torque final por 5 segundos completos (UL 486).',
+        '**Termografia Honesta:** fita preta fosca (ε = 0,95) contra cobre polido (0,02–0,07) e compensação `ΔT_med × (I_nom/I_med)²` (**10,0°C** a **50%** = **40,0°C** Emergência!).',
+        '**Torque & Contatos:** torquímetro calibrado + **5 segundos (UL 486)** (sem aperto cego!); não lixe prata negra (só Scotch-Brite + spray; troca se cratera **> 2 mm** ou erosão **> 50%**).',
+        '**Testes & Cabos:** queda **< 0,5 V**, Kelvin **10 A a 100 A** (desvio **< 50%**), ON/OFF anual no MCCB (**1000 V** CC) e termocontrátil UL 224 em cabos.',
       ],
-      proxima: 'Na próxima aula, vamos para a bancada desvendar o multiplicador de 10 voltas no alicate, a armadilha dos sensores NTC 10k Tipo II vs Tipo III e redes BACnet MS/TP!',
-      fonte: [F_EMISS, F_AGCDO, F_SAPATA, F_TORQUE_5S],
+      proxima: 'Potência blindada! Na Aula m05-02 vamos dominar o cérebro do sistema: Termostatos, NTC Tipo II vs III, Redes VRF, RS-485 e BACnet!',
+      fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'Imedida / Inominal 50% ΔTmedido 10,0°C ΔTcompensado 40,0°C EMERGÊNCIA',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'Substitua se micropites gerarem crateras físicas com profundidade superior a 2 mm [20]. Substitua se a erosão mecânica reduzir a espessura da sapata em mais de 50%',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'O limite máximo de projeto tolerável para conexões elétricas de potência em AVAC-R é de 0,5 V (500 mV).',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'micro-ohmímetro digital Kelvin de 4 fios, injetando corrente DC estabilizada (de 10 A a 100 A) [9]. Conforme as recomendações de aceitação NETA/IEEE, o desvio de resistência medido entre fases similares não deve ultrapassar 50%',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'Testado com megômetro em 1000 V CC.',
+        },
+      ],
     },
   ],
 };

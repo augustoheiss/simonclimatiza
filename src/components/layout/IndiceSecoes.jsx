@@ -5,7 +5,7 @@ import { escolherSecaoAtiva } from '../../utils/secaoAtiva';
 // Acompanha a rolagem: a seção que está sendo lida fica sublinhada (aria-current="location") e uma linha fina
 // mostra quanto da página já foi lida. Sem IntersectionObserver ou sem rolagem, funciona como um índice comum.
 //
-// A faixa de leitura fica abaixo do cabeçalho fixo (65 px) e do próprio índice (45 px), como o scroll-margin de
+// A faixa de leitura fica abaixo do cabeçalho fixo (65 px) e do próprio índice (42 px), como o scroll-margin de
 // src/index.css. Quem decide a seção ativa é src/utils/secaoAtiva.js (testado); aqui só se mede e se desenha.
 const LINHA_DE_LEITURA = 150;
 
@@ -64,9 +64,9 @@ export default function IndiceSecoes({ secoes = [] }) {
   return (
     <nav
       aria-label="Seções desta página"
-      className="tema-laudo hidden lg:block sticky top-16 z-30 bg-papel/95 backdrop-blur border-b border-filete"
+      className="tema-laudo hidden lg:block sticky top-16 z-30 bg-papel/92 backdrop-blur-md border-b border-filete"
     >
-      <ul className="max-w-6xl mx-auto px-6 h-11 flex items-center gap-6 overflow-x-auto text-sm">
+      <ul className="max-w-6xl mx-auto px-6 h-10 flex items-center gap-5 overflow-x-auto text-[0.8125rem]">
         {secoes.map((s) => (
           <li key={s.id} className="shrink-0">
             <a

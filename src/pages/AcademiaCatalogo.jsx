@@ -222,16 +222,6 @@ export default function AcademiaCatalogo() {
                     <Award className="w-4 h-4 text-alerta-escuro" aria-hidden="true" />
                     <span>Meus Certificados ({percentualGeral}%)</span>
                   </Link>
-
-                  <button
-                    type="button"
-                    onClick={handleBloquearAcesso}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-filete bg-laudo hover:bg-red-50 hover:border-red-200 text-aco-escuro hover:text-red-700 font-semibold px-4 py-3.5 text-xs transition-colors cursor-pointer"
-                    title="Bloquear acesso VIP neste navegador"
-                  >
-                    <LogOut className="w-4 h-4" aria-hidden="true" />
-                    <span>Bloquear acesso</span>
-                  </button>
                 </>
               ) : (
                 <>
@@ -267,14 +257,16 @@ export default function AcademiaCatalogo() {
             )}
           </div>
 
-          {/* Card visual com foto real do Simon lecionando no SENAI */}
+          {/* Retrato editorial solo autorizado do Prof. Simon Souza */}
           <div className="space-y-4">
             <figure className="rounded-2xl overflow-hidden border border-filete bg-papel shadow-md">
               <img
-                src="/images/instagram/extra-01-DaF5qtFxPZB.jpg"
-                alt="Professor Simon Souza em laboratório didático de climatização no SENAI Suíço-Brasileira"
-                width="900"
-                height="600"
+                src="/images/simon-especialista.webp"
+                alt="Professor Simon Souza, especialista em engenharia térmica e instrutor no SENAI, em casa de máquinas corporativa"
+                width="960"
+                height="720"
+                loading="eager"
+                fetchPriority="high"
                 className="w-full h-72 sm:h-80 object-cover object-top"
               />
               <figcaption className="p-4 bg-laudo border-t border-filete flex items-center justify-between gap-3">
@@ -294,21 +286,33 @@ export default function AcademiaCatalogo() {
 
             {/* Barra de progresso do aluno VIP (quando autenticado) */}
             {isVip && (
-              <div className="rounded-xl border border-filete bg-papel p-4 flex items-center justify-between gap-4">
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center justify-between text-xs font-semibold text-tinta mb-1.5">
-                    <span>Seu progresso geral na Academia</span>
+              <div className="rounded-xl border border-filete bg-papel p-4 space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-tinta">
+                  <span>Progresso certificável na Academia</span>
+                  <div className="flex items-center gap-3">
                     <span className="valor-medido text-refrigerante-escuro">
                       {totalConcluidasGeral}/{totalCertificaveisGeral} aulas ({percentualGeral}%)
                     </span>
-                  </div>
-                  <div className="h-2 rounded-full bg-white border border-filete overflow-hidden">
-                    <div
-                      className="h-full bg-refrigerante-escuro rounded-full transition-all duration-300"
-                      style={{ width: `${percentualGeral}%` }}
-                    />
+                    <button
+                      type="button"
+                      onClick={handleBloquearAcesso}
+                      className="inline-flex items-center gap-1 rounded-md border border-filete bg-laudo hover:bg-red-50 hover:border-red-200 px-2 py-1 text-xs font-semibold text-aco-escuro hover:text-red-700 transition-colors cursor-pointer"
+                      title="Bloquear acesso VIP neste navegador"
+                    >
+                      <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Bloquear</span>
+                    </button>
                   </div>
                 </div>
+                <div className="h-2 rounded-full bg-white border border-filete overflow-hidden">
+                  <div
+                    className="h-full bg-refrigerante-escuro rounded-full transition-all duration-300"
+                    style={{ width: `${percentualGeral}%` }}
+                  />
+                </div>
+                <p className="text-xs text-aco-escuro">
+                  {totalCertificaveisGeral} aulas certificáveis + 2 aulas de nivelamento = 79 roteiros interativos.
+                </p>
               </div>
             )}
           </div>
@@ -433,6 +437,8 @@ export default function AcademiaCatalogo() {
                       <img
                         src={curso.fotoCapa}
                         alt={curso.fotoAlt}
+                        width="640"
+                        height="480"
                         loading="lazy"
                         className="absolute inset-0 w-full h-full object-cover opacity-55"
                       />

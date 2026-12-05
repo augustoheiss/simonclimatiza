@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check } from 'lucide-react';
+import { Check, MessageCircle } from 'lucide-react';
 import { CHECKLIST_ITENS } from '../../data/checklistPmoc';
 import { linkWhatsApp } from '../../data/contato';
 import { montarMensagemChecklist, resumoChecklist } from '../../utils/checklistPmoc';
@@ -22,7 +22,8 @@ export default function ChecklistPmoc() {
       aria-labelledby="checklist-titulo"
     >
       <div className="miolo">
-        <h2 id="checklist-titulo" className="text-3xl sm:text-4xl text-tinta max-w-[40rem]">
+        <p className="eyebrow-laudo">Auditoria rápida de PMOC</p>
+        <h2 id="checklist-titulo" className="mt-3 text-3xl sm:text-4xl text-tinta max-w-[40rem]">
           O que o PMOC da Simon inclui
         </h2>
         <p className="texto-corrido mt-4 text-lg text-aco-escuro">
@@ -40,14 +41,17 @@ export default function ChecklistPmoc() {
                     <span className="checklist-caixa" aria-hidden="true">
                       <Check className="w-3.5 h-3.5" />
                     </span>
-                    <span>{item.texto}</span>
+                    <span className="leading-snug">{item.texto}</span>
                   </label>
                 </li>
               ))}
             </ul>
           </fieldset>
 
-          <div className="checklist-painel">
+          <div className="checklist-painel cartao-laudo lg:sticky lg:top-32">
+            <p className="text-xs font-semibold uppercase tracking-wider text-refrigerante-escuro mb-1">
+              Resumo da conferência
+            </p>
             <p className="checklist-contagem" aria-live="polite">
               <strong className="valor-medido">{n}</strong> de {total} itens marcados
             </p>
@@ -70,17 +74,22 @@ export default function ChecklistPmoc() {
 
             <p className="checklist-apoio">
               {n === 0 && 'Marque o que o seu plano atual já faz.'}
-              {n > 0 && naoMarcados.length > 0 && 'Uma visita técnica confere o que o seu PMOC cobre e o que difere do protocolo da Simon.'}
-              {n > 0 && naoMarcados.length === 0 && 'Os cinco itens estão marcados. Uma visita técnica confere se cada registro está em dia.'}
+              {n > 0 &&
+                naoMarcados.length > 0 &&
+                'Uma visita técnica confere o que o seu PMOC cobre e o que difere do protocolo da Simon.'}
+              {n > 0 &&
+                naoMarcados.length === 0 &&
+                'Os cinco itens estão marcados. Uma visita técnica confere se cada registro está em dia.'}
             </p>
 
             <a
-              className="checklist-botao"
+              className="checklist-botao w-full gap-2"
               href={linkWhatsApp(mensagem)}
               target="_blank"
               rel="noopener noreferrer"
             >
-              Pedir diagnóstico do meu PMOC
+              <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>Pedir diagnóstico do meu PMOC</span>
             </a>
 
             <details className="checklist-detalhes">

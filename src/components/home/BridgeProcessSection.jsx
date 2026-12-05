@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Camera } from 'lucide-react';
+import { ArrowRight, Camera } from 'lucide-react';
 import { METODO_FOTOS, etapasComFoto } from '../../data/metodoFotos';
 import { IDS_AUTORIZADOS_HOME } from '../../data/fotosAutorizadas';
 
@@ -27,9 +27,11 @@ const ETAPAS = [
 function ConteudoEtapa({ numero, etapa }) {
   return (
     <>
-      <span className="valor-medido text-sm font-semibold text-refrigerante-escuro">Etapa {numero}</span>
-      <h3 className="mt-1 font-serif-laudo text-xl font-semibold text-tinta">{etapa.titulo}</h3>
-      <p className="mt-2 text-aco-escuro leading-relaxed">{etapa.corpo}</p>
+      <span className="valor-medido text-xs font-semibold uppercase tracking-wider text-refrigerante-escuro">
+        Etapa {numero}
+      </span>
+      <h3 className="mt-1 font-serif-laudo text-xl font-semibold text-tinta pr-7">{etapa.titulo}</h3>
+      <p className="mt-2 text-[0.95rem] text-aco-escuro leading-relaxed">{etapa.corpo}</p>
     </>
   );
 }
@@ -44,18 +46,17 @@ export default function BridgeProcessSection({ idsAutorizados = IDS_AUTORIZADOS_
   const foto = ativa === null ? null : fotoPorEtapa[ativa];
 
   const botaoDePedir = (
-    <Link
-      to="/contato"
-      className="mt-10 inline-flex items-center rounded-md bg-refrigerante-escuro hover:bg-tinta text-white font-semibold px-6 py-3 transition-colors"
-    >
+    <Link to="/contato" className="mt-10 btn-laudo-primario">
       Pedir uma auditoria técnica
+      <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
     </Link>
   );
 
   return (
-    <section id="metodo" className="tema-laudo secao-laudo secao-laudo--papel" aria-labelledby="metodo-titulo">
+    <section id="metodo" className="tema-laudo secao-laudo secao-laudo--branca" aria-labelledby="metodo-titulo">
       <div className="miolo">
-        <h2 id="metodo-titulo" className="text-3xl sm:text-4xl text-tinta max-w-[40rem]">
+        <p className="eyebrow-laudo">Protocolo de campo</p>
+        <h2 id="metodo-titulo" className="mt-3 text-3xl sm:text-4xl text-tinta max-w-[40rem]">
           Como o trabalho é feito
         </h2>
         <p className="texto-corrido mt-4 text-lg text-aco-escuro">
@@ -64,9 +65,9 @@ export default function BridgeProcessSection({ idsAutorizados = IDS_AUTORIZADOS_
 
         {!temFoto ? (
           <>
-            <ol className="mt-10 grid gap-8 md:grid-cols-3">
+            <ol className="mt-10 grid gap-6 md:grid-cols-3">
               {ETAPAS.map((e, i) => (
-                <li key={e.titulo} className="relative border-t-2 border-refrigerante-escuro pt-4">
+                <li key={e.titulo} className="cartao-laudo border-t-[3px] border-t-refrigerante-escuro p-6">
                   <ConteudoEtapa numero={i + 1} etapa={e} />
                 </li>
               ))}

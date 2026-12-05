@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { MessageCircle } from 'lucide-react';
 import { linkWhatsApp } from '../../data/contato';
 
 const faqs = [
@@ -30,51 +31,81 @@ const faqs = [
 ];
 
 export default function FaqSection() {
-  const [openIndex, setOpenIndex] = useState(null);
+  const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <section id="faq" className="tema-laudo secao-laudo secao-laudo--branca" aria-labelledby="faq-titulo">
-      <div className="miolo">
-        <h2 id="faq-titulo" className="text-3xl sm:text-4xl text-tinta max-w-[40rem]">
-          Perguntas frequentes
-        </h2>
+    <section id="faq" className="tema-laudo secao-laudo secao-laudo--papel" aria-labelledby="faq-titulo">
+      <div className="miolo grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-14 items-start">
+        <div className="lg:sticky lg:top-32">
+          <p className="eyebrow-laudo">Dúvidas técnicas</p>
+          <h2 id="faq-titulo" className="mt-3 text-3xl sm:text-4xl text-tinta">
+            Perguntas frequentes
+          </h2>
+          <p className="mt-4 text-base text-aco-escuro leading-relaxed">
+            Respostas diretas sobre exigências da Lei 13.589/2018, responsabilidade técnica (ART), eficiência energética
+            e atendimento emergencial.
+          </p>
 
-        <div className="mt-8 max-w-[44rem] divide-y divide-filete border-y border-filete">
+          <div className="mt-6 cartao-laudo p-5">
+            <p className="font-serif-laudo text-lg font-semibold text-tinta">
+              Tem uma dúvida técnica sobre o seu equipamento?
+            </p>
+            <p className="mt-1.5 text-sm text-aco-escuro leading-relaxed">
+              Converse diretamente com a engenharia sobre VRF, chiller, câmara fria ou enquadramento do PMOC.
+            </p>
+            <a
+              href={linkWhatsApp('Olá, gostaria de tirar uma dúvida técnica com o engenheiro.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-refrigerante-escuro hover:text-tinta underline underline-offset-4"
+            >
+              <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>Perguntar ao engenheiro pelo WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <div className="space-y-3">
           {faqs.map((item, i) => {
             const aberto = openIndex === i;
             return (
-              <div key={item.question}>
+              <div
+                key={item.question}
+                className={`cartao-laudo transition-colors ${aberto ? 'border-refrigerante-escuro/50' : ''}`}
+              >
                 <h3>
                   <button
                     type="button"
                     onClick={() => setOpenIndex(aberto ? null : i)}
                     aria-expanded={aberto}
                     aria-controls={`faq-resposta-${i}`}
-                    className="w-full flex items-start justify-between gap-4 py-4 text-left font-serif-laudo text-lg font-semibold text-tinta hover:text-refrigerante-escuro"
+                    className="w-full flex items-start justify-between gap-4 px-5 sm:px-6 py-4.5 text-left font-serif-laudo text-lg font-semibold text-tinta hover:text-refrigerante-escuro cursor-pointer"
                   >
                     <span>{item.question}</span>
-                    <span aria-hidden="true" className="valor-medido shrink-0 text-refrigerante-escuro">
+                    <span
+                      aria-hidden="true"
+                      className={`valor-medido shrink-0 inline-flex items-center justify-center w-7 h-7 rounded-md border text-base leading-none transition-colors ${
+                        aberto
+                          ? 'bg-tinta text-white border-tinta'
+                          : 'bg-papel text-refrigerante-escuro border-filete'
+                      }`}
+                    >
                       {aberto ? '−' : '+'}
                     </span>
                   </button>
                 </h3>
-                <div id={`faq-resposta-${i}`} role="region" hidden={!aberto} className="pb-5 text-aco-escuro leading-relaxed">
+                <div
+                  id={`faq-resposta-${i}`}
+                  role="region"
+                  hidden={!aberto}
+                  className="px-5 sm:px-6 pb-5 pt-1 text-[0.95rem] text-aco-escuro leading-relaxed border-t border-filete/70"
+                >
                   {item.answer}
                 </div>
               </div>
             );
           })}
         </div>
-
-        <p className="mt-8 text-aco-escuro">Tem uma dúvida técnica sobre o seu equipamento?</p>
-        <a
-          href={linkWhatsApp('Olá, gostaria de tirar uma dúvida técnica com o engenheiro.')}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-2 inline-block font-semibold text-refrigerante-escuro hover:text-tinta underline underline-offset-4"
-        >
-          Perguntar ao engenheiro pelo WhatsApp
-        </a>
       </div>
     </section>
   );

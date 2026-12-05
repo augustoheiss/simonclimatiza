@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Play } from 'lucide-react';
 import { FIELD_CATEGORIES, SIMON_FIELD_POSTS, getFieldProofsByServiceId } from '../../data/instagramSimonArchive';
 
 const POR_PAGINA = 6;
@@ -7,12 +8,19 @@ const POR_PAGINA = 6;
 //  post-13  : a tela do controlador mostra o nome de um cliente (shopping).
 //  extra-01 : dois homens com o rosto visível (palestra no SENAI).
 //  extra-03 : grupo de alunos com o rosto visível (capacitação no SENAI).
-// Revisão feita olhando miniaturas de 330 px: detalhes pequenos (uma placa de carro distante, por exemplo)
-// podem ter escapado. Vale uma segunda olhada do Simon antes de ampliar o acervo.
 const IDS_SEM_AUTORIZACAO = ['post-13', 'extra-01', 'extra-03'];
 const POSTS = SIMON_FIELD_POSTS.filter((p) => !IDS_SEM_AUTORIZACAO.includes(p.id));
 
-// Cliente nomeado na legenda original só aparece com autorização do Simon (ver plano, G12).
+// Rótulos enxutos para caber em uma única faixa limpa no desktop (sem pílula órfã).
+const ROTULOS_FILTRO = {
+  chillers: 'Chillers (Trane & York)',
+  'vrf-vrv': 'VRF / VRV',
+  instrumentacao: 'Vácuo & Testo',
+  'pmoc-higienizacao': 'PMOC & Higienização',
+  'docencia-senai': 'Docência SENAI',
+};
+
+// Cliente nomeado na legenda original só aparece com autorização do Simon.
 const ocultaCliente = (texto = '') =>
   texto.replace(/\s*[—-]\s*Shopping Diadema/gi, '').replace(/Shopping Diadema/gi, 'shopping');
 
@@ -40,23 +48,23 @@ function Detalhe({ item, aoFechar }) {
       role="dialog"
       aria-modal="true"
       aria-label={ocultaCliente(item.title)}
-      className="tema-laudo fixed inset-0 z-[110] flex items-center justify-center bg-tinta/60 p-4"
+      className="tema-laudo fixed inset-0 z-[110] flex items-center justify-center bg-tinta/70 backdrop-blur-xs p-4"
       onClick={aoFechar}
     >
       <div
-        className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-md bg-laudo"
+        className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-xl border border-filete bg-laudo shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           ref={fechar}
           type="button"
           onClick={aoFechar}
-          className="absolute right-3 top-3 z-10 rounded-md bg-laudo/95 border border-filete px-3 py-1.5 text-sm font-semibold text-tinta hover:bg-papel"
+          className="absolute right-3 top-3 z-10 min-h-[2.5rem] rounded-md bg-laudo/95 border border-filete px-3.5 py-1.5 text-sm font-semibold text-tinta hover:bg-papel cursor-pointer"
         >
           Fechar
         </button>
 
-        <div className="bg-papel">
+        <div className="bg-tinta-profunda">
           {video ? (
             <video
               src={video}
@@ -77,9 +85,9 @@ function Detalhe({ item, aoFechar }) {
 
         <div className="p-5 sm:p-6">
           <h3 className="font-serif-laudo text-xl font-semibold text-tinta">{ocultaCliente(item.title)}</h3>
-          <p className="mt-1 text-sm text-aco-escuro">
+          <p className="mt-1 valor-medido text-xs text-refrigerante-escuro">
             {item.instrumentBadge}
-            {item.date ? `, ${item.date}` : ''}
+            {item.date ? ` · ${item.date}` : ''}
           </p>
           {legenda && <p className="mt-3 text-tinta leading-relaxed texto-corrido">{legenda}</p>}
           {item.permalink && (
@@ -100,14 +108,17 @@ function Detalhe({ item, aoFechar }) {
 
 // Fotos e vídeos de serviços reais. Vídeo só é carregado quando a pessoa abre o item.
 export default function ProvasGaleria({ servicoRef = null }) {
-  const [categoria, setCategoria] = useState('todos');
-  const [paginas, setPaginas] = useState(1);
-  const [aberto, setAberto] = useState(null);
-
   // Dentro de um serviço, mostra só as provas daquele serviço, sem filtros.
   if (servicoRef) {
     return <ProvasDoServico servicoRef={servicoRef} />;
   }
+  return <GaleriaCompleta />;
+}
+
+function GaleriaCompleta() {
+  const [categoria, setCategoria] = useState('todos');
+  const [paginas, setPaginas] = useState(1);
+  const [aberto, setAberto] = useState(null);
 
   const categorias = FIELD_CATEGORIES.filter(
     (c) => c.id === 'todos' || POSTS.some((p) => p.category === c.id)
@@ -117,8 +128,8 @@ export default function ProvasGaleria({ servicoRef = null }) {
     [categoria]
   );
   const visiveis = filtrados.slice(0, paginas * POR_PAGINA);
-  // O rótulo do arquivo de dados diz "(28)", mas o acervo tem outro total. O número vem da contagem real.
-  const nomeCategoria = (c) => (c.id === 'todos' ? `Todos (${POSTS.length})` : c.label);
+  const nomeCategoria = (c) =>
+    c.id === 'todos' ? `Todos (${POSTS.length})` : ROTULOS_FILTRO[c.id] || c.label;
 
   return (
     <div>
@@ -132,10 +143,10 @@ export default function ProvasGaleria({ servicoRef = null }) {
               setCategoria(c.id);
               setPaginas(1);
             }}
-            className={`rounded-md border px-3 py-1.5 text-sm font-medium transition-colors ${
+            className={`min-h-[2.5rem] rounded-md border px-3.5 py-1.5 text-sm font-medium transition-colors cursor-pointer ${
               categoria === c.id
-                ? 'bg-tinta text-white border-tinta'
-                : 'bg-laudo text-tinta border-filete hover:border-aco'
+                ? 'bg-tinta text-white border-tinta shadow-xs'
+                : 'bg-laudo text-tinta border-filete hover:border-aco hover:bg-papel'
             }`}
           >
             {nomeCategoria(c)}
@@ -146,26 +157,34 @@ export default function ProvasGaleria({ servicoRef = null }) {
       <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {visiveis.map((item) => (
           <li key={item.id}>
-            <button type="button" onClick={() => setAberto(item)} className="group block w-full text-left">
-              <span className="relative block overflow-hidden rounded-md border border-filete bg-papel aspect-[4/3]">
+            <button
+              type="button"
+              onClick={() => setAberto(item)}
+              className="group cartao-laudo cartao-laudo-interativo block w-full overflow-hidden text-left cursor-pointer"
+            >
+              {/* Palco técnico escuro + h-full w-full object-contain garante dimensões explícitas sem decepar a arte */}
+              <span className="relative flex items-center justify-center overflow-hidden bg-tinta-painel aspect-[4/3] p-2">
                 <img
                   src={miniatura(item)}
                   alt=""
                   loading="lazy"
                   width="400"
                   height="300"
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  className="h-full w-full object-contain rounded-xs transition-transform duration-300 group-hover:scale-[1.03]"
                 />
                 {item.videoUrl && (
-                  <span className="absolute left-2 top-2 rounded bg-tinta/85 px-2 py-0.5 text-[0.8125rem] font-semibold text-white">
-                    Vídeo
+                  <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded bg-tinta-profunda/90 border border-white/20 px-2 py-0.5 text-xs font-semibold text-white">
+                    <Play className="w-3 h-3 fill-current" aria-hidden="true" />
+                    <span>Vídeo</span>
                   </span>
                 )}
               </span>
-              <span className="mt-2 block font-semibold text-tinta group-hover:text-refrigerante-escuro leading-snug">
-                {ocultaCliente(item.title)}
+              <span className="block p-4">
+                <span className="block font-semibold text-tinta group-hover:text-refrigerante-escuro leading-snug">
+                  {ocultaCliente(item.title)}
+                </span>
+                <span className="mt-1 block text-xs text-aco-escuro leading-snug">{item.instrumentBadge}</span>
               </span>
-              <span className="block text-sm text-aco-escuro">{item.instrumentBadge}</span>
             </button>
           </li>
         ))}
@@ -173,12 +192,8 @@ export default function ProvasGaleria({ servicoRef = null }) {
 
       <div className="mt-8 flex flex-wrap items-center gap-4">
         {visiveis.length < filtrados.length && (
-          <button
-            type="button"
-            onClick={() => setPaginas((p) => p + 1)}
-            className="rounded-md border border-aco-escuro/50 px-5 py-2.5 font-semibold text-tinta hover:bg-papel"
-          >
-            Ver mais
+          <button type="button" onClick={() => setPaginas((p) => p + 1)} className="btn-laudo-secundario cursor-pointer">
+            Ver mais registros
           </button>
         )}
         <p className="text-sm text-aco-escuro" aria-live="polite">
@@ -201,21 +216,33 @@ function ProvasDoServico({ servicoRef }) {
   if (!provas.length) return null;
 
   return (
-    <section aria-label="Provas de campo deste serviço">
-      <p className="font-semibold text-tinta">Provas de campo deste serviço</p>
+    <section aria-label="Provas de campo deste serviço" className="pt-2">
+      <p className="text-xs font-semibold uppercase tracking-wider text-aco-escuro">Provas de campo deste serviço</p>
       <ul className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-3">
         {provas.map((item) => (
           <li key={item.id}>
-            <button type="button" onClick={() => setAberto(item)} className="group block w-full text-left">
-              <span className="relative block overflow-hidden rounded-md border border-filete bg-papel aspect-[4/3]">
-                <img src={miniatura(item)} alt="" loading="lazy" width="300" height="225" className="h-full w-full object-cover" />
+            <button
+              type="button"
+              onClick={() => setAberto(item)}
+              className="group block w-full text-left cursor-pointer"
+            >
+              <span className="relative flex items-center justify-center overflow-hidden rounded-lg border border-filete bg-tinta-painel aspect-[4/3] p-1.5">
+                <img
+                  src={miniatura(item)}
+                  alt=""
+                  loading="lazy"
+                  width="300"
+                  height="225"
+                  className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+                />
                 {item.videoUrl && (
-                  <span className="absolute left-1.5 top-1.5 rounded bg-tinta/85 px-1.5 py-0.5 text-[0.8125rem] font-semibold text-white">
-                    Vídeo
+                  <span className="absolute left-1.5 top-1.5 inline-flex items-center gap-1 rounded bg-tinta-profunda/90 border border-white/20 px-1.5 py-0.5 text-xs font-semibold text-white">
+                    <Play className="w-2.5 h-2.5 fill-current" aria-hidden="true" />
+                    <span>Vídeo</span>
                   </span>
                 )}
               </span>
-              <span className="mt-1 block text-sm text-tinta group-hover:text-refrigerante-escuro leading-snug">
+              <span className="mt-1.5 block text-xs font-medium text-tinta group-hover:text-refrigerante-escuro leading-snug">
                 {ocultaCliente(item.title)}
               </span>
             </button>

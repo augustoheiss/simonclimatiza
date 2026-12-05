@@ -1,4 +1,6 @@
+import React from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
+import { ArrowRight, QrCode, ShieldCheck } from 'lucide-react';
 
 /**
  * Validar: página de conferência de certificado.
@@ -19,11 +21,24 @@ export default function Validar() {
   const temDados = cert && nome && curso;
 
   return (
-    <div className="tema-laudo secao-laudo secao-laudo--papel" style={{ borderTop: 0, minHeight: '60vh' }}>
+    <div
+      className="tema-laudo secao-laudo secao-laudo--papel fundo-grade-tecnica"
+      style={{ borderTop: 0, minHeight: '64vh' }}
+    >
       <div className="miolo max-w-2xl">
         {temDados ? (
-          <section aria-labelledby="validar-titulo">
-            <h1 id="validar-titulo" className="text-3xl sm:text-4xl text-tinta">
+          <section
+            aria-labelledby="validar-titulo"
+            className="cartao-laudo border-t-[3px] border-t-refrigerante-escuro p-6 sm:p-8"
+          >
+            <div className="flex items-center gap-3">
+              <span className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-tinta-painel text-ciano-instrumento shrink-0">
+                <ShieldCheck className="w-5 h-5" aria-hidden="true" />
+              </span>
+              <p className="eyebrow-laudo">Conferência de documento</p>
+            </div>
+
+            <h1 id="validar-titulo" className="mt-4 text-3xl sm:text-4xl text-tinta">
               Dados do certificado
             </h1>
             <p className="mt-3 text-aco-escuro leading-relaxed">
@@ -31,45 +46,52 @@ export default function Validar() {
               Climatização, fale com a equipe pelo contato abaixo.
             </p>
 
-            <dl className="mt-8 divide-y divide-filete border-y border-filete bg-laudo px-5">
+            <dl className="mt-7 divide-y divide-filete rounded-lg border border-filete bg-papel/60 px-5">
               <div className="py-4">
-                <dt className="text-sm text-aco-escuro">Emitido para</dt>
-                <dd className="mt-0.5 text-lg font-semibold text-tinta">{nome}</dd>
+                <dt className="text-xs font-semibold uppercase tracking-wider text-aco-escuro">Emitido para</dt>
+                <dd className="mt-1 text-lg font-semibold text-tinta">{nome}</dd>
               </div>
               <div className="py-4">
-                <dt className="text-sm text-aco-escuro">Treinamento</dt>
-                <dd className="mt-0.5 text-lg font-semibold text-tinta">{curso}</dd>
+                <dt className="text-xs font-semibold uppercase tracking-wider text-aco-escuro">Treinamento</dt>
+                <dd className="mt-1 text-lg font-semibold text-tinta">{curso}</dd>
               </div>
               {data && (
                 <div className="py-4">
-                  <dt className="text-sm text-aco-escuro">Data de conclusão</dt>
-                  <dd className="mt-0.5 text-lg font-semibold text-tinta">{data}</dd>
+                  <dt className="text-xs font-semibold uppercase tracking-wider text-aco-escuro">Data de conclusão</dt>
+                  <dd className="mt-1 text-lg font-semibold text-tinta">{data}</dd>
                 </div>
               )}
               <div className="py-4">
-                <dt className="text-sm text-aco-escuro">Número do certificado</dt>
-                <dd className="valor-medido mt-0.5 text-lg font-semibold text-tinta">{cert}</dd>
+                <dt className="text-xs font-semibold uppercase tracking-wider text-aco-escuro">
+                  Número do certificado
+                </dt>
+                <dd className="valor-medido mt-1 text-lg font-semibold text-refrigerante-escuro">{cert}</dd>
               </div>
             </dl>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                to="/contato"
-                className="inline-flex items-center rounded-md bg-refrigerante-escuro hover:bg-tinta text-white font-semibold px-5 py-3 transition-colors"
-              >
-                Confirmar com a Simon
+              <Link to="/contato" className="btn-laudo-primario">
+                <span>Confirmar com a Simon</span>
+                <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </Link>
-              <Link
-                to="/"
-                className="inline-flex items-center rounded-md border border-aco-escuro/50 text-tinta hover:bg-laudo font-semibold px-5 py-3 transition-colors"
-              >
+              <Link to="/" className="btn-laudo-secundario">
                 Ir para o site
               </Link>
             </div>
           </section>
         ) : (
-          <section aria-labelledby="validar-titulo">
-            <h1 id="validar-titulo" className="text-3xl sm:text-4xl text-tinta">
+          <section
+            aria-labelledby="validar-titulo"
+            className="cartao-laudo border-t-[3px] border-t-refrigerante-escuro p-6 sm:p-8"
+          >
+            <div className="flex items-center gap-3">
+              <span className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-tinta-painel text-ciano-instrumento shrink-0">
+                <QrCode className="w-5 h-5" aria-hidden="true" />
+              </span>
+              <p className="eyebrow-laudo">Academia Simon · Certificação</p>
+            </div>
+
+            <h1 id="validar-titulo" className="mt-4 text-3xl sm:text-4xl text-tinta">
               Conferir um certificado
             </h1>
             <p className="mt-3 text-aco-escuro leading-relaxed" role="status">
@@ -82,16 +104,11 @@ export default function Validar() {
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                to="/contato"
-                className="inline-flex items-center rounded-md bg-refrigerante-escuro hover:bg-tinta text-white font-semibold px-5 py-3 transition-colors"
-              >
-                Falar com a Simon
+              <Link to="/contato" className="btn-laudo-primario">
+                <span>Falar com a Simon</span>
+                <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </Link>
-              <Link
-                to="/"
-                className="inline-flex items-center rounded-md border border-aco-escuro/50 text-tinta hover:bg-laudo font-semibold px-5 py-3 transition-colors"
-              >
+              <Link to="/" className="btn-laudo-secundario">
                 Ir para o site
               </Link>
             </div>

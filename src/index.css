@@ -12,14 +12,19 @@
  */
 @theme {
   --color-papel: #f2f6f8;
+  --color-papel-elevado: #e7eff3;
   --color-laudo: #ffffff;
   --color-tinta: #12303f;
+  --color-tinta-painel: #0f2936;
+  --color-tinta-profunda: #0a1d27;
   --color-refrigerante: #1f7fa6;
   --color-refrigerante-escuro: #176788;
+  --color-ciano-instrumento: #7dd3fc;
   --color-aco: #6b7c86;
   --color-aco-escuro: #556873;
   --color-alerta: #e8590c;
   --color-alerta-escuro: #b8430a;
+  --color-alerta-claro: #fdba74;
   --color-filete: #d3dde3;
 
   --font-serif-laudo: 'Source Serif 4', Georgia, 'Times New Roman', serif;
@@ -72,27 +77,56 @@ html {
   }
 }
 
-/* Escopo da nova identidade: só o que estiver dentro de .tema-laudo muda de fonte. */
-.tema-laudo {
-  font-family: var(--font-sans-laudo);
-  color: var(--color-tinta);
-  background-color: var(--color-papel);
-  font-size: 1.0625rem; /* 17 px */
-  line-height: 1.6;
-}
+/* Escopo da nova identidade dentro de @layer components para que utilitários Tailwind v4
+ * (como bg-tinta-profunda, bg-laudo/95 e text-white no header/footer) sempre tenham prioridade. */
+@layer components {
+  .tema-laudo {
+    font-family: var(--font-sans-laudo);
+    color: var(--color-tinta);
+    background-color: var(--color-papel);
+    font-size: 1.0625rem; /* 17 px */
+    line-height: 1.6;
+  }
 
-.tema-laudo h1,
-.tema-laudo h2,
-.tema-laudo h3 {
-  font-family: var(--font-serif-laudo);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-}
+  .tema-laudo h1,
+  .tema-laudo h2,
+  .tema-laudo h3 {
+    font-family: var(--font-serif-laudo);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
 
-.tema-laudo p {
-  text-wrap: pretty;
+  .tema-laudo p {
+    text-wrap: pretty;
+  }
+
+  /* Seções de página do tema "Laudo de campo" */
+  .secao-laudo {
+    padding-block: clamp(3.5rem, 7vw, 5.75rem);
+    border-top: 1px solid var(--color-filete);
+  }
+
+  .secao-laudo--papel {
+    background-color: var(--color-papel);
+  }
+
+  .secao-laudo--branca {
+    background-color: var(--color-laudo);
+  }
+
+  .secao-laudo--escura {
+    background-color: var(--color-tinta-painel);
+    color: #ffffff;
+    border-top-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .secao-laudo--escura h1,
+  .secao-laudo--escura h2,
+  .secao-laudo--escura h3 {
+    color: #ffffff;
+  }
 }
 
 /* Valores medidos: único uso de fonte mono no site público. */
@@ -118,18 +152,163 @@ html {
   animation-delay: var(--atraso, 0ms);
 }
 
-/* Seções de página do tema "Laudo de campo" */
-.secao-laudo {
-  padding-block: clamp(3.5rem, 8vw, 6rem);
-  border-top: 1px solid var(--color-filete);
+/* Micro-textura de grade técnica sutil para fundos editoriais */
+.fundo-grade-tecnica {
+  background-image:
+    linear-gradient(to right, rgba(18, 48, 63, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 48, 63, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
-.secao-laudo--papel {
-  background-color: var(--color-papel);
+.fundo-grade-escura {
+  background-image:
+    linear-gradient(to right, rgba(125, 211, 252, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(125, 211, 252, 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
 }
 
-.secao-laudo--branca {
+/* Eyebrow técnico editorial */
+.eyebrow-laudo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono-laudo);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-refrigerante-escuro);
+}
+
+.eyebrow-laudo::before {
+  content: '';
+  display: inline-block;
+  width: 1.25rem;
+  height: 2px;
+  background-color: var(--color-refrigerante-escuro);
+  flex-shrink: 0;
+}
+
+.eyebrow-laudo--alerta {
+  color: var(--color-alerta-escuro);
+}
+
+.eyebrow-laudo--alerta::before {
+  background-color: var(--color-alerta);
+}
+
+.eyebrow-laudo--claro {
+  color: var(--color-ciano-instrumento);
+}
+
+.eyebrow-laudo--claro::before {
+  background-color: var(--color-ciano-instrumento);
+}
+
+/* Cartões editoriais de precisão */
+.cartao-laudo {
   background-color: var(--color-laudo);
+  border: 1px solid var(--color-filete);
+  border-radius: 0.75rem;
+  box-shadow:
+    0 1px 2px rgba(18, 48, 63, 0.05),
+    0 8px 24px -16px rgba(18, 48, 63, 0.14);
+}
+
+.cartao-laudo-interativo {
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease;
+}
+
+.cartao-laudo-interativo:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-aco);
+  box-shadow:
+    0 2px 6px rgba(18, 48, 63, 0.07),
+    0 16px 32px -18px rgba(18, 48, 63, 0.2);
+}
+
+/* Botões táteis padronizados */
+.btn-laudo-primario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  background-color: var(--color-refrigerante-escuro);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  box-shadow: 0 2px 8px -2px rgba(18, 48, 63, 0.3);
+  transition:
+    background-color 180ms ease,
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms ease;
+}
+
+.btn-laudo-primario:hover {
+  background-color: var(--color-tinta);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -6px rgba(18, 48, 63, 0.38);
+}
+
+.btn-laudo-primario:active {
+  transform: translateY(0);
+}
+
+.btn-laudo-secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.35rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(85, 104, 115, 0.45);
+  background-color: var(--color-laudo);
+  color: var(--color-tinta);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-laudo-secundario:hover {
+  background-color: var(--color-papel);
+  border-color: var(--color-tinta);
+  transform: translateY(-1px);
+}
+
+.btn-laudo-claro {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  background-color: #ffffff;
+  color: var(--color-tinta);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+  box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.35);
+  transition:
+    background-color 180ms ease,
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-laudo-claro:hover {
+  background-color: var(--color-papel);
+  transform: translateY(-1px);
 }
 
 .secao-laudo .miolo {
@@ -605,28 +784,43 @@ html {
   position: relative;
   display: block;
   width: 100%;
-  padding: 14px 16px 14px 18px;
-  border: 1px solid transparent;
+  padding: 16px 18px 16px 20px;
+  border: 1px solid var(--color-filete);
   border-left: 3px solid var(--color-filete);
-  border-radius: 6px;
+  border-radius: 10px;
+  background-color: var(--color-papel);
   text-align: left;
-  transition: background-color 200ms, border-color 200ms;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+button.metodo-etapa {
+  cursor: pointer;
 }
 
 button.metodo-etapa:hover {
-  background-color: rgb(255 255 255 / 0.7);
+  background-color: var(--color-laudo);
+  border-color: var(--color-aco);
+  border-left-color: var(--color-refrigerante);
 }
 
 .metodo-etapa[aria-pressed='true'] {
-  border-color: var(--color-filete);
+  border-color: var(--color-refrigerante-escuro);
+  border-left-width: 4px;
   border-left-color: var(--color-refrigerante-escuro);
   background-color: var(--color-laudo);
+  box-shadow:
+    0 2px 6px rgba(18, 48, 63, 0.06),
+    0 12px 28px -18px rgba(18, 48, 63, 0.24);
 }
 
 .metodo-etapa-camera {
   position: absolute;
-  top: 14px;
-  right: 14px;
+  top: 16px;
+  right: 16px;
   color: var(--color-refrigerante-escuro);
   opacity: 0.45;
   transition: opacity 200ms;
@@ -638,14 +832,19 @@ button.metodo-etapa:hover {
 
 .metodo-palco {
   margin: 0;
+  padding: 12px;
+  border: 1px solid var(--color-filete);
+  border-radius: 12px;
+  background-color: var(--color-papel);
+  box-shadow: 0 14px 36px -22px rgba(18, 48, 63, 0.22);
 }
 
 .metodo-foto {
   overflow: hidden;
   aspect-ratio: 4 / 3;
   border: 1px solid var(--color-filete);
-  border-radius: 6px;
-  background-color: #e9eef1;
+  border-radius: 8px;
+  background-color: var(--color-tinta-painel);
 }
 
 .metodo-foto img {
@@ -656,8 +855,10 @@ button.metodo-etapa:hover {
 }
 
 .metodo-palco figcaption {
-  margin-top: 10px;
+  margin-top: 12px;
+  padding: 0 4px 2px;
   font-size: 0.9rem;
+  line-height: 1.5;
   color: var(--color-aco-escuro);
 }
 
@@ -1097,11 +1298,98 @@ button.metodo-etapa:hover {
 
 .indice-progresso-barra {
   height: 100%;
-  background-color: var(--color-refrigerante-escuro);
+  background: linear-gradient(90deg, var(--color-refrigerante-escuro), var(--color-refrigerante));
 }
 
 @media (prefers-reduced-motion: reduce) {
   .indice-link {
     transition: none;
+  }
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Botão flutuante de WhatsApp no tema "Laudo de campo" (CSS puro, zero framer-motion).
+ * Aparece apenas após rolar além da primeira dobra; não colide com selos do Hero no celular.
+ * ---------------------------------------------------------------------------------------------- */
+.whatsapp-flutuante {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 45;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(14px) scale(0.96);
+  transition:
+    opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  background-color: transparent;
+}
+
+.whatsapp-flutuante--visivel {
+  pointer-events: auto;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.whatsapp-flutuante-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-width: 3rem;
+  min-height: 3rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(125, 211, 252, 0.28);
+  background-color: var(--color-tinta);
+  color: #ffffff;
+  box-shadow:
+    0 12px 28px -8px rgba(10, 29, 39, 0.52),
+    0 2px 6px rgba(10, 29, 39, 0.28);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 640px) {
+  .whatsapp-flutuante-link {
+    padding: 0.6875rem 1rem 0.6875rem 0.875rem;
+  }
+}
+
+.whatsapp-flutuante-link:hover {
+  background-color: var(--color-refrigerante-escuro);
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: translateY(-2px);
+}
+
+.whatsapp-flutuante-icone {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.whatsapp-flutuante-ponto {
+  position: absolute;
+  top: -2px;
+  right: -3px;
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background-color: #34d399;
+  border: 2px solid var(--color-tinta);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-flutuante,
+  .whatsapp-flutuante-link,
+  .cartao-laudo-interativo,
+  .btn-laudo-primario,
+  .btn-laudo-secundario,
+  .btn-laudo-claro {
+    transition: none;
+    transform: none;
   }
 }

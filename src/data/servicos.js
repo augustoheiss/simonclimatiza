@@ -144,7 +144,7 @@ export const PILARES = [
   },
   {
     icone: 'Award',
-    title: 'Gestão de Ativos & Ciclo de Vida',
+    title: 'Gestão de ativos e ciclo de vida',
     desc: 'Estendemos a vida útil de compressores e placas Inverter com protocolos preventivos rigorosos.',
   },
 ];

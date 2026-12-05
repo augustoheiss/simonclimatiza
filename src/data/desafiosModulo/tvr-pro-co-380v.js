@@ -1,78 +1,79 @@
 // src/data/desafiosModulo/tvr-pro-co-380v.js
-// "Desafios da Rodada" (Boss Quizzes integradores de Fim de Parte) para o curso TVR Pro CO 380V (tvr-pro-co-380v).
+// "Desafios da Rodada" (Boss Quizzes integradores — Padrão C.A.F.É. v2) para o curso tvr-pro-co-380v.
+// 100% alinhado à documentação real de src/data/cursoTVRProCO380V.js (Partes 1 a 6).
 
 export const DESAFIOS_MODULO = [
-  // ── PARTE 1: VISÃO GERAL E NOMENCLATURA (01-01, 01-02) ──────────────────
+  // ── PARTE 1: CAPACIDADES, NOMENCLATURA E COMBINAÇÕES (01-01, 01-02) ─────
   {
     cursoId: 'tvr-pro-co-380v',
     moduloId: 'parte-01',
-    titulo: 'Desafio da Rodada · Parte 1: Visão Geral do Sistema e Nomenclatura de Engenharia',
+    titulo: 'Desafio da Rodada · Parte 1: Capacidades, Nomenclatura e Combinações',
     aulasCobertas: ['01-01', '01-02'],
     contextoInicial:
-      'Hora de testar sua leitura de plaqueta e arquitetura da linha TVR Pro CO 380V! Cinco casos práticos cobrindo limites do sistema, combinação de módulos, refrigerante e decodificação das 15 posições.',
+      'Planta baixa e etiqueta de fábrica na mesa! Cinco casos reais sobre portfólio interno (9 IDUs, FA e HRV), modularidade 8–90HP com kits TODK e decodificação da nomenclatura (Posições 4, 9 e 13).',
     falaSucesso:
-      'Olho clínico de engenheiro de campo! Você domina desde os limites de 90 HP e 100 unidades internas até a decodificação completa das plaquetas 4TVN, 4TVF e 4TVY.',
+      'Olho clínico de engenheiro! Você lê qualquer etiqueta Trane sem confundir TVR Pro CO (H) com TVR Ultra (E) e nunca esquece o kit TODK nem a proteção anticorrosiva (C) no orçamento.',
     falaReforco:
-      'Vale revisar os guardanapos da Parte 1: confira a matriz de combinações (até 3 módulos e 90 HP), a faixa de operação de -5°C a 52°C e o significado das posições 6-8 e 13 na plaqueta.',
+      'Vale revisar a Parte 1: kits obrigatórios TODK02UTHP/TODK03UTHP, única IDU até 56.0 kW (T1), regra de ouro da Posição 9 (H vs E), dupla convenção e Posição 13 (C vs 0).',
     questoes: [
       {
         id: 'p1-q1',
         enunciado:
-          'Um cliente corporativo solicita um sistema VRF Somente Frio (Cooling Only) em 380V/3Ph/60Hz para um edifício comercial com alta carga térmica. Considerando os limites da família TVR Pro CO 380V (Tópico 01-01), qual é a configuração máxima permitida por sistema combinado?',
+          'O comprador fechou um sistema combinado de 90HP (30HP + 30HP + 30HP = 255.0 kW) e precisa atender um salão amplo com uma única evaporadora dutada de 20HP (56.0 kW) mais renovação de ar. Qual especificação fecha 100% com o catálogo TVR Pro CO (Tópico 01-01)?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Até 3 unidades externas (1 Master + 2 Slaves) somando 90 HP (870.000 Btu/h), até 100 unidades internas conectadas e taxa de combinação de 50% a 130%.',
-            correta: true,
+              'Usar kit TODK02UTHP (que já vem incluso na caixa do módulo Master), evaporadora Q4 de 20HP e HRV com vazão até 500 m³/h.',
+            correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'animado',
+                quem: 'bia',
+                emocao: 'alerta',
                 texto:
-                  'Cravou no milímetro! Três módulos de 30 HP formam até **90 HP** (**870.000 Btu/h**), atendendo até **100 evaporadoras** na faixa de **50% a 130%**.',
+                  'Três deslizes de orçamento! Três módulos exigem **TODK03UTHP** (vendido separadamente), o cassete `Q4` para em 10.0 kW (só `T1` chega a 56.0 kW) e o `HRV` vai até **2000 m³/h**!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Até 4 unidades externas somando 120 HP, até 64 unidades internas e taxa de combinação máxima de 150%.',
-            correta: false,
+              'Comprar separadamente o kit TODK03UTHP para unir os 3 módulos, especificar a evaporadora T1 (única linha até 56.0 kW / 20HP) e escolher FA (12.5–56 kW) ou HRV (200–2000 m³/h).',
+            correta: true,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'alerta',
+                quem: 'simon',
+                emocao: 'animado',
                 texto:
-                  'Cuidado! O teto da família TVR Pro CO 380V é de **3 módulos** (**90 HP**), até **100 IDUs** e taxa de combinação até **130%**.',
+                  'Pedido de compra impecável! **TODK03UTHP** obrigatório fora da caixa, duto **T1** como único gigante até **56.0 kW / 20HP**, além de **FA** e **HRV** dimensionados!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Apenas módulos individuais de até 30 HP sem interligação frigorífica entre condensadoras.',
+              'Unir os 3 módulos em campo com coletores T soldados em cobre sem kit TODK e aplicar duas unidades FA ligadas isoladamente em paralelo a uma condensadora de 8HP.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'serio',
+                emocao: 'ironico',
                 texto:
-                  'De **8 HP a 30 HP** são módulos individuais, mas de **32 HP a 90 HP** combinamos 2 ou 3 módulos em paralelo!',
+                  'T de cobre artesanal inviabiliza a comunicação e a hidráulica dos módulos, e uma única `FA` mínima (**12.5 kW**) já come mais da metade de uma **8HP** (**22.4 kW**)!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Até 3 módulos operando com R-22 ou R-32 em modo Bomba de Calor reversível.',
+              'Especificar o sistema em 2 módulos de 45HP com kit TODK02UTHP e evaporadora Q1 de 56.0 kW embutida no corredor.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'alerta',
+                emocao: 'didatico',
                 texto:
-                  'A família TVR Pro CO opera exclusivamente com **R-410A** em modo **Somente Frio (Cooling Only)**.',
+                  'Os módulos individuais vão de **8HP a 30HP** (não existe módulo único de 45HP), e `Q1` é a menor da família (**1.8 a 7.1 kW**) — para **56.0 kW**, só o duto **T1**!',
               },
             ],
           },
@@ -81,61 +82,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'p1-q2',
         enunciado:
-          'Na tabela oficial de combinações recomendadas pela fábrica (Tópico 01-01), o projetista especificou um sistema de 44 HP (125 kW). Por que a fábrica padroniza a combinação `14 HP + 30 HP` em vez de outras somas equivalentes?',
+          'Você sobe na cobertura sem planta e vê 3 gabinetes em linha formando um sistema de 62HP (30HP + 16HP + 16HP = 175.0 kW). Pela regra visual de ventiladores e combinações (Tópico 01-01), o que você encontra ali?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Porque as combinações recomendadas são homologadas para equilibrar o retorno de óleo, o número de compressores e a distribuição de carga entre os chassis.',
-            correta: true,
+              'Três gabinetes Classe C idênticos de 2 ventiladores cada, interligados sem necessidade de kit externo.',
+            correta: false,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'animado',
+                quem: 'simon',
+                emocao: 'didatico',
                 texto:
-                  'Exato! Seguir a combinação homologada (**14 HP + 30 HP** para 44 HP) garante equilíbrio dinâmico e hidráulico entre os módulos.',
+                  'Apenas o módulo de **30HP** é Classe C (2 ventiladores)! Os dois módulos de **16HP** são Classe A (1 ventilador cada), e 3 módulos SEMPRE pedem **TODK03UTHP**.',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Porque não existem módulos de 20 HP ou 22 HP no catálogo TVR Pro CO 380V.',
-            correta: false,
+              'Um gabinete dual-fan (30HP, Classe C) + dois gabinetes single-fan (16HP cada, Classe A), unidos obrigatoriamente pelo kit TODK03UTHP.',
+            correta: true,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'alerta',
+                quem: 'bia',
+                emocao: 'animado',
                 texto:
-                  'Existem sim! Os módulos individuais vão de 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28 até 30 HP.',
+                  'Olho clínico no telhado! **1 ventilador** denuncia **8–16HP** (Classe A) e **2 ventiladores** denunciam **18–30HP** (Classes B/C); 3 módulos = **TODK03UTHP**!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Porque o barramento de comunicação RS-485 só aceita módulos com diferença mínima de 16 HP.',
+              'Três gabinetes single-fan unidos pelo kit TODK02UTHP, pois os dois módulos de 16HP compartilham o mesmo header de entrada.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
                 emocao: 'alerta',
                 texto:
-                  'O barramento H1H2E conversa com qualquer módulo da linha; a regra é de engenharia frigorífica e eficiência.',
+                  '30HP é dual-fan (2 ventiladores) e qualquer combinação de 3 gabinetes (**62HP a 90HP**) exige obrigatoriamente **TODK03UTHP**!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Porque acima de 40 HP é obrigatório usar 3 módulos externos.',
+              'Dois gabinetes dual-fan de 22HP e um single-fan de 18HP sem kit de junção.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
                 emocao: 'serio',
                 texto:
-                  'Com 2 módulos vamos de **32 HP até 60 HP** (30 + 30 HP). Só usamos 3 módulos de **62 HP a 90 HP**.',
+                  '18HP já é Classe B (dual-fan!), e a combinação oficial de **62HP** (`4TVY0600HE000AA`) é **30HP + 16HP + 16HP** com **TODK03UTHP**.',
               },
             ],
           },
@@ -144,61 +145,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'p1-q3',
         enunciado:
-          'Durante o recebimento de equipamentos na obra (Tópico 01-02), você confere três etiquetas: `4TVN0077F000AA`, `4TVF01277F000AA` e `4TVY077F2000AA`. O que identificam o dígito `4` na posição 1 e os prefixos `TVN`, `TVF` e `TVY` nas posições 2-3-4?',
+          'Chegando a uma casa de máquinas com condensadoras Trane quase idênticas (Tópico 01-02), qual é a PRIMEIRA verificação obrigatória na etiqueta antes de abrir o manual de serviço e mexer em DIP switches?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Dígito 4 = refrigerante R-410A; TVN = evaporadora padrão (Indoor Unit); TVF = unidade interna de Ar Novo (Fresh Air); TVY = unidade condensadora (Outdoor Unit).',
-            correta: true,
+              'Conferir a Posição 15 da etiqueta: "A" confirma TVR Pro CO e "B" indica TVR Ultra.',
+            correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'animado',
+                quem: 'bia',
+                emocao: 'didatico',
                 texto:
-                  'Leitura limpa! `4` = **R-410A**, `TVN` = interna padrão, `TVF` = Fresh Air e `TVY` = condensadora externa.',
+                  'As posições 14–15 (`AA`) são apenas sequência de projeto e serviço! Quem define a plataforma da máquina é a **Posição 9**.',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Dígito 4 = 400V; TVN = condensadora; TVF = cassete de 4 vias; TVY = fan coil de água gelada.',
+              'Conferir apenas se o código começa com "4TV", pois todos os VRF R-410A da Trane compartilham o mesmo manual de DIP switches e erros.',
             correta: false,
             feedback: [
               {
-                quem: 'bia',
+                quem: 'simon',
                 emocao: 'alerta',
                 texto:
-                  'Invertido! A posição 1 indica o fluido refrigerante (**R-410A**), e `TVY` é a unidade externa.',
+                  'Armadilha clássica! Tanto TVR Pro CO quanto TVR Ultra começam com `4TV`, mas têm plataformas, parâmetros e DIP switches totalmente diferentes!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Dígito 4 = 4 tubos; TVN = módulo mestre; TVF = módulo escravo; TVY = caixa de recuperação de calor.',
-            correta: false,
+              'Conferir a Posição 9 da ODU: "H" confirma plataforma TVR Pro CO (este manual) e "E" indica TVR Ultra (manual separado) — além de "Y" na Posição 4 confirmando Cooling Only.',
+            correta: true,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'serio',
+                emocao: 'animado',
                 texto:
-                  'O sistema TVR Pro CO é de 2 tubos Somente Frio! `TVN`, `TVF` e `TVY` identificam as famílias de unidades interna, ar novo e externa.',
+                  'Regra de ouro da Posição 9 gravada! **`H` = TVR Pro CO**, **`E` = TVR Ultra** (e na evaporadora, `F` = Pro CO vs `E` = Ultra) + **`Y` = Cooling Only**!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Todos os três códigos pertencem a unidades condensadoras de diferentes gerações.',
+              'Conferir a Posição 4: "Y" indica Bomba de Calor reversível e "H" indica Somente Frio.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'alerta',
+                emocao: 'serio',
                 texto:
-                  'Apenas `4TVY` é condensadora; `4TVN` e `4TVF` são unidades internas.',
+                  'Na ODU, **`Y`** na Posição 4 significa **Cooling Only** (apenas refrigeração), e **`H`** fica na Posição 9 identificando a plataforma **TVR Pro CO**!',
               },
             ],
           },
@@ -207,61 +208,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'p1-q4',
         enunciado:
-          'Ao comparar a plaqueta da condensadora de 8 HP (`4TVY077F2000AA`) com a condensadora de 30 HP (`4TVY290F2000AA`) no Tópico 01-02, como funciona o campo de capacidade nas posições 6-7-8?',
+          'Você confere três etiquetas na obra (Tópico 01-02): `4TVY0290HE000AA`, `4TVE0007EF000AA` e `TERV0120AB0AA`. Qual leitura acerta as capacidades e a dupla convenção de códigos?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Representa a capacidade nominal em Btu/h × 1.000: "077" indica 77.000 Btu/h (8 HP) e, nos modelos maiores como 30 HP, o campo usa as três posições "290" para indicar 290.000 Btu/h.',
+              'ODU 30HP (290.000 Btu/h) TVR Pro CO; IDU de 7.000 Btu/h tipo E = Cassete 1 via (Q1 na tabela); e HRV de 13 dígitos com vazão nominal de 1200 CFM.',
             correta: true,
             feedback: [
               {
                 quem: 'bia',
                 emocao: 'animado',
                 texto:
-                  'Perfeito! Multiplique por 1.000: `077` = **77.000 Btu/h** (8 HP) e `290` = **290.000 Btu/h** (30 HP).',
+                  'Fluente na Pedra de Roseta Trane! `0290` = **30HP**, `0007` = **7.000 Btu/h** (`E` na etiqueta = `Q1` na tabela) e `TERV0120...` = **1200 CFM**!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Indica a corrente nominal de partida em ampères (77 A e 290 A).',
+              'ODU de 29HP TVR Ultra; IDU de 70.000 Btu/h tipo Hi-Wall; e HRV de 15 dígitos com vazão de 120 CFM.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'alerta',
+                emocao: 'bem-humorado',
                 texto:
-                  'Nada de corrente elétrica nas posições 6-7-8! Ali mora a capacidade térmica em milhares de Btu/h.',
+                  'Multiplicou errado e trocou a convenção! `290` × 1.000 ≈ **30HP** (`H` = Pro CO), `07` = **7.000 Btu/h** (`E` = Q1, Hi-Wall é `W`), e HRV tem 13 dígitos com `12` = **1200 CFM**.',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Indica a vazão de ar em CFM do ventilador axial da condensadora.',
+              'Na etiqueta da interna, a letra "G" na Posição 4 identifica Hi-Wall exatamente como nas tabelas de capacidade do projeto.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
                 emocao: 'alerta',
                 texto:
-                  'CFM nas posições 6-7 só existe na unidade de Ar Novo (`4TVF`), onde `12` significa **1200 CFM**.',
+                  'Caiu na dupla convenção! Na etiqueta da interna, Hi-Wall (`G` na tabela) vira **`W`**, enquanto `G` na etiqueta representa Cassete 2 vias (`Q2`)!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Indica o peso líquido do chassi em quilogramas.',
+              'A posição 7-8 indica a corrente nominal em ampères (290 A na externa e 7 A na interna) e o HRV usa sempre 15 dígitos.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'serio',
+                emocao: 'didatico',
                 texto:
-                  'O peso fica na tabela física da etiqueta, não no código de modelo de 15 dígitos.',
+                  'Posições 6-7-8 trazem capacidade em milhares de Btu/h (divida por 9.616 para estimar HP!), e o HRV usa formato compacto de **13 dígitos**!',
               },
             ],
           },
@@ -270,61 +271,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'p1-q5',
         enunciado:
-          'Uma obra litorânea exige unidades externas com proteção anticorrosiva de fábrica (Tópico 01-02). Qual posição e qual caractere na nomenclatura da ODU confirmam que o equipamento recebido possui tratamento anticorrosivo?',
+          'No recebimento de uma condensadora `4TVY0077HE0C0AA` destinada a um hotel à beira-mar (Tópico 01-02), o que confirma a adequação ao ambiente salino — e o que muda se vier um "0" naquela mesma posição?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Posição 13 da nomenclatura da ODU: "C" indica Corrosion treatment (tratamento anticorrosivo), enquanto "0" indica Standard (padrão).',
-            correta: true,
+              'A letra "E" na Posição 10 garante tratamento anticorrosivo de fábrica; "0" nessa posição significa apenas 50 Hz.',
+            correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'animado',
+                quem: 'bia',
+                emocao: 'didatico',
                 texto:
-                  'Olho de águia! Na posição 13, `0` é Standard e `C` confirma proteção anticorrosiva de fábrica para maresia.',
+                  'A Posição 10 (`E`) informa alimentação elétrica (`380V / 50-60Hz / 1P`). O acabamento anticorrosivo mora na **Posição 13**!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Posição 10 da nomenclatura: "F" indica proteção contra maresia.',
-            correta: false,
-            feedback: [
-              {
-                quem: 'bia',
-                emocao: 'alerta',
-                texto:
-                  'A posição 9/10 com a letra `F` identifica a alimentação elétrica (**380V, 50-60Hz**), não o acabamento anticorrosivo!',
-              },
-            ],
-          },
-          {
-            id: 'c',
-            texto:
-              'Posições 14-15: "AA" indica tratamento epóxi marítimo.',
+              'As letras "AA" nas Posições 14–15 confirmam revestimento marítimo duplo para litoral.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
                 emocao: 'serio',
                 texto:
-                  'As posições 14-15 (`AA`) indicam a sequência de projeto (Design Sequence). O tratamento anticorrosivo fica na posição 13 (`C`).',
+                  '`AA` indica primeira sequência de projeto e serviço — não diz nada sobre corrosão! Olhe sempre a **Posição 13** (`C` vs `0`).',
+              },
+            ],
+          },
+          {
+            id: 'c',
+            texto:
+              'A letra "H" na Posição 9 significa "High Corrosion Protection", dispensando qualquer outra verificação de acabamento.',
+            correta: false,
+            feedback: [
+              {
+                quem: 'bia',
+                emocao: 'ironico',
+                texto:
+                  '`H` na Posição 9 identifica a plataforma **TVR Pro CO**! Quem protege a serpentina contra virar farofa de sal na praia é o **`C` na Posição 13**!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Posição 5: "C" indica Corrosion protection.',
-            correta: false,
+              'A letra "C" na Posição 13 confirma Corrosion treatment (tratamento anticorrosivo); um "0" indica acabamento Standard, sujeito à degradação acelerada das aletas no litoral.',
+            correta: true,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'alerta',
+                quem: 'simon',
+                emocao: 'animado',
                 texto:
-                  'Na ODU, a posição 5 (`0`) identifica o tipo de função Somente Frio (Cooling Only). O acabamento fica na posição 13!',
+                  'Parte 1 fechada com louvor! **`C` na Posição 13** salva a serpentina na maresia; **`0`** é padrão — conferir isso no caminhão evita dor de cabeça em dois verões!',
               },
             ],
           },
@@ -333,77 +334,77 @@ export const DESAFIOS_MODULO = [
     ],
   },
 
-  // ── PARTE 2: COMPONENTES E CIRCUITO FRIGORÍFICO (02-01, 02-02, 02-03) ───
+  // ── PARTE 2: COMPONENTES E DIAGRAMAS DE REFRIGERAÇÃO (02-01 a 02-03) ────
   {
     cursoId: 'tvr-pro-co-380v',
     moduloId: 'parte-02',
-    titulo: 'Desafio da Rodada · Parte 2: Layout Físico, Componentes e Circuito Frigorífico',
+    titulo: 'Desafio da Rodada · Parte 2: Layout dos 13 Componentes, Solenoides e Fluxo de Refrigerante',
     aulasCobertas: ['02-01', '02-02', '02-03'],
     contextoInicial:
-      'Vamos abrir o gabinete da condensadora! Cinco questões integrando chassis de 1 e 2 compressores, válvulas solenoides SV2/SV4/SV5/SV6/SV7, sub-resfriamento por placa trocadora e sensores T3/T4/T6A/T6B/T7C.',
+      'Painel aberto com EPI e LOTO! Cinco casos práticos cobrindo as 3 classes de chassi (A/B/C), o trio de solenoides SV2/SV4/SV7, separador de 99%, pressostato de baixa (10 min) e Oil Return de 300 steps.',
     falaSucesso:
-      'Domínio total da engenharia mecânica e frigorífica! Você conhece cada tubo, solenoide e sensor desde o chassi de 8 HP até o gigante de 30 HP.',
+      'Anatomia e circulação frigorígena na ponta dos dedos! Você sabe o que dobra em cada chassi, lê SV2/SV4/SV7 sem condenar peça boa e nunca interrompe um Oil Return de 300 steps.',
     falaReforco:
-      'Revise os diagramas da Parte 2: confira a transição de 1 para 2 compressores (20 HP), o papel da EXVA + T6A/T6B no plate heat exchanger e a função da SV2 e SV4.',
+      'Revise a Parte 2: multiplicidade Classes A (8-16HP), B (18-22HP) e C (24-30HP), tempos da SV4 (200s / 600s / 3 min) e LPS (10 min), e estados 3/4 abrindo 300 steps no Oil Return.',
     questoes: [
       {
         id: 'p2-q1',
         enunciado:
-          'Ao inspecionar o interior de diferentes unidades externas TVR Pro CO 380V (Tópico 02-01), em qual faixa de capacidade ocorre a transição do chassi de 1 compressor rotativo DC Inverter para 2 compressores, e quais são as conexões externas de serviço?',
+          'Comparando o hardware interno dos 13 componentes universais nas 3 classes de chassi da unidade externa TVR Pro CO (Tópico 02-01), qual tabela de multiplicidade e acesso está 100% correta?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Unidades de 8 a 18 HP utilizam 1 compressor; unidades de 20 a 30 HP utilizam 2 compressores em paralelo e passam a contar com a válvula de equilíbrio de óleo (19) além das válvulas de líquido (9) e gás (10).',
+              'Classe A (8–16HP): 1 comp./1 vent./1 acum.; Classe B (18–22HP): 2 comp./2 vent./1 acum.; Classe C (24–30HP): 2 comp./2 vent./2 acumuladores — e stop valves (9/10) sempre na parte inferior frontal.',
             correta: true,
             feedback: [
               {
                 quem: 'simon',
                 emocao: 'animado',
                 texto:
-                  'Exato! De **8 a 18 HP** temos 1 compressor; de **20 a 30 HP** são 2 compressores e entra a conexão de equilíbrio de óleo (**item 19**).',
+                  'Anatomia cirúrgica! Classe A (`8–16HP`) = 1/1/1, Classe B (`18–22HP`) = 2/2/1, Classe C (`24–30HP`) = 2/2/2 — e stop valves **9 e 10** sempre na inferior frontal!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Apenas o modelo de 30 HP possui 2 compressores; todos os demais de 8 a 28 HP possuem apenas 1 compressor.',
+              'Unidades de 8 a 18HP têm 1 compressor e 2 ventiladores; de 20 a 30HP têm 2 compressores, 2 ventiladores e 1 único acumulador.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
                 emocao: 'alerta',
                 texto:
-                  'A partir de **20 HP** (20, 22, 24, 26, 28 e 30 HP) todas as condensadoras já utilizam **2 compressores**!',
+                  'Cuidado com os limites reais do manual! **Classe A** é **8–16HP** (1 comp. + 1 vent.), **Classe B** é **18–22HP** (2 comp. + 2 vent. + 1 acum.) e **Classe C** é **24–30HP** (2 acumuladores)!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Unidades de 8 a 16 HP usam 1 ventilador axial e 2 compressores scroll fixos.',
+              'Classe B e Classe C têm os mesmos 2 acumuladores e 2 separadores de óleo, diferindo apenas porque as stop valves (9/10) sobem para a lateral no Classe C.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'serio',
+                emocao: 'didatico',
                 texto:
-                  'Todos os compressores são DC Inverter e todas as unidades de 8 a 30 HP utilizam 2 motores de ventilador DC.',
+                  'Só o **Classe C (24–30HP)** ganha 2 acumuladores (separador de óleo segue 1 só em todos), e as stop valves 9 e 10 ficam SEMPRE na parte inferior frontal!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'A válvula de equilíbrio de óleo só existe nas unidades internas de Ar Novo.',
+              'Nas unidades de 18 a 30HP existe apenas 1 sensor de descarga compartilhado no coletor comum, dispensando checagem individual por compressor.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
                 emocao: 'alerta',
                 texto:
-                  'A tubulação de equilíbrio de óleo interliga os módulos externos quando combinados em paralelo!',
+                  'De **18 a 30HP** há **2 sensores de descarga (item 2)** — um por compressor! Trocar o sensor do vizinho é erro clássico de campo.',
               },
             ],
           },
@@ -412,61 +413,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'p2-q2',
         enunciado:
-          'No circuito frigorífico da condensadora (Tópicos 02-02 e 02-03), qual é a função conjunta do Trocador de Calor a Placas (Plate Heat Exchanger), da válvula de expansão eletrônica `EXVA` (0 a 480 pulsos) e dos sensores `T6A` e `T6B`?',
+          'No Piping Diagram do TVR Pro CO (Tópico 02-02), você analisa o comportamento das solenoides `SV2`, `SV4` e `SV7`. Qual descrição acerta a função e os parâmetros exatos de cada uma?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Desviar uma fração do líquido pós-condensador pela EXVA (entrando em T6A e saindo em T6B) para sub-resfriar o fluxo principal de líquido que segue para as evaporadoras, permitindo até 110 m de desnível sem flash gas.',
-            correta: true,
+              'SV2 faz o retorno de óleo em ciclos de 200s; SV4 injeta líquido na descarga > 100°C; e SV7 bloqueia o condensador durante o standby.',
+            correta: false,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'animado',
+                quem: 'simon',
+                emocao: 'bem-humorado',
                 texto:
-                  'Aula de termodinâmica! O sub-resfriamento no trocador a placas monitorado por `T6A` e `T6B` impede *flash gas* nas longas linhas de líquido!',
+                  'Trocou `SV2` com `SV4`! Quem resfria descarga (> **100°C** / < **90°C**) é a **`SV2`**; quem faz retorno de óleo temporizado é a **`SV4`**!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Aquecer a água do prédio aproveitando o calor de rejeição do condensador.',
-            correta: false,
+              'SV2 abre > 100°C e fecha < 90°C (injeção de líquido na sucção); SV4 abre 200s pós-partida e cicla 600s fechada / 3 min aberta (óleo); SV7 faz bypass contra short cycling e golpe de líquido.',
+            correta: true,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'alerta',
+                quem: 'bia',
+                emocao: 'animado',
                 texto:
-                  'O trocador a placas é 100% refrigerante-refrigerante (economizador/subcooler interno), sem circuito de água!',
+                  'Trio de solenoides dominado! `SV2` (**100°C/90°C**), `SV4` (**200s** → ciclos **600s/3 min**) e `SV7` (bypass contra short cycling e liquid hammer)!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Fazer a reversão do ciclo para aquecimento de inverno no lugar da válvula de 4 vias.',
+              'SV4 deve permanecer aberta 100% do tempo enquanto o compressor roda — encontrá-la fechada em inspeção prova bobina queimada.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
                 emocao: 'alerta',
                 texto:
-                  'A linha TVR Pro CO é Somente Frio! O trocador a placas atua exclusivamente no sub-resfriamento da linha de líquido.',
+                  'Pegadinha que condena válvula boa! A `SV4` é cíclica (passa **600 segundos** fechada entre pulsos de 3 min) — monitore por 25 minutos antes de condenar!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Filtrar limalhas metálicas do óleo FV50S antes do separador de óleo.',
+              'SV2 só atua acima de 120°C depois que o compressor já desligou por erro P4, e SV7 controla a velocidade do ventilador DC pelo sensor T4.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'serio',
+                emocao: 'didatico',
                 texto:
-                  'Quem retém partículas são os filtros (strainers); o trocador a placas aumenta a entalpia útil do líquido.',
+                  '`SV2` é a Camada 1 aos **100°C** (tentando evitar chegar em 120°C!), e quem controla o ventilador DC é o módulo fan via pressão `Pc` e sensor `T4`.',
               },
             ],
           },
@@ -475,61 +476,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'p2-q3',
         enunciado:
-          'Compare a função das válvulas solenoides `SV2`, `SV4`, `SV5`, `SV6` e `SV7` no diagrama frigorífico (Tópicos 02-02 e 02-03). Qual alternativa descreve corretamente a atuação da `SV2` e da `SV4`?',
+          'Após um desarme do Pressostato de Baixa (item 12), o técnico tenta religar o compressor 4 minutos depois e ele não parte; além disso, há óleo visível no visor da tubulação principal (Tópico 02-02). Como interpretar corretamente esses dois fatos?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'A SV2 injeta refrigerante líquido na sucção quando a descarga ultrapassa 100°C (fechando abaixo de 90°C), enquanto a SV4 controla o retorno de óleo do separador de óleo para os compressores.',
-            correta: true,
+              'Compressor queimado (pois o pressostato religa em 30 segundos) e separador de óleo rasgado internamente, exigindo troca imediata de ambos.',
+            correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'animado',
+                emocao: 'ironico',
                 texto:
-                  'Cirúrgico! `SV2` é o escudo térmico de injeção de líquido (abre > **100°C**, fecha < **90°C**) e `SV4` garante o retorno do óleo separado no ciclone!',
+                  'Calma no orçamento! O pressostato de baixa impõe espera fixa de **10 minutos** (4 min ainda tá na contagem!) e o separador segura **99%** — óleo no visor quase sempre é carga/bitola/declive!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'A SV2 faz o degelo do condensador e a SV4 bloqueia a linha de líquido quando o prédio desliga.',
-            correta: false,
+              'É normal aguardar os 10 minutos fixos do pressostato de baixa antes de diagnosticar falha no compressor; e com separador de até 99%, óleo no visor aponta excesso de óleo, bitola inadequada ou horizontal sem declive mínimo de 1%.',
+            correta: true,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'alerta',
+                quem: 'simon',
+                emocao: 'animado',
                 texto:
-                  'Não há degelo em máquina Somente Frio! A `SV2` resfria a sucção/descarga e a `SV4` atua no circuito de óleo.',
+                  'Paciência técnica + visão sistêmica! Espera fixa de **10 min** no item 12 e investigação de excesso de óleo, diâmetro ou declive **≥ 1%** antes de culpar o separador de **99%**!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Ambas ficam permanentemente fechadas e só abrem durante o vácuo da instalação.',
+              'O timer de 10 minutos do pressostato de baixa pode ser zerado no menu de campo para 1 minuto, e o óleo no visor indica que o separador tem eficiência normal de apenas 60%.',
             correta: false,
             feedback: [
               {
-                quem: 'simon',
+                quem: 'bia',
                 emocao: 'serio',
                 texto:
-                  'Durante a operação normal, a `SV4` cicla continuamente no gerenciamento de óleo e a `SV2` protege contra alta descarga!',
+                  'O reinício de **10 minutos** do Low Pressure Switch é **fixo e não configurável em campo**, e o separador de óleo do TVR Pro CO alcança até **99%** de eficiência!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'A SV2 substitui a EXVA nas máquinas de 8 a 12 HP.',
+              'Deve-se jampear o pressostato de baixa durante 10 minutos para testar se a SV4 puxa o óleo de volta para o separador.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
                 emocao: 'alerta',
                 texto:
-                  'Todas as máquinas possuem tanto `EXVA` (modulação contínua de 0 a 480 pulsos) quanto `SV2` (solenoide on/off de proteção térmica).',
+                  'Jamais jampeie segurança de baixa pressão! Rodar em vácuo ou sem gás destrói o compressor; respeite os **10 minutos** e verifique a causa da baixa pressão no manifold.',
               },
             ],
           },
@@ -538,61 +539,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'p2-q4',
         enunciado:
-          'Nas condensadoras de 20 a 30 HP equipadas com dois compressores (Tópico 02-03), por que é indispensável instalar uma Válvula de Retenção (Check Valve) individual na descarga de cada compressor antes da união do coletor?',
+          'Pelo menu de diagnóstico, você nota que evaporadoras DESLIGADAS (`Unit OFF`, Estado 3) e em `Thermostat OFF` (Estado 4) abriram subitamente suas EXVs de 0 para 300 steps (Tópico 02-03). Qual é a leitura e a ação corretas?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Para impedir que o gás em alta pressão descarregado pelo compressor em operação retorne pelo compressor que estiver desligado, evitando rotação reversa e perda de óleo.',
-            correta: true,
+              'Falha de comunicação travando as EXVs abertas — desligar o disjuntor geral imediatamente e forçar as válvulas de volta para 0 steps.',
+            correta: false,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'animado',
+                quem: 'simon',
+                emocao: 'alerta',
                 texto:
-                  'Exato! Quando apenas 1 compressor roda em carga parcial, a Check Valve impede refluxo de alta pressão para o compressor em standby.',
+                  'Pior reação possível! Derrubar o disjuntor nesse momento aprisiona o óleo nas tubulações de campo e acelera o desgaste do compressor por falta de lubrificação!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Para reduzir a pressão de sucção abaixo de 0,05 MPa durante a partida.',
+              'Modo Cooling normal com perda de economia de 30%–50%, exigindo substituição das placas das evaporadoras inativas.',
             correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'alerta',
+                quem: 'bia',
+                emocao: 'didatico',
                 texto:
-                  'Pressão de sucção abaixo de **0,05 MPa** desarma a máquina por erro `P2`! A Check Valve fica na descarga para bloquear refluxo.',
+                  'Em Cooling normal os Estados 3 e 4 ficam em **0 steps** (gerando a economia de 30–50%). Abrir **300 steps** nas inativas é a assinatura exata do ciclo automático de **Oil Return**!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Para substituir a válvula de serviço (Stop Valve) durante o recolhimento de gás.',
-            correta: false,
+              'Ciclo automático de Oil Return em curso: IDUs inativas abrem 300 steps para arrastar óleo de volta ao cárter (Unit OFF mantém fan desligado) — NÃO interrompa nem force para 0 steps!',
+            correta: true,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'alerta',
+                emocao: 'animado',
                 texto:
-                  'A Check Valve é interna no coletor de descarga dos compressores e não substitui as Stop Valves externas (itens 9 e 10).',
+                  'Salvou a lubrificação do prédio! **300 steps** nas unidades inativas é **Oil Return** saudável — deixe concluir sem tocar no disjuntor!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Para misturar ar externo ao R-410A quando a pressão cai.',
+              'Modo de degelo reverso abrindo as EXVs em abertura plena (300 steps é o máximo da válvula) com todos os ventiladores internos no máximo.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
                 emocao: 'serio',
                 texto:
-                  'Ar no circuito frigorífico é contaminação grave por gases não-condensáveis!',
+                  'Abertura plena típica de IDU é **480–500 steps** (300 steps é abertura parcial de Oil Return!), e na `Unit OFF` o ventilador permanece desligado!',
               },
             ],
           },
@@ -601,61 +602,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'p2-q5',
         enunciado:
-          'Um técnico lê os parâmetros de temperatura na placa principal da condensadora (Tópicos 02-02 e 02-03). O que medem exatamente os sensores `T3`, `T4`, `T6A`, `T6B` e `T7C1`/`T7C2`?',
+          'Fazendo a verificação térmica rápida das tubulações em campo no modo Cooling (Tópico 02-03), você encontra a linha de líquido **fria** e a linha de sucção **coberta de gelo**. O que essas anomalias denunciam frente ao normal?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'T3 = trocador de calor outdoor; T4 = ar ambiente externo; T6A/T6B = entrada e saída do trocador a placas (subcooler); T7C1/T7C2 = descarga no topo dos compressores 1 e 2.',
-            correta: true,
+              'Operação de máxima eficiência: líquido frio garante alto subresfriamento e gelo na sucção confirma boa evaporação.',
+            correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'animado',
+                quem: 'bia',
+                emocao: 'alerta',
                 texto:
-                  'Mapa completo na ponta da língua! `T3` (serpentina ODU), `T4` (ambiente externo), `T6A`/`T6B` (trocador a placas) e `T7C1`/`T7C2` (descarga dos compressores).',
+                  'Armadilha clássica! Linha de líquido fria indica expansão prematura (**flash gas**), e sucção congelando indica superheat baixíssimo com risco de **liquid slugging**!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'T3 e T4 medem as evaporadoras internas; T6A e T6B medem a temperatura do dissipador IGBT.',
-            correta: false,
+              'Linha de líquido fria (normal: morna a quente, 35–50°C) indica flash gas na linha de líquido; sucção com gelo (normal: fria com condensação leve) indica superheat muito baixo e risco de liquid slugging.',
+            correta: true,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'alerta',
+                quem: 'simon',
+                emocao: 'animado',
                 texto:
-                  'Quem mede o dissipador do módulo inverter é o sensor `Tf` (`TF1`/`TF2`), e os sensores internos das evaporadoras são `T1`, `T2` e `T2B`!',
+                  'Tato de veterano! Descarga **60–100°C**, líquido **35–50°C** (fria = **flash gas**) e sucção fria sem gelo (gelo = risco de **golpe de líquido**)!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'T7C1 e T7C2 medem a temperatura do ar de insuflamento nos dutos.',
+              'Apenas a descarga entre 35–50°C indica problema; linha de líquido deve rodar entre 0°C e 10°C para não aquecer o forro.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'serio',
+                emocao: 'ironico',
                 texto:
-                  '`T7C1` e `T7C2` ficam no domo/descarga dos compressores e usam termistores de **~55 kΩ** a 25°C!',
+                  'Inverteu as faixas! Descarga normal roda em **60–100°C** (morna acusa válvulas do compressor) e líquido de alta roda morna a quente em **35–50°C**!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Todos os cinco sensores medem a mesma tubulação de sucção como redundância.',
+              'Comportamento normal durante os 3 minutos de abertura da SV4, sem relação com superheat ou flash gas.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'alerta',
+                emocao: 'serio',
                 texto:
-                  'Cada sensor monitora um ponto estratégico diferente do ciclo termodinâmico da condensadora.',
+                  'A abertura da SV4 não congela a sucção nem resfria a linha de líquido! Gelo na sucção e linha de líquido fria exigem investigação imediata no ciclo.',
               },
             ],
           },
@@ -664,77 +665,77 @@ export const DESAFIOS_MODULO = [
     ],
   },
 
-  // ── PARTE 3: CONTROLE ELETRÔNICO E OPERACIONAL (03-01 a 03-04) ──────────
+  // ── PARTE 3: CONTROLE, OPERAÇÃO E PROTEÇÃO (03-01 a 03-04) ──────────────
   {
     cursoId: 'tvr-pro-co-380v',
     moduloId: 'parte-03',
-    titulo: 'Desafio da Rodada · Parte 3: Controle Eletrônico, Atuadores, Proteções e Oil Return',
+    titulo: 'Desafio da Rodada · Parte 3: Startup, Operação Normal, Proteções e Controle Especial',
     aulasCobertas: ['03-01', '03-02', '03-03', '03-04'],
     contextoInicial:
-      'Agora entramos no cérebro eletrônico da máquina! Cinco questões desafiando você na sequência de partida de 7 etapas, modulação de compressores/EXVs, limiares de proteção (P1/P2/P4/PL) e ciclo de retorno de óleo.',
+      'Entramos no cérebro eletrônico da Main PCB! Cinco casos integrando atrasos de partida (12/7/0 min), modulação assimétrica +1/-2 rps e EXVA 2112 steps, escalonamento H5/H6/C7 e o código "d0" + Duty Cycling.',
     falaSucesso:
-      'Você pensa como o microprocessador da placa principal! Domínio completo dos tempos de partida, curvas de histerese das 6 proteções e algoritmos de Duty Cycling e Oil Return.',
+      'Você pensa no ritmo da placa principal! Nunca reseta no meio da busca de 12 min, respeita a EXVA em 2112 vs 480 steps, domina H5/H6/C7 e comemora ao ver "d0" no display.',
     falaReforco:
-      'Revise as tabelas da Parte 3: confira os tempos da partida (70s + 60s + 160s = 290s), os cortes de pressão (4.4 MPa e 0.05 MPa) e as condições do ciclo de retorno de óleo.',
+      'Revise a Parte 3: tempos 12 min / 7 min / 0 min pós-Oil Return, Fan Pc (2.1–2.7 MPa), +1/-2 rps, EXVA (2112 standby vs 480 d0), limites P1/P2/P4/PL/LNB53/LNB65 e Duty Cycling.',
     questoes: [
       {
         id: 'p3-q1',
         enunciado:
-          'Durante um comissionamento (Tópico 03-01), o ajudante acha que a condensadora travou porque os compressores demoram quase 5 minutos na rampa inicial antes de liberar modulação plena. Qual é a duração das 3 fases temporizadas de startup dos compressores e como a válvula `EXVA` se comporta?',
+          'Na primeira energização de um prédio novo (Tópico 03-01), os compressores ficam 6 minutos em silêncio e o engenheiro da obra quer dar reset no disjuntor. Quais são os atrasos reais de partida e a lógica do Fan DC após ligar?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Etapa 1 (70s) + Etapa 2 (60s) + Etapa 3 (160s) totalizando 290 segundos (~5 min); a EXVA permanece fechada (0 pulsos) nas Etapas 1 e 2 e abre para 240 pulsos (50%) na Etapa 3.',
-            correta: true,
+              'Primeiro boot exige 7 min; reinício após parada exige 12 min (incluindo pós-Oil Return); fan fica fixo por 10s e acelera se Pc ≤ 2.1 MPa.',
+            correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'animado',
+                quem: 'bia',
+                emocao: 'bem-humorado',
                 texto:
-                  'Matemática de mestre! **70s + 60s + 160s = 290 segundos**, com a `EXVA` abrindo em **240 pulsos** (50% de 480) na Etapa 3!',
+                  'Inverteu os tempos e a física do ventilador! Primeiro boot = **12 min**, reinício = **7 min** (pós-Oil Return = **imediato**), e o fan acelera quando `Pc` SOBE (**≥ 2.7 MPa**)!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'O compressor parte direto em 100% em 5 segundos com a EXVA totalmente aberta em 480 pulsos.',
-            correta: false,
+              'Primeiro boot (busca de endereços) = 12 min; reinício entre paradas = 7 min (exceção: imediato pós-Oil Return); compressores sobem a 1 rps/s; fan fixo 90s e depois checa Pc a cada 10s (≥ 2.7 MPa sobe / ≤ 2.1 MPa desce).',
+            correta: true,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'alerta',
+                quem: 'simon',
+                emocao: 'animado',
                 texto:
-                  'Partir a seco em 100% expulsaria todo o óleo do cárter! A rampa de **290 segundos** existe justamente para estabilizar óleo e pressões.',
+                  'Contagem regressiva de NASA! **12 min** boot, **7 min** reinício (**0 min** pós-Oil Return), rampa **1 rps/s** e Fan DC pós-**90s** na janela **2.1–2.7 MPa**!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'A rampa dura 30 minutos e mantém todas as válvulas solenoides fechadas.',
+              'Se o compressor não partiu em 5 minutos há falha na placa master; dê reset imediato para pular a busca de endereços e partir direto em frequência máxima.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'serio',
+                emocao: 'ironico',
                 texto:
-                  'A sequência de startup dura **290 segundos** (~4,8 min) e aciona `SV4`, `SV5` e `SV6` estrategicamente em cada etapa.',
+                  'Resetar antes dos **12 minutos** só zera o relógio da busca de endereços e te prende no minuto zero a manhã inteira!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'A EXVA fica travada em 480 pulsos nas Etapas 1 e 2 e fecha em 0 pulsos na Etapa 3.',
+              'O fan DC roda em velocidade fixa durante os primeiros 12 minutos inteiros, só passando a ler Pc depois que a SV4 fecha pela primeira vez.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'alerta',
+                emocao: 'didatico',
                 texto:
-                  'É o oposto! Nas Etapas 1 e 2 a `EXVA` fica em **0 pulsos** (fechada) e na Etapa 3 abre para **240 pulsos**.',
+                  'A velocidade fixa inicial do fan dura apenas **90 segundos** após a partida — depois disso, ele ajusta a cada **10 segundos** olhando `Pc`!',
               },
             ],
           },
@@ -743,61 +744,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'p3-q2',
         enunciado:
-          'No controle dos atuadores da condensadora e das evaporadoras (Tópico 03-02), qual é o tempo de fechamento de referência da EXV da unidade interna (`EXV IDU`) ao desligar por termostato (`Thermo OFF`) e qual é o diferencial térmico para reativação (`Thermo ON`)?',
+          'Durante uma preventiva em Operação Normal (Tópico 03-02), você percebe que o compressor acelera mais devagar do que desacelera, o BP1 sempre parte antes do BP2 e a EXVA marca 2112 steps com todos os módulos parados. Qual avaliação está correta?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'A EXV da IDU executa fechamento completo em 23 segundos no Thermo OFF, e a unidade aguarda diferencial de 2°C acima do setpoint para retornar a Thermo ON.',
-            correta: true,
+              'Trocar os endereços Master/Slave na placa para balancear desgaste e forçar a EXVA de 2112 para 0 steps em standby total para evitar migração.',
+            correta: false,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'animado',
+                quem: 'simon',
+                emocao: 'alerta',
                 texto:
-                  'Exato! Fechamento de **23 segundos** para zerar passagem de fluido no Thermo OFF e histerese de **2°C** para evitar curto-ciclagem.',
+                  'Dupla armadilha! NUNCA altere endereços Master/Slave (a rotação é automática) e NUNCA force `EXVA` de **2112 steps** (`352×6`) pra 0 em standby total — ela equaliza pressão!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'A EXV da IDU permanece 100% aberta no Thermo OFF para resfriar o ambiente por gravidade.',
+              'Defeito na comunicação entre Main PCB e inverter, pois um inversor saudável acelera a +2 rps/step e desacelera a -1 rps/step.',
             correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'alerta',
+                quem: 'bia',
+                emocao: 'didatico',
                 texto:
-                  'Se a EXV ficasse aberta com a evaporadora em Thermo OFF, inundaria a serpentina de líquido e causaria golpe de líquido nos compressores!',
+                  'É exatamente o contrário! Acelerar devagar (**+1 rps**) protege contra pico e desacelerar rápido (**-2 rps**) economiza e responde à queda de carga!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'A EXV da IDU leva 10 minutos para fechar e religa com 0,1°C de diferença.',
-            correta: false,
+              'Comportamento 100% normal: rampa assimétrica (+1 rps sobe / -2 rps desce), prioridade BP1 > BP2 com rotação automática sem alterar endereços, e EXVA em 2112 steps (352×6) em standby total (só fecha em 0 steps se outro módulo rodar).',
+            correta: true,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'alerta',
+                emocao: 'animado',
                 texto:
-                  'O curso completo da EXV da IDU leva **23 segundos**, e a histerese térmica é de **2°C**.',
+                  'Cibernética dominada! **+1/-2 rps**, **BP1 > BP2** com rotação automática, **EXVA 2112 steps** em standby total (0 se outro roda) e 38 níveis de fan (1100/950 rpm) com histerese!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'A EXVA da condensadora e a EXV da evaporadora operam apenas em 2 posições fixas (0 ou 100%).',
+              'Apenas a EXVA está normal; nos modelos 18–30HP o FANA e o FANB devem ligar e desligar sempre no mesmo índice exato sem histerese.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
                 emocao: 'serio',
                 texto:
-                  'As válvulas de expansão eletrônicas modulam passo a passo (0 a 480 pulsos na `EXVA`) conforme o superaquecimento!',
+                  'Os ventiladores **18–22HP** e **24–30HP** usam **histerese assimétrica** proposital entre 1 e 2 ventiladores para impedir liga-desliga constante do `FANB`!',
               },
             ],
           },
@@ -806,61 +807,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'p3-q3',
         enunciado:
-          'Analise a Tabela Mestra de Proteções (Tópico 03-03). Quais são os limiares exatos de atuação e recuperação para Alta Pressão (`P1`), Baixa Pressão (`P2`) e Temperatura do Módulo Inverter (`PL`)?',
+          'Pela Tabela Mestra de Proteções (Tópico 03-03), qual combinação acerta os limiares primários (auto-recuperáveis) e o escalonamento para os 3 erros críticos de travamento manual (`H5`, `H6` e `C7`)?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'P1 atua em Pc > 4.4 MPa (recupera < 3.2 MPa); P2 atua em Pe < 0.05 MPa (recupera > 0.15 MPa); PL reduz frequência em Tf > 74°C e para o compressor em Tf > 79°C (recupera < 65°C).',
-            correta: true,
+              'P1 (> 4.4 / < 3.2 MPa) escala 3× para H5; P2 (< 0.05 MPa) escala para H6; P4 (> 120°C) escala para C7 — todos com reset automático após 10 min.',
+            correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'animado',
+                quem: 'bia',
+                emocao: 'alerta',
                 texto:
-                  'Gabarito cravado! `P1` (**4.4 / 3.2 MPa**), `P2` (**0.05 / 0.15 MPa**) e `PL` (reduz > **74°C**, corta > **79°C**, recupera < **65°C**).',
+                  'Deslocou toda a tabela! `P2` → `H5`, `P4` → `H6`, `PL` → `C7` — e nenhum dos três recupera sozinho; todos são *latching errors* com reset manual!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'P1 atua em 2.5 MPa; P2 atua em 0.50 MPa; PL atua em 120°C.',
-            correta: false,
+              'P1 (> 4.4 / < 3.2 MPa); P2 (< 0.05 / > 0.15 MPa) 3× em 60 min → H5; P4 (> 120°C / < 90°C) 3× em 100 min → H6; PL (Tf > 79°C / < 65°C, após redução > 74°C) 3× em 100 min → C7 (todos exigem reset manual).',
+            correta: true,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'alerta',
+                quem: 'simon',
+                emocao: 'animado',
                 texto:
-                  '**120°C** é o corte de temperatura de descarga (`P4`), não do módulo inverter (`Tf` > **79°C**)!',
+                  'Matriz de proteção impecável! `P1` (**4.4/3.2 MPa**), `P2→H5` (3×/60 min), `P4→H6` (3×/100 min) e `PL→C7` (**>74°C** reduz / **>79°C** para / 3×/100 min)!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'P1, P2 e PL nunca se auto-recuperam na primeira ocorrência, exigindo troca do disjuntor.',
+              'Quando o dissipador do inverter atinge 74°C já trava em C7, e se a SV2 abriu aos 100°C mas a descarga bateu 120°C (P4), o defeito é certeza na SV2.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'serio',
+                emocao: 'ironico',
                 texto:
-                  'Os erros primários (`P1`, `P2`, `P4`, `PL`) são auto-recuperáveis! Só travam em lockout manual (`H5`, `H6`, `C7`) se ocorrerem **3 vezes** na janela de tempo.',
+                  'Aos **74°C** é só Nível 1 (redução suave); `C7` só vem após 3× `PL` (> 79°C)! E se a `SV2` abriu aos 100°C e não segurou, o defeito está a montante (gás, condensador ou fan)!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'A proteção de temperatura de descarga abre a SV2 em 65°C e desliga o compressor em 79°C.',
+              'P2 atua em < 0.15 MPa e recupera em > 0.05 MPa; P4 atua em > 100°C e escala para H6 após 10 ocorrências em 24 horas.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'alerta',
+                emocao: 'didatico',
                 texto:
-                  'Na descarga, a `SV2` abre acima de **100°C** (fecha < **90°C**) e o corte por `P4` ocorre acima de **120°C**.',
+                  'Inverteu o gatilho com a recuperação do `P2` (atua `< 0.05 MPa`, recupera `> 0.15 MPa`)! E `P4` desliga > **120°C**, escalando pra `H6` em **3× / 100 min**.',
               },
             ],
           },
@@ -869,61 +870,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'p3-q4',
         enunciado:
-          'Qual é a corrente máxima permitida (`Current_max`) antes do desarme por sobrecorrente `xH4(xL0)` nos dois modelos de compressor utilizados na linha TVR Pro CO 380V (Tópico 03-03)?',
+          'Um compressor dispara sobrecorrente `xH4(xL0)` e o alicate amperímetro lê 52 A estáveis (Tópico 03-03). Por que ler a etiqueta do modelo do compressor dentro do gabinete muda completamente o diagnóstico?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Modelo LNB53: Current_max = 48.5 A | Modelo LNB65: Current_max = 59 A.',
+              'Porque se for LNB53 (limite 48.5 A) há sobrecorrente real acima do teto, mas se for LNB65 (limite 59 A) a corrente está dentro do normal e a suspeita vira sensor de corrente descalibrado na placa.',
             correta: true,
             feedback: [
               {
                 quem: 'bia',
                 emocao: 'animado',
                 texto:
-                  'Na mosca! `LNB53` tem limite de **48.5 A** e `LNB65` tem limite de **59 A**.',
+                  'Cirurgia pura! **LNB53 = 48.5 A** vs **LNB65 = 59 A** — sem conferir o modelo do compressor, você condena compressor bom ou placa boa no chute!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Modelo LNB53: 15 A | Modelo LNB65: 25 A.',
+              'Porque tanto LNB53 quanto LNB65 têm o mesmo limite fixo de 48.5 A, variando apenas a tensão de alimentação entre 220V e 380V.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
                 emocao: 'alerta',
                 texto:
-                  'Esses valores são baixos demais para compressores inverter comerciais! Os tetos reais são **48.5 A** (`LNB53`) e **59 A** (`LNB65`).',
+                  'Cada modelo tem seu teto próprio: **LNB53** corta em **48.5 A** e **LNB65** suporta até **59 A**!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Ambos os modelos desarmam apenas acima de 100 A.',
+              'Porque o LNB53 tem limite de 59 A e o LNB65 tem limite de 48.5 A, exigindo sempre desligar o disjuntor por 30 segundos antes de medir com o alicate.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'alerta',
+                emocao: 'bem-humorado',
                 texto:
-                  'Acima de **48.5 A** no `LNB53` ou **59 A** no `LNB65` a proteção `xH4(xL0)` já corta imediatamente para salvar o IPM.',
+                  'Inverteu os modelos! O número maior (`65`) tem o limite maior: **LNB53 = 48.5 A** e **LNB65 = 59 A**.',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'O compressor não possui proteção de corrente, apenas proteção térmica por sensor NTC.',
+              'Porque `xH4` indica apenas temperatura do dissipador, não tendo relação com a corrente medida no alicate amperímetro.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'serio',
+                emocao: 'didatico',
                 texto:
-                  'O módulo inverter monitora a corrente de fase em tempo real e atua em milissegundos com `xH4(xL0)`.',
+                  'Temperatura do dissipador é `PL`/`C7`; `xH4(xL0)` monitora a corrente elétrica contra o `Current_max` do modelo do compressor!',
               },
             ],
           },
@@ -932,61 +933,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'p3-q5',
         enunciado:
-          'Em um sistema operando o dia inteiro em carga parcial baixa (Tópico 03-04), como funcionam o ciclo automático de Retorno de Óleo (Oil Return) e o rodízio de módulos (Duty Cycling)?',
+          'Num domingo à tarde, o plantonista liga assustado: o display exibe `d0`, a `EXVA` travou em 480 steps, as IDUs desligadas abriram em 300 steps (Fan OFF) e depois o Slave 1 partiu antes do Master (Tópico 03-04). Qual é o diagnóstico?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Quando o tempo acumulado em carga parcial atinge o gatilho (ex.: até 8 horas), o Oil Return eleva a frequência e posiciona as EXVs das IDUs em 300 pulsos por cerca de 8 minutos; já o Duty Cycling alterna a prioridade de partida entre os módulos para equalizar horas de uso.',
-            correta: true,
+              'Falha crítica `d0` de falta de óleo exigindo reset imediato do disjuntor e reconfiguração do endereço ENC1 do Slave 1 que tomou o lugar do Master.',
+            correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'animado',
+                emocao: 'alerta',
                 texto:
-                  'Domínio completo! O ciclo de **Oil Return** varre o óleo das linhas abrindo as EXVs em **300 pulsos** por **8 minutos**, e o **Duty Cycling** equaliza a vida útil dos compressores!',
+                  'NÃO resete! **`d0` NÃO é erro** — é o Oil Return automático, e o Slave 1 partir primeiro depois do `d0` é a prova de que o **Duty Cycling** está funcionando!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'O retorno de óleo exige que o técnico feche manualmente as válvulas de serviço toda semana.',
+              'Defeito na EXVA porque ela deveria ir a 2112 steps durante o modo `d0` e só disparar após 140 minutos contínuos sem pausa.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'alerta',
+                emocao: 'didatico',
                 texto:
-                  'O ciclo de Oil Return é 100% automático e gerenciado pela placa principal sem intervenção humana!',
+                  '**2112 steps** é em standby total — durante o `d0` o valor normal da `EXVA` é **480 steps** fixos, e o timer de **140 min** (e depois **8h**) é **acumulado**, não contínuo!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Durante o Oil Return, todas as EXVs fecham em 0 pulsos por 60 minutos.',
-            correta: false,
+              'Tudo 100% normal: `d0` é Oil Return automático (140 min acumulados iniciais / depois a cada 8h; BP1/BP2 freq. fixa; EXVA 480 steps; IDUs inativas 300 steps Fan OFF), seguido de Duty Cycling rotacionando prioridade sem alterar endereços.',
+            correta: true,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'serio',
+                emocao: 'animado',
                 texto:
-                  'Se fechasse as EXVs em 0 pulsos, o fluido não circularia! Elas vão para **300 pulsos** durante **8 minutos** para arrastar o óleo de volta ao cárter.',
+                  'Salvou o churrasco de domingo e a vida dos compressores! **`d0`** (140 min / 8h acumulados, EXVA **480 steps**) + **Duty Cycling** girando prioridade com endereços intactos!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'O Duty Cycling permite que a unidade Slave 2 assuma o endereço ENC1 = 0 sem mexer na chave rotativa.',
+              'O Duty Cycling alterou automaticamente os endereços físicos na placa principal, transformando o Slave 1 no novo Master permanente do barramento.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'alerta',
+                emocao: 'serio',
                 texto:
-                  'A Master física (`ENC1 = 0`) continua sendo a coordenadora da rede; o que roda no Duty Cycling é a ordem de partida dos módulos!',
+                  'Os endereços físicos ("master unit", "slave unit 1", "slave unit 2") **NUNCA mudam**! Só a prioridade operacional alterna após Oil Return, Defrost ou restart por setpoint.',
               },
             ],
           },
@@ -995,77 +996,77 @@ export const DESAFIOS_MODULO = [
     ],
   },
 
-  // ── PARTE 4: ARQUITETURA DE REDE E COMUNICAÇÃO (04-01) ──────────────────
+  // ── PARTE 4: FIELD SETTINGS E CONFIGURAÇÃO (04-01) ──────────────────────
   {
     cursoId: 'tvr-pro-co-380v',
     moduloId: 'parte-04',
-    titulo: 'Desafio da Rodada · Parte 4: Arquitetura de Rede, Endereçamento e Barramentos RS-485',
+    titulo: 'Desafio da Rodada · Parte 4: Field Settings — DIP Switches, Encoders e Modos Silenciosos',
     aulasCobertas: ['04-01'],
     contextoInicial:
-      'Hora de validar a espinha dorsal de comunicação do VRF! Cinco questões cobrindo os barramentos PQE e H1H2E, endereçamento ENC1, limites de cabos, resistores de terminação e proibições de topologia.',
+      'Chavinha de ajuste na mão — mas só onde o manual autoriza! Cinco casos reais sobre chaves reservadas, o intocável ENC2, endereçamento ENC1/ENC3+S12, S8-2 e os 14 modos silenciosos do ENC5.',
     falaSucesso:
-      'Especialista em redes RS-485! Você sabe isolar falhas de comunicação, configurar Master/Slaves no ENC1 e blindar o barramento contra ruído eletromagnético.',
+      'Comissionador disciplinado! Você nunca toca no ENC2 nem nos switches reservados, domina ENC1/ENC3+S12/S8-2 e calcula o teto real de capacidade do Super Silent Mode.',
     falaReforco:
-      'Revise os esquemas da Parte 4: confira a diferença entre PQE (ODU↔IDU) e H1H2E (ODU↔ODU), os endereços ENC1 (0, 1 e 2) e a regra sagrada do Daisy Chain.',
+      'Revise o Tópico 04-01: ENC2 factory-set, switches reservados (S5, S6-1, S7, S8-1, S8-3), ENC1 (0–2), ENC3+S12 (0–64 IDUs), S8-2 (12→7 min) e saída do Silent Mode acima de 3.5 MPa.',
     questoes: [
       {
         id: 'p4-q1',
         enunciado:
-          'Em uma instalação com 3 unidades externas combinadas e 45 evaporadoras (Tópico 04-01), qual é a função de cada um dos barramentos de comunicação `P Q E` e `H1 H2 E`, e em qual condensadora o cabo `P Q E` das evaporadoras deve ser conectado?',
+          'Durante um atendimento porque o prédio "não está gelando o bastante", um colega sugere girar o encoder rotativo `ENC2` uma casa para cima (ex.: de 24HP para 28HP) e testar o DIP switch `S7` na placa principal (Tópico 04-01). Qual a regra oficial?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'O barramento H1 H2 E interliga exclusivamente as unidades externas entre si (Master ↔ Slave 1 ↔ Slave 2), enquanto o barramento P Q E conecta todas as unidades internas exclusivamente à ODU Master (endereço 0).',
-            correta: true,
+              'Pode-se subir 1 posição no ENC2 (ganho de +2HP) em dias quentes desde que a corrente fique abaixo de 59 A e S7 permaneça em ON.',
+            correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'animado',
+                emocao: 'alerta',
                 texto:
-                  'Regra de ouro do VRF! `H1 H2 E` conversa entre condensadoras e `P Q E` leva todas as evaporadoras direto na **ODU Master** (`ENC1 = 0`).',
+                  'JAMAIS! `ENC2` define o hardware real da condensadora — mentir capacidade pra placa manda frequências incompatíveis ao compressor e detona tudo (`xH4`, `P4`/`H6`)!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'O cabo P Q E deve ser dividido igualmente entre a Master, a Slave 1 e a Slave 2.',
-            correta: false,
+              'ENC2 é configurado em fábrica (factory-set) e NÃO deve ser alterado em campo (gera xH4, P4/H6 e dano permanente), e S5, S6-1, S7, S8-1 e S8-3 são reservados sem função — intocáveis.',
+            correta: true,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'alerta',
+                emocao: 'animado',
                 texto:
-                  'Jamais conecte o barramento `P Q E` das evaporadoras nas unidades Slave! Toda a rede interna responde à **Master**.',
+                  'Disciplina técnica de primeira! **`ENC2`** intocável de fábrica e os 5 switches reservados (**`S5`, `S6-1`, `S7`, `S8-1`, `S8-3`**) sempre parados no lugar!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'H1 H2 E alimenta as evaporadoras com 220V AC e P Q E leva o sinal do controle remoto sem fio.',
+              'ENC2 só pode ser alterado quando se adiciona mais uma unidade externa Slave no sistema, ajustando-o para a soma total dos módulos.',
             correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'serio',
+                quem: 'bia',
+                emocao: 'didatico',
                 texto:
-                  'Ambos são barramentos de dados **RS-485** em baixa tensão! Misturar 220V ali queima os transceptores das placas na hora.',
+                  'Cada módulo tem seu próprio `ENC2` travado de fábrica (de `0`=8HP a `B`=30HP) para a SUA capacidade individual — a soma modular é calculada pela comunicação entre placas!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Os bornes P, Q e H1, H2 podem ser interligados no mesmo cabo de 2 vias para economizar fiação.',
+              'Apenas S5 e S7 são reservados; S6-1 e S8-1 configuram o modo de degelo e o tipo de refrigerante na placa principal.',
             correta: false,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'alerta',
+                quem: 'simon',
+                emocao: 'serio',
                 texto:
-                  'São dois barramentos independentes com protocolos distintos; curto-circuitar `PQ` com `H1H2` derruba toda a comunicação (`E0`/`E2`).',
+                  'Todos os cinco (`S5`, `S6-1`, `S7`, `S8-1` e `S8-3`) são reservados na Main PCB e não devem ser alterados em campo!',
               },
             ],
           },
@@ -1074,61 +1075,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'p4-q2',
         enunciado:
-          'Ao configurar a chave rotativa `ENC1` nas três unidades externas de um sistema de 90 HP (Tópico 04-01), quais valores devem ser ajustados na Master, na Slave 1 e na Slave 2, e o que ocorre se uma delas for deixada na posição `4`?',
+          'Comissionando um sistema de 3 condensadoras (Master + 2 Slaves) com 42 evaporadoras conectadas a um controlador centralizado (Tópico 04-01), qual função cabe a `ENC1`, `ENC3 + S12` e `ENC4`?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Master = 0, Slave 1 = 1 e Slave 2 = 2. Qualquer endereço acima de 2 (ou repetido) gera imediatamente o código de erro E8 (ou conflito E0).',
+              'ENC1 define endereço da ODU (0=Master único, 1=Slave 1, 2=Slave 2); ENC3 + S12 configuram a quantidade de evaporadoras (0 a 64); e ENC4 define o endereço de rede (0 a 7) para controlador central.',
             correta: true,
             feedback: [
               {
-                quem: 'bia',
+                quem: 'simon',
                 emocao: 'animado',
                 texto:
-                  'Na mosca! `0` = Master, `1` = Slave 1, `2` = Slave 2. Passou de 2 na `ENC1`, a placa trava com erro `E8`!',
+                  'Mapa de encoders limpo! **`ENC1`** (`0`/`1`/`2`), **`ENC3 + S12`** (`0` a `64` IDUs) e **`ENC4`** (`0` a `7` pra múltiplos grupos no controle central)!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Master = 1, Slave 1 = 2 e Slave 2 = 3.',
+              'ENC1 configura a quantidade de IDUs (0 a 64), ENC3 define se a condensadora é Master (0) ou Slave (1/2) e ENC4 escolhe o modo silencioso.',
             correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'alerta',
+                quem: 'bia',
+                emocao: 'bem-humorado',
                 texto:
-                  'Cuidado com a pegadinha clássica! A contagem começa em zero: **Master = 0**, **Slave 1 = 1** e **Slave 2 = 2**.',
+                  'Embaralhou os encoders! `ENC1` = endereço ODU (`0–2`), `ENC3+S12` = nº de IDUs (`0–64`), `ENC4` = rede (`0–7`) e `ENC5` = modo silencioso!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Todas as três unidades devem ficar em ENC1 = 0 para que a placa escolha a Master automaticamente.',
+              'Em sistemas de 3 módulos, todas as três condensadoras recebem ENC1 = 0 para que o Duty Cycling eleja automaticamente qual será a Master do dia.',
             correta: false,
             feedback: [
               {
-                quem: 'bia',
+                quem: 'simon',
                 emocao: 'alerta',
                 texto:
-                  'Endereços repetidos no barramento `H1H2E` geram colisão de pacotes e disparam erro `E0`!',
+                  'Apenas UMA unidade pode ser `ENC1 = 0` (Master)! As demais recebem `1` e `2` — e esses endereços não mudam no Duty Cycling!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'A posição 4 ativa o modo turbo de refrigeração nas unidades Slave.',
+              'ENC3 sozinho configura até 100 evaporadoras sem uso do DIP switch S12, e ENC4 vai de 0 a F.',
             correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'serio',
+                quem: 'bia',
+                emocao: 'didatico',
                 texto:
-                  'O range válido da `ENC1` é estritamente **0 a 2**; qualquer valor > 2 dispara erro `E8`.',
+                  'A quantidade de IDUs usa a combinação **`ENC3` + `S12`** cobrindo **0 a 64** unidades internas, e `ENC4` cobre posições **0 a 7**!',
               },
             ],
           },
@@ -1137,61 +1138,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'p4-q3',
         enunciado:
-          'Qual é a topologia física obrigatória para o cabeamento RS-485 (`PQE`) entre a condensadora Master e as unidades internas (Tópico 04-01), e por que derivações em estrela ("T") ou anel fechado são proibidas?',
+          'Um prédio já estabilizado teve o DIP switch `S8-2` mudado para acelerar o startup de 12 para 7 minutos, e agora o cliente vai instalar mais 4 evaporadoras novas no térreo (Tópico 04-01). O que precisa ser feito em `S8-2` e `S6-2`?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Topologia Daisy Chain (entra-e-sai sequencial de unidade em unidade) com cabo blindado 3 × 0,75 mm² até 1.200 m; derivações em estrela ou anel fechado causam reflexão de onda e perda de pacotes (erro E2).',
-            correta: true,
+              'Manter S8-2 em 7 minutos para agilizar a obra e deixar S6-2 sempre ligado em ON-ON-ON após a partida para atualizar endereços continuamente.',
+            correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'animado',
+                quem: 'bia',
+                emocao: 'alerta',
                 texto:
-                  'Perfeito! **Daisy Chain** puro até **1.200 m** com cabo blindado **3 × 0,75 mm²** evita reflexões de sinal no RS-485.',
+                  'Ao acrescentar evaporadoras novas, `S8-2` precisa voltar para **12 minutos** para garantir detecção completa — e `S6-2` volta para OFF (default) após limpar os endereços!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Topologia em estrela partindo de uma caixa de passagem central com emendas em T para cada andar.',
-            correta: false,
+              'Restaurar S8-2 para 12 minutos (default OFF) para garantir a busca das novas evaporadoras e, em reconfiguração completa, usar S6-2 (Clear indoor addresses) seguido da busca de 12 min (e S6-3 em Auto addressing).',
+            correta: true,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'alerta',
+                quem: 'simon',
+                emocao: 'animado',
                 texto:
-                  'Emendas em "T" (estrela) desbalanceiam a impedância da linha e fazem o erro `E2` aparecer de forma intermitente!',
+                  'Manual na veia! **`S8-2`** só fica em 7 min em obra estável; entrou evaporadora nova, volta pra **12 min** e usa **`S6-2`** quando precisar limpar e refazer o endereçamento!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Anel fechado retornando o cabo da última evaporadora de volta para os bornes P Q E da condensadora.',
+              'Alterar o switch S13 para ON (controlador legado), pois ele é o responsável por liberar o reconhecimento de evaporadoras extras.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'serio',
+                emocao: 'didatico',
                 texto:
-                  'Fechar o anel cria eco infinito dos frames RS-485! Na última evaporadora entra apenas 1 cabo + o resistor terminador de **120 Ω**.',
+                  '`S13` seleciona apenas tipo de controlador centralizado (OFF = novo, ON = antigo/legado). Tempo de startup é **`S8-2`** e limpeza de endereços é **`S6-2`**!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Passar o cabo PQE sem blindagem amarrado junto com os cabos trifásicos de 380V na mesma eletrocalha.',
+              'S8-2 reduz o atraso de reinício de 7 para 2 minutos e não interfere na busca inicial de endereços das evaporadoras.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'alerta',
+                emocao: 'serio',
                 texto:
-                  'O campo eletromagnético do 380V induz ruído severo no RS-485; exija cabo blindado e afastamento mínimo da rede de força!',
+                  '`S8-2` atua exatamente no **Start-up time** (12 min → 7 min) e interfere diretamente na busca de endereços quando novas IDUs entram na rede!',
               },
             ],
           },
@@ -1200,61 +1201,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'p4-q4',
         enunciado:
-          'Onde deve ser instalado o resistor de terminação de `120 Ω` no barramento de comunicação `P Q E` (Tópico 04-01) e como a malha de blindagem (`E` / Shield) deve ser tratada?',
+          'Um condomínio exige menor ruído noturno no telhado, mas o hotel tem ocupação máxima à noite (Tópico 04-01). Qual a diferença crítica entre `Night Silent` (`0–3`) / `Silent Mode` (`5–7`) versus `Super Silent Mode` (`8–B`) no `ENC5`?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'O resistor de 120 Ω deve ser instalado exclusivamente nos bornes P e Q da última unidade interna da cadeia Daisy Chain, e a malha E deve manter continuidade ao longo de todo o trecho sendo aterrada na referência.',
-            correta: true,
+              'Silent Mode (5–7) corta a capacidade para 50%, enquanto Super Silent Mode (8–B) mantém 100% da capacidade mudando apenas o ângulo das pás do ventilador.',
+            correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'animado',
+                emocao: 'ironico',
                 texto:
-                  'Isso mesmo! O terminador de **120 Ω** na última IDU absorve a onda no fim da linha e a malha `E` drena interferências eletromagnéticas.',
+                  'Invertido! Quem mantém **100%** limitando só o ventilador são `0–3` e `5–7`; quem corta a frequência do compressor (e a capacidade de **80% até 50%**) é o **Super Silent (`8–B`)**!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Deve-se instalar um resistor de 120 Ω em todas as 64 evaporadoras do sistema.',
+              'ENC5 = 4 (No Silent) é o modo mais silencioso para hotéis, reduzindo até 15 dB mantendo 100% de capacidade.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'alerta',
+                emocao: 'rindo',
                 texto:
-                  'Se você colocar 64 resistores em paralelo, a resistência cai para menos de 2 ohms e mata o sinal RS-485! É **apenas na última IDU**.',
+                  '`ENC5 = 4` é literalmente **No Silent Mode** (operação plena 24h)! A redução de até **15 dB** com 100% de capacidade é o **Night Silent (`ENC5 = 0`–`3`)**!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'O resistor de 120 Ω deve ser ligado entre a fase R (380V) e o neutro N.',
-            correta: false,
+              'Night Silent (0–3) e Silent Mode (5–7) limitam apenas o ventilador mantendo 100% da capacidade; já Super Silent (8–B) limita fan E compressor, derrubando a capacidade máxima para 80%, 70%, 60% ou 50%.',
+            correta: true,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'alerta',
+                quem: 'simon',
+                emocao: 'animado',
                 texto:
-                  'Jamais! O resistor de **120 Ω** é de sinal e vai entre os bornes `P` e `Q` da última unidade interna.',
+                  'Dimensionamento acústico perfeito! Em `ENC5 = B` (Super Silent 4), uma **24HP** fica travada em **12HP** (50%) — por isso cheque a carga noturna antes de escolher `8–B`!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'A malha de blindagem E deve ser cortada e isolada em todas as unidades sem ligar em lugar nenhum.',
+              'Todas as 14 posições do ENC5 mantêm 100% da capacidade frigorífica; a posição F desliga os ventiladores durante a madrugada.',
             correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'serio',
+                quem: 'bia',
+                emocao: 'didatico',
                 texto:
-                  'Malha flutuante vira antena! Ela precisa ser interligada nos bornes `E` e aterrada adequadamente.',
+                  '`ENC5 = 8, 9, A, B` derrubam a capacidade para **80%, 70%, 60% e 50%**, e `ENC5 = F` delega o modo silencioso ao controlador centralizado!',
               },
             ],
           },
@@ -1263,61 +1264,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'p4-q5',
         enunciado:
-          'Qual é a capacidade máxima de endereçamento de unidades internas por barramento de comunicação `P Q E` (endereços `0` a `63`) frente ao limite de capacidade frigorífica de até 100 evaporadoras da linha TVR Pro CO (Tópico 04-01)?',
+          'Você ativou `ENC5 = 6` (Silent Mode 2), mas o síndico reclama que em noites quentes o ventilador volta a acelerar fazendo barulho alto de repente (Tópico 04-01). Qual a explicação técnica exata?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Cada barramento/controlador endereça diretamente até 64 unidades internas (endereços 0 a 63), enquanto a arquitetura combinada suporta até 100 IDUs conforme o projeto de rede e expansão.',
-            correta: true,
+              'Defeito na memória do encoder ENC5, que perde a posição 6 e volta para a posição 4 (No Silent) após 6 horas.',
+            correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'animado',
+                emocao: 'bem-humorado',
                 texto:
-                  'Visão de arquiteto de sistemas! O protocolo endereça **0 a 63** (**64 IDUs**) por segmento, chegando a **100 IDUs** na arquitetura máxima.',
+                  'Encoder físico não "esquece" a posição! A placa saiu do modo silencioso de propósito para salvar o compressor de alta pressão!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Apenas 3 unidades internas podem ter endereço próprio; as demais repetem o endereço 0.',
-            correta: false,
+              'Quando a pressão de descarga Pc ultrapassa 3.5 MPa, o sistema sai automaticamente do modo silencioso para proteger o compressor — sinal para checar sujeira no condensador ou calor extremo.',
+            correta: true,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'alerta',
+                emocao: 'animado',
                 texto:
-                  '**0 a 2** é o endereçamento das condensadoras (`ENC1`). As evaporadoras têm endereços únicos de **0 a 63**!',
+                  'Parte 4 zerada! Acima de **`Pc > 3.5 MPa`**, proteção vence silêncio — limpar o condensador quase sempre devolve a paz sonora do prédio!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'O endereçamento das unidades internas só pode ser feito trocando o chip EEPROM na fábrica.',
+              'O Silent Mode 2 só dura 10 horas após o pico de temperatura T4 e depois acelera automaticamente para fazer degelo.',
             correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'serio',
+                quem: 'bia',
+                emocao: 'didatico',
                 texto:
-                  'O endereçamento das IDUs pode ser feito automaticamente pela ODU Master ou via controle remoto/chaves em campo.',
+                  'Relógio baseado no pico de `T4` (6h/10h, 8h/12h) é do **Night Silent (`0–3`)**! Quando o Silent Mode acelera de repente, o gatilho é **`Pc > 3.5 MPa`**.',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'O barramento XYE das evaporadoras deve ser ligado diretamente no H1H2E das condensadoras.',
+              'A máquina saiu do modo silencioso porque a pressão de sucção caiu abaixo de 0.15 MPa, exigindo girar ENC5 para B.',
             correta: false,
             feedback: [
               {
-                quem: 'bia',
+                quem: 'simon',
                 emocao: 'alerta',
                 texto:
-                  '`XYE` é para controle centralizado, e `H1H2E` é exclusivo entre condensadoras!',
+                  'O gatilho de saída automática do Silent Mode é alta pressão de descarga (**`Pc > 3.5 MPa`**) — e jogar `ENC5` em `B` ainda cortaria a capacidade pela metade!',
               },
             ],
           },
@@ -1326,77 +1327,77 @@ export const DESAFIOS_MODULO = [
     ],
   },
 
-  // ── PARTE 5: INTERFACE DE PLACA E MENU DE SERVIÇO (05-01, 05-02) ────────
+  // ── PARTE 5: ELÉTRICA, PCB E FIAÇÃO (05-01, 05-02) ──────────────────────
   {
     cursoId: 'tvr-pro-co-380v',
     moduloId: 'parte-05',
-    titulo: 'Desafio da Rodada · Parte 5: Interface da Placa Principal, Spot Check e Menu n1–n5',
+    titulo: 'Desafio da Rodada · Parte 5: Main PCB, System Check, Módulo Inverter e Fan Module',
     aulasCobertas: ['05-01', '05-02'],
     contextoInicial:
-      'Sem notebook, só com os 4 botões da placa e o display de 7 segmentos! Cinco questões testando você no protocolo NR-10 do barramento DC, nas 39 leituras do Spot Check e nas funções dos menus n1 a n5.',
+      'Sem notebook — só multímetro, 4 botões na Main PCB e os LEDs da camada de força! Cinco casos cobrindo 485–645V DC nos capacitores, tensões das portas CN, menus n26/n27/n31, System Check e S7/SW1.',
     falaSucesso:
-      'Mestre do diagnóstico embarcado! Você navega de olhos vendados pelos 39 parâmetros do Spot Check e opera os menus n1 a n5 com segurança NR-10 impecável.',
+      'Mestre da Caixa Elétrica em 2 Camadas! Você respeita os 485–645V DC nos dois módulos, domina os menus de campo e o System Check, e nunca confunde S7, SW1 ou o belt do Comp B.',
     falaReforco:
-      'Revise os mapas da Parte 5: relembre a descarga dos capacitores (< 36V DC antes de tocar), os parâmetros chave do Spot Check (#8, #9, #10, #16, #18, #28) e os submenus n11–n52.',
+      'Revise a Parte 5: 5 min + P-N contra 485–645V DC (Inverter E Fan!), escada de tensões CN, n26 (4 dias) vs n27 (Vacuum R006), fatores ×4 e ×0.1 no System Check e dial switches S7/SW1.',
     questoes: [
       {
         id: 'p5-q1',
         enunciado:
-          'Antes de desconectar qualquer plugue (`CN1` a `CN71`) ou tocar na placa do módulo inverter da condensadora TVR Pro CO 380V (Tópico 05-01), qual procedimento de segurança elétrica NR-10 é estritamente obrigatório?',
+          'Você precisa abrir a caixa elétrica em 2 camadas de uma condensadora `18–30HP` para desconectar `CN30` na Main PCB e substituir o Fan Module na camada inferior (Tópicos 05-01 e 05-02). Qual cuidado de segurança é obrigatório?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Seccionar e bloquear o disjuntor trifásico (LOTO), aguardar a descarga dos capacitores do barramento DC e confirmar com multímetro que a tensão entre P e N caiu abaixo de 36V DC.',
-            correta: true,
+              'Aguardar 5 min só quando mexer no módulo inverter do compressor, pois o Fan Module opera exclusivamente em 18–22V DC seguros.',
+            correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'animado',
+                quem: 'bia',
+                emocao: 'alerta',
                 texto:
-                  'Segurança em primeiro lugar! O barramento DC trabalha em **350-700V DC**; só toque após medir menos de **36V DC** no multímetro!',
+                  'Perigo letal! O Fan Module TAMBÉM recebe **485–645V DC** entre `CN7 (N)` e `CN8 (P)` vindos do barramento DC do inverter (`CN38`)!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Apenas desligar as evaporadoras pelo controle remoto sem fio e medir os sensores com a máquina em standby.',
-            correta: false,
+              'Desligar o disjuntor principal, aguardar mínimo 5 minutos para descarga dos capacitores (que retêm 485–645V DC tanto no Inverter quanto no Fan Module) e confirmar ausência de tensão DC entre P e N.',
+            correta: true,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'alerta',
+                quem: 'simon',
+                emocao: 'animado',
                 texto:
-                  'Perigo mortal! Em standby o barramento DC continua carregado com mais de **540V DC** nos capacitores!',
+                  'Protocolo que salva vidas! **Mínimo 5 minutos** + multímetro DC em **P-N** antes de encostar em `CN30`, Módulo Inverter ou Fan Module (**485–645V DC**)!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Curto-circuitar os terminais P e N do módulo inverter com uma chave de fenda para descarregar rápido.',
+              'Desconectar CN30 com o disjuntor ligado para derrubar a placa principal mais rápido e descarregar os capacitores em menos de 10 segundos.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'serio',
+                emocao: 'alerta',
                 texto:
-                  'Jamais faça isso! Um curto direto em **540V DC** gera arco voltaico violento e explode as trilhas do módulo IPM.',
+                  'NUNCA desconecte `CN30` energizado (**220V/380V AC**) — além do arco e risco de choque, os capacitores continuam carregados em **485–645V DC**!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Retirar o cabo de comunicação PQE com a máquina ligada para desarmar o compressor.',
+              'Como a camada superior (Top layer) abriga apenas placas de baixa tensão, pode-se desconectar CN30 e CN41 energizados desde que não se encoste na camada inferior.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
                 emocao: 'alerta',
                 texto:
-                  'Desconectar o `PQE` apenas gera erro `E2`, mantendo toda a alta tensão de **380V AC** e **540V DC** energizada na placa!',
+                  'A Top layer tem alimentação principal (`CN30` 220/380V AC), solenoides (`CN41/43/46` 220V AC) e aquecedor de cárter (`CN66/67` 220V AC)! Desligue e aguarde sempre.',
               },
             ],
           },
@@ -1405,61 +1406,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'p5-q2',
         enunciado:
-          'Na Main PCB da unidade externa (Tópico 05-01), você utiliza as chaves `SW3` (UP) e `SW4` (DOWN) para percorrer a tabela de 39 pontos de consulta em tempo real (Spot Check). O que exibem os parâmetros `#8`, `#9`, `#10`, `#16`, `#18` e `#28`?',
+          'Com o multímetro na mão para checar sinais na Main PCB (Tópico 05-01), qual escada de tensões corresponde corretamente às portas de Sensores (`CN1`/`CN4`/`CN17`), Comunicação (`CN22`/`CN26`), `EXVA` (`CN70`) e Solenoides (`CN41`/`CN43`/`CN46`)?',
         opcoes: [
           {
             id: 'a',
             texto:
-              '#8 = Temp. T3 (condensador); #9 = Temp. T4 (ambiente externo); #10/#11 = Temp. T6A/T6B (trocador a placas); #16 = Pressão de descarga (MPa); #18 = Abertura da EXVA; #28 = Quantidade de IDUs detectadas.',
+              'Sensores: 0–5V DC | Comunicação: 2.5–2.7V DC | Drive EXVA (CN70): 0V ou 12V DC | Solenoides SV2/SV4/SV7 (CN41/43/46): 0V ou 220V AC.',
             correta: true,
             feedback: [
               {
                 quem: 'bia',
                 emocao: 'animado',
                 texto:
-                  'Gabarito afiado! Com os pontos `#8`, `#9`, `#10`, `#16`, `#18` e `#28` você faz o raio-X completo da condensadora sem nem tirar o manifold da mala!',
+                  'Escada de tensões cravada! **0–5V DC** (sensores), **2.5–2.7V DC** (comunicação), **0/12V DC** (`EXVA`), **0/220V AC** (solenoides) — zero erro de escala no multímetro!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Todos os 39 pontos mostram apenas códigos de erro passados.',
+              'Sensores: 12V DC | Comunicação: 24V AC | Drive EXVA: 220V AC | Solenoides: 0–5V DC.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
                 emocao: 'alerta',
                 texto:
-                  'O histórico dos últimos 10 erros fica no menu `n31`! O Spot Check (`0` a `39`) mostra telemetria viva em tempo real.',
+                  'Misturou tudo! Sensores são **0–5V DC**, comunicação **2.5–2.7V DC**, `EXVA` **0/12V DC** e solenoides **0/220V AC** (cuidado com a escala AC!).',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              '#8 mostra o endereço IP do prédio e #28 mostra a temperatura da água gelada.',
+              'Todas as 24 portas CN da Main PCB trabalham em 0–5V DC seguros, ficando os 220V AC restritos ao módulo inverter na camada inferior.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
                 emocao: 'alerta',
                 texto:
-                  '`#8` é a temperatura `T3` do condensador e `#28` é o número de evaporadoras comunicando no barramento!',
+                  'A Main PCB recebe **220V/380V AC** em `CN30` e chaveia **220V AC** nas solenoides (`CN41/43/46`) e no aquecedor de cárter (`CN66/67`)!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Para ler o Spot Check é obrigatório pressionar SW6 (RESET) por 10 segundos.',
+              'Sensores e Comunicação: 0–12V DC | EXVA e Solenoides: 485–645V DC vindos do barramento interno.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'serio',
+                emocao: 'ironico',
                 texto:
-                  '`SW6` reinicia a placa! Para navegar no Spot Check basta usar `SW3` (UP) e `SW4` (DOWN).',
+                  'Jogar 540V DC numa bobina de `EXVA` (**12V DC**) ou solenoide (**220V AC**) virava fogos de artifício instantâneos!',
               },
             ],
           },
@@ -1468,61 +1469,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'p5-q3',
         enunciado:
-          'Durante uma manutenção preventiva no inverno ou meia-estação (Tópico 05-02), todas as salas estão frias e os compressores não partem pelo controle remoto normal. Qual código do Menu de Serviço força o resfriamento contínuo (`Forced Cooling`) ignorando o setpoint das salas?',
+          'Navegando pelos menus da Main PCB (segurando `SW5 MENU` por 5s, Tópico 05-01), qual combinação descreve sem erro as funções `n26`, `n27`, `n31` e `n41–n47`?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Menu n12 (dentro do grupo n1): força todas as unidades internas a operarem em resfriamento com setpoint de 17°C e ventilador em alta.',
-            correta: true,
+              'n26 = Vacuum mode por 8h; n27 = Backup run por 4 dias; n31 = Factory reset; n41–n47 = modos silenciosos noturnos.',
+            correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'animado',
+                emocao: 'bem-humorado',
                 texto:
-                  'Ferramenta indispensável de comissionamento! O menu `n12` crava **Forced Cooling** a **17°C** em todas as evaporadoras para estabilizar leituras de pressão.',
+                  'Trocou quase todos! `n26` = **Backup run** (4 dias), `n27` = **Vacuum mode** (`R006`, 8h), `n31` = **10 últimos erros** (reset de fábrica é `n34`) e `n41–n47` = **Power Limitation**!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Menu n11: ativa o ciclo de degelo reverso da condensadora.',
+              'n27 (Vacuum mode) pode ser ligado em operação normal com gás para forçar resfriamento máximo nas salas mais quentes.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
                 emocao: 'alerta',
                 texto:
-                  'Embora `n11` conste na arquitetura de firmware como Defrost, lembre-se de que a linha TVR Pro CO é Somente Frio; o teste de refrigeração forçada é o `n12`!',
+                  'Risco severo de golpe de líquido! `n27` (`R006`) abre TODAS as solenoides e EXVs ao máximo — uso EXCLUSIVO em manutenção de vácuo ou pressurização!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Menu n32: apaga o histórico de erros da memória EEPROM.',
-            correta: false,
+              'n26 = Backup run de emergência até 4 dias (só 18–30HP); n27 = Vacuum mode (display R006, 8h, só manutenção); n31 = últimos 10 erros; n41–n47 = Power Limitation (100% até 40%).',
+            correta: true,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'serio',
+                emocao: 'animado',
                 texto:
-                  '`n32` limpa o histórico de falhas, mas não dá partida forçada nos compressores.',
+                  'Menu hierárquico na ponta dos dedos! `n26` (4 dias em **18–30HP**), `n27` (`R006` só vácuo/pressurização), `n31` (caixa-preta de **10 erros**) e `n41–n47` (**100%–40%**)!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Menu n45: reduz o ruído noturno para 47 dB(A).',
+              'n26 opera indefinidamente em qualquer modelo (8 a 30HP) sem necessidade de programar troca do compressor danificado.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'alerta',
+                emocao: 'serio',
                 texto:
-                  '`n41` a `n46` são os modos silenciosos (Silent Mode); para forçar resfriamento usamos o `n12`.',
+                  '`n26` (Backup run) só existe nos dual compressor (**18–30HP**) e para automaticamente após **4 dias** — é socorro temporário enquanto o reparo é programado!',
               },
             ],
           },
@@ -1531,61 +1532,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'p5-q4',
         enunciado:
-          'Precisamos recolher o refrigerante para substituir uma válvula ou reparar um trecho de tubulação (Tópico 05-02). Quais são os códigos da família `n2` na placa principal e para que servem?',
+          'Com o sistema rodando há mais de 1 hora, você aperta `SW4` (DOWN) fora do menu para ler o **System Check** (Tópico 05-01). No display aparecem `DSP1=21` → `DSP2=120`, `DSP1=22` → `DSP2=28` e `DSP1=37` → `DSP2=0`. O que você acabou de ler?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'n21 = Pump Down (recolhimento de refrigerante para as condensadoras); n22 = Vacuum Mode (abre todas as EXVs e solenoides para evacuação completa com bomba de vácuo); n23 = Pipe Check; n24 = Air Discharge.',
-            correta: true,
+              'EXVA em 120 steps, pressão Pc = 28 MPa e falta crítica de refrigerante (0 = vazio).',
+            correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'animado',
+                emocao: 'rindo',
                 texto:
-                  'Na ponta da língua! `n22` abre todas as válvulas eletrônicas para o vácuo não encontrar portão fechado, e `n21` auxilia no recolhimento!',
+                  '28 MPa explodia a tubulação de cobre! Esqueceu os fatores de conversão: `DSP1=21` multiplica por **4** (`480 steps`), `DSP1=22` multiplica por **0.1** (`2.8 MPa`) e `DSP1=37 = 0` significa carga **Normal**!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'n21 a n24 servem para alterar a tensão da máquina de 380V para 220V.',
-            correta: false,
+              'EXVA em 480 steps (120 × 4), pressão de descarga Pc = 2.8 MPa (28 × 0.1) e quantidade de refrigerante Normal (0 em escala 0–5).',
+            correta: true,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'alerta',
+                quem: 'bia',
+                emocao: 'animado',
                 texto:
-                  'A alimentação é fixa em **380V 3Ph**! O grupo `n2` é exclusivo para operações de engenharia frigorífica (Pump Down, Vácuo e Teste de Tubulação).',
+                  'Tradutor fluente do System Check! `DSP1=21` (**× 4** = **480 steps**), `DSP1=22` (**× 0.1** = **2.8 MPa**) e `DSP1=37 = 0` (**Normal**; 5 seria criticamente insuficiente)!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Durante o vácuo da instalação, não é necessário ativar o menu n22 porque as EXVs já vêm abertas sem energia.',
+              'Temperatura ambiente T4 = 120°C, descarga = 28°C e último código de erro = 0.',
             correta: false,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'alerta',
+                quem: 'simon',
+                emocao: 'didatico',
                 texto:
-                  'Se alguma EXV ou solenoide estiver fechada, parte do circuito fica com ar preso! O modo `n22` garante abertura total das válvulas para um vácuo perfeito.',
+                  '`T4` é `DSP1=13`, descargas são `14/15` e último erro é `DSP1=40` (`--` se limpo). `21` é **EXVA (×4)**, `22` é **Pc (×0.1)** e `37` é **carga de refrigerante**!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'O menu n21 apaga os endereços das evaporadoras.',
+              'EXVA em 30 steps (120 ÷ 4), pressão Pc = 0.28 MPa e refrigerante em excesso crítico.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
                 emocao: 'serio',
                 texto:
-                  'Quem gerencia endereços e travamento de modo é o grupo `n5` (`n51`/`n52`) e o grupo `n3`.',
+                  'Multiplique (não divida!) por 4 na `EXVA` (`120 × 4 = 480 steps`), multiplique por `0.1` na pressão (`2.8 MPa`), e `0` no `DSP1=37` indica carga **Normal**!',
               },
             ],
           },
@@ -1594,61 +1595,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'p5-q5',
         enunciado:
-          'Um hospital vizinho solicitou redução do nível de pressão sonora das condensadoras durante a madrugada (Tópico 05-02). Como funcionam os submenus do grupo `n4` (Silent Mode) e como consultar os últimos 10 códigos de erro armazenados?',
+          'Você substitui o Módulo Inverter do lado direito (`BP2`) numa condensadora `18–30HP` (Tópico 05-02). Qual combinação de dial switch `S7`/`SW1`, LEDs e identificação do cabo evita conflito na partida?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Os códigos n41 a n46 configuram os modos silenciosos (noturno automático 8h/10h, Silent, Super Silent até 47 dB(A) e limites de potência), enquanto o código n31 exibe os últimos 10 erros na memória.',
-            correta: true,
+              'Manter S7 no default de fábrica (0), conectar qualquer um dos dois chicotes U/V/W e conferir LED1 piscando + LED2 aceso como sinal de operação normal.',
+            correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'animado',
+                emocao: 'alerta',
                 texto:
-                  'Show de bola! Grupo `n4` (`n41`–`n46`) doma o ruído até **47 dB(A)** no Super Silent, e `n31` puxa a caixa-preta dos últimos **10 erros**!',
+                  'Três erros fatais! Direita (`BP2`) pede **`S7 = 1`**, o cabo do Comp B tem uma **marca (belt) extra** (nunca troque A com B!) e `LED1` piscando + `LED2` ON é **ERRO**!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Para reduzir o ruído deve-se desligar um dos dois motores de ventilador tirando o conector da placa.',
+              'Ajustar S7 conforme a etiqueta da placa velha mesmo que ela tivesse vindo do lado esquerdo, pois o endereço acompanha o número de série da placa.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'alerta',
+                emocao: 'didatico',
                 texto:
-                  'Desconectar o ventilador dispara imediatamente o erro `xP9`/`xH9`! O controle acústico deve ser feito via firmware no menu `n4`.',
+                  'A regra do manual é clara: configure `S7` e `SW1` pela **posição física** (A = esquerda = `0`, B = direita = `1`), jamais copiando no escuro de um módulo deslocado!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'O histórico de erros é consultado no menu n14 e apagado desconectando o sensor T4.',
-            correta: false,
+              'Ajustar S7 = 1 (posição física direita → BP2; SW1 segue a mesma lógica para FAN1/FAN2), conferir o belt (faixa extra) no cabo do Comp B e validar LED1 ON fixo + LED2 OFF como operação normal.',
+            correta: true,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'serio',
+                emocao: 'animado',
                 texto:
-                  '`n14` é retorno de óleo manual (Manual Oil Return)! O histórico de erros fica em `n31` e a limpeza em `n32`.',
+                  'Parte 5 dominada! **`S7`/`SW1`** pela posição física (`0`=A, `1`=B), **`belt`** no chicote do Comp B e **`LED1` fixo + `LED2` OFF** confirmando operação sadia!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'A placa principal só armazena 1 erro por vez e o apaga após 5 minutos.',
+              'No chassi 18–30HP os dois compressores compartilham um único reator e o cabo do Compressor A é o que carrega a marca (belt) extra.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'alerta',
+                emocao: 'serio',
                 texto:
-                  'A memória não-volátil guarda os últimos **10 erros** em fila (`n31`) mesmo que falte energia!',
+                  'No **18–30HP** há **2 reatores** (`RA,A` + `RA,B`), 2 módulos inverter, 2 fan modules, porta USB de upgrade — e o **belt extra** identifica o **Compressor B**!',
               },
             ],
           },
@@ -1657,77 +1658,77 @@ export const DESAFIOS_MODULO = [
     ],
   },
 
-  // ── PARTE 6: TROUBLESHOOTING AVANÇADO (06-01, 06-02, 06-03, 06-04) ──────
+  // ── PARTE 6: DIAGNÓSTICO E TROUBLESHOOTING AVANÇADO (06-01 a 06-04) ─────
   {
     cursoId: 'tvr-pro-co-380v',
     moduloId: 'parte-06',
-    titulo: 'Desafio da Rodada · Parte 6: Troubleshooting Completo, Códigos de Erro e Diagnóstico Avançado',
+    titulo: 'Desafio da Rodada · Parte 6: Troubleshooting Completo, Modo Diodo, P-Traps e Química',
     aulasCobertas: ['06-01', '06-02', '06-03', '06-04'],
     contextoInicial:
-      'O desafio final do curso! Cinco cenários reais de diagnóstico avançado cobrindo códigos E/H/P/xL, medições ôhmicas e de tensão DC, curvas NTC (10 kΩ vs 55 kΩ), óleo PVE FV50S e teste de diodo da ponte IGBT.',
+      'O desafio Faixa-Preta da Academia! Cinco cenários integrando RS-485 sem ground loop, multímetro e flashes do LED1, NTCs e óleo FV50S, IPM em Modo Diodo + Megger e a química do Copper Plating.',
     falaSucesso:
-      'Formatura com honras de Especialista TVR Pro CO 380V! Você domina todos os fluxogramas de diagnóstico, testes elétricos de bancada e procedimentos de substituição de compressores.',
+      'Formatura Faixa-Preta em TVR Pro CO 380V! Você domina do osciloscópio no RS-485 e contagem de flashes do LED1 até o modo diodo do IPM, P-traps a 1.500 FPM e vácuo de 500 mícrons.',
     falaReforco:
-      'Revise os guias de bolso da Parte 6: confira a contagem de flashes do LED1 para xH4, as leituras NTC a 25°C (10 kΩ e 55 kΩ), a queda de diodo do IGBT (0.35-0.70V) e o Megger (≥ 50 MΩ novo / ≥ 2 MΩ usado).',
+      'Revise a Parte 6: aterramento single-ended do shield (≈60Ω), flashes do LED1 (8–17), NTC 10 kΩ vs 55 kΩ, FV50S (4/5/6/9L), modo diodo 0,35–0,70V, Megger > 100 MΩ e vácuo 500 microns.',
     questoes: [
       {
         id: 'p6-q1',
         enunciado:
-          'Ao chegar em uma ocorrência com código `E2` no display da condensadora Master (Tópico 06-01), você mede com o multímetro os bornes `P` e `Q` do bloco terminal. Quais leituras indicam um barramento RS-485 saudável e qual é a causa mais provável se a tensão DC oscilar próximo de 0V?',
+          'Um prédio novo trava todo dia em `E2` (comunicação ODU ↔ IDUs). O instalador usou cabo 3 vias blindado em daisy chain (< 1200m), mas aterrou a malha (shield) na ODU E em todas as evaporadoras (Tópicos 06-01 e 06-04). Qual o diagnóstico e o padrão saudável?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Resistência de 120 Ω (desenergizado, com o terminador na última IDU) e tensão DC pulsante entre 1,5V e 4,5V DC (energizado); leitura em 0V indica curto-circuito no cabo PQE ou transceptor RS-485 em curto.',
-            correta: true,
+              'Aterrar o shield nas duas pontas melhora a blindagem; o erro E2 exige apenas trocar a Main PCB e medir 0 Ω entre P e Q.',
+            correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'animado',
+                emocao: 'alerta',
                 texto:
-                  'Diagnóstico de sniper! **120 Ω** no ohmímetro e **1,5V a 4,5V DC** pulsando no voltímetro provam integridade física e tráfego ativo no barramento `PQE`!',
+                  'Aterrar nas duas pontas cria **ground loop** (corrente parasita derrubando o sinal!), e `0 Ω` entre P e Q é curto fechado!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Tensão de 380V AC entre P e Q e resistência de 0 Ω.',
-            correta: false,
+              'Ground loop pelo aterramento duplo do shield! Solução: aterramento Single-Ended (shield aterrado SÓ na ODU master, flutuando nas IDUs), separação de 5–30 cm da força (cruzando só a 90°), R(P↔Q) ≈ 60Ω (2× 120Ω) e P/Q→E = ∞.',
+            correta: true,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'alerta',
+                quem: 'simon',
+                emocao: 'animado',
                 texto:
-                  '**0 Ω** é curto-circuito total no par trançado e **380V AC** destruiria todas as placas da rede!',
+                  'Sniper de RS-485! **Single-ended só na ODU**, longe da força (**5–30 cm** / 90°), **≈60Ω** com dois terminadores **120Ω** (ou 120Ω numa ponta só) e **P/Q→E = ∞**!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'O código E2 indica falta de gás R-410A e deve ser resolvido adicionando 5 kg de fluido.',
+              'O cabo precisa ser refeito em topologia estrela a partir de uma caixa central para encurtar o caminho e eliminar o ruído de modo comum.',
             correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'serio',
+                quem: 'bia',
+                emocao: 'ironico',
                 texto:
-                  '`E2` é falha de comunicação entre a ODU Master e as unidades internas (`PQE`); falta de gás gera `P2`/`H5` ou `P4`/`H6`!',
+                  'Derivação em estrela ou "T" é PROIBIDA no RS-485 — cria reflexões destrutivas (ringing no osciloscópio) e piora o `E2`!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Resistência de 55 kΩ entre P e Q a 25°C.',
+              'O código E2 indica tensão de fase abaixo de 165V na alimentação principal da condensadora.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'alerta',
+                emocao: 'didatico',
                 texto:
-                  '**55 kΩ** a 25°C é a resistência do sensor NTC de descarga (`T7C1`/`T7C2`), não do barramento de comunicação!',
+                  'Tensão anormal (`< 165V` dispara / `> 180V` recupera) é **`E5`**! `E2` é comunicação ODU Master ↔ IDUs (`P/Q/E`).',
               },
             ],
           },
@@ -1736,61 +1737,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'p6-q2',
         enunciado:
-          'Durante a investigação dos códigos `E5`, `XF6` e `xH4` na bancada elétrica (Tópico 06-02), quais são os valores normais de referência para: (1) tensão fase-neutro A-N/B-N/C-N, (2) resistência das bobinas do compressor U-V-W, e (3) resistência entre qualquer par dos 5 fios da bobina da EXV?',
+          'Na bancada de troubleshooting dos códigos `E5`, `xE9`, `XF6` e `xH4` (Tópico 06-02), qual conjunto de referências e procedimentos está 100% correto?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Tensão fase-neutro = 198-242V AC; bobinas do compressor (U-V, V-W, U-W) = 0,7 a 1,5 Ω; bobina da EXV (5 fios, par a par) = 40 a 50 Ω.',
+              'Fases E5 = 198–242V; bobinas do compressor = 0,7–1,5 Ω (terra ∞); EXV 5 fios (CN70) = 40–50 Ω par a par; evitar xE9 esperando o display apagar totalmente; e no xH4 ler n31 + contar flashes do LED1 (8=xL0 até 17=xL9).',
             correta: true,
             feedback: [
               {
                 quem: 'bia',
                 emocao: 'animado',
                 texto:
-                  'Trio de ouro gravado na memória! **198-242V** nas fases, **0,7–1,5 Ω** no compressor e **40–50 Ω** na bobina da `EXV`!',
+                  'Bancada elétrica gabaritada! **198–242V**, compressor **0,7–1,5 Ω**, EXV **40–50 Ω**, paciência pro display apagar (**`xE9`**) e **flashes do LED1 (8–17)** antes de condenar placa em **`xH4`**!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Tensão fase-neutro = 110V AC; compressor = 45 Ω; bobina da EXV = 0,7 Ω.',
+              'Compressor = 40–50 Ω; EXV = 0,7–1,5 Ω; religar o disjuntor imediatamente resolve xE9; e xH4 significa troca direta do módulo inverter sem checar n31.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'alerta',
+                emocao: 'rindo',
                 texto:
-                  'Você inverteu o compressor com a EXV! O compressor mede **0,7–1,5 Ω** e a bobina da EXV mede **40–50 Ω**.',
+                  'Inverteu o compressor com a EXV, provocou `xE9` religando com o display aceso e ainda trocou placa boa sem olhar o guarda-chuva `xH4` (`n31` + flashes)!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Quando ocorre o erro xE9 (EEPROM mismatch), deve-se religar o disjuntor 5 vezes seguidas em menos de 2 segundos.',
+              'No módulo inverter, LED2 aceso fixo + LED1 piscando 9 vezes indica operação normal de baixa carga no compressor A.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
                 emocao: 'alerta',
                 texto:
-                  'Religar rápido demais é exatamente o que CAUSA o erro `xE9`! Você deve desligar e aguardar o display apagar completamente antes de religar.',
+                  'Normal é `LED2` apagado + `LED1` aceso fixo! `LED2` aceso + **9 flashes** no `LED1` denuncia **`xL1`** (baixa tensão no barramento DC)!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Se o LED2 estiver aceso fixo e o LED1 piscar 8 a 17 vezes, significa operação 100% normal.',
+              'Ao reconectar a bobina da EXV em CN70, o código XF6 desaparece sozinho sem restart manual, e xF1 tolera barramento DC de até 900V.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
                 emocao: 'serio',
                 texto:
-                  'Operação normal é `LED2` apagado + `LED1` aceso fixo! `LED2` aceso + `LED1` piscando indica falha `xL0` a `xL9` conforme o número de flashes.',
+                  'Ao reconectar a EXV, `F6` pisca exigindo **restart manual**, e o barramento DC (`xF1`) tem faixa **350–700V**!',
               },
             ],
           },
@@ -1799,61 +1800,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'p6-q3',
         enunciado:
-          'Você está diagnosticando sensores termistores NTC e um código `PP` em uma condensadora de 26 HP (Tópico 06-03). Qual é a resistência nominal a 25°C das duas famílias de sensores NTC da máquina e o que significa o código `PP`?',
+          'Você mede sensores NTC a 25°C, investiga um alarme `PP` e drena óleo PRETO de um compressor queimado numa `24–30HP` (Tópico 06-03). Qual conduta técnica fecha 100% com o manual?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'A 25°C, os sensores de ambiente/trocador (T3/T4/T6A/T6B) medem ~10 kΩ e os sensores de descarga do compressor (T7C1/2) medem ~55 kΩ; já o código PP alerta para superheat de descarga insuficiente (≤ 0°C por 20 min ou ≤ 5°C por 60 min, risco de golpe de líquido).',
-            correta: true,
+              'Todos os NTCs medem ~10 kΩ a 25°C; PP indica alta pressão > 4,3 MPa; basta trocar só o compressor queimado completando com 4L de óleo POE genérico.',
+            correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'animado',
+                emocao: 'alerta',
                 texto:
-                  'Precisão cirúrgica! **~10 kΩ** nos sensores de trocador/ambiente, **~55 kΩ** no topo do compressor a **25°C**, e `PP` protegendo contra retorno de líquido!',
+                  'Quatro erros perigosos! Descarga mede **~55 kΩ** a 25°C, `PP` é **superheat insuficiente**, óleo preto exige limpar tudo + trocar separador/acumulador e `24–30HP` usa **9L de FV50S exclusivo**!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Todos os sensores NTC da máquina medem 10 kΩ a 25°C e podem ser trocados entre si livremente.',
+              'A 25°C: ambiente/trocador ~55 kΩ e descarga ~10 kΩ; PP indica velocidade baixa do fan (escalando 10× para xH9); óleo escuro exige trocar só o filtro secador com 6L de FV50S.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'alerta',
+                emocao: 'didatico',
                 texto:
-                  'Jamais intercambie! Colocar um sensor de **10 kΩ** no lugar do sensor de descarga (**55 kΩ** a 25°C) engana a placa em dezenas de graus!',
+                  'Inverteu os NTCs (**ambiente ~10 kΩ**, **descarga ~55 kΩ**), confundiu `PP` com `xP9→xH9`, e `24–30HP` leva **9L de FV50S** com troca de separadores e acumuladores!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'O código PP indica excesso de óleo mineral e exige drenar todo o fluido sem usar bomba de vácuo.',
-            correta: false,
+              'A 25°C: ambiente/trocador ~10 kΩ e topo/descarga ~55 kΩ; PP alerta superheat insuficiente (≤ 0°C/20 min ou ≤ 5°C/60 min, risco de líquido); óleo escuro obriga limpar todos os compressores, trocar separadores/acumuladores/filtros e usar só FV50S (9L na 24–30HP).',
+            correta: true,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'serio',
+                emocao: 'animado',
                 texto:
-                  'O óleo exclusivo é o sintético PVE **FV50S**, e o código `PP` indica superaquecimento insuficiente (retorno de refrigerante líquido ao compressor).',
+                  'Protocolo cirúrgico! **10 kΩ** vs **55 kΩ** a **25°C**, **`PP`** protegendo contra líquido e limpeza sistêmica completa + **FV50S** exclusivo (`4L`/`5L`/`6L`/`9L`)!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'No chassi de 24-30 HP, a carga de referência de óleo FV50S na substituição é de apenas 0,5 litro.',
+              'Se o óleo do compressor queimado saiu escuro mas o segundo compressor ainda gira, não é preciso verificar o óleo do outro compressor nem abrir o separador.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
                 emocao: 'alerta',
                 texto:
-                  'Pela tabela do procedimento de substituição, os volumes de referência de **FV50S** são: **4L** (8-12HP), **5L** (14-16HP), **6L** (18-22HP) e **9L** (24-30HP)!',
+                  'Eles compartilham o mesmo circuito! Óleo preto contamina o sistema inteiro — pular a inspeção dos demais compressores e a troca de separadores/acumuladores mata o compressor novo em semanas.',
               },
             ],
           },
@@ -1862,61 +1863,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'p6-q4',
         enunciado:
-          'Para decidir se um erro `xH4(xL0)` foi causado pelo módulo inverter (ponte IGBT/IPM) ou pelo compressor (Tópico 06-04), você executa o teste dos 6 diodos no módulo desenergizado e o teste de Megger (500V DC) no compressor. Quais leituras aprovam o módulo IGBT e o compressor?',
+          'Para isolar com certeza se um erro `xL0` veio do IPM/Retificador ou do compressor (Tópico 06-04), qual sequência de segurança, escala de medição e valores de aprovação são obrigatórios?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'No modo diodo, os 6 diodos da ponte IGBT (P-U/V/W e N-U/V/W) devem apresentar queda de tensão direta entre 0,35V e 0,70V (e OL no sentido reverso); no Megger 500V DC, a isolação para a carcaça deve ser ≥ 50 MΩ (compressor novo) ou ≥ 2 MΩ (em operação, sendo < 0,5 MΩ condenação imediata).',
-            correta: true,
+              'Esperar 2 minutos, deixar U/V/W conectados para testar o conjunto em Ohms (~100 Ω normal) e aplicar o Megger 500V nos bornes P e N do IPM.',
+            correta: false,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'animado',
+                quem: 'simon',
+                emocao: 'alerta',
                 texto:
-                  'Laudo técnico irretocável! **0,35–0,70V** nos 6 diodos do IPM e **≥ 50 MΩ** (novo) / **≥ 2 MΩ** (usado) no Megger 500V DC separam placa boa de compressor em fuga!',
+                  'Nunca aplique Megger no IPM, nunca teste semicondutor em Ohms com U/V/W presos e aguarde **15 minutos** (**450–650V DC**) conferindo `V(P,N)` zerado!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Deve-se aplicar o Megger de 500V DC diretamente nos pinos do módulo inverter para testar os IGBTs.',
-            correta: false,
+              'Desligar trifásico, aguardar mínimo 15 min (450–650V DC), desconectar U/V/W, testar Retificador (12 medições) e IPM (8 medições) em MODO DIODO (0,35–0,70V direto / OL reverso; P→N IPM 0,7–1,2V) e testar compressor no Megger 500V (> 100 MΩ, mín. ≥ 100 kΩ).',
+            correta: true,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'alerta',
+                quem: 'bia',
+                emocao: 'animado',
                 texto:
-                  'JAMAIS aplique o Megger no módulo inverter ou nas placas eletrônicas! Os **500V DC** do megômetro perfuram os semicondutores instantaneamente; o Megger é exclusivo para os bornes do compressor desconectado!',
+                  'Laudo à prova de erro! **15 min**, **U/V/W soltos**, **Modo Diodo (`0,35–0,70V` / `OL`)** e **Megger 500V só no compressor (`> 100 MΩ`, mín. `≥ 100 kΩ`)**!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'No teste de diodo do IPM, leitura de 0,00V nos dois sentidos indica que o IGBT está em perfeito estado.',
+              'Curto-circuitar P e N com chave de fenda para zerar os 450–650V DC rápido e aceitar 0,00V em modo diodo no IPM como indicação de baixa resistência saudável.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
                 emocao: 'alerta',
                 texto:
-                  '**0,00V** nos dois sentidos significa junção IGBT em curto-circuito total! O valor saudável em condução direta é de **0,35V a 0,70V**.',
+                  'Curto direto em `P-N` explode arco voltaico (use espera de 15 min ou resistor `10kΩ/10W` se necessário), e **0V (bip)** no modo diodo condena o IPM em curto!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Se o Megger do compressor indicar 0,1 MΩ, basta trocar o fusível da placa principal.',
+              'Testar IPM apenas com o multímetro na escala de tensão AC com a condensadora em standby e aprovar qualquer isolação do compressor acima de 10 kΩ.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
                 emocao: 'serio',
                 texto:
-                  'Isolação abaixo de **0,5 MΩ** condena o compressor por falha de isolamento à massa; ligar um módulo novo ali queimaria o IPM na primeira partida!',
+                  'Teste de diodo é SEMPRE desenergizado após descarga total, e isolação abaixo de **100 kΩ** no Megger 500V já condena o compressor à substituição!',
               },
             ],
           },
@@ -1925,61 +1926,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'p6-q5',
         enunciado:
-          'Ao testar um transdutor de pressão ratiométrico de 3 fios (5V DC, GND e Sinal) e manusear o óleo lubrificante original da máquina (Tópico 06-04), qual é a faixa linear de tensão de saída do transdutor e qual é a característica química crítica do óleo `FV50S`?',
+          'Fechando as 4 colunas do diagnóstico avançado (Tópico 06-04), por que P-traps em risers verticais e vácuo de 500 mícrons continuam inegociáveis mesmo com Oil Return automático (124 Hz) e óleo PVE (`FV50S`)?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'O transdutor alimentado em 5V DC entrega saída linear de 0,5V a 4,5V DC proporcional à pressão (< 0,3V ou > 4,7V indica falha de cabo/sensor), e o óleo FV50S é um PVE (Polivinil Éter) altamente higroscópico que não sofre hidrólise ácida mas exige exposição ao ar menor que 15 minutos e jamais pode ser misturado com óleo POE ou mineral.',
-            correta: true,
+              'Como o surge de 124 Hz já limpa qualquer riser vertical e o óleo PVE resiste à hidrólise ácida, tanto os P-traps intermediários quanto o vacuômetro abaixo de 500 mícrons são apenas opcionais de luxo.',
+            correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'animado',
+                emocao: 'alerta',
                 texto:
-                  'Fechou o curso com nota 1000! Transdutor linear **0,5–4,5V DC** (alimentado em **5V DC**) e óleo **PVE FV50S** puro e protegido contra umidade (< **15 min** aberto)!',
+                  'Os dois maiores mitos de obra VRF! 124 Hz **NÃO substitui P-trap**, e mesmo o PVE não impede o **R410A** de decompor acima de **250°C** gerando ácido `HF` e Copper Plating!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'O transdutor trabalha com saída de 220V AC e o óleo FV50S pode ser completado com óleo mineral 3GS.',
+              'P-traps servem apenas na linha de líquido a cada 30m, e o Copper Plating só ocorre em sistemas antigos com óleo POE, nunca em sistemas com óleo FV50S.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'alerta',
+                emocao: 'didatico',
                 texto:
-                  'Misturar óleo mineral ou POE no **PVE FV50S** destrói a lubricidade e entope as válvulas EXV! E o transdutor opera em **5V DC** com sinal de **0,5V a 4,5V DC**.',
+                  'P-trap vai no **riser de sucção** (base + cada **10m**, velocidade ≥ **1.500 FPM**), e o **Copper Plating** ocorre tanto por hidrólise do POE quanto por pirólise do R410A (> **250°C** → `HF`) no PVE!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Uma lata de óleo FV50S aberta há 3 dias na caçamba da caminhonete pode ser usada normalmente sem evacuação.',
+              'Porque o surge de 124 Hz só funciona em máquinas abaixo de 16HP e o vácuo serve apenas para testar a vedação das válvulas stop valves.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
                 emocao: 'serio',
                 texto:
-                  'O óleo **PVE FV50S** é extremamente higroscópico! Lata exposta à umidade do ar além do limite de **15 minutos** satura de água e deve ser descartada.',
+                  'A causa #1 de morte prematura de compressor VRF é evacuação ruim (ar/umidade pela Lei de Dalton elevam descarga até pirólise), e oil logging sem P-trap atinge qualquer porte!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Se o pino de sinal do transdutor medir 0,0V ou 5,0V cravados, significa que a pressão está exatamente na metade da escala.',
-            correta: false,
+              'Porque 124 Hz não substitui P-trap na base e a cada 10m no riser de sucção (mín. 1.500 FPM contra oil logging → P4/H6); e sem vácuo ≤ 500 microns (30 min), ar/umidade elevam a descarga > 250°C, geram HF da pirólise do R410A e reação galvânica de Copper Plating (+0,34V / −0,44V) nos scrolls.',
+            correta: true,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'alerta',
+                quem: 'simon',
+                emocao: 'animado',
                 texto:
-                  'As margens abaixo de **0,3V** e acima de **4,7V** são zonas de diagnóstico de falha (cabo rompido ou curto com 5V/GND)!',
+                  'FAIXA-PRETA FORMADO COM HONRAS! **1.500 FPM + P-traps** contra oil logging e **500 microns (30 min)** contra pirólise > **250°C (`HF`)** e **Copper Plating** — a natureza nunca engana quem domina os primeiros princípios!',
               },
             ],
           },

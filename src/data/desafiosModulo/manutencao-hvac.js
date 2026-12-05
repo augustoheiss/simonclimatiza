@@ -1,78 +1,78 @@
 // src/data/desafiosModulo/manutencao-hvac.js
-// Boss Quizzes (Desafio da Rodada) — Manutenção Preventiva e Preditiva em HVAC
-// 5 questões integradoras por módulo, cobrindo os 8 módulos do curso.
+// "Desafios da Rodada" (Boss Quizzes integradores — Padrão C.A.F.É. v2) para o curso manutencao-hvac.
 
 export const DESAFIOS_MODULO = [
+  // ── MÓDULO 01 ─────────────────────────────────────────────────────────────
   {
     cursoId: 'manutencao-hvac',
     moduloId: 'mod-01',
     titulo: 'Desafio da Rodada · Módulo 01: Fundamentos, Normas e Segurança na Manutenção',
-    aulasCobertas: ['m01-01', 'm01-02', 'm01-03'],
+    aulasCobertas: ['apresentacao', 'm01-01', 'm01-02', 'm01-03'],
     contextoInicial:
-      'Bora passar a régua no Módulo 01! Aqui não tem espaço pra achismo jurídico nem pra imprudência na obra: vamos testar se você domina o custo da degradação energética, o arcabouço legal do PMOC e os protocolos vitais de segurança em campo.',
+      'Primeiro café da trilha de Manutenção! Cinco casos reais sobre Lei do PMOC (60.000 BTU/h = 5 TR), QAI (RE 09 / NBR 17037), sequência LOTO, segurança química A2L/HF e risco de Legionella.',
     falaSucesso:
-      'Aí sim! Fechou o Módulo 01 com autoridade técnica, respaldo normativo e zero risco na bancada.',
+      'Selo de Conformidade garantido! Você domina PMOC, limites reais de QAI, LOTO sem atalhos, primeiros socorros para HF e controle biológico contra Legionella.',
     falaReforco:
-      'Opa, faltou atenção nos detalhes normativos ou nos protocolos de vida! Revise os limites da ANVISA/ABNT e o procedimento LOTO antes de tentar de novo.',
+      'Revise os guardanapos do Módulo 01: teto legal de 60.000 BTU/h (5 TR), limites de fungos/CO₂, 6 passos do LOTO, gluconato de cálcio 2,5% para HF e faixa crítica da Legionella (25°C–45°C).',
     questoes: [
       {
         id: 'q1',
         enunciado:
-          'Um edifício comercial possui 45 Splitões de 5 TR (60.000 BTU/h) cada, distribuídos em três andares. O gestor alega que não precisa de PMOC porque nenhum aparelho individual atinge 60 TR. Qual é a orientação técnica e legal correta segundo a Lei Federal nº 13.589/2018?',
+          'Um prédio comercial possui 6 splits de 12.000 BTU/h cada (totalizando 72.000 BTU/h = 6 TR) em salas diferentes. O administrador alega dispensa de PMOC porque nenhum aparelho individual atinge 5 TR. Qual a orientação correta pela Lei nº 13.589/2018?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'O gestor está correto, pois a Lei 13.589/2018 exige PMOC apenas para centrais de água gelada (Chillers) com capacidade unitária igual ou superior a 60 TR.',
+              'O administrador tem razão, pois a Lei 13.589/2018 aplica-se apenas a equipamentos unitários ≥ 5 TR ou centrais de água gelada (Chillers).',
             correta: false,
             feedback: [
               {
-                quem: 'marta',
-                emocao: 'cobrando',
+                quem: 'bia',
+                emocao: 'alerta',
                 texto:
-                  'Erro grave! A lei soma a capacidade térmica instalada de todos os equipamentos da edificação, independentemente de serem splits individuais ou chiller central.',
+                  'Interpretação clássica errada! A lei e a Portaria 3.523/GM consideram a **soma total das capacidades térmicas** instaladas no edifício, não máquinas isoladas.',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'A soma das capacidades instaladas totaliza 225 TR (2.700.000 BTU/h), superando amplamente o limite de 60 TR (720.000 BTU/h); o PMOC com responsável técnico habilitado é estritamente obrigatório.',
+              'A soma instalada chega a 72.000 BTU/h (6 TR), superando o limite legal de 60.000 BTU/h (5 TR); o PMOC com responsável técnico habilitado (ART/TRT) é obrigatório.',
             correta: true,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'aprovando',
+                quem: 'simon',
+                emocao: 'animado',
                 texto:
-                  'Cravou! A Lei 13.589/2018 aplica-se a todos os edifícios de uso público e coletivo, e a obrigatoriedade de responsável técnico formal rege qualquer soma térmica instalada a partir de 60 TR.',
+                  'Lei na ponta da língua! Atingiu ou passou de **60.000 BTU/h (5 TR)** na soma do edifício de uso coletivo, o **PMOC** com responsável técnico é obrigatório!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'O PMOC só seria obrigatório se o edifício fosse hospitalar ou laboratório farmacêutico regido pela ABNT NBR 7256.',
+              'O PMOC só passa a ser obrigatório acima de 60 TR (720.000 BTU/h) ou em estabelecimentos assistenciais de saúde regidos pela NBR 7256.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'corrigindo',
+                emocao: 'ironico',
                 texto:
-                  'Negativo. A Lei 13.589/2018 abrange qualquer edifício de uso público e coletivo com ambientes climatizados artificialmente.',
+                  'Cuidado com a confusão de zero que derruba muita gente: o limite é **60.000 BTU/h (= 5 TR)**, e NÃO 60 TR!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Como os equipamentos são de expansão direta, basta guardar as notas fiscais de limpeza semestral sem necessidade de plano assinado ou ART/TRT.',
+              'Em expansão direta basta arquivar as notas fiscais das lavagens semestrais de filtros, sem plano assinado nem análise laboratorial de ar.',
             correta: false,
             feedback: [
               {
-                quem: 'marta',
-                emocao: 'duvida',
+                quem: 'bia',
+                emocao: 'serio',
                 texto:
-                  'Nota fiscal de limpeza avulsa não substitui o PMOC nem isenta o proprietário de autuação sanitária pela Lei nº 6.437/1977.',
+                  'Nota fiscal de limpeza não substitui PMOC! Acima de **5 TR** exigem-se plano formal, ART/TRT, registros periódicos e laudos semestrais de QAI.',
               },
             ],
           },
@@ -81,61 +81,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'q2',
         enunciado:
-          'Durante uma auditoria de Qualidade do Ar Interior (QAI) referenciada pela Resolução RE nº 09/2003 da ANVISA e pela ABNT NBR 17037, qual conjunto de parâmetros indica conformidade microbiológica e físico-química em um escritório comercial?',
+          'Numa auditoria de Qualidade do Ar Interior (RE nº 09/2003 da ANVISA e ABNT NBR 17037), qual conjunto de medições comprova conformidade em um escritório comercial?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Fungos viáveis ≤ 750 UFC/m³ com razão I/E ≤ 1,5; CO₂ ≤ 1.000 ppm (referência tradicional RE 09) ou ΔCO₂ ≤ 700 ppm acima do ar externo (NBR 17037); aerodispersoides ≤ 80 µg/m³.',
-            correta: true,
+              'Fungos viáveis ≤ 1.500 UFC/m³ com razão I/E ≤ 2,5; CO₂ ≤ 1.500 ppm; aerodispersoides ≤ 150 µg/m³.',
+            correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'aprovando',
+                emocao: 'alerta',
                 texto:
-                  'Perfeito! Você domina tanto os tetos clássicos da RE 09/2003 quanto a atualização diferencial de CO₂ da ABNT NBR 17037:2023.',
+                  'Limites frouxos demais! Pela **RE 09/2003**, fungos ficam em **≤ 750 UFC/m³** (`I/E ≤ 1,5`), CO₂ em **≤ 1.000 ppm** e aerodispersoides em **≤ 80 µg/m³**.',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Fungos viáveis até 2.500 UFC/m³ com razão I/E ≤ 3,0; CO₂ até 5.000 ppm; velocidade do ar de 1,5 m/s na zona de ocupação.',
+              'Temperatura entre 23°C e 26°C e umidade entre 40% e 65%, dispensando a contagem de fungos e CO₂ se os filtros MERV 8 estiverem novos.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'assustada',
+                emocao: 'serio',
                 texto:
-                  'Com 2.500 UFC/m³ e 5.000 ppm de CO₂ o prédio inteiro já estaria interditado pela Vigilância Sanitária!',
+                  'Conforto térmico não garante qualidade microbiológica nem renovação de ar! Análises semestrais de fungos, CO₂ e particulados continuam obrigatórias.',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Apenas a medição de temperatura de bulbo seco entre 18°C e 28°C dispensa as análises laboratoriais de fungos e CO₂.',
-            correta: false,
+              'Fungos viáveis ≤ 750 UFC/m³ com razão I/E ≤ 1,5; CO₂ ≤ 1.000 ppm (RE 09) ou ΔCO₂ ≤ 700 ppm acima do ar externo (NBR 17037); aerodispersoides ≤ 80 µg/m³.',
+            correta: true,
             feedback: [
               {
-                quem: 'marta',
-                emocao: 'cobrando',
+                quem: 'bia',
+                emocao: 'animado',
                 texto:
-                  'Conforto térmico não mede contaminação biológica nem renovação de ar exterior.',
+                  'Laudo de QAI gabaritado! **≤ 750 UFC/m³**, **I/E ≤ 1,5**, **CO₂ ≤ 1.000 ppm** (ou **ΔCO₂ ≤ 700 ppm**) e **≤ 80 µg/m³** de particulados.',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Razão I/E de fungos superior a 2,5 e presença livre de fungos patogênicos desde que a umidade relativa fique abaixo de 80%.',
+              'Fungos viáveis ≤ 750 UFC/m³ independentemente da razão I/E e presença tolerada de fungos patogênicos desde que a umidade relativa fique abaixo de 60%.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'corrigindo',
+                emocao: 'alerta',
                 texto:
-                  'A presença de fungos patogênicos ou toxigênicos é estritamente proibida (tolerância zero), e a razão I/E máxima é 1,5.',
+                  'A razão **I/E ≤ 1,5** é obrigatória (prova que não há fonte amplificadora interna) e fungos patogênicos/toxigênicos são inaceitáveis!',
               },
             ],
           },
@@ -144,61 +144,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'q3',
         enunciado:
-          'Antes de iniciar o reparo mecânico e elétrico de um Rooftop trifásico no telhado, qual é a sequência obrigatória do procedimento LOTO (Lockout/Tagout — NR-10 e NR-12)?',
+          'Antes de abrir o painel elétrico e mecânico de um Rooftop trifásico no telhado, qual sequência executa corretamente o procedimento LOTO (NR-10 / NR-12)?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Desligar apenas pelo controle remoto na parede, avisar o porteiro verbalmente e iniciar a desmontagem do contator.',
+              'Desligar a botoeira de comando na evaporadora, colocar aviso impresso na porta da casa de máquinas e iniciar a troca do contator com luva isolante.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'espantado',
+                emocao: 'alerta',
                 texto:
-                  'Controle remoto não secciona potência! Qualquer comando de automação ou falha de relé energiza a máquina na sua mão.',
+                  'Botoeira de comando não secciona força trifásica e papel na porta não impede religamento! Exige seccionadora física + cadeado individual + teste de tensão.',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Preparação, Desligamento, Isolamento na chave seccionadora, Aplicação de cadeado individual e etiqueta de identificação, Alívio de energias residuais (descarga de capacitores e pressões) e Verificação de Ausência de Tensão ("Teste antes de tocar").',
+              'Preparação, Desligamento, Isolamento na seccionadora, Cadeado individual e etiqueta, Alívio de energias residuais (capacitores/pressões) e Verificação de Ausência de Tensão ("Teste antes de tocar").',
             correta: true,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'aprovando',
+                emocao: 'animado',
                 texto:
-                  'Impecável! As 6 etapas do LOTO garantem que nem religamento acidental nem energia acumulada em capacitores causem acidentes fatais.',
+                  'Os 6 passos sagrados do **LOTO**! Só depois do cadeado pessoal, alívio de capacitores/pressões e teste real de tensão (T-T-T) é que a mão entra!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Colocar uma fita isolante prendendo o disjuntor aberto e testar se a carcaça dá choque com o dorso da mão.',
+              'Abrir o disjuntor geral, aplicar o cadeado compartilhado da equipe, iniciar o serviço e verificar ausência de tensão apenas se houver cabo solto.',
             correta: false,
             feedback: [
               {
-                quem: 'juninho',
-                emocao: 'assustado',
+                quem: 'bia',
+                emocao: 'alerta',
                 texto:
-                  'Fita isolante no disjuntor e teste no dedo é roleta-russa elétrica!',
+                  'Cadeado nunca é compartilhado (cada técnico põe o SEU!), e o teste de ausência de tensão + alívio de capacitores vêm SEMPRE antes do primeiro toque!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Retirar os fusíveis com o equipamento em funcionamento sob carga plena para economizar tempo de parada.',
+              'Isolar a chave seccionadora, descarregar os capacitores fechando curto direto nos bornes P-N com chave isolada e aplicar a etiqueta de bloqueio.',
             correta: false,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'cobrando',
+                quem: 'simon',
+                emocao: 'ironico',
                 texto:
-                  'Abrir fusível sob carga plena gera arco elétrico violento! Sempre desligue a carga antes de seccionar.',
+                  'Chave de fenda nos capacitores gera arco voltaico e explode a placa! Descarregue aguardando o tempo de descarga (ou resistor adequado) e confirme no multímetro.',
               },
             ],
           },
@@ -207,61 +207,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'q4',
         enunciado:
-          'Ao trabalhar com fluidos refrigerantes da classe A2L (levemente inflamáveis, como R-32 e R-454B) ou diante da decomposição térmica de HFCs sob chama aberta, quais cuidados específicos de segurança e primeiros socorros são indispensáveis?',
+          'Sobre trabalho com fluidos A2L (R-32, R-454B) e risco de decomposição térmica de fluidos fluorados sob chama aberta, qual conduta de segurança e emergência está correta?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Fluidos A2L exigem ferramentas certificadas A2L (antifaísca/motores brushless) e ventilação ativa; já a queima de fluidos fluorados forma ácido fluorídrico (HF) e fosgênio, exigindo gel de gluconato de cálcio a 2,5% no kit de emergência contra queimaduras químicas por HF.',
-            correta: true,
+              'Como os gases A2L e HFC são mais leves que o ar, basta manter exaustão no ponto mais alto do teto e usar recolhedora padrão com motor de escovas.',
+            correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'aprovando',
+                emocao: 'alerta',
                 texto:
-                  'Exato! O ácido fluorídrico penetra na pele e ataca o cálcio sanguíneo; o gel de gluconato de cálcio a 2,5% neutraliza o íon fluoreto imediatamente.',
+                  'A2L e HFC são **mais pesados que o ar** (acumulam no piso/poços!) e exigem recolhedora e bomba certificadas A2L (antifaísca/brushless).',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Fluidos A2L podem ser recolhidos com qualquer recolhedora comum com escovas faiscantes, e o ácido fluorídrico é neutralizado apenas com óleo mineral.',
+              'A decomposição térmica libera apenas vapor de CO₂ inofensivo; em caso de queimadura por jato líquido (frostbite), deve-se aquecer o local imediatamente com água bem quente.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'corrigindo',
+                emocao: 'alerta',
                 texto:
-                  'Recolhedoras comuns podem inflamar vazamentos A2L, e óleo mineral não neutraliza ácido fluorídrico!',
+                  'Chama em fluido fluorado gera **ácido fluorídrico (HF)** e fosgênio letais! E frostbite nunca leva água quente nem fricção — só água morna suave e atendimento médico.',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Por serem mais leves que o ar, os fluidos HFC e A2L sobem rapidamente para o teto, dispensando exaustão ao nível do piso em casas de máquinas subterrâneas.',
+              'Usar ventilação junto ao piso apenas para R-290 (A3), sendo dispensável em R-32 por ter velocidade de chama muito baixa.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'corrigindo',
+                emocao: 'serio',
                 texto:
-                  'Ao contrário! Os gases refrigerantes fluorados são mais pesados que o ar e acumulam-se rente ao piso, causando asfixia por deslocamento de oxigênio.',
+                  'R-32 continua sendo inflamável (A2L) e mais denso que o ar! Exige ventilação ativa, detecção de vazamento e ausência de fontes de ignição.',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Em caso de congelamento (frostbite) por jato de refrigerante líquido na pele, deve-se esfregar vigorosamente o local e aplicar água fervente.',
-            correta: false,
+              'A2L exige ferramentas antifaísca (brushless) e ventilação ativa; e contra ácido fluorídrico (HF) da queima de fluorados, o kit de emergência deve conter gel de gluconato de cálcio a 2,5%.',
+            correta: true,
             feedback: [
               {
-                quem: 'marta',
-                emocao: 'assustada',
+                quem: 'bia',
+                emocao: 'animado',
                 texto:
-                  'Jamais esfregue tecido congelado nem use água quente! O protocolo correto é irrigar suavemente com água morna corrente (37°C a 40°C).',
+                  'Preparação de elite! Ferramental **A2L**, ventilação ativa e **gluconato de cálcio a 2,5%** no kit contra queimadura química por **HF**!',
               },
             ],
           },
@@ -270,61 +270,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'q5',
         enunciado:
-          'Qual é a faixa crítica de temperatura da água estagnada que favorece a proliferação acelerada da bactéria Legionella pneumophila em torres de resfriamento e bandejas, e qual é a exigência de respirador para higienização dessas torres?',
+          'Qual a faixa crítica de temperatura da água que acelera a proliferação da bactéria *Legionella pneumophila* em torres de resfriamento e qual proteção respiratória é obrigatória na higienização?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Faixa crítica entre 25°C e 45°C; exige uso obrigatório de respirador purificador de ar com filtro mecânico classe PFF2/N95 ou PFF3 contra aerossóis contaminados.',
+              'Entre 25°C e 45°C; exige respirador purificador com filtro mecânico classe PFF2/N95 ou PFF3 contra inalação de aerossóis contaminados.',
             correta: true,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'aprovando',
+                emocao: 'animado',
                 texto:
-                  'Na mosca! Entre 25°C e 45°C a Legionella multiplica-se rapidamente em águas paradas com biofilme, e a inalação de aerossóis sem PFF2/PFF3 é altíssimo risco.',
+                  'Cravou a biologia e o EPI! Entre **25°C e 45°C** a *Legionella* multiplica rápido, e só **PFF2/N95** ou **PFF3** protege os pulmões contra névoa contaminada!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Faixa crítica abaixo de 5°C; exige apenas máscara cirúrgica descartável de tecido.',
+              'Entre 5°C e 15°C (água gelada de fan-coils); exige apenas máscara cirúrgica descartável de três camadas.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'corrigindo',
+                emocao: 'alerta',
                 texto:
-                  'Abaixo de 20°C a bactéria permanece dormente, e máscara cirúrgica comum não veda nem retém aerossóis finos.',
+                  'Abaixo de 20°C a *Legionella* fica dormente; o perigo explode entre **25°C e 45°C** (torres/bandejas mornas), e máscara cirúrgica não veda aerossol!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Faixa crítica acima de 70°C; não requer proteção respiratória porque o vapor esteriliza o ar.',
+              'Entre 55°C e 70°C; exige apenas óculos de proteção porque a bactéria se transmite só por ingestão acidental de água.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'corrigindo',
+                emocao: 'serio',
                 texto:
-                  'Acima de 60°C a Legionella morre; o perigo mora justamente na água morna entre 25°C e 45°C.',
+                  'Acima de 60°C a bactéria começa a morrer (desinfecção térmica)! A contaminação grave ocorre por **inalação de gotículas/aerossóis** — por isso PFF2/PFF3 é vital.',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'A Legionella é transmitida apenas pela ingestão de água gelada de bebedouros, não oferecendo risco em torres de resfriamento.',
+              'Entre 25°C e 45°C; dispensando respirador se a torre for higienizada apenas com hidrojato de água limpa sem biocida químico.',
             correta: false,
             feedback: [
               {
-                quem: 'marta',
-                emocao: 'cobrando',
+                quem: 'bia',
+                emocao: 'alerta',
                 texto:
-                  'A transmissão ocorre pela inalação de microgotículas (aerossóis) dispersas no ar por torres de resfriamento e bandejas contaminadas!',
+                  'Hidrojato em torre suja cria justamente a nuvem de aerossóis com *Legionella*! Sem **PFF2/PFF3** e protocolo de biocida, o técnico inala a bactéria direto.',
               },
             ],
           },
@@ -332,76 +332,78 @@ export const DESAFIOS_MODULO = [
       },
     ],
   },
+
+  // ── MÓDULO 02 ─────────────────────────────────────────────────────────────
   {
     cursoId: 'manutencao-hvac',
     moduloId: 'mod-02',
     titulo: 'Desafio da Rodada · Módulo 02: Metodologia de Diagnóstico — Lendo o Sistema',
     aulasCobertas: ['m02-01', 'm02-02', 'm02-03'],
     contextoInicial:
-      'Hora de provar que você lê o sistema como um engenheiro de diagnóstico! Vamos integrar psicrometria ("Ar antes do Gás"), Superaquecimento/Sub-resfriamento com blends zeotrópicos e diagnóstico de placas Inverter.',
+      'Regra "O Ar Antes do Gás" na veia! Cinco casos reais integrando vazão de ar e ΔT, Bubble/Dew Point em zeotrópicos, Matriz dos 8 Cenários, Barramento CC e teste de IPM + DR Tipo B.',
     falaSucesso:
-      'Diagnóstico cirúrgico! Você não troca peça no chute nem acopla manifold no escuro.',
+      'Olho clínico de diagnosticador! Você lê ΔT, separa Bubble de Dew Point, mata restrição vs subcarga na Matriz dos 8 Cenários e testa IPM sem adivinhação.',
     falaReforco:
-      'Cuidado pra não cair na armadilha de condenar compressor ou completar gás sem medir o ar e a termodinâmica! Revise as aulas do Módulo 02 e tente novamente.',
+      'Revise o Módulo 02: 400 CFM/TR e ΔT 8–13°C, Dew Point (SH) vs Bubble Point (SC), assinatura de restrição (SH alto + SC alto), 310 VDC no 220V e DR Tipo B.',
     questoes: [
       {
         id: 'q1',
         enunciado:
-          'Seguindo a regra de ouro "O Ar Antes do Gás", um técnico inspeciona um sistema Splitão de conforto em regime estável. Qual deve ser a vazão de ar nominal de referência no evaporador e a faixa normal de diferencial de temperatura de bulbo seco (ΔT = T_retorno − T_insuflamento)?',
+          'Aplicando a regra "O Ar Antes do Gás" num Splitão de conforto operando em regime estável, qual vazão de ar nominal e qual faixa de ΔT de bulbo seco (T_retorno − T_insuflamento) confirmam troca térmica saudável?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Cerca de 400 CFM por TR (680 m³/h por TR) e ΔT de bulbo seco entre 8°C e 13°C (15°F a 22°F) em condições normais de umidade.',
-            correta: true,
+              'Cerca de 250 CFM por TR e ΔT entre 16°C e 20°C para garantir que o ar saia bem gelado nas grelhas.',
+            correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'aprovando',
+                quem: 'bia',
+                emocao: 'alerta',
                 texto:
-                  'Isso mesmo! Sem validar os 400 CFM/TR e o ΔT de ar entre 8°C e 13°C, qualquer leitura de pressão no manifold será enganosa.',
+                  '250 CFM/TR com ΔT > 16°C é sintoma clássico de **fluxo de ar baixo** (filtro entupido, correia patinando ou serpentina suja) — a próxima parada é congelamento!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Cerca de 100 CFM por TR e ΔT de bulbo seco acima de 25°C para garantir congelamento rápido.',
+              'Cerca de 600 CFM por TR e ΔT entre 4°C e 6°C para manter o evaporador sempre livre de condensação.',
             correta: false,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'corrigindo',
+                quem: 'simon',
+                emocao: 'didatico',
                 texto:
-                  'Um ΔT de 25°C com 100 CFM/TR indica estrangulamento severo de fluxo de ar e iminência de congelamento da serpentina!',
+                  '600 CFM/TR passa rápido demais pela serpentina, derruba o ΔT pra 4–6°C e impede a desumidificação do ambiente!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              '800 CFM por TR e ΔT de apenas 1°C a 2°C.',
-            correta: false,
+              'Cerca de 400 CFM por TR (680 m³/h por TR) e ΔT de bulbo seco entre 8°C e 13°C (15°F a 22°F) em umidade normal.',
+            correta: true,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'corrigindo',
+                emocao: 'animado',
                 texto:
-                  '800 CFM/TR é o dobro da vazão nominal, o que eliminaria a desumidificação (calor latente) e derrubaria o ΔT.',
+                  'Bússola de campo cravada! **400 CFM/TR** e **ΔT de 8°C a 13°C** confirmam ar sadio antes mesmo de rosquear o manifold!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'A vazão de ar não influencia as pressões de sucção nem o superaquecimento do fluido refrigerante.',
+              'Qualquer vazão acima de 150 CFM/TR atende, pois o ΔT ideal depende apenas da carga de gás no condensador.',
             correta: false,
             feedback: [
               {
-                quem: 'marta',
-                emocao: 'cobrando',
+                quem: 'bia',
+                emocao: 'serio',
                 texto:
-                  'Influencia diretamente! Sem troca térmica com o ar, o refrigerante não evapora na serpentina e a pressão de sucção despenca.',
+                  'Vazão de ar define diretamente a pressão de sucção, o SH e o ΔT! Por isso sempre validamos o ar antes de mexer no gás.',
               },
             ],
           },
@@ -410,61 +412,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'q2',
         enunciado:
-          'Em um sistema operando com blend zeotrópico de alto glide térmico (como o R-407C), quais colunas da tabela Pressão × Temperatura devem ser utilizadas para calcular corretamente o Superaquecimento (SH) e o Sub-resfriamento (SC)?',
+          'Num sistema operando com fluido zeotrópico de alto glide térmico (como R-407C), quais colunas da tabela P×T devem ser lidas para calcular Superaquecimento (SH) e Sub-resfriamento (SC)?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Ponto de Orvalho (Dew Point / Vapor Saturado) para calcular o Superaquecimento na sucção, e Ponto de Bolha (Bubble Point / Líquido Saturado) para calcular o Sub-resfriamento na linha de líquido.',
-            correta: true,
+              'Ponto de Bolha (Bubble Point) para o Superaquecimento e Ponto de Orvalho (Dew Point) para o Sub-resfriamento.',
+            correta: false,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'aprovando',
+                quem: 'simon',
+                emocao: 'bem-humorado',
                 texto:
-                  'Exato! Como o R-407C tem glide de 5°C a 7°C, inverter Bolha e Orvalho gera um erro grosseiro de diagnóstico.',
+                  'Inverteu o macete! Na sucção você quer saber se tudo já virou vapor (**Dew / Orvalho**); na linha de líquido quer saber se tudo já condensou em líquido (**Bubble / Bolha**).',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Ponto de Bolha para ambos os cálculos, já que a pressão é constante ao longo de todo o ciclo.',
-            correta: false,
+              'Ponto de Orvalho (Dew Point / Vapor) para o Superaquecimento na sucção, e Ponto de Bolha (Bubble Point / Líquido) para o Sub-resfriamento na linha de líquido.',
+            correta: true,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'corrigindo',
+                quem: 'bia',
+                emocao: 'animado',
                 texto:
-                  'Usar Ponto de Bolha na sucção de um fluido zeotrópico distorce o Superaquecimento em até 7°C!',
+                  'Termodinâmica fina! **Dew Point → SH** (última gota vira vapor) e **Bubble Point → SC** (última bolha vira líquido) — zero erro de 5°C–7°C no glide!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Ponto de Orvalho para o Sub-resfriamento e Ponto de Bolha para o Superaquecimento.',
+              'Ponto de Bolha para ambos os cálculos, compensando o glide adicionando um valor fixo de +3°C ao resultado final.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'corrigindo',
+                emocao: 'alerta',
                 texto:
-                  'Está invertido! Na saída do evaporador temos final de vaporização (Orvalho), e na saída do condensador temos final de condensação (Bolha).',
+                  'Usar Bolha na sucção superestima o SH real e pode mascarar retorno de líquido ao compressor!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'A média aritmética entre a pressão de sucção e a pressão de descarga dividida por dois.',
+              'A média aritmética entre Ponto de Bolha e Ponto de Orvalho, já que ambos variam igualmente ao longo da serpentina.',
             correta: false,
             feedback: [
               {
-                quem: 'juninho',
-                emocao: 'assustado',
+                quem: 'simon',
+                emocao: 'didatico',
                 texto:
-                  'Essa conta não existe na termodinâmica!',
+                  'A temperatura média serve para estimar o meio da serpentina, mas para **SH** real na saída usa-se **Dew** e para **SC** real na saída usa-se **Bubble**.',
               },
             ],
           },
@@ -473,61 +475,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'q3',
         enunciado:
-          'Após confirmar que as serpentinas estão limpas e a vazão de ar está perfeita, você mede em um sistema com válvula de expansão eletrônica: Pressão de Sucção Baixa, Pressão de Descarga Baixa, Superaquecimento (SH) Alto, Sub-resfriamento (SC) Alto e acumulador de líquido morno após o filtro secador. Qual é o diagnóstico pela Matriz dos 8 Cenários?',
+          'Com serpentinas limpas e fluxo de ar perfeito, um sistema com válvula de expansão apresenta: Sucção Baixa, Descarga Baixa, Superaquecimento (SH) Alto, Sub-resfriamento (SC) Alto e queda de temperatura perceptível após o filtro secador. Qual o diagnóstico?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Restrição na linha de líquido (como filtro secador saturado ou válvula parcialmente obstruída), que retém líquido no condensador (SC alto) e deixa o evaporador faminto (SH alto).',
-            correta: true,
+              'Subcarga severa de refrigerante por vazamento, que reduz a pressão de sucção e faz o SH disparar.',
+            correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'aprovando',
+                quem: 'bia',
+                emocao: 'alerta',
                 texto:
-                  'Diagnóstico de mestre! O Sub-resfriamento alto diferencia imediatamente a restrição na linha de líquido de uma subcarga de gás (onde o SC seria baixo).',
+                  'Olha o **SC Alto**! Se faltasse gás (subcarga), o condensador estaria vazio e o SC seria BAIXO ou zero. SC Alto + SH Alto = fluido represado!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Subcarga severa de fluido refrigerante por vazamento na linha de sucção.',
+              'Sobrecarga de refrigerante inundando o condensador e elevando o SC acima da faixa nominal.',
             correta: false,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'corrigindo',
+                quem: 'simon',
+                emocao: 'didatico',
                 texto:
-                  'Na subcarga de refrigerante o condensador fica vazio e o Sub-resfriamento (SC) cai para valores muito baixos ou zero!',
+                  'Na sobrecarga a pressão de descarga estaria ALTA (não baixa) e o evaporador não ficaria faminto com sucção baixa e SH alto!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Sobrecarga de fluido refrigerante com retorno de líquido ao compressor.',
+              'Compressor ineficiente com bypass interno entre descarga e sucção, reduzindo a taxa de compressão.',
             correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'corrigindo',
+                quem: 'bia',
+                emocao: 'serio',
                 texto:
-                  'Na sobrecarga teríamos pressão de descarga ALTA e Superaquecimento BAIXO.',
+                  'Compressor com bypass deixa a sucção ALTA e a descarga BAIXA (as pressões tendem a equalizar) — aqui ambas estão baixas com SC alto.',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Compressor ineficiente com palhetas quebradas (bypass interno).',
-            correta: false,
+              'Restrição na linha de líquido (filtro secador saturado ou válvula obstruída), represando líquido no condensador (SC alto) e deixando o evaporador faminto (SH alto).',
+            correta: true,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'corrigindo',
+                quem: 'simon',
+                emocao: 'animado',
                 texto:
-                  'No compressor sem compressão a pressão de sucção sobe (fica alta) e a razão de compressão cai abaixo de 2,0.',
+                  'Assinatura inconfundível da Matriz dos 8 Cenários! **SH Alto + SC Alto + ΔT no filtro secador** = restrição na linha de líquido — não adicione gás!',
               },
             ],
           },
@@ -536,61 +538,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'q4',
         enunciado:
-          'Em uma condensadora Inverter alimentada em 220 V CA monofásico, qual é a tensão esperada no Barramento CC (DC Link) após a ponte retificadora e os capacitores eletrolíticos, e qual o limite seguro de descarga antes de tocar na placa?',
+          'Numa condensadora Inverter alimentada em 220 V CA monofásico, qual é a tensão esperada no Barramento CC (DC Link) nos capacitores eletrolíticos, e qual o critério seguro antes de tocar na placa?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Cerca de 310 V CC (220 V × √2 ≈ 311 V CC); deve-se aguardar 5 a 10 minutos após o desligamento e confirmar com multímetro tensão inferior a 30 V CC nos capacitores.',
+              'Cerca de 310 V CC (220 × √2 ≈ 311 V CC); aguardar 5 a 10 minutos após desligar e confirmar no multímetro tensão inferior a 30 V CC.',
             correta: true,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'aprovando',
+                quem: 'simon',
+                emocao: 'animado',
                 texto:
-                  'Certíssimo! O barramento CC armazena energia letal (~310 V CC em redes 220 V ou ~540 V CC em redes 380 V) e exige confirmação abaixo de 30 V CC.',
+                  'Eletrônica de bancada segura! `220 × √2 ≈ 311 V CC` — espera 5–10 min e confirma **< 30 V CC** nos capacitores antes de encostar!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Cerca de 12 V CC; pode-se tocar nos terminais do IPM imediatamente após desligar o disjuntor.',
+              'Exatamente 220 V CC (igual à tensão RMS da rede); pode-se tocar após 30 segundos porque o circuito PFC drena a carga instantaneamente.',
             correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'espantado',
+                quem: 'bia',
+                emocao: 'alerta',
                 texto:
-                  '12 V CC é só na fonte secundária de controle! O barramento principal opera acima de 300 V CC e queima sua mão e a placa se houver curto.',
+                  'Após retificação em onda completa + capacitores, a tensão sobe ao pico (`220 × √2 ≈ 311 V CC`, ou até ~380 V CC com PFC ativo) e leva minutos para descarregar!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Exatamente 220 V CC; deve-se descarregar os capacitores fechando curto com uma chave de fenda nos terminais.',
+              'Cerca de 540 V CC (mesmo em 220 V monofásico); deve-se descarregar fechando curto rápido entre P e N com alicate isolado.',
             correta: false,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'assustada',
+                quem: 'simon',
+                emocao: 'alerta',
                 texto:
-                  'Jamais feche curto com chave de fenda! O pico de corrente vaporiza a trilha da placa e danifica os capacitores e o IPM.',
+                  '~540 V CC é de rede 380V trifásica (`380 × √2`)! E nunca dê curto direto em capacitores — use o tempo de descarga e resistor adequado se necessário.',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Cerca de 1.000 V CC; exige o uso de megômetro diretamente nos pinos do módulo IPM para descarregar.',
+              'Cerca de 24 V CC na placa de potência, ficando a alta tensão restrita exclusivamente aos bornes de entrada L e N.',
             correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'corrigindo',
+                quem: 'bia',
+                emocao: 'serio',
                 texto:
-                  'Aplicar megômetro na placa eletrônica destrói os semicondutores do IPM instantaneamente!',
+                  'Perigo letal pensar assim! Toda a etapa de potência (ponte, capacitores, IPM e saída U/V/W) opera acima de **310 V CC**!',
               },
             ],
           },
@@ -599,61 +601,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'q5',
         enunciado:
-          'Para testar um módulo IPM (Intelligent Power Module) no multímetro na escala de Teste de Diodo (cabos U, V, W desconectados do compressor) e para instalar o dispositivo DR no quadro de máquinas Inverter, quais são os padrões corretos?',
+          'Para testar um módulo IPM na escala de Teste de Diodo (cabos U/V/W soltos do compressor) e escolher o DR correto para o quadro de máquinas Inverter, qual padrão está certo?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'No teste de diodo do IPM, os 6 diodos de roda-livre (entre P e U/V/W, e entre N e U/V/W) devem apresentar queda simétrica de ~0,4 V a 0,6 V em um sentido e OL no inverso; no quadro elétrico, deve-se utilizar DR Tipo B (sensível a correntes de fuga CC alisadas e alta frequência) para evitar disparos espúrios.',
-            correta: true,
+              'Medir resistência em Ohms (~100 Ω nos dois sentidos entre P e U/V/W) e instalar DR Tipo AC de 30 mA igual aos circuitos de iluminação.',
+            correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'aprovando',
+                quem: 'bia',
+                emocao: 'alerta',
                 texto:
-                  'Gabarito! Simetria de 0,4 V–0,6 V valida a ponte IGBT do IPM, e o DR Tipo B protege sem cair por harmônicas ou fugas CC.',
+                  'Semicondutor se testa em **Modo Diodo** (não Ohms!), e **DR Tipo AC** sofre cegamento ou disparos espúrios com correntes CC de inversores!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'O IPM deve dar continuidade direta (0,0 Ω / apito) entre P e N nos dois sentidos, e o DR deve ser retirado definitivamente do quadro.',
-            correta: false,
+              'Os 6 diodos de roda-livre (P↔U/V/W e N↔U/V/W) medem ~0,4 V a 0,6 V num sentido e OL no inverso; o quadro exige DR Tipo B (sensível a fuga CC alisada e alta frequência).',
+            correta: true,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'corrigindo',
+                emocao: 'animado',
                 texto:
-                  'Continuidade 0,0 Ω entre P e N significa que o IPM entrou em curto-circuito franco e está queimado!',
+                  'Laudo de laboratório! **~0,4–0,6 V / OL** simétricos nos 6 diodos do **IPM** e **DR Tipo B** no quadro pra proteger sem desarme fantasma!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Deve-se injetar 1.000 V CC com megômetro nos pinos U, V, W do IPM e instalar um DR Tipo AC residencial de 10 mA.',
+              'Os 6 diodos devem marcar 0,0 V (continuidade) entre P e N para confirmar a ponte fechada, e deve-se remover o DR do quadro para evitar desarmes.',
             correta: false,
             feedback: [
               {
-                quem: 'marta',
-                emocao: 'cobrando',
+                quem: 'simon',
+                emocao: 'alerta',
                 texto:
-                  'Megômetro na placa queima o IPM, e DR Tipo AC satura o núcleo magnético com correntes CC de inversores!',
+                  '0,0 V entre P e N é curto-circuito total no IPM! E retirar o DR desrespeita a NBR 5410 — a solução técnica é usar o **DR Tipo B** adequado.',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'A blindagem (malha) do cabo de comunicação RS-485 da Inverter deve ser aterrada nas duas pontas simultaneamente junto com os cabos de força U, V, W.',
+              'Testar o IPM com Megômetro de 500 V CC entre U/V/W e P/N, e aterrar a malha do cabo RS-485 nas duas pontas para estabilizar o DR.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'corrigindo',
+                emocao: 'ironico',
                 texto:
-                  'Aterrar a malha do cabo RS-485 nas duas pontas cria loop de terra (corrente parasita na malha)! Aterra-se em apenas uma extremidade (na condensadora/mestre).',
+                  'Megômetro no IPM queima o módulo na hora, e aterrar shield nas duas pontas cria ground loop! Use modo diodo e aterramento single-ended.',
               },
             ],
           },
@@ -661,76 +663,78 @@ export const DESAFIOS_MODULO = [
       },
     ],
   },
+
+  // ── MÓDULO 03 ─────────────────────────────────────────────────────────────
   {
     cursoId: 'manutencao-hvac',
     moduloId: 'mod-03',
     titulo: 'Desafio da Rodada · Módulo 03: Manutenção do Fluxo de Ar, Serpentinas e Drenagem',
     aulasCobertas: ['m03-01', 'm03-02', 'm03-03', 'm03-04'],
     contextoInicial:
-      'Chegou a hora de testar o domínio sobre troca térmica, filtragem e drenagem! Vamos ver se você protege a mecânica fina das serpentinas, evita bypass de filtros e projeta linhas de condensado à prova de transbordamento.',
+      'Quase toda quebra de eficiência começa na poeira, no químico errado ou no dreno entupido! Cinco casos de lavagem de evaporadora/MCHE, filtragem MPPS, chave boia e dreno de câmara fria.',
     falaSucesso:
-      'Excelente! Fluxo de ar livre, serpentinas íntegras, filtros vedados e drenagem sem goteira.',
+      'Mestre em Troca Térmica e Higiene! Você preserva EEVs e microcanais de alumínio, elimina bypass de filtros e projeta drenagem até para -20°C.',
     falaReforco:
-      'Opa, cuidado com o excesso de pressão na lavadora ou com a química agressiva nas aletas! Revise os parâmetros do Módulo 03 e tente novamente.',
+      'Revise o Módulo 03: proteção da bobina EEV (< 200 PSI), pH neutro em Microcanais (6,5–7,5 / de dentro para fora), MPPS 0,3 µm + bypass de 1–2 mm, declividade 1% e Heat Tracing.',
     questoes: [
       {
         id: 'q1',
         enunciado:
-          'Durante a higienização da serpentina evaporadora de um equipamento Inverter com Válvula de Expansão Eletrônica (EEV), quais precauções mecânicas e hidráulicas são obrigatórias?',
+          'Durante a lavagem da serpentina evaporadora de um equipamento Inverter equipado com Válvula de Expansão Eletrônica (EEV), qual procedimento evita danos elétricos e amassamento de aletas?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Remover a bobina do motor de passo da EEV e vedar seu conector com saco plástico estanque antes de molhar; aplicar jato d’água perpendicular às aletas com pressão controlada abaixo de 200 PSI (idealmente 100 a 130 PSI).',
-            correta: true,
+              'Manter a bobina da EEV encaixada (pois é resinada à prova d’água) e lavar em ângulo inclinado de 45° a 500 PSI para arrancar melhor o biofilme.',
+            correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'aprovando',
+                quem: 'bia',
+                emocao: 'alerta',
                 texto:
-                  'Cirúrgico! Protege a bobina da EEV contra oxidação/curto na placa e preserva as aletas de alumínio sem amassá-las.',
+                  'Jato a 500 PSI em 45° deita todas as aletas de alumínio, e água entrando pelo conector da bobina EEV oxida e trava o motor de passo!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Usar lavadora de alta pressão automotiva a 1.800 PSI em ângulo de 45° diretamente sobre as aletas e sobre a bobina da EEV conectada.',
-            correta: false,
+              'Remover a bobina da EEV vedando o conector com plástico estanque e aplicar jato perpendicular às aletas com pressão controlada abaixo de 200 PSI (ideal 100–130 PSI).',
+            correta: true,
             feedback: [
               {
-                quem: 'juninho',
-                emocao: 'assustado',
+                quem: 'simon',
+                emocao: 'animado',
                 texto:
-                  '1.800 PSI em 45° fecha a colmeia inteira como uma parede de alumínio e queima a saída da EEV na placa!',
+                  'Limpeza de quem cuida do patrimônio do cliente! Bobina da **EEV** protegida e jato perpendicular em **100–130 PSI** (< 200 PSI) deixam as aletas impecáveis.',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Se a serpentina estiver bloqueada por gelo, deve-se picar o gelo com chave de fenda e maçarico antes de lavar.',
+              'Desligar apenas o termostato, remover eventual gelo com espátula metálica fina e aplicar desengraxante fortemente alcalino sem enxágue posterior.',
             correta: false,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'assustada',
+                quem: 'simon',
+                emocao: 'alerta',
                 texto:
-                  'Objeto pontiagudo fura os tubos de cobre de parede fina! O degelo deve ser feito desligando o compressor e mantendo a ventilação ligada (ou água morna até 55°F).',
+                  'Espátula fura tubo de cobre na primeira escorregada e químico sem enxágue corrói o alumínio! Deixe degelar naturalmente, enxágue bem e use pressão controlada.',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Dispensar o sifão (P-Trap) em evaporadores que trabalham sob pressão estática negativa (lado da sucção do ventilador).',
+              'Retirar o sifão P-Trap durante a lavagem em unidades de pressão negativa para a água suja sair mais depressa e não recolocá-lo depois.',
             correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'corrigindo',
+                quem: 'bia',
+                emocao: 'serio',
                 texto:
-                  'Sob pressão negativa, sem sifão P-Trap o ventilador aspira ar pelo tubo de dreno, impedindo o escoamento e fazendo a bandeja transbordar!',
+                  'Sem sifão em bandeja de pressão negativa, o ventilador suga ar pelo dreno e faz a bandeja transbordar no forro assim que a máquina volta a operar!',
               },
             ],
           },
@@ -739,61 +743,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'q2',
         enunciado:
-          'Qual é a diferença crítica no procedimento de limpeza química e hidrojateamento entre uma condensadora convencional de tubos aletados (cobre/alumínio) e uma condensadora de Microcanais (MCHE 100% alumínio)?',
+          'Você chega numa condensadora de Microcanais (MCHE 100% alumínio) encardida de poluição urbana. Qual a diferença crítica de produto químico e sentido do jato comparada a uma serpentina tradicional?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Condensadoras de Microcanais exigem exclusivamente detergente de pH neutro (6,5 a 7,5), pressão máxima de 600 PSI com bico leque de 15° a 40° e jateamento no sentido oposto ao fluxo de ar normal (de dentro para fora).',
-            correta: true,
+              'Usar desincrustante ácido espumante (pH < 3) para soltar rápido a graxa e jatear de fora para dentro a 1.200 PSI com bico ponteira fina.',
+            correta: false,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'aprovando',
+                quem: 'simon',
+                emocao: 'alerta',
                 texto:
-                  'Exatamente! Produtos ácidos ou alcalinos fortes dissolvem as microaletas brasadas do MCHE e causam microfuros irreparáveis.',
+                  'Ácido ou soda cáustica perfura o alumínio fino do **MCHE** em minutos, e jato de fora pra dentro soca a sujeira ainda mais fundo nas microaletas!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Condensadoras de Microcanais devem ser lavadas com soda cáustica pura (pH 14) ou desincrustante ácido fluorídrico (pH 1) para abrir o alumínio.',
+              'Usar detergente alcalino forte (pH 12) diluído 1:1 e lavar de fora para dentro a 600 PSI com bico leque de 40°.',
             correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'espantado',
+                quem: 'bia',
+                emocao: 'alerta',
                 texto:
-                  'Isso destrói um trocador MCHE de dezenas de milhares de reais em minutos por corrosão intergranular!',
+                  'Alumínio é anfótero — tanto ácido quanto alcalino forte (pH 12) corroem o **MCHE**! Só pH neutro e jato no sentido oposto ao fluxo de ar.',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Tanto no tubo-aleta quanto no microcanal, a temperatura de descarga do compressor pode operar continuamente acima de 320°F (160°C) sem degradar o óleo PVE/POE.',
-            correta: false,
+              'Usar exclusivamente detergente pH neutro (6,5 a 7,5), pressão máxima de 600 PSI com bico leque de 15°–40° e jatear no sentido oposto ao fluxo de ar (de dentro para fora).',
+            correta: true,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'corrigindo',
+                emocao: 'animado',
                 texto:
-                  'O limite seguro de temperatura na linha de descarga é 225°F (107°C); próximo a 300°F (149°C) o óleo PVE/POE sofre quebra térmica e carboniza!',
+                  'Manual de MCHE respeitado à risca! **pH neutro (6,5–7,5)**, **≤ 600 PSI** com leque largo e sempre **de dentro para fora** pra expulsar a sujeira!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'O jateamento deve ser feito sempre de fora para dentro, empurrando a sujeira para o fundo das microaletas.',
+              'Não aplicar água em microcanais; apenas soprar ar comprimido a 150 PSI em ângulo raso para não molhar o alumínio.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'corrigindo',
+                emocao: 'didatico',
                 texto:
-                  'Jatear de fora para dentro compacta o tapete de sujeira no interior da colmeia! Lavamos sempre no sentido inverso ao fluxo de ar.',
+                  'Ar sozinho não remove gordura aderida e bico inclinado amassa as microaletas! Água + detergente **pH neutro** de dentro pra fora (≤ 600 PSI) é o padrão seguro.',
               },
             ],
           },
@@ -802,61 +806,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'q3',
         enunciado:
-          'Sobre a física da filtragem de ar (ASHRAE 52.2 / ISO 16890), o que caracteriza o MPPS (Most Penetrating Particle Size), qual o impacto do bypass em frestas de montagem e como se comporta um filtro de carvão ativado?',
+          'Sobre física da filtragem (ASHRAE 52.2 / ISO 16890), o que significa MPPS, quanto uma pequena fresta no caixilho derruba um filtro fino e como identificar saturação num filtro de carvão ativado?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'O MPPS situa-se em ~0,3 µm (onde filtros HEPA testam 99,97% de eficiência); uma fresta de apenas 1 mm a 2 mm nos caixilhos pode derrubar a eficiência real de um filtro MERV 14 de 95% para ~20%; e filtros de carvão ativado saturam quimicamente seus microporos sem aumentar o diferencial de pressão (ΔP) no manômetro.',
+              'MPPS é o tamanho mais difícil de reter (~0,3 µm, referência do HEPA 99,97%); fresta de 1–2 mm pode derrubar um MERV 14 de 95% para ~20%; e o carvão ativado satura quimicamente sem subir o ΔP no manômetro.',
             correta: true,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'aprovando',
+                quem: 'simon',
+                emocao: 'animado',
                 texto:
-                  'Domínio completo! O ar sempre segue o caminho de menor resistência pelas frestas, e carvão ativado exige controle por horas de uso/análise química, não por manômetro.',
+                  'Engenharia de ar limpo! **MPPS ~0,3 µm**, vedação hermética contra **bypass** e troca programada/olfativa do **carvão ativado** (porque o Magnehelic não acusa saturação química)!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Um filtro funciona apenas como uma peneira simples onde partículas menores que 0,1 µm nunca são capturadas por difusão browniana.',
+              'MPPS é a menor partícula existente (0,01 µm); frestas de 2 mm tiram no máximo 5% da eficiência; e o carvão ativado avisa que saturou quando o ΔP triplica no Magnehelic.',
             correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'corrigindo',
+                quem: 'bia',
+                emocao: 'didatico',
                 texto:
-                  'Partículas menores que 0,1 µm sofrem intenso movimento browniano (zigue-zague) e são facilmente capturadas por difusão nas fibras!',
+                  'Partículas < 0,1 µm são capturadas facilmente por difusão browniana — o ponto mais difícil (**MPPS**) é **~0,3 µm**! E o carvão ativado adsorve gases nos microporos sem aumentar o ΔP.',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Filtros finos MERV 13 a 16 e filtros HEPA podem ser lavados com mangueira e sabão em pó para reutilização infinita.',
+              'Filtros MERV 14 e HEPA operam por peneiramento simples e podem ser lavados em água corrente até três vezes antes de perderem a vedação do caixilho.',
             correta: false,
             feedback: [
               {
-                quem: 'marta',
-                emocao: 'cobrando',
+                quem: 'simon',
+                emocao: 'alerta',
                 texto:
-                  'Filtros finos e absolutos descartáveis jamais podem ser lavados; a água destrói a carga eletrostática e rompe a microfibra.',
+                  'Lavar filtro fino MERV 13–16 ou HEPA destrói a carga eletrostática e abre microfuros no meio filtrante! São elementos estritamente descartáveis.',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'O filtro de carvão ativado avisa que saturou de odores e COVs quando a perda de carga (ΔP) triplica no manômetro diferencial Magnehelic.',
+              'O bypass de 2 mm só preocupa em filtros grossos G4; em filtros MERV 14 a alta perda de carga puxa todo o ar através da manta.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'corrigindo',
+                emocao: 'ironico',
                 texto:
-                  'Adsorção gasosa em nível molecular não obstrui a passagem física do ar; o ΔP permanece quase inalterado mesmo com o carvão 100% saturado!',
+                  'É justamente o contrário! Quanto maior a perda de carga do filtro (MERV 14), mais o ar foge pela fresta de menor resistência — derrubando a eficiência de **95% para ~20%**!',
               },
             ],
           },
@@ -865,61 +869,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'q4',
         enunciado:
-          'Na instalação e manutenção da linha de drenagem de condensado, qual deve ser a declividade mínima da tubulação, como deve ser ligado a chave boia de segurança (Float Switch) em sistemas 24 VCA e qual biocida utilizar nas pastilhas de bandeja?',
+          'Ao projetar e manter uma linha de drenagem comercial com chave boia de segurança (24 VCA) e tratamento preventivo de bandeja, qual trio de boas práticas está correto?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Declividade mínima de 1% (1 cm de queda por metro linear); chave boia ligada em série no borne R (24 VCA) ou Y para cortar o resfriamento; e pastilhas à base de sais de amônio quaternário (evitando cloro/hipoclorito que corrói metais e resseca polímeros).',
-            correta: true,
+              'Declividade de 0,2%, chave boia ligada em paralelo entre R e C para abrir o disjuntor rápido, e pastilhas de cloro/hipoclorito na bandeja.',
+            correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'aprovando',
+                quem: 'bia',
+                emocao: 'alerta',
                 texto:
-                  'Perfeito! 1% de caimento garante escoamento gravitacional, cortar o borne R/Y evita transbordo no forro, e o amônio quaternário combate a zoogleia sem corroer a bandeja.',
+                  'Ligação entre R e C fecha curto no transformador 24 VCA, e hipoclorito corrói serpentinas de alumínio/cobre e resseca polímeros!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Tubulação 100% nivelada (0% de caimento); chave boia ligada em paralelo entre R e C para queimar o fusível da placa; e uso de água sanitária pura na serpentina.',
-            correta: false,
+              'Declividade mínima de 1% (1 cm/m), chave boia em série no borne R ou Y (24 VCA) para cortar o resfriamento, e pastilhas à base de sais de amônio quaternário.',
+            correta: true,
             feedback: [
               {
-                quem: 'juninho',
-                emocao: 'assustado',
+                quem: 'bia',
+                emocao: 'animado',
                 texto:
-                  'Ligar a boia entre R e C dá curto direto no transformador 24 V, e cloro na serpentina cria corrosão formigueiro no cobre!',
+                  'Dreno blindado! **≥ 1%** de caimento, boia em **série em R ou Y** cortando o compressor antes do alagamento e **amônio quaternário** preservando metais e plásticos!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Em bombas de condensado, a válvula de retenção (Check Valve) na saída deve ser arrancada para aumentar a vazão da bomba.',
+              'Declividade de 1%, retirada da válvula de retenção na saída da bomba de condensado para aumentar vazão, e fita PVC comum exposta à lâmpada UV-C.',
             correta: false,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'corrigindo',
+                quem: 'simon',
+                emocao: 'alerta',
                 texto:
-                  'Sem a Check Valve, toda a coluna de água da mangueira de recalque volta para o reservatório quando a bomba desliga, gerando short-cycling infinito!',
+                  'Sem Check Valve na bomba, a água da tubulação vertical volta toda pro reservatório (ciclagem eterna!), e radiação UV-C (254 nm) esfarela PVC/fitas sem blindagem metálica!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Fitas isolantes plásticas comuns e bandejas de PVC sem proteção resistem indefinidamente à radiação UV-C (254 nm) sem precisar de blindagem.',
+              'Declividade de 1%, chave boia em série apenas no fio do ventilador interno (G) mantendo o compressor ligado para secar a bandeja.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'corrigindo',
+                emocao: 'ironico',
                 texto:
-                  'A radiação UV-C fotodegrada plásticos e isolamentos expostos, deixando-os quebradiços! Exige blindagem com fita de alumínio reflexiva ou chapas metálicas.',
+                  'Desligar o ventilador com o compressor rodando transforma a serpentina num bloco de gelo que depois alaga o dobro! A boia corta **R** ou **Y**.',
               },
             ],
           },
@@ -928,61 +932,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'q5',
         enunciado:
-          'Em câmaras frigoríficas que operam abaixo de 0°C (congelados), qual detalhe construtivo é indispensável na linha de dreno do evaporador para evitar que a água do degelo congele dentro do tubo e bloqueie o escoamento?',
+          'Numa câmara de congelados a −20°C, a água do degelo vira gelo dentro do tubo de dreno e bloqueia o escoamento a cada ciclo. Qual solução construtiva resolve definitivamente?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Instalação de fita de aquecimento elétrico autorregulável (Heat Tracing) ao longo do tubo no trecho frio, revestida por isolamento térmico elastomérico de no mínimo 25 mm, com o sifão posicionado do lado externo aquecido.',
-            correta: true,
+              'Aumentar o diâmetro do tubo de dreno de 25 mm para 50 mm e manter o sifão P-Trap dentro da câmara para o gelo formar selo térmico.',
+            correta: false,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'aprovando',
+                quem: 'simon',
+                emocao: 'bem-humorado',
                 texto:
-                  'Na mosca! Sem Heat Tracing funcionando, o sifão externo e o isolamento de 25 mm, a água congela na tubulação na primeira parada do degelo.',
+                  'Sifão dentro de câmara a −20°C vira tampão de gelo sólido em duas horas! O sifão fica sempre do lado externo aquecido.',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Instalar o sifão P-Trap dentro da câmara a −20°C sem isolamento térmico para que o selo hídrico congele e vede o tubo.',
+              'Instalar tubo de cobre nu com declividade de 5% dentro da câmara para a água escorrer antes de congelar, sem precisar de resistência.',
             correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'espantado',
+                quem: 'bia',
+                emocao: 'didatico',
                 texto:
-                  'Selo hídrico congelado dentro da câmara vira uma rolha de gelo permanente e transborda toda a água do próximo degelo sobre as mercadorias!',
+                  'A −20°C, o cobre conduz o frio direto pra fina lâmina de água do final do degelo e congela em camadas até fechar o tubo!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Despejar a água do degelo diretamente no piso da câmara fria para formar uma pista de gelo.',
-            correta: false,
+              'Fita de aquecimento elétrica autorregulável (Heat Tracing) no trecho frio, revestida com isolamento elastomérico ≥ 25 mm, com o sifão instalado do lado externo aquecido.',
+            correta: true,
             feedback: [
               {
-                quem: 'marta',
-                emocao: 'cobrando',
+                quem: 'simon',
+                emocao: 'animado',
                 texto:
-                  'Risco gravíssimo de acidente de trabalho e contaminação sanitária!',
+                  'Padrão frigorífico impecável! **Heat Tracing** + **≥ 25 mm** de isolamento + **sifão externo** mantêm o degelo escoando livre a −20°C!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Usar tubulação de cobre fino sem caimento e sem aquecimento.',
+              'Programar o tempo de degelo elétrico para o dobro da duração para que a água saia fervendo até o ralo externo sem isolamento no cano.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'corrigindo',
+                emocao: 'alerta',
                 texto:
-                  'O cobre sem aquecimento troca calor ainda mais rápido com o ar negativo da câmara, congelando a água instantaneamente.',
+                  'Dobrar o degelo joga carga térmica enorme na câmara, cria névoa/gelo no teto e não impede o congelamento residual da linha sem Heat Tracing!',
               },
             ],
           },
@@ -990,76 +994,78 @@ export const DESAFIOS_MODULO = [
       },
     ],
   },
+
+  // ── MÓDULO 04 ─────────────────────────────────────────────────────────────
   {
     cursoId: 'manutencao-hvac',
     moduloId: 'mod-04',
     titulo: 'Desafio da Rodada · Módulo 04: Integridade do Circuito Frigorífico — Vazamentos, Carga e Óleo',
     aulasCobertas: ['m04-01', 'm04-02', 'm04-03'],
     contextoInicial:
-      'Agora entramos no coração do circuito frigorífico! Vamos testar se você domina caça a microvazamentos, brasagem limpa com nitrogênio passante, acerto fino de carga refrigerante e diagnóstico químico/elétrico do compressor.',
+      'Circuito frigorífico aberto é cirurgia de precisão! Cinco casos de detecção de vazamentos, carga de zeotrópicos (TXV vs Capilar), DTD de câmaras, Lei de Paschen no vácuo e protocolo pós-Burnout.',
     falaSucesso:
-      'Brilhou! Circuito estanque, brasagem espelhada por dentro, carga cravada na balança e óleo protegido.',
+      'Cirurgião frigorífico! Você evita trinca por amônia no latão, sabe quando recolher 100% do zeotrópico, respeita a Lei de Paschen e limpa Burnout sem deixar ácido no sistema.',
     falaReforco:
-      'Atenção aos detalhes do circuito frigorífico! Uma falha em brasagem, carga zeotrópica ou teste de megômetro sob vácuo custa um compressor inteiro. Revise o Módulo 04!',
+      'Revise o Módulo 04: detector ≤ 7 cm/s + espuma sem amônia, recolhimento > 20% em zeotrópicos, SC para TXV/EEV vs SH para Capilar, DTD 10°F e protocolo pós-Burnout.',
     questoes: [
       {
         id: 'q1',
         enunciado:
-          'Durante a pesquisa de vazamentos e o reparo por brasagem em uma linha frigorífica com conexões de cobre e válvula de serviço em latão, quais procedimentos técnicos são obrigatórios?',
+          'Durante a caça a vazamentos e o reparo por brasagem entre tubo de cobre e válvula de serviço em latão, qual conjunto de práticas segue a boa engenharia?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Mover a ponta do detector eletrônico a ≤ 7 cm/s por baixo da tubulação; jamais usar espuma com amônia em latão (evitando Stress Corrosion Cracking — SCC); purgar a linha com Nitrogênio seco passante a 2–3 SCFH durante a brasagem; e usar liga Prata 45%–56% com fluxo em uniões cobre-latão/aço.',
-            correta: true,
+              'Passar o detector eletrônico rápido por cima do tubo, testar com detergente amoniacal na porca de latão e soldar cobre-latão sem fluxo usando só foscoper comum.',
+            correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'aprovando',
+                quem: 'bia',
+                emocao: 'alerta',
                 texto:
-                  'Aula de engenharia! N2 passante a 2–3 SCFH impede a carepa de óxido cúprico (CuO), e fugir da amônia salva o latão contra trincas sob tensão.',
+                  'Três armadilhas juntas! Gás desce (passe **por baixo a ≤ 7 cm/s**), amônia trinca latão (**SCC**) e cobre-latão exige **liga prata 45–56% com fluxo**!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Pressurizar o sistema com Oxigênio puro para achar o vazamento e brasar com a linha pressurizada a 400 PSI.',
-            correta: false,
+              'Mover o detector a ≤ 7 cm/s por baixo do tubo, usar espuma sem amônia em latão (evitando SCC), purgar N₂ a 2–3 SCFH na brasagem e unir cobre-latão com prata 45%–56% + fluxo.',
+            correta: true,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'espantado',
+                emocao: 'animado',
                 texto:
-                  'NUNCA use Oxigênio! Oxigênio em contato com óleo do compressor explode violentamente por ignição espontânea (efeito Diesel)!',
+                  'Padrão ouro de oficina! **≤ 7 cm/s por baixo**, zero amônia (sem **SCC**), **N₂ 2–3 SCFH** e **Prata 45–56% + fluxo** em latão/aço!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Brasar sem nitrogênio passante porque o óleo POE dissolve a carepa preta de óxido de cobre sem entupir a EEV.',
+              'Aplicar óleo Nylog Blue na rosca e dobrar o torque da tabela SAE para compensar o atrito reduzido e esmagar o cone de cobre.',
             correta: false,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'corrigindo',
+                quem: 'simon',
+                emocao: 'alerta',
                 texto:
-                  'Pelo contrário! O óleo POE/PVE age como detergente, arranca a carepa da parede do tubo e entope a tela da EEV e os capilares!',
+                  'Óleo lubrificante REDUZ o atrito da rosca — dobrar o torque com Nylog esmaga e racha o flange na hora! Respeite rigorosamente a tabela de torque.',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Ao aplicar óleo selante Nylog Blue na rosca e face do flange (flare), deve-se dobrar o torque máximo da tabela para esmagar o cobre.',
+              'Pressurizar a linha a 300 PSI com nitrogênio durante a brasagem para a pressão interna soprar qualquer sujeira para fora da junta.',
             correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'corrigindo',
+                quem: 'bia',
+                emocao: 'alerta',
                 texto:
-                  'Como o Nylog reduz o atrito na rosca (fator K), devemos usar o limite INFERIOR da faixa de torque nominal para não decepar o flange!',
+                  'Jamais brase linha pressurizada! A purga durante a solda é fluxo aberto suave de **2–3 SCFH** (~1–3 psig).',
               },
             ],
           },
@@ -1068,61 +1074,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'q2',
         enunciado:
-          'Um equipamento perdeu cerca de 30% da sua carga de fluido zeotrópico série 400 (como R-407C ou R-410A) devido a um vazamento na fase vapor. Após corrigir o vazamento e evacuar abaixo de 500 microns, como deve ser feito o acerto de carga e qual método de ajuste fino aplica-se a TXV/EEV versus Orifício Fixo?',
+          'Um sistema com zeotrópico série 400 (como R-407C) perdeu cerca de 30% da carga por vazamento em fase vapor. Após consertar e evacuar < 500 mícrons, como recarregar e qual método usar no ajuste fino?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Para perdas > 20% em misturas zeotrópicas, recolher 100% do fluido remanescente (devido ao fracionamento da composição) e carregar por peso na fase líquida; no ajuste fino, sistemas com TXV/EEV são ajustados pelo Sub-resfriamento (8°F a 14°F / 4,5°C a 7,8°C) e sistemas com Orifício Fixo/Capilar pelo Superaquecimento Alvo.',
-            correta: true,
+              'Completar os 30% faltantes em fase vapor com cilindro em pé, ajustando sistemas com TXV pelo Superaquecimento e sistemas com Capilar pelo Sub-resfriamento.',
+            correta: false,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'aprovando',
+                quem: 'simon',
+                emocao: 'alerta',
                 texto:
-                  'Exato! Completar gás ("topping off") após perda relevante em blend zeotrópico desequilibra a mistura, e nunca se ajusta carga de TXV olhando apenas para o Superaquecimento!',
+                  'Inverteu tudo! Perda > 20% em vapor fraciona o blend (recolha 100% e carregue líquido por peso), e o ajuste fino é **SC para TXV/EEV** e **SH Alvo para Capilar/Orifício Fixo**!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Apenas completar o gás na fase vapor com a garrafa em pé até o tubo de sucção suar na mão.',
+              'Completar os 30% em fase líquida pela balança sem recolher o resto, pois o R-407C não fraciona quando o vazamento ocorre em fase vapor.',
             correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'corrigindo',
+                quem: 'bia',
+                emocao: 'didatico',
                 texto:
-                  'Carregar blend série 400 em fase vapor fraciona o fluido dentro da própria garrafa, e "tubo gelado na mão" não é instrumento de medição!',
+                  'Justamente no vazamento em **fase vapor** é que os componentes mais voláteis escapam primeiro, alterando a composição! Acima de **20%** de perda, recolha 100% e recarregue virgem.',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Ajustar sistemas com Válvula de Expansão Termostática (TXV) pelo Superaquecimento e sistemas com Capilar pelo Sub-resfriamento.',
-            correta: false,
+              'Recolher 100% do remanescente (perda > 20% fraciona o blend) e carregar por peso na fase líquida; no ajuste fino, TXV/EEV é ajustada pelo Sub-resfriamento (4,5–7,8°C) e Capilar/Orifício Fixo pelo SH Alvo.',
+            correta: true,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'corrigindo',
+                emocao: 'animado',
                 texto:
-                  'Está invertido! A TXV tenta manter o Superaquecimento constante sozinha; por isso medimos a carga dela pelo Sub-resfriamento na saída do condensador.',
+                  'Precisão cirúrgica! Perda **> 20%** em zeotrópico = carga nova 100% líquida por peso; **TXV/EEV → SC** e **Orifício Fixo → SH Alvo**!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Quando a temperatura externa está abaixo de 65°F (18°C), basta jogar o dobro de gás para subir a pressão de alta na marra.',
+              'Recolher 100% e carregar em fase vapor até a pressão de sucção atingir 120 PSI independentemente da temperatura ambiente externa.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'corrigindo',
+                emocao: 'ironico',
                 texto:
-                  'Abaixo de 65°F (18°C), carregar por pressão/SC sem pesar na balança ou sem o protocolo de bloqueio controlado (Airflow Restriction / Approach Lennox) gera sobrecarga severa no verão!',
+                  'Blends série 400 entram em **fase líquida** (nunca vapor!), e carregar por pressão fixa sem olhar SC/SH e temperatura ambiente é receita garantida de sobrecarga no frio!',
               },
             ],
           },
@@ -1131,61 +1137,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'q3',
         enunciado:
-          'Na refrigeração comercial (câmaras frigoríficas), por que o Design Temperature Difference (DTD = Temperatura da Câmara − Temperatura de Evaporação) é projetado em 10°F ± 3°F (~5,5°C) para alimentos frescos, em vez dos 35°F (~19,5°C) típicos do ar-condicionado de conforto?',
+          'Na refrigeração comercial de alimentos frescos (carnes, frutas e hortaliças), por que o DTD (Temperatura da Câmara − Temperatura de Evaporação) é projetado em ~10°F (5,5°C) e não nos ~35°F (19,5°C) do ar-condicionado?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Porque um DTD pequeno (~10°F / 5,5°C) mantém a umidade relativa alta (85% a 90%) dentro da câmara, evitando a desidratação, murchamento e perda de peso comercial de carnes, frutas e verduras.',
+              'Porque um DTD pequeno (~10°F / 5,5°C) mantém a umidade relativa alta (85%–90%), evitando desidratação, murchamento e perda de peso vendável dos produtos.',
             correta: true,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'aprovando',
+                emocao: 'animado',
                 texto:
-                  'Perfeito! Se o DTD da câmara de carnes ficar alto (ex.: 20°F–30°F), a serpentina muito fria arranca a água dos alimentos e dá prejuízo no peso da balança do açougue.',
+                  'Dinheiro salvo pro dono do açougue! **DTD baixo (~10°F)** segura a umidade em **85%–90%** e evita transformar carne fresca em carne seca no evaporador!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Para ressecar ao máximo os alimentos frescos e reduzir a umidade relativa da câmara para menos de 20%.',
+              'Porque evaporadores de câmara fria têm menor área de troca e não conseguem operar com DTD acima de 10°F sem estourar a pressão de descarga.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'corrigindo',
+                emocao: 'didatico',
                 texto:
-                  'Umidade de 20% estragaria todas as hortaliças e carnes frescas por desidratação severa!',
+                  'É exatamente o contrário: pra conseguir DTD pequeno de **10°F**, o evaporador de câmara precisa de MAIOR área de serpentina — tudo pra não ressecar o alimento!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Porque câmaras frigoríficas não utilizam evaporadores aletados nem ventiladores.',
+              'Para derrubar a umidade relativa da câmara abaixo de 40% e impedir o crescimento de fungos nas embalagens de papelão.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'corrigindo',
+                emocao: 'ironico',
                 texto:
-                  'Forçadores de ar de câmaras frias usam evaporadores aletados e ventiladores dimensionados especificamente para esse ΔT reduzido.',
+                  '40% de umidade num açougue resseca toda a mercadoria em horas! Quanto MENOR o DTD, MAIOR a umidade relativa preservada na câmara.',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'O DTD não tem nenhuma relação com a umidade relativa do ar nem com a conservação do produto.',
+              'Apenas para economizar energia no degelo elétrico, sem relação direta com a umidade relativa do ar interno.',
             correta: false,
             feedback: [
               {
-                quem: 'marta',
-                emocao: 'cobrando',
+                quem: 'bia',
+                emocao: 'serio',
                 texto:
-                  'Na psicrometria de câmaras frias, o DTD é o principal determinante da umidade relativa interna!',
+                  'DTD governa diretamente a temperatura da serpentina frente ao Ponto de Orvalho — quanto maior o DTD, mais água é arrancada do produto!',
               },
             ],
           },
@@ -1194,61 +1200,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'q4',
         enunciado:
-          'Sobre lubrificantes frigoríficos e testes elétricos no compressor: quais são os limites críticos de umidade e acidez no óleo POE, e por que é proibido realizar teste de isolamento (megômetro) ou energizar o compressor enquanto o sistema está sob vácuo?',
+          'Sobre análise de óleo POE e testes elétricos de isolamento no compressor, quais limites acusam degradação ácida e por que é proibido aplicar Megômetro ou partir o compressor sob vácuo?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'No óleo POE, umidade > 80 ppm (ideal < 50 ppm) e acidez TAN > 0,15 mg KOH/g (~300 ppm) causam hidrólise ácida e Copper Plating; e aplicar megômetro ou tensão sob vácuo causa arco voltaico interno e queima dos enrolamentos devido à queda da rigidez dielétrica no vácuo (Lei de Paschen).',
-            correta: true,
+              'O óleo POE tolera até 1.000 ppm de água antes de acidificar, e o vácuo profundo é o ambiente ideal para passar Megômetro a 1.000 VDC por não haver umidade nos bornes.',
+            correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'aprovando',
+                emocao: 'alerta',
                 texto:
-                  'Explicação impecável! Pela Lei de Paschen, o gás rarefeito sob vácuo conduz arco elétrico com tensões muito baixas, destruindo o verniz do estator.',
+                  'Dois erros graves! Acima de **80 ppm** o POE já degrada, e sob vácuo a rigidez dielétrica despenca (**Lei de Paschen**), gerando arco voltaico interno no motor!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'O óleo POE não absorve umidade do ar (não é higroscópico) e o melhor momento para passar o megômetro a 1.000 V CC é em vácuo profundo de 200 microns.',
-            correta: false,
+              'Umidade > 80 ppm e acidez TAN > 0,15 mg KOH/g levam a hidrólise e Copper Plating; e aplicar Megômetro ou tensão sob vácuo causa arco voltaico nos enrolamentos pela queda de rigidez dielétrica (Lei de Paschen).',
+            correta: true,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'espantado',
+                emocao: 'animado',
                 texto:
-                  'O óleo POE é cerca de 10 vezes mais higroscópico que o óleo mineral, e passar megômetro a 200 microns fuzila o compressor na hora!',
+                  'Química + Física de alto nível! **POE < 50–80 ppm**, **TAN < 0,15** e jamais energizar ou meggar compressor sob vácuo (**Lei de Paschen**)!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'A diferença entre o óleo POE e o óleo PVE (Polivinil Éter) é que o POE não sofre hidrólise com água e o PVE forma ácidos fortes.',
+              'A diferença entre POE e PVE é que o POE nunca sofre hidrólise com água; já o teste sob vácuo só danifica o compressor se faltar óleo no cárter.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'corrigindo',
+                emocao: 'didatico',
                 texto:
-                  'É exatamente o oposto! O óleo POE é um éster que sofre hidrólise química na presença de água gerando ácido, enquanto o PVE é um éter que não sofre hidrólise ácida.',
+                  'Quem resiste à hidrólise é o **PVE** (não o POE)! E o arco sob vácuo (**Lei de Paschen**) ocorre pela baixa pressão do gás isolante, mesmo com cárter cheio.',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Se um compressor parado no frio apresentar resistência de isolamento de 0,4 MΩ no megômetro, ele deve ser jogado no lixo imediatamente sem aquecer o cárter.',
+              'Se um compressor parado no frio marcar 0,4 MΩ no megômetro, está condenado na hora — aquecer o cárter não altera a leitura de isolação.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'corrigindo',
+                emocao: 'confiante',
                 texto:
-                  'Segundo a engenharia da Copeland, refrigerante líquido e umidade condensados no óleo frio derrubam a leitura; deve-se energizar a resistência de cárter por 2 a 4 horas e retestar antes de condenar!',
+                  'Refrigerante líquido migrado no óleo frio derruba a isolação aparente! Aqueça o cárter (expulse o líquido) e repita o megômetro antes de condenar compressor bom.',
               },
             ],
           },
@@ -1257,61 +1263,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'q5',
         enunciado:
-          'Após a queima severa dos enrolamentos de um compressor (Burnout ácido com óleo escuro e odor pungente), qual é o protocolo correto de descontaminação antes de liberar o novo compressor em operação?',
+          'Após um Burnout ácido severo (óleo preto e odor pungente de enrolamento queimado), qual protocolo de descontaminação protege o compressor novo de queimar em poucas semanas?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Recolher o fluido contaminado em cilindro dedicado de descarte; lavar as linhas com solvente específico (ex.: Rx11-Flush) impulsionado por Nitrogênio até máx. 150 psig; instalar filtro secador de linha de líquido e filtro secador de sucção antiácido (núcleo 70% alumina ativada / 30% peneira molecular); realizar vácuo triplo até 200 microns; e retestar a acidez do óleo após 48h–72h.',
-            correta: true,
+              'Recolher o fluido contaminado no cilindro de reuso da máquina, trocar só o filtro de líquido padrão e fazer um vácuo único até 500 mícrons.',
+            correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'aprovando',
+                emocao: 'alerta',
                 texto:
-                  'Protocolo padrão-ouro! Sem flushing, filtro antiácido na sucção, vácuo triplo de 200 microns e reteste após 72h, o ácido residual queima o compressor novo em poucas semanas.',
+                  'Reaproveitar gás ácido de Burnout é envenenar o compressor novo no primeiro minuto! Fluido de Burnout vai pra cilindro dedicado de descarte.',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Apenas desparafusar o compressor queimado, soldar o compressor novo no lugar e aproveitar o mesmo gás ácido e o mesmo filtro secador antigo.',
+              'Lavar as linhas com álcool isopropílico ou detergente neutro, soprar com ar comprimido da oficina e deixar filtro antiácido na sucção para sempre.',
             correta: false,
             feedback: [
               {
-                quem: 'marta',
-                emocao: 'assustada',
+                quem: 'bia',
+                emocao: 'alerta',
                 texto:
-                  'Isso é sentença de morte para o compressor novo! O ácido fluorídrico/clorídrico residual corrói o verniz do motor novo rapidamente.',
+                  'Água/ar comprimido contaminam ainda mais o sistema! Usa-se solvente frigorífico específico + N₂ (≤ 150 psig), e o filtro de sucção tem ΔP monitorado e retirada pós-limpeza.',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Lavar o interior da tubulação frigorífica com água e detergente neutro usando lavadora de alta pressão.',
+              'Trocar o compressor, adicionar neutralizador químico direto no óleo sem lavar a linha e monitorar apenas a corrente nominal por 30 minutos.',
             correta: false,
             feedback: [
               {
-                quem: 'juninho',
-                emocao: 'assustado',
+                quem: 'simon',
+                emocao: 'serio',
                 texto:
-                  'Água e sabão dentro da linha frigorífica nunca mais saem completamente e destroem qualquer óleo sintético!',
+                  'Aditivo mágico não remove fuligem, cobre dissolvido nem lama ácida das tubulações! Sem flush com solvente + filtros antiácidos + vácuo triplo, a falha retorna.',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Soprar a linha com ar comprimido de compressor de pintura comum e deixar o filtro secador de sucção instalado permanentemente por 10 anos sem medir queda de pressão.',
-            correta: false,
+              'Descartar o fluido contaminado, lavar linhas com solvente específico (ex.: Rx11) + N₂ (≤ 150 psig), instalar filtro de líquido + filtro de sucção antiácido (70% alumina / 30% peneira), vácuo triplo até 200 µm e retestar acidez em 48h–72h.',
+            correta: true,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'corrigindo',
+                emocao: 'animado',
                 texto:
-                  'Ar comprimido injeta água e óleo incompatível na linha, e o filtro de sucção temporário deve ser monitorado quanto à perda de carga e removido após a neutralização do ácido!',
+                  'Protocolo pós-Burnout de hospital! **Descarte**, **flush + N₂ ≤ 150 psig**, **antiácido 70/30**, **vácuo triplo 200 µm** e **reteste TAN em 48–72h**!',
               },
             ],
           },
@@ -1319,76 +1325,78 @@ export const DESAFIOS_MODULO = [
       },
     ],
   },
+
+  // ── MÓDULO 05 ─────────────────────────────────────────────────────────────
   {
     cursoId: 'manutencao-hvac',
     moduloId: 'mod-05',
     titulo: 'Desafio da Rodada · Módulo 05: Manutenção Elétrica — Contatores, Capacitores e Motores',
-    aulasCobertas: ['m05-01', 'm05-02', 'm05-03'],
+    aulasCobertas: ['m05-01', 'm05-02'],
     contextoInicial:
-      'Mais de 70% das panes em campo começam na elétrica! Vamos conferir se você domina testes sob carga em contatores, diagnóstico de capacitores, limites de desbalanceamento trifásico e proteção de motores.',
+      'Multímetro, capacímetro e olho vivo! Cinco casos sobre Voltage Drop em contatores, capacímetro sob carga, desbalanceamento NEMA MG-1, PSC vs ECM e rolamentos atacados por EDM em VFDs.',
     falaSucesso:
-      'Elétrica afiada! Você detecta falha incipiente em contator, capacitor e rede trifásica antes da máquina parar.',
+      'Eletricista HVAC de bancada! Você pega contator carbonizado em 500 mV, calcula capacitor rodando, respeita NEMA MG-1 e protege motores VFD contra EDM.',
     falaReforco:
-      'Opa, revise os limites elétricos do Módulo 05! Queda de tensão em contatos, tolerância de capacitância e desbalanceamento de fases têm números exatos.',
+      'Revise o Módulo 05: limite de 0,5 V CA no polo do contator, fórmula µF = (I × 2.652)/V, limite de 2% da NEMA MG-1, comportamento de ECM sob restrição e anéis AEGIS contra fluting.',
     questoes: [
       {
         id: 'q1',
         enunciado:
-          'Ao medir a queda de tensão (Voltage Drop Test) com o multímetro diretamente entre a entrada (L) e a saída (T) de um mesmo polo de um contator fechado e operando sob carga nominal do compressor, qual leitura indica oxidação/carbonização excessiva dos contatos (pitting) exigindo substituição?',
+          'No teste de queda de tensão (Voltage Drop Test) entre a entrada (L) e a saída (T) do mesmo polo de um contator fechado sob carga nominal do compressor, qual leitura denuncia carbonização (pitting) e exige troca?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Queda de tensão superior a 0,5 V CA (500 mV) através do polo fechado sob carga.',
-            correta: true,
+              'Queda superior a 5 V CA; abaixo disso, basta lixar as pastilhas de prata com lixa fina para recuperar o contato.',
+            correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'aprovando',
+                emocao: 'alerta',
                 texto:
-                  'Exato! Um polo saudável fechado sob carga tem queda próxima de zero (< 0,1 V a 0,2 V); acima de 0,5 V CA há resistência de contato elevada gerando aquecimento por efeito Joule.',
+                  '5 V CA num polo já tá derretendo o borne! O limite é **> 0,5 V CA (500 mV)** — e nunca lixe pastilha de prata, pois você arranca o banho nobre e acelera a oxidação!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Queda de tensão de 0,01 V CA; nesse caso deve-se lixar a pastilha de prata com lima grossa até aparecer o cobre.',
-            correta: false,
+              'Queda de tensão superior a 0,5 V CA (500 mV) através do polo fechado sob carga, exigindo substituição do contator.',
+            correta: true,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'corrigindo',
+                quem: 'simon',
+                emocao: 'animado',
                 texto:
-                  '0,01 V CA é excelente! E jamais se lixa contato de liga de prata-óxido de cádmio/estanho com lima grossa, pois remove o revestimento nobre antissoldagem.',
+                  'Detecção preventiva cirúrgica! Passou de **0,5 V CA (500 mV)** no mesmo polo sob carga? Troca o contator antes que ele solde ou queime o compressor!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Apenas quando a queda de tensão ultrapassar 110 V CA no mesmo polo.',
+              'O teste sob carga é desnecessário se o teste de continuidade (bip) com o contator desligado marcar 0,2 Ω.',
             correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'corrigindo',
+                quem: 'bia',
+                emocao: 'didatico',
                 texto:
-                  'Com 110 V de queda em um polo o contato já abriu completamente e o motor já está rodando em falta de fase (single-phasing)!',
+                  'Bip sem carga engana muito! Um único ponto de contato apita no multímetro desligado, mas gera calor destrutivo quando passam 20 A reais sob carga.',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'O teste de continuidade com o contator desligado sem carga substitui totalmente o teste de queda de tensão sob carga.',
+              'Qualquer queda abaixo de 10% da tensão de linha (22 V CA em rede 220 V) ainda é considerada aceitável para contatores comerciais.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'corrigindo',
+                emocao: 'ironico',
                 texto:
-                  'Sem carga o multímetro injeta miliamperes que passam por um fiozinho de contato, mascarando uma pastilha carbonizada que falha quando passam 25 A!',
+                  '22 V CA × 20 A dá 440 watts de fogueira dentro do quadro elétrico! Passou de **0,5 V CA**, contator condenado!',
               },
             ],
           },
@@ -1397,61 +1405,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'q2',
         enunciado:
-          'Um capacitor permanente de marcha (Run Capacitor) tem especificação nominal de 45 µF ± 5%. Qual é a faixa aceitável de capacitância medida e como ela pode ser verificada sob carga pela Fatoração de Amperagem?',
+          'Um capacitor permanente de 45 µF ± 5% / 440 V precisa ser validado em campo. Qual é sua faixa aceitável e como medi-lo rodando (60 Hz) pela Fatoração de Amperagem?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Faixa aceitável entre 42,75 µF e 47,25 µF; sob carga, calcula-se µF = (I_auxiliar × 2.652) / V_capacitor (para rede de 60 Hz), devendo substituir o capacitor preventivamente se cair mais de 5% a 10% abaixo do nominal.',
-            correta: true,
+              'Faixa de 40,5 µF a 49,5 µF; na falta do 440 V, pode-se usar um 45 µF / 250 V em compressores 220 V sem risco dielétrico.',
+            correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'aprovando',
+                emocao: 'alerta',
                 texto:
-                  'Matemática e elétrica na ponta da língua! A constante 2.652 vem da reatância capacitiva em 60 Hz (10⁶ / (2 × π × 60) ≈ 2.652).',
+                  '±5% de 45 dá **42,75 a 47,25 µF**! E jamais rebaixe tensão de isolação (440 V → 250 V): a tensão sobre o capacitor no enrolamento auxiliar ultrapassa 300 V!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Qualquer leitura entre 15 µF e 90 µF é aceitável desde que o capacitor não esteja estufado por fora.',
+              'Faixa de 42,75 µF a 47,25 µF; rodando a 60 Hz calcula-se µF = (V_capacitor × 2.652) / I_auxiliar.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'corrigindo',
+                emocao: 'bem-humorado',
                 texto:
-                  'Um capacitor de 45 µF lendo 30 µF já perdeu um terço do torque de defasagem, superaquecendo o enrolamento auxiliar do motor!',
+                  'Inverteu o numerador com o denominador! A fórmula certa em 60 Hz é `µF = (I_auxiliar × 2.652) / V_capacitor`.',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Na falta de um capacitor de 45 µF / 440 V, pode-se instalar um de 45 µF / 250 V sem nenhum problema.',
-            correta: false,
+              'Faixa de 42,75 µF a 47,25 µF; rodando em 60 Hz calcula-se µF = (I_auxiliar × 2.652) / V_capacitor, trocando preventivamente se cair mais de 5%–10%.',
+            correta: true,
             feedback: [
               {
-                quem: 'marta',
-                emocao: 'cobrando',
+                quem: 'bia',
+                emocao: 'animado',
                 texto:
-                  'Jamais reduza a tensão de isolação nominal (VAC)! A força contra-eletromotriz no enrolamento auxiliar supera a tensão da rede e explode o dielétrico de 250 V.',
+                  'Conta de bancada afiada! **42,75–47,25 µF** e `µF = (I × 2.652) / V` em 60 Hz — testa sem nem precisar desligar a máquina do cliente!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Em redes de 50 Hz usa-se a constante 1.000 e em redes de 60 Hz a constante 500.',
+              'A inspeção visual da caneca sem estufamento dispensa capacímetro e fatoração de amperagem em capacitores de polipropileno.',
             correta: false,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'corrigindo',
+                quem: 'simon',
+                emocao: 'serio',
                 texto:
-                  'As constantes corretas são 2.652 para 60 Hz e 3.183 para 50 Hz!',
+                  'Capacitor cansado pode estar lindinho por fora e já ter perdido 30% da capacitância por dentro, superaquecendo o enrolamento auxiliar do motor!',
               },
             ],
           },
@@ -1460,61 +1468,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'q3',
         enunciado:
-          'Segundo a norma NEMA MG-1, qual é o limite máximo admissível de Desbalanceamento de Tensão em motores trifásicos e qual é seu efeito multiplicador sobre o desbalanceamento de corrente e elevação de temperatura nos enrolamentos?',
+          'Pela norma NEMA MG-1, qual o limite máximo de Desbalanceamento de Tensão em motores trifásicos e como ele se multiplica na corrente e na temperatura do enrolamento?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Desbalanceamento máximo de tensão de 2%; cada 1% de desbalanceamento de tensão gera de 6% a 10% de desbalanceamento de corrente (isto é, 2% na tensão pode gerar até 12%–20% na corrente) e eleva a temperatura do enrolamento em cerca de 2 × (% de desbalanceamento de tensão)².',
+              'Máximo de 2% na tensão; cada 1% gera 6%–10% de desbalanceamento de corrente (até 12%–20% com 2%) e elevação térmica de ~2 × (% Desbalanceamento)².',
             correta: true,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'aprovando',
+                emocao: 'animado',
                 texto:
-                  'Exato! Por exemplo, um desbalanceamento de tensão de 3,5% eleva a temperatura adicional do enrolamento em ~25% (2 × 3,5² ≈ 24,5%), reduzindo drasticamente a vida útil do isolamento.',
+                  'NEMA MG-1 na ponta dos dedos! **≤ 2%** na tensão, multiplicador **6× a 10×** na corrente e aquecimento quadrático **`2 × %²`**!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Desbalanceamento máximo de tensão de 15%, sem impacto relevante na corrente elétrica do compressor.',
+              'Máximo de 5% na tensão; o desbalanceamento de corrente segue na proporção 1:1 (5% de tensão gera 5% de corrente e +5% de temperatura).',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'assustada',
+                emocao: 'alerta',
                 texto:
-                  'Com 15% de desbalanceamento de tensão o compressor trifásico queima em poucos minutos!',
+                  'Não é 1:1! Um pequeno desbalanceamento de tensão multiplica **6× a 10×** na corrente e **2 × %²** na temperatura — 5% já derrete o verniz (+50% de calor)!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'O desbalanceamento de corrente permitido é de 50% acima da média das três fases.',
+              'Máximo de 10% na tensão; se o relé térmico desarmar por fase desbalanceada, basta subir o ajuste do relé em 20% para compensar.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'corrigindo',
+                emocao: 'alerta',
                 texto:
-                  'O limite máximo de desbalanceamento de corrente em plena carga é de 10%!',
+                  'Subir relé térmico pra esconder desbalanceamento de fase é assinar a sentença de queima do motor! O teto de tensão pela NEMA MG-1 é **2%**.',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Para corrigir um desbalanceamento de tensão da concessionária, basta aumentar o ajuste do relé térmico bimetálico para o dobro da corrente nominal.',
+              'O desbalanceamento de tensão só afeta motores de partida direta; compressores com partida estrela-triângulo toleram até 8% sem aquecimento.',
             correta: false,
             feedback: [
               {
-                quem: 'marta',
-                emocao: 'cobrando',
+                quem: 'bia',
+                emocao: 'didatico',
                 texto:
-                  'Subir o relé térmico anula a proteção de sobrecarga e garante a queima do motor!',
+                  'Depois que entra em regime (triângulo), o motor sofre o mesmíssimo efeito de sequência negativa — o teto segue sendo **2%**!',
               },
             ],
           },
@@ -1523,61 +1531,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'q4',
         enunciado:
-          'Qual é a diferença fundamental de comportamento e manutenção entre um motor de ventilador PSC (Permanent Split Capacitor — indução CA) e um motor ECM (Electronically Commutated Motor — brushless DC com inversor integrado) quando os filtros ou dutos começam a sujar e a pressão estática sobe?',
+          'Os filtros de uma AHU começam a entupir e a pressão estática nos dutos dispara. Como reagem um motor de ventilador PSC (indução CA) versus um motor ECM (vazão constante)?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Enquanto o motor PSC perde vazão e reduz sua corrente elétrica quando a restrição aumenta, o motor ECM de vazão constante (Constant Airflow) acelera sua rotação e aumenta drasticamente o consumo de potência/corrente para tentar manter os CFM programados, podendo entrar em sobrecarga se a pressão estática estourar o limite.',
-            correta: true,
+              'O motor PSC acelera para manter a vazão e queima por sobrecorrente, enquanto o motor ECM reduz a rotação e economiza energia automaticamente.',
+            correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'aprovando',
+                emocao: 'bem-humorado',
                 texto:
-                  'Perfeito! Muitos técnicos estranham ver o motor ECM acelerado no máximo com filtro sujo: ele está lutando eletronicamente para entregar a vazão de projeto.',
+                  'Trocou os motores! O PSC "entrega os pontos" (cai vazão e cai corrente), enquanto o **ECM de vazão constante** acelera e sobe a corrente pra brigar contra o filtro sujo!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'O motor ECM utiliza um capacitor eletrolítico externo de partida que deve ser trocado todo ano.',
+              'Ambos aumentam a corrente quando o duto fica totalmente aberto (sem filtro), pois não há diferença de curva entre motor de indução e motor brushless.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'corrigindo',
+                emocao: 'didatico',
                 texto:
-                  'Motores ECM não usam capacitor de marcha externo; toda a comutação eletrônica fica no módulo traseiro do motor!',
+                  'No PSC (ventilador centrífugo curvado pra frente), menos restrição aumenta vazão e corrente — já o ECM controla eletronicamente a rotação pra perseguir o CFM alvo!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Tanto o motor PSC quanto o ECM consomem menos corrente quando o ventilador trabalha livre sem restrição de dutos.',
-            correta: false,
+              'O motor PSC perde vazão e reduz sua corrente sob restrição, enquanto o ECM de vazão constante acelera e eleva drasticamente a potência/corrente tentando manter os CFM até entrar em sobrecarga.',
+            correta: true,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'corrigindo',
+                quem: 'simon',
+                emocao: 'animado',
                 texto:
-                  'Em ventiladores centrífugos acionados por motor PSC, tirar as tampas ou trabalhar sem duto faz a massa de ar deslocada subir e a corrente elétrica DISPARAR!',
+                  'Sacada fundamental de manutenção moderna! Em **ECM**, filtro sujo ou damper fechado faz o motor acelerar e torrar o módulo eletrônico tentando segurar a vazão!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Motores ECM têm eficiência inferior a 30%, enquanto motores PSC atingem 95% de rendimento.',
+              'O motor ECM usa um capacitor permanente de alta capacitância que desarma o motor assim que a pressão estática passa de 0,5 in. WC.',
             correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'corrigindo',
+                quem: 'bia',
+                emocao: 'serio',
                 texto:
-                  'É o inverso! Motores ECM mantêm 70% a 85% de eficiência mesmo em baixas rotações, enquanto motores PSC caem para 40%–60%.',
+                  'Motor ECM é brushless DC com inversor integrado — não usa capacitor de marcha externo igual ao PSC!',
               },
             ],
           },
@@ -1586,61 +1594,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'q5',
         enunciado:
-          'Em grandes motores de ventiladores de AHUs e bombas de água gelada acionados por Inversores de Frequência (VFD), qual fenômeno elétrico danifica prematuramente as pistas dos rolamentos (criando estrias tipo "fluting" ou tábua de lavar) e como preveni-lo?',
+          'Num grande ventilador de AHU acionado por Inversor de Frequência (VFD), rolamentos novos começam a roncar em menos de um ano e, ao abrir, a pista apresenta estrias regulares tipo "tábua de lavar" (fluting). Qual a causa e a prevenção?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Tensão induzida no eixo e correntes parasitas de alta frequência (EDM — Electrical Discharge Machining) geradas pelo chaveamento PWM de modo comum do VFD; previne-se instalando anéis de aterramento de eixo (escovas de microfibra de carbono, ex.: AEGIS) e/ou rolamentos isolados cerâmicos.',
-            correta: true,
+              'Falta de graxa por intervalo longo; previne-se bombeando graxa nova toda semana até transbordar pelos retentores e misturando bases de lítio com poliureia.',
+            correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'aprovando',
+                emocao: 'alerta',
                 texto:
-                  'Diagnóstico de alto nível! Sem anel de aterramento de eixo em motores comandados por VFD, as microfaíscas rompem o filme de graxa e corroem a pista do rolamento.',
+                  'Excesso de graxa superaquece o rolamento e invade o estator, e misturar lítio com poliureia faz a graxa escorrer igual óleo ralo! Estrias regulares ("fluting") são dano ELÉTRICO!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Excesso de graxa à base de poliureia misturada com graxa de lítio, que é a maneira recomendada de lubrificar motores.',
+              'Desalinhamento das polias em V; previne-se esticando mais a correia e trocando o rolamento por modelo de esferas simples sem blindagem.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'assustada',
+                emocao: 'didatico',
                 texto:
-                  'Misturar espessantes incompatíveis (como poliureia e lítio) liquefaz ou endurece a graxa e destrói o rolamento por falha química de lubrificação!',
+                  'Desalinhamento desgasta correias e gera carga axial, mas estrias paralelas simétricas ("tábua de lavar" / **fluting**) são a impressão digital de **descarga elétrica (EDM)**!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Falta de água fria dentro da caixa de ligação do motor elétrico.',
-            correta: false,
+              'Correntes parasitas induzidas no eixo pelo chaveamento PWM do VFD (EDM — Electrical Discharge Machining); previne-se com anéis de aterramento de eixo (microfibra de carbono, ex.: AEGIS) e/ou rolamentos isolados.',
+            correta: true,
             feedback: [
               {
-                quem: 'juninho',
-                emocao: 'assustado',
+                quem: 'bia',
+                emocao: 'animado',
                 texto:
-                  'Água na caixa de bornes do motor é curto na certa!',
+                  'Diagnóstico de especialista em preditiva! Tensão de modo comum do **VFD** usina a pista por **EDM** — **anel de aterramento de eixo** ou **rolamento cerâmico isolado** matam o problema na raiz!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Basta bombear graxa até sair pelos retentores e invadir os enrolamentos do estator toda semana.',
+              'Vibração aerodinâmica das pás; resolve-se reduzindo a frequência portadora do VFD abaixo de 500 Hz sem mexer no aterramento do eixo.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'corrigindo',
+                emocao: 'serio',
                 texto:
-                  'O excesso de lubrificação (over-greasing) aumenta o atrito viscoso interno, superaquece o rolamento, estoura o retentor e contamina o bobinado!',
+                  'Para drenar a tensão induzida no rotor com segurança sem cruzar as esferas do rolamento, o remédio definitivo é **anel de aterramento de eixo** + cabo blindado simétrico.',
               },
             ],
           },
@@ -1648,76 +1656,78 @@ export const DESAFIOS_MODULO = [
       },
     ],
   },
+
+  // ── MÓDULO 06 ─────────────────────────────────────────────────────────────
   {
     cursoId: 'manutencao-hvac',
     moduloId: 'mod-06',
     titulo: 'Desafio da Rodada · Módulo 06: Ventiladores, Correias, Dutos e Controles',
-    aulasCobertas: ['m06-01', 'm06-02', 'm06-03'],
+    aulasCobertas: ['m06-01', 'm06-02', 'm06-03', 'm06-04'],
     contextoInicial:
-      'Agora o desafio integra mecânica de ventiladores, transmissão por correias, higienização de dutos e instrumentação/automação! Vamos testar as Leis dos Ventiladores, o padrão NADCA e a calibração de sensores.',
+      'Polias, correias, dutos e automação BMS! Cinco casos reais testando Leis de Afinidade, tensão de correias, limpeza NADCA, NTC 10kΩ vs PT1000 e malhas 4–20 mA / PID.',
     falaSucesso:
-      'Show de bola! Transmissão alinhada, Leis da Afinidade na ponta do lápis, dutos limpos e sensores calibrados.',
+      'Mestre da Mecânica e Automação! Você nunca queima motor subindo polia sem conta cúbica, troca jogo casado de correias e diagnostica sensor 4–20 mA e hunting PID com clareza.',
     falaReforco:
-      'Revise as Leis dos Ventiladores (especialmente a relação cúbica da potência), os padrões NADCA e as tabelas de sensores NTC/PT1000 antes de tentar de novo!',
+      'Revise o Módulo 06: cubo da potência (1,20³ = 1,728), deflexão 1/64" + reajuste em 24–48h, NADCA 0,75 mg/100 cm², NTC vs PT1000 e 4 mA ("zero vivo") vs 0 mA.',
     questoes: [
       {
         id: 'q1',
         enunciado:
-          'Pelas Leis dos Ventiladores (Leis de Afinidade), se um técnico alterar a relação de polias ou a frequência do inversor para aumentar a rotação (RPM) de um ventilador centrífugo em 20% (fator 1,20) a fim de obter 20% a mais de vazão de ar, o que acontecerá com a Pressão Estática e com a Potência consumida no eixo?',
+          'Pelas Leis de Afinidade dos Ventiladores, você sobe a rotação (RPM) de um ventilador centrífugo em 20% (fator 1,20) para ganhar 20% de vazão. O que ocorre com a Pressão Estática e a Potência exigida no eixo?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'A Pressão Estática aumentará em 44% (1,20² = 1,44) e a Potência exigida do motor aumentará em 72,8% (1,20³ = 1,728), quase certamente desarmando ou queimando o motor existente.',
-            correta: true,
+              'Pressão Estática sobe 20% (linear) e Potência sobe 44% (quadrática), cabendo normalmente na margem de serviço do motor existente.',
+            correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'aprovando',
+                quem: 'bia',
+                emocao: 'alerta',
                 texto:
-                  'A Lei Cúbica não perdoa! Subir apenas 20% no RPM exige 72,8% a mais de potência no eixo — por isso nunca se troca polia no olhômetro sem checar a corrente do motor.',
+                  'Faltou um expoente! Vazão é linear (`1,20¹`), **Pressão é quadrática (`1,20² = +44%`)** e **Potência é CÚBICA (`1,20³ = +72,8%`)**!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Tanto a Pressão Estática quanto a Potência aumentarão exatamente 20% em proporção linear.',
-            correta: false,
+              'Pressão Estática sobe 44% (1,20²) e Potência no eixo sobe 72,8% (1,20³), quase certamente levando o motor existente à sobrecarga ou queima.',
+            correta: true,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'corrigindo',
+                quem: 'simon',
+                emocao: 'animado',
                 texto:
-                  'Apenas a Vazão (CFM) varia linearmente com o RPM! A pressão varia com o quadrado (RPM²) e a potência com o cubo (RPM³).',
+                  'A lei do cubo salva motores! `+20%` no RPM pede **+72,8%** de potência no eixo — e inversamente, baixar 20% no VFD corta quase metade do consumo!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'A Potência consumida cairá pela metade porque o ventilador girará mais rápido.',
+              'Tanto a Pressão Estática quanto a Potência sobem exatamente 20%, desde que as correias estejam bem tensionadas e alinhadas a laser.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'corrigindo',
+                emocao: 'ironico',
                 texto:
-                  'Mais rotação significa muito mais resistência aerodinâmica e aumento cúbico de potência!',
+                  'Alinhamento a laser não revoga a física dos fluidos! A potência cresce com o **CUBO** da rotação (`1,20³ = 1,728`).',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Reduzir a rotação do ventilador em 20% (para 80% do RPM nominal via VFD) economiza apenas 5% de energia elétrica.',
+              'Reduzir a rotação em 20% via VFD economiza apenas 20% de potência, pois o rendimento do motor cai na mesma proporção.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'corrigindo',
+                emocao: 'didatico',
                 texto:
-                  'Pela lei cúbica (0,80³ = 0,512), reduzir 20% na velocidade reduz a potência teórica do eixo em quase 49%! Daí a enorme economia dos inversores.',
+                  'Pelo cubo (`0,80³ = 0,512`), reduzir 20% da rotação num ventilador economiza quase **49%** de potência no eixo — esse é o ouro do VFD!',
               },
             ],
           },
@@ -1726,61 +1736,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'q2',
         enunciado:
-          'Na manutenção de transmissões por correias em V de uma AHU, qual é a regra correta de deflexão no teste de tensão, o que fazer quando uma correia de um jogo múltiplo (3 correias em paralelo) se rompe e quando devemos recalibrar uma correia nova após a instalação?',
+          'Numa transmissão por 3 correias em V paralelas de uma AHU, uma das correias arrebentou. Qual o padrão correto de substituição, deflexão de tensão e retensionamento?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'A deflexão padrão no centro do vão deve ser de 1/64 de polegada por polegada de distância entre centros (cerca de 1,6 mm a cada 100 mm de vão); em jogos múltiplos deve-se substituir o jogo completo por correias do mesmo lote (Matched Set); e toda correia nova deve ter sua tensão reajustada após 24 a 48 horas de operação (período de assentamento / run-in).',
-            correta: true,
+              'Trocar apenas a correia rompida para economizar, aplicar spray "belt dressing" nas polias espelhadas e esticar sem folga alguma.',
+            correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'aprovando',
+                emocao: 'alerta',
                 texto:
-                  'Padrão industrial impecável! Trocar só 1 correia num jogo de 3 faz a correia nova (mais curta) carregar toda a carga sozinha e arrebentar em dias.',
+                  'Uma correia nova puxa toda a carga sozinha e arrebenta logo, "belt dressing" acumula sujeira e correia tipo corda de violão destrói os rolamentos do eixo!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Esticar a correia até não ter nenhuma deflexão (como corda de violão) para entortar o eixo e destruir os mancais em uma semana.',
+              'Trocar as 3 correias por marcas equivalentes, ajustar deflexão de 10 mm a cada 100 mm de vão e revisar tensão apenas na preventiva anual.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'assustada',
+                emocao: 'didatico',
                 texto:
-                  'Excesso de tensão nas correias é a causa número 1 de quebra de eixo e falha prematura de rolamentos em AHUs!',
+                  '10 mm a cada 100 mm deixa a correia frouxa patinando! A deflexão certa é **1/64" por polegada (~1,6 mm/100 mm)**, jogo casado (**Matched Set**) e reajuste após **24–48h**!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Quando a polia apresenta desgaste nas paredes laterais em V (efeito espelhado/côncavo), basta passar spray "belt dressing" (breu/adesivo) para parar o chiado.',
-            correta: false,
+              'Substituir o jogo completo por correias casadas do mesmo lote (Matched Set), tensionar com deflexão de 1/64" por polegada (~1,6 mm/100 mm de vão) e reajustar após 24–48h de assentamento.',
+            correta: true,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'corrigindo',
+                quem: 'bia',
+                emocao: 'animado',
                 texto:
-                  'Correia em V traciona pelas laterais, nunca pelo fundo do canal! Se a polia gastou e a correia tocou o fundo, é obrigatório substituir a polia; spray adesivo só junta poeira e destrói a borracha.',
+                  'Mecânica de primeira! **Matched Set**, **1,6 mm a cada 100 mm** de vão e retorno em **24–48h** após o run-in inicial!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Misturar correias novas e velhas de marcas diferentes na mesma polia tripla.',
+              'Trocar o jogo completo usando alavanca metálica para forçar a correia sobre o canal da polia sem afrouxar a base deslizante do motor.',
             correta: false,
             feedback: [
               {
-                quem: 'marta',
-                emocao: 'cobrando',
+                quem: 'simon',
+                emocao: 'alerta',
                 texto:
-                  'Correias novas e velhas têm comprimentos efetivos diferentes, gerando chicoteamento, vibração e patinação!',
+                  'Forçar correia com chave de fenda rompe os cordonéis internos de tração antes mesmo de ligar! Sempre recue a base do motor, encaixe com a mão e tensiona depois.',
               },
             ],
           },
@@ -1789,61 +1799,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'q3',
         enunciado:
-          'Sobre inspeção, vedação e limpeza de redes de dutos segundo a norma NADCA ACR e ABNT NBR 16401: qual é o valor da perda energética típica por vazamentos em dutos mal vedados, como funciona a limpeza por pressão negativa e qual é o critério do NADCA Vacuum Test?',
+          'Sobre vazamentos e limpeza técnica de redes de dutos segundo a NADCA ACR e ABNT NBR 16401, qual afirmação reúne corretamente a perda típica, o método de coleta e o critério de aprovação?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Vazamentos em dutos desperdiçam de 20% a 30% da energia do sistema; a limpeza NADCA ACR isola o trecho sob pressão negativa mínima de 0,01 in. WC (2,5 Pa) com coletor HEPA (99,97% a 0,3 µm) enquanto escovas/ar comprimido agitam a poeira; e o critério gravimétrico NADCA Vacuum Test exige ≤ 0,75 mg/100 cm² de resíduo.',
+              'Vazamentos desperdiçam 20%–30% da energia; a limpeza opera sob pressão negativa ≥ 0,01 in. WC (2,5 Pa) com coletor HEPA; e o NADCA Vacuum Test aprova ≤ 0,75 mg/100 cm².',
             correta: true,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'aprovando',
+                quem: 'simon',
+                emocao: 'animado',
                 texto:
-                  'Domínio total da norma NADCA ACR! Sem pressão negativa com coletor HEPA, escovar o duto apenas espalha a sujeira para dentro das salas.',
+                  'Padrão **NADCA ACR** cravado! **20%–30%** salvos na vedação (mástique/fita alumínio UL 181), **pressão negativa + HEPA** na limpeza e **≤ 0,75 mg/100 cm²** no teste gravimétrico!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Deve-se vedar juntas de dutos metálicos exclusivamente com fita adesiva cinza comum de papelaria ("Silver Tape / Duct Tape" de tecido comum), que dura 30 anos sem descolar.',
+              'Vazamentos em dutos desperdiçam menos de 3%; a vedação definitiva é feita com fita Silver Tape comum de tecido e dutos de lã de vidro mofados são lavados com hidrojato.',
             correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'corrigindo',
+                quem: 'bia',
+                emocao: 'alerta',
                 texto:
-                  'A fita adesiva cinza comum resseca o adesivo de borracha com as variações térmicas e descola rapidamente! Veda-se duto com mastique elastomérico UL 181 ou fita de alumínio butílica/acrílica UL 181A-P/B-FX.',
+                  'Silver Tape comum resseca e solta rápido (use mástique ou fita alumínio **UL 181**), e lã de vidro interna encharcada/mofada deve ser **substituída**, nunca lavada!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Dutos revestidos internamente com lã de vidro fibrosa encharcados de água e mofo preto podem ser lavados com lavadora de alta pressão a 2.000 PSI.',
+              'A limpeza NADCA é feita sob pressão positiva soprando a poeira para fora pelas grelhas das salas, sendo aprovada quando não há sujeira visível à lanterna.',
             correta: false,
             feedback: [
               {
-                quem: 'marta',
-                emocao: 'assustada',
+                quem: 'simon',
+                emocao: 'ironico',
                 texto:
-                  'Isolamento acústico interno fibroso mofado e encharcado não pode ser recuperado com jato d’água; a NADCA exige remoção e substituição do trecho contaminado!',
+                  'Pressão positiva espalha poeira e esporos de mofo pelo prédio inteiro! A norma exige **pressão negativa ≥ 2,5 Pa** com extrator **HEPA** e critério gravimétrico **≤ 0,75 mg/100 cm²**.',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Dampers corta-fogo (Fire Dampers) com elo fusível rompido devem ser travados abertos com arame ou parafuso autobrocante para não bloquear o ar.',
+              'Dampers corta-fogo com elo fusível rompido devem ser travados abertos com parafuso para evitar perda de carga durante o NADCA Vacuum Test.',
             correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'espantado',
+                quem: 'bia',
+                emocao: 'alerta',
                 texto:
-                  'Travar um Fire Damper aberto com parafuso é crime contra a segurança contra incêndio! Em caso de sinistro, o duto espalhará fogo e fumaça tóxica entre os andares.',
+                  'Crime contra a segurança contra incêndio! Damper corta-fogo com elo rompido exige reposição do elo fusível certificado, jamais travamento mecânico!',
               },
             ],
           },
@@ -1852,61 +1862,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'q4',
         enunciado:
-          'Ao testar um sensor de temperatura do tipo Termistor NTC 10kΩ (Tipo II/III) comparado a uma termorresistência RTD PT1000, qual é o comportamento ôhmico de cada um quando a temperatura sobe, e qual é a resistência exata esperada a 25°C (77°F) para o NTC 10kΩ e a 0°C (32°F) para o PT1000?',
+          'Você precisa testar na bancada um Termistor NTC 10kΩ comparado a uma termorresistência RTD PT1000. Como cada um varia com o aumento da temperatura e quais seus valores exatos de referência?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'O NTC (Negative Temperature Coefficient) diminui sua resistência quando a temperatura sobe e lê exatamente 10.000 Ω (10 kΩ) a 25°C; já o PT1000 (platina PTC linear) aumenta sua resistência quando a temperatura sobe (~3,85 Ω/°C) e lê exatamente 1.000 Ω a 0°C (~1.097 Ω a 25°C).',
-            correta: true,
+              'Ambos reduzem a resistência quando aquecem: o NTC 10kΩ mede 10.000 Ω a 0°C e o PT1000 mede 1.000 Ω a 25°C.',
+            correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'aprovando',
+                emocao: 'didatico',
                 texto:
-                  'Precisão cirúrgica! E lembre-se: sempre desconecte pelo menos uma perna do sensor da placa antes de medir a resistência no multímetro.',
+                  'Trocou as temperaturas e a inclinação do PT1000! O **NTC** cai com calor (**10 kΩ a 25°C**); o **PT1000** SOBE com calor (**1.000 Ω a 0°C**)!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Tanto o NTC 10kΩ quanto o PT1000 aumentam a resistência com o calor e ambos medem 0 Ω a 25°C.',
-            correta: false,
+              'O NTC 10kΩ diminui resistência ao aquecer e lê 10.000 Ω a 25°C; o PT1000 (PTC linear) aumenta resistência (~3,85 Ω/°C) e lê 1.000 Ω a 0°C (~1.097 Ω a 25°C).',
+            correta: true,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'corrigindo',
+                quem: 'bia',
+                emocao: 'animado',
                 texto:
-                  '0 Ω em qualquer sensor de temperatura significa curto-circuito no cabo ou na cápsula!',
+                  'Instrumentação de precisão! **NTC 10kΩ** desce com calor (`10 kΩ @ 25°C`) e **PT1000** sobe linear (`1.000 Ω @ 0°C`) — sempre desconectado da placa!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Para calibrar um sensor em banho de água com gelo fundente (0°C), basta medir com o sensor conectado à placa energizada na escala de Ohms.',
+              'O NTC 10kΩ aumenta resistência ao aquecer e pode ser substituído livremente por um NTC 5kΩ ou 20kΩ se calibrado no banho de gelo.',
             correta: false,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'corrigindo',
+                quem: 'simon',
+                emocao: 'alerta',
                 texto:
-                  'Medir resistência com o sensor conectado à placa lê a resistência em paralelo do divisor de tensão da placa e dá erro total!',
+                  'NTC significa **Negative Temperature Coefficient** (cai ao aquecer) — e trocar 10kΩ por 5kΩ ou 20kΩ faz a placa errar a leitura em dezenas de graus!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Sensores NTC 5kΩ, 10kΩ e 20kΩ são totalmente intercambiáveis na mesma entrada da placa sem alterar a leitura de temperatura.',
+              'Para conferir a calibração em banho de gelo (0°C), a medição em Ohms deve ser feita com o sensor conectado à placa energizada.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'corrigindo',
+                emocao: 'serio',
                 texto:
-                  'Colocar um NTC 5kΩ onde a placa espera um 10kΩ faz a placa enxergar metade da resistência e achar que a temperatura está quase 15°C mais quente!',
+                  'Nunca meça resistência (Ohms) em circuito energizado — além de dar leitura falsa pelo paralelo da placa, você pode danificar o multímetro ou a entrada da controladora!',
               },
             ],
           },
@@ -1915,61 +1925,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'q5',
         enunciado:
-          'Em sistemas de automação predial (BMS / DDC): qual sinal de corrente analógica indica rompimento de cabo (fio partido) em um transdutor de pressão 4–20 mA, o que causa oscilação contínua ("hunting") de uma válvula de água gelada controlada por malha PID e qual o risco de um damper Economizador travado aberto no verão úmido?',
+          'Na automação predial (BMS/DDC), um transdutor 4–20 mA marca 0 mA no supervisório, uma válvula de água gelada oscila sem parar ("hunting") e um damper economizador travou aberto no verão úmido. Qual o diagnóstico integrado?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Em malhas 4–20 mA, 4 mA é o "zero vivo" (0% da escala) e 0 mA indica fio rompido ou falta de alimentação; o "hunting" da válvula decorre de ganho Proporcional excessivo (Banda Proporcional muito estreita) ou tempo Integral muito curto; e um damper Economizador travado aberto no verão introduz carga térmica latente/sensível massiva, fazendo o prédio perder setpoint e explodir o consumo de energia.',
-            correta: true,
+              '0 mA significa 0% da pressão medida; o hunting corrige-se dobrando o ganho proporcional; e o economizador aberto no verão reduz a carga do chiller por renovar mais ar.',
+            correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'aprovando',
+                emocao: 'alerta',
                 texto:
-                  'Perfeito! Essa é a vantagem brilhante do padrão 4–20 mA (diferenciar zero de processo em 4 mA de cabo partido em 0 mA) e o clássico vilão oculto dos economizadores travados.',
+                  'Três armadilhas de automação! `4 mA` é 0% (`0 mA` = cabo partido!), aumentar ganho PIORA o hunting e abrir economizador no verão úmido joga uma tonelada de calor latente no prédio!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Em um sensor 4–20 mA, a leitura de 0 mA significa que a pressão está normal em 0 PSI.',
+              '0 mA indica calibração deslocada; o hunting ocorre por banda proporcional larga demais; e o economizador aberto só aumenta consumo se o ar externo passar de 45°C.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'corrigindo',
+                emocao: 'didatico',
                 texto:
-                  '0 PSI corresponde a 4,0 mA! Se o multímetro em série ler 0,0 mA, o loop de corrente está aberto (cabo rompido ou fonte 24 V desligada).',
+                  'Banda proporcional **estreita demais** (ganho alto demais) é que causa hunting! E mesmo a 30°C com 80% UR, a entalpia externa é enorme e explode a conta do chiller.',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Quando uma válvula modulante fica caçando ("hunting" abrindo e fechando sem parar), deve-se dobrar o ganho proporcional para ela reagir ainda mais violentamente.',
+              '0 mA só ocorre quando a pressão excede 100% da escala; o hunting indica válvula subdimensionada; e o economizador não altera o consumo em dias úmidos.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'corrigindo',
+                emocao: 'serio',
                 texto:
-                  'Aumentar o ganho proporcional agrava a instabilidade! Deve-se ampliar a Banda Proporcional (reduzir o ganho Kp) e ajustar o tempo integral.',
+                  'Em malha **4–20 mA**, `4 mA` é o zero vivo e `20 mA` é o fundo de escala — **`0 mA`** denuncia cabo partido ou transdutor sem alimentação!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Um economizador entálpico deve abrir 100% para o ar externo sempre que a temperatura externa estiver em 38°C e umidade relativa de 85%.',
-            correta: false,
+              '0 mA indica fio partido/falta de alimentação (4 mA é o "zero vivo"); hunting vem de ganho proporcional excessivo ou integral muito curto; e economizador travado aberto no verão úmido injeta enorme carga sensível/latente.',
+            correta: true,
             feedback: [
               {
-                quem: 'marta',
-                emocao: 'cobrando',
+                quem: 'bia',
+                emocao: 'animado',
                 texto:
-                  'A 38°C e 85% UR a entalpia do ar externo é altíssima; o economizador deve fechar na posição mínima de renovação higiênica!',
+                  'Diagnóstico BMS faixa-preta! **0 mA = fio rompido**, **PID suave** acaba com o hunting e **controle entálpico** no economizador blinda a conta de energia!',
               },
             ],
           },
@@ -1977,76 +1987,78 @@ export const DESAFIOS_MODULO = [
       },
     ],
   },
+
+  // ── MÓDULO 07 ─────────────────────────────────────────────────────────────
   {
     cursoId: 'manutencao-hvac',
     moduloId: 'mod-07',
     titulo: 'Desafio da Rodada · Módulo 07: Procedimentos Sazonais e Equipamentos Específicos',
-    aulasCobertas: ['m07-01', 'm07-02', 'm07-03', 'm07-04'],
+    aulasCobertas: ['m07-01', 'm07-02', 'm07-03'],
     contextoInicial:
-      'Hora de encarar equipamentos pesados e rotinas sazonais! Vamos testar Start-up de Primavera, segurança de combustão/aquecimento no Outono, Bombas de Calor/VRF e Chillers com Torres de Resfriamento.',
+      'Hora dos pesos-pesados sazonais e centrais! Cinco casos reais sobre resistência de cárter, segurança de aquecedores a gás/CO, teste da válvula de 4 vias, Approach de Chiller e Blowdown de Torres.',
     falaSucesso:
-      'Nível sênior! De Split e VRF até Chiller centrífugo e Torre de Resfriamento, nenhum equipamento te pega de surpresa.',
+      'Especialista em Centrais e Sazonalidade! Você protege partidas após longa parada, audita combustão/CO com rigor, lê válvula de 4 vias no termômetro e domina Chiller + Torre.',
     falaReforco:
-      'Atenção aos parâmetros críticos de equipamentos específicos (aquecedor de cárter, válvula de 4 vias, Approach do condensador do Chiller)! Revise o Módulo 07 e tente novamente.',
+      'Revise o Módulo 07: 12–24h de aquecimento de cárter, limites de CO (≤ 9 ppm ambiente) e chama 2–8 µA CC, ΔT de bypass na válvula de 4 vias, Approach (1–3°F) e Blowdown/Drift Eliminators.',
     questoes: [
       {
         id: 'q1',
         enunciado:
-          'No Start-up de Primavera (ou após longa parada de um sistema comercial/VRF/Chiller), por que é obrigatório energizar a resistência de cárter (Crankcase Heater) com antecedência mínima de 12 a 24 horas antes de dar a partida no compressor?',
+          'No Start-up de Primavera (ou após longa parada de um VRF/Chiller), por que é obrigatório energizar a resistência de cárter com 12 a 24 horas de antecedência antes de partir o compressor?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Para manter o óleo do cárter 10°C a 15°C acima da temperatura de saturação ambiente, expulsando o fluido refrigerante líquido que migrou por afinidade térmica/química para o óleo e prevenindo a partida inundada (espumamento violento e lavagem dos mancais sem lubrificação).',
-            correta: true,
+              'Para aquecer o óleo acima de 90°C e reduzir sua viscosidade a ponto de dispensar o retorno de óleo nas primeiras 24 horas.',
+            correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'aprovando',
+                quem: 'bia',
+                emocao: 'didatico',
                 texto:
-                  'Vital! Sem aquecer o cárter antes do start-up, a queda brusca de pressão na partida faz o refrigerante dissolvido ferver instantaneamente, expulsando todo o óleo do cárter e fundindo o compressor.',
+                  'Não é pra ferver o óleo a 90°C! Basta manter o cárter **10°C a 15°C acima da saturação ambiente** para expulsar o fluido refrigerante líquido migrado!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Para ferver o óleo sintético a 250°C e derreter o verniz do motor antes da partida.',
-            correta: false,
+              'Para manter o óleo 10°C–15°C acima da temperatura ambiente, evaporando o refrigerante líquido migrado para o cárter e evitando partida inundada com espumamento e lavagem dos mancais.',
+            correta: true,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'assustada',
+                quem: 'simon',
+                emocao: 'animado',
                 texto:
-                  'A resistência de cárter aquece suavemente o óleo (tipicamente entre 40°C e 60°C), jamais a 250°C!',
+                  'Partida que preserva o compressor! Sem essas **12–24h** de cárter, o líquido ferve de repente no arranque, espumando o óleo e deixando os mancais a seco!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'A resistência de cárter serve apenas para aquecer a sala ocupada durante o inverno.',
+              'Apenas em climas abaixo de 0°C; em cidades quentes acima de 20°C não existe migração de refrigerante para o óleo do cárter.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'corrigindo',
+                emocao: 'alerta',
                 texto:
-                  'A função dela é exclusivamente evitar a migração e diluição de refrigerante líquido no óleo lubrificante do compressor parado!',
+                  'O refrigerante migra por afinidade química e diferença de temperatura (noite fria/dia quente) mesmo acima de 20°C! As **12–24h** valem sempre após parada prolongada.',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Em sistemas VRF e Chillers pode-se ligar o disjuntor geral e partir os compressores em 100% de rotação no mesmo segundo após 3 meses desligados.',
+              'Para secar eventuais vestígios de umidade externa sobre a placa eletrônica antes do fechamento do contator principal.',
             correta: false,
             feedback: [
               {
-                quem: 'marta',
-                emocao: 'cobrando',
+                quem: 'bia',
+                emocao: 'bem-humorado',
                 texto:
-                  'Dar partida imediata após meses desligado sem pré-aquecimento do cárter invalida a garantia do fabricante e quebra o scroll/parafuso por calço líquido!',
+                  'A resistência fica abraçada na base do **cárter do compressor**, não na placa! A missão dela é manter o óleo livre de refrigerante líquido.',
               },
             ],
           },
@@ -2055,61 +2067,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'q2',
         enunciado:
-          'Na revisão de Outono/Aquecimento em sistemas com aquecedores a gás (Gas Furnaces / Rooftops a gás) ou bancos de resistências elétricas: qual é o risco letal de uma trinca no trocador de calor primário a gás, qual o limite de CO no ar ambiente e como funciona o sensor de chama por retificação?',
+          'Na revisão de aquecimento em sistemas a gás (Gas Furnaces / Rooftops a gás), qual o risco letal de uma trinca no trocador primário, qual o teto de CO no ar ambiente e como o sensor Flame Rod confirma chama?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Uma trinca no trocador de calor permite que o Monóxido de Carbono (CO — gás incolor, inodoro e letal) contamine o ar insuflado (limite máximo na combustão < 100 ppm air-free e no ar ambiente ≤ 9 ppm ASHRAE); e a haste sensora de chama (Flame Rod) conduz uma microcorrente retificada CC (tipicamente 2 a 8 µA CC) através dos íons da chama para a carcaça aterrada.',
-            correta: true,
+              'A trinca só reduz a eficiência energética em ~10% (pode ser selada com silicone de alta temperatura), e o Flame Rod mede a temperatura do queimador em milivolts CA.',
+            correta: false,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'aprovando',
+                quem: 'simon',
+                emocao: 'alerta',
                 texto:
-                  'Segurança em primeiro lugar! E quando o Flame Rod falha por camada isolante de sílica, limpamos com lã de aço fina ou fibra Scotch-Brite (nunca lixa grossa que cria sulcos).',
+                  'Trocador trincado condena o trocador imediatamente — JAMAIS vede com silicone! Ele vaza **Monóxido de Carbono (CO)** letal para dentro da sala ocupada!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Trincas no trocador de calor a gás podem ser vedadas com silicone comum, e o Monóxido de Carbono até 2.000 ppm no quarto é benéfico.',
-            correta: false,
+              'Contaminação do ar insuflado com Monóxido de Carbono (CO — limite ≤ 9 ppm ambiente / < 100 ppm air-free na combustão); o Flame Rod detecta chama por retificação de microcorrente CC (2 a 8 µA CC) através dos íons da chama.',
+            correta: true,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'espantado',
+                quem: 'bia',
+                emocao: 'animado',
                 texto:
-                  '2.000 ppm de CO causa morte em poucos minutos! Qualquer trocador de calor a gás trincado exige bloqueio imediato do gás (Red Tag) e substituição do trocador.',
+                  'Segurança de combustão irretocável! Trocador trincado = bloqueio imediato contra **CO (≤ 9 ppm ambiente)**, e **Flame Rod** validado em **2 a 8 µA CC**!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Em bancos de resistências elétricas de duto, se o termostato limite de segurança (High-Limit Switch) abrir, deve-se fazer um jumper definitivo com fio de cobre.',
+              'Risco de CO apenas acima de 200 ppm no ambiente; o Flame Rod funciona como fotocélula óptica lendo a cor azul da chama em 24 VCA.',
             correta: false,
             feedback: [
               {
-                quem: 'marta',
-                emocao: 'assustada',
+                quem: 'bia',
+                emocao: 'alerta',
                 texto:
-                  'Jampear o High-Limit Switch ou o fusível térmico de um banco de resistências transforma o duto numa fornalha incandescente se o ventilador parar!',
+                  '200 ppm de CO já causa intoxicação severa — o limite ASHRAE no ar ambiente é **≤ 9 ppm**! E o Flame Rod opera por **retificação iônica em µA CC**, não por câmera/fotocélula.',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'O sensor de chama (Flame Rod) mede apenas a cor da chama por câmera fotográfica e opera com 380 V CA.',
+              'O único risco é o desarme do termostato limite (High-Limit Switch), que pode ser temporariamente jampeado durante o teste de combustão.',
             correta: false,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'corrigindo',
+                quem: 'simon',
+                emocao: 'alerta',
                 texto:
-                  'O Flame Rod opera pelo princípio físico da retificação iônica de chama em microamperes (µA CC)!',
+                  'Nunca jampeie o **High-Limit Switch** (proteção contra incêndio!) e nunca opere aquecedor com trocador trincado vazando CO!',
               },
             ],
           },
@@ -2118,61 +2130,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'q3',
         enunciado:
-          'Em uma Bomba de Calor (Heat Pump) ou sistema VRF, como diagnosticar um vazamento interno (bypass) na Válvula Reversora de 4 Vias através das temperaturas dos 4 tubos conectados a ela?',
+          'Numa Bomba de Calor ou VRF reversível, você suspeita de vazamento interno (bypass) na Válvula Reversora de 4 Vias. Como confirmar o defeito medindo a temperatura dos 4 tubos?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Em uma válvula de 4 vias saudável, a diferença térmica entre o tubo de descarga que entra (quente) e o tubo de sucção que retorna ao compressor (frio) é grande, e o tubo de sucção que entra na válvula tem praticamente a mesma temperatura do tubo que sai para o acumulador/compressor; se houver vazamento interno (bypass de gás quente para a sucção), o tubo de saída para a sucção do compressor aquece > 3°F a 6°F (2°C a 3,5°C) acima do tubo de retorno do evaporador.',
-            correta: true,
+              'Em uma válvula sadia os 4 tubos devem apresentar diferença menor que 5°C entre descarga e sucção; se a diferença passar de 30°C há bloqueio na bobina.',
+            correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'aprovando',
+                quem: 'bia',
+                emocao: 'ironico',
                 texto:
-                  'Teste clássico e infalível! Se o tubo que vai para o compressor está significativamente mais quente que o tubo que vem da linha fria na válvula de 4 vias, o pistão deslizante está dando passagem de descarga para sucção.',
+                  'Se descarga e sucção tiverem menos de 5°C de diferença, a máquina nem tá comprimindo! O segredo está em comparar os DOIS tubos de sucção (entrada vs saída da válvula).',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Os 4 tubos da válvula reversora devem estar todos na mesma temperatura ambiente de 25°C com o compressor ligado.',
+              'Basta testar a bobina com 220V e dar pancadas secas no corpo cilíndrico de latão; se o som mudar, o êmbolo interno estava vedando normalmente.',
             correta: false,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'corrigindo',
+                quem: 'simon',
+                emocao: 'alerta',
                 texto:
-                  'Se os 4 tubos têm a mesma temperatura com o compressor rodando, a válvula travou a meio caminho (mid-stroke) e todo o gás de descarga está voltando direto para a sucção!',
+                  'Bater no corpo de latão amassa o cilindro e trava o pistão interno para sempre! O diagnóstico limpo é no termômetro comparando entrada e saída da sucção.',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Para destravar uma válvula de 4 vias em um VRF, deve-se golpear o corpo cilíndrico de latão com uma marreta de ferro para amassar o cilindro.',
-            correta: false,
+              'Comparando o tubo de sucção que entra do evaporador com o tubo de sucção que sai para o acumulador/compressor: se houver bypass de gás quente, a saída aquece > 2°C a 3,5°C (3°F–6°F) acima do retorno.',
+            correta: true,
             feedback: [
               {
-                quem: 'juninho',
-                emocao: 'assustado',
+                quem: 'simon',
+                emocao: 'animado',
                 texto:
-                  'Amassar o corpo cilíndrico da válvula de 4 vias trava o cursor deslizante de teflon/metal para sempre!',
+                  'Termômetro de sniper! Se a sucção esquenta **> 2°C a 3,5°C** só de atravessar a válvula de 4 vias, há gás quente vazando por dentro do pistão!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Durante o ciclo de Degelo Reverso (Defrost) de uma Bomba de Calor no inverno, o ventilador externo da condensadora deve girar na velocidade máxima.',
+              'Durante o degelo reverso o ventilador externo deve acelerar ao máximo; se o tubo de descarga esfriar abaixo de 50°C, a válvula está em bypass.',
             correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'corrigindo',
+                quem: 'bia',
+                emocao: 'didatico',
                 texto:
-                  'No modo Degelo, o ventilador externo é DESLIGADO pela placa para que o gás quente derreta o gelo da serpentina externa rapidamente sem perder calor para o vento frio!',
+                  'No degelo reverso o ventilador externo PARA para concentrar o calor no derretimento do gelo! O diagnóstico de bypass da 4 vias é no ΔT dos dois tubos de sucção.',
               },
             ],
           },
@@ -2181,61 +2193,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'q4',
         enunciado:
-          'Na manutenção preditiva de um Chiller com condensação a água, o que é o Approach Temperature do condensador, qual é seu valor normal em trocadores casco-e-tubos limpos e o que indica quando ele sobe além de 4°F a 5°F (> 2,5°C a 3°C)?',
+          'Na preditiva de um Chiller condensado a água, o que define o Approach Temperature do condensador, qual sua faixa em tubos limpos e o que denuncia quando sobe acima de 4°F–5°F (> 2,5°C)?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'O Approach do condensador é a diferença entre a Temperatura de Saturação de Condensação do refrigerante e a Temperatura de Saída da Água de Condensação (Leaving Condenser Water Temperature); em casco-e-tubos limpos vale de 1°F a 3°F (0,5°C a 1,7°C), e valores acima de 4°F–5°F (> 2,5°C) indicam incrustação calcária/biofilme nos tubos (fouling) ou presença de gases não condensáveis.',
-            correta: true,
+              'É a diferença entre entrada e saída da água de condensação (normal 5°C); subir acima de 7°C indica excesso de vazão na bomba.',
+            correta: false,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'aprovando',
+                quem: 'simon',
+                emocao: 'didatico',
                 texto:
-                  'Exato! O monitoramento diário do Approach do condensador é o termômetro número 1 para programar o varetamento mecânico (escovamento dos tubos) e a desincrustação química antes do Chiller desarmar por alta pressão.',
+                  'Entrada menos saída da água é o **ΔT (Range)** da água! O **Approach** compara a saturação do refrigerante com a **saída** da água de condensação.',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'O Approach é a diferença entre a água gelada e a água quente da caldeira, devendo ficar acima de 40°C.',
-            correta: false,
+              'É a diferença entre a Temperatura de Saturação de Condensação do refrigerante e a Saída da Água de Condensação (LCWT); em tubos limpos vale 1°F–3°F (0,5°C–1,7°C) e > 4°F–5°F acusa incrustação (fouling) ou não-condensáveis.',
+            correta: true,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'corrigindo',
+                quem: 'bia',
+                emocao: 'animado',
                 texto:
-                  'Diferença entre entrada e saída da água no mesmo trocador chama-se Range (ΔT da água, tipicamente ~5°C / 10°F); já o Approach compara a saturação do refrigerante com a água que sai do trocador!',
+                  'Indicador nº 1 de Chiller na veia! **Approach 0,5°C–1,7°C** = tubos limpos; subiu acima de **2,5°C** = hora de escovar (nylon/adequada para tubo ranhurado) ou purgar não-condensáveis!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Para varetar tubos de cobre internamente ranhurados de um condensador de Chiller, deve-se usar escova de aço carbono duro que arranca as ranhuras internas.',
+              'É a diferença entre a água gelada de saída e a temperatura de bulbo úmido externo; subir acima de 2,5°C exige varetamento com escova de aço carbono duro nos tubos ranhurados.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'assustada',
+                emocao: 'alerta',
                 texto:
-                  'Escova de aço duro destrói as microrranhuras internas (enhanced tubes) do cobre! Usa-se escova de nylon rotativa (ou projéteis de espuma/nylon sob pressão d’água).',
+                  'Escova de aço carbono arranca as micro-ranhuras internas do cobre e detona o condensador! E o Approach do condensador compara saturação do gás vs saída de água de condensação.',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Incrustação de 0,8 mm de carbonato de cálcio nos tubos do condensador melhora a troca térmica e reduz o consumo do Chiller em 20%.',
+              'É a diferença entre temperatura de descarga e sucção do compressor; leve camada de 0,8 mm de calcário ajuda a estabilizar a pressão de alta.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'corrigindo',
+                emocao: 'ironico',
                 texto:
-                  'O carbonato de cálcio é um isolante térmico! Menos de 1 mm de incrustação eleva o consumo elétrico do Chiller em 20% a 30%.',
+                  '0,8 mm de calcário atua como manta térmica isolante dentro do condensador, disparando o Approach e o consumo elétrico do Chiller!',
               },
             ],
           },
@@ -2244,61 +2256,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'q5',
         enunciado:
-          'Em Torres de Resfriamento de circuito aberto, qual é a função da purga contínua/automática (Blowdown) controlada por condutivímetro e qual é a importância dos eliminadores de gotas (Drift Eliminators)?',
+          'Em Torres de Resfriamento abertas, por que o sistema precisa de purga automática (Blowdown) por condutivímetro e de eliminadores de gotas (Drift Eliminators) íntegros?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Como a evaporação leva apenas água pura e concentra os sais minerais na bacia, o Blowdown drena parte da água concentrada para manter os Ciclos de Concentração e a condutividade dentro do limite (evitando incrustação calcária); já os eliminadores de gotas retêm o arraste de gotículas líquidas (drift), evitando perda de água tratada e dispersão de aerossóis com Legionella.',
-            correta: true,
+              'O Blowdown só serve para esvaziar a bacia quando chove demais, e os eliminadores de gotas podem ser retirados no verão para reduzir a perda de carga do ventilador.',
+            correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'aprovando',
+                emocao: 'alerta',
                 texto:
-                  'Gabarito! Sem Blowdown a torre vira uma fábrica de pedra calcária nos tubos do Chiller, e sem eliminadores de gotas íntegros a vizinhança inteira recebe névoa contaminada.',
+                  'Retirar eliminadores de gotas espalha água tratada e névoa com *Legionella* na vizinhança! E sem Blowdown os sais concentram até petrificar o condensador do Chiller.',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Fechar totalmente a válvula de purga (Blowdown zero) para economizar água faz com que os sais minerais evaporem junto com o vapor.',
+              'Como os sais evaporam junto com a água, o Blowdown repõe minerais para evitar corrosão, enquanto os eliminadores atuam como enchimento de contato (Fill).',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'corrigindo',
+                emocao: 'didatico',
                 texto:
-                  'Sais minerais dissolvidos (cálcio, magnésio, sílica) NÃO evaporam! Sem purga, a dureza e o índice de Langelier disparam, incrustando todo o condensador.',
+                  'Sais NÃO evaporam — só água pura vira vapor, concentrando cada vez mais sais na bacia! E o Fill troca calor, enquanto os Drift Eliminators seguram gotículas arrastadas.',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Os eliminadores de gotas devem ser retirados da torre no verão para o ar sair mais rápido.',
+              'Basta fechar a purga para economizar água e dobrar a dosagem de cloro na bacia para impedir incrustação calcária no Chiller.',
             correta: false,
             feedback: [
               {
-                quem: 'marta',
-                emocao: 'cobrando',
+                quem: 'simon',
+                emocao: 'serio',
                 texto:
-                  'Retirar os eliminadores de gotas causa perda maciça de água química e risco biológico gravíssimo de dispersão de Legionella!',
+                  'Cloro mata biologia, mas NÃO remove dureza/cálcio dissolvido! Fechar a purga (Blowdown zero) multiplica os ciclos de concentração até incrustar tudo.',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'O enchimento de contato (Fill) da torre serve apenas como filtro de folhas e deve trabalhar totalmente seco.',
-            correta: false,
+              'Como só água pura evapora e os sais se concentram na bacia, o Blowdown controla os Ciclos de Concentração/condutividade contra incrustação; os eliminadores barram o arraste de gotas (drift) e aerossóis com Legionella.',
+            correta: true,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'corrigindo',
+                quem: 'bia',
+                emocao: 'animado',
                 texto:
-                  'O enchimento (Fill) maximiza a área superficial de contato entre o filme d’água e o ar para a troca de calor evaporativa!',
+                  'Tratamento de água dominado! **Blowdown** doma os ciclos de concentração contra calcário, e **Drift Eliminators** protegem o bolso e a saúde pública!',
               },
             ],
           },
@@ -2306,76 +2318,78 @@ export const DESAFIOS_MODULO = [
       },
     ],
   },
+
+  // ── MÓDULO 08 ─────────────────────────────────────────────────────────────
   {
     cursoId: 'manutencao-hvac',
     moduloId: 'mod-08',
     titulo: 'Desafio da Rodada · Módulo 08: Gestão de Operações, Documentação e Carreira',
     aulasCobertas: ['m08-01', 'm08-02', 'm08-03'],
     contextoInicial:
-      'Último desafio do curso! Aqui você consolida a visão de gestor e consultor técnico: indicadores de confiabilidade (MTBF, MTTR, FTF), laudos e relatórios blindados, e análise financeira Reparar vs. Substituir (TCO e Regra dos 50%).',
+      'O último degrau transforma bom mecânico em líder de operações! Cinco casos de RCM/preditiva, cálculo de MTBF/MTTR/Disponibilidade, OS rastreável, Regra dos 50% (TCO) e ética consultiva.',
     falaSucesso:
-      'Parabéns! Você concluiu todos os 8 módulos de Manutenção Preventiva e Preditiva em HVAC com visão completa de engenharia, campo e gestão!',
+      'Formatura Completa em Manutenção HVAC! Você une precisão de campo, indicadores de confiabilidade, engenharia econômica (TCO) e integridade consultiva.',
     falaReforco:
-      'Faltou pouco pra fechar o curso! Revise os cálculos de MTBF/MTTR/Disponibilidade e a Regra dos 50% / TCO no Módulo 08 antes de tentar novamente.',
+      'Revise o Módulo 08: custo 3–5× da reativa vs preditiva/RCM, contas de MTBF/MTTR/Disponibilidade, tríade da OS, Regra dos 50% no TCO e venda baseada em evidências.',
     questoes: [
       {
         id: 'q1',
         enunciado:
-          'Diferencie tecnicamente as 4 estratégias de manutenção (Reativa/Corretiva, Preventiva baseada no tempo, Preditiva baseada na condição e RCM — Manutenção Centrada em Confiabilidade) quanto ao custo operacional e aplicabilidade em sistemas HVAC críticos.',
+          'Ao apresentar um contrato de manutenção para um hospital, como diferenciar corretamente as 4 estratégias — Reativa, Preventiva, Preditiva e RCM — quanto a custo e aplicação?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'A Manutenção Reativa ("rodar até quebrar") custa de 3 a 5 vezes mais em reparos emergenciais e energia; a Preventiva atua em intervalos fixos de calendário/horas; a Preditiva monitora variáveis reais (vibração, termografia, Approach, SH/SC, óleo) para intervir apenas quando há tendência de degradação; e a RCM combina essas estratégias priorizando a criticidade da função do ativo (ex.: UTI/Data Center vs. sala de apoio).',
-            correta: true,
+              'A Reativa é a mais econômica porque só gera gasto após a quebra, enquanto a Preditiva exige desmontar periodicamente compressores e mancais para inspeção visual.',
+            correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'aprovando',
+                emocao: 'ironico',
                 texto:
-                  'Visão de engenharia de manutenção! A RCM não aplica o mesmo custo preditivo a um exaustor de almoxarifado e a um Chiller de centro cirúrgico — ela aloca recursos conforme o risco funcional.',
+                  'Reativa custa **3 a 5 vezes mais** (emergência + parada + energia), e desmontar máquina boa no calendário é preventiva invasiva — preditiva mede condição SEM desmontar!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'A manutenção reativa ("esperar quebrar") é sempre a mais barata e recomendada para hospitais e data centers.',
-            correta: false,
+              'Reativa ("rodar até quebrar") custa 3–5× mais; Preventiva segue calendário/horas fixos; Preditiva monitora condição real (vibração, termografia, Approach, óleo); e RCM combina estratégias priorizando criticidade (UTI vs apoio).',
+            correta: true,
             feedback: [
               {
-                quem: 'marta',
-                emocao: 'assustada',
+                quem: 'bia',
+                emocao: 'animado',
                 texto:
-                  'Em um hospital ou data center, uma hora de parada não planejada custa mais caro que todo o contrato anual de manutenção!',
+                  'Visão de gerente de engenharia! **Preditiva** ouve o ativo sem abrir, e **RCM** aloca dinheiro onde a falha dói mais (UTI/Data Center vs sala de apoio).',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Manutenção Preditiva significa desmontar o compressor inteiro a cada 30 dias para olhar as peças por dentro.',
+              'A RCM obriga aplicar monitoramento contínuo de vibração e análise de óleo em 100% dos ativos do prédio, incluindo splits pequenos de recepção e copa.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'corrigindo',
+                emocao: 'didatico',
                 texto:
-                  'Desmontagens intrusivas desnecessárias introduzem falhas humanas ("mortalidade infantil" na curva da banheira)! A Preditiva usa ensaios não destrutivos com a máquina operando.',
+                  'RCM é justamente priorização inteligente por risco/criticidade — gastar sensor caro em split de copa desperdiça orçamento que devia proteger o Chiller da UTI!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Trocar filtros e limpar serpentinas não tem nenhum retorno sobre o investimento (ROI) na conta de energia elétrica.',
+              'Preventiva e Preditiva são sinônimos comerciais, variando apenas se o contrato usa planilha impressa ou software CMMS.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'corrigindo',
+                emocao: 'serio',
                 texto:
-                  'Estudos do DOE e ASHRAE provam que a manutenção preventiva/preditiva reduz o consumo energético de HVAC em 15% a 40%, pagando o próprio contrato!',
+                  'Preventiva age por tempo fixo; **Preditiva** acompanha tendências físicas reais (Approach, corrente, vibração, óleo) para intervir no ponto ótimo antes da quebra!',
               },
             ],
           },
@@ -2384,61 +2398,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'q2',
         enunciado:
-          'Um Chiller de processo operou durante um período total de 4.020 horas no semestre. Nesse intervalo, sofreu 3 paradas por falha, somando um tempo total de reparo (downtime corretivo) de 20 horas (ou seja, 4.000 horas de operação efetiva em bom funcionamento). Quais são o MTBF (Tempo Médio Entre Falhas), o MTTR (Tempo Médio Para Reparo) e a Disponibilidade Inerente desse equipamento?',
+          'Um Chiller operou 4.000 horas úteis no semestre e sofreu 3 paradas corretivas somando 20 horas de reparo (total do período = 4.020 h). Quais são o MTBF, o MTTR e a Disponibilidade Inerente?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'MTBF = 4.000 h / 3 = 1.333,3 horas; MTTR = 20 h / 3 = 6,67 horas; e Disponibilidade = MTBF / (MTBF + MTTR) = 1.333,3 / 1.340 ≈ 99,5%.',
-            correta: true,
+              'MTBF = 6,67 horas; MTTR = 1.333,3 horas; Disponibilidade = 95,0%.',
+            correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'aprovando',
+                emocao: 'bem-humorado',
                 texto:
-                  'Cálculo cravado! MTBF mede a confiabilidade (tempo rodando dividido pelo número de falhas) e MTTR mede a manutenibilidade (tempo de reparo dividido pelo número de falhas).',
+                  'Inverteu o MTBF (tempo entre falhas) com o MTTR (tempo de reparo)! E `1.333,3 / (1.333,3 + 6,67)` dá **~99,5%**!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'MTBF = 6,67 horas; MTTR = 1.333,3 horas; e Disponibilidade = 50%.',
+              'MTBF = 1.340 horas; MTTR = 20 horas; Disponibilidade = 98,5%.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'corrigindo',
+                emocao: 'didatico',
                 texto:
-                  'Você inverteu o MTBF com o MTTR! Se o MTTR fosse 1.333 horas e o MTBF 6 horas, a máquina viveria quebrada.',
+                  'Divide o tempo bom (`4.000 h`) e o downtime (`20 h`) pelas **3 falhas**: `MTBF = 4.000 / 3 = 1.333,3 h` e `MTTR = 20 / 3 = 6,67 h`!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'O indicador FTF (First-Time Fix Rate) mede quantas vezes o técnico precisou voltar na mesma semana porque não levou ferramentas nem diagnosticou a causa-raiz.',
-            correta: false,
+              'MTBF = 1.333,3 horas (4.000/3); MTTR = 6,67 horas (20/3); e Disponibilidade = MTBF / (MTBF + MTTR) ≈ 99,5%.',
+            correta: true,
             feedback: [
               {
-                quem: 'marta',
-                emocao: 'cobrando',
+                quem: 'simon',
+                emocao: 'animado',
                 texto:
-                  'Isso é taxa de retrabalho (Callback Rate)! O FTF mede a porcentagem de chamados resolvidos definitivamente na PRIMEIRA visita (meta de excelência > 85%–90%).',
+                  'KPI de diretoria na ponta do lápis! **MTBF = 1.333,3 h**, **MTTR = 6,67 h** e **Disponibilidade ≈ 99,5%** — quanto maior o MTBF e menor o MTTR, melhor!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Para aumentar a Disponibilidade de um sistema, devemos diminuir o MTBF e aumentar o MTTR.',
+              'Para elevar a Disponibilidade acima de 99,8%, a equipe deve reduzir o MTBF e aumentar o MTTR durante as paradas.',
             correta: false,
             feedback: [
               {
                 quem: 'bia',
-                emocao: 'corrigindo',
+                emocao: 'ironico',
                 texto:
-                  'Alta disponibilidade exige AUMENTAR o MTBF (menos quebras) e REDUZIR o MTTR (diagnóstico e reparo mais rápidos)!',
+                  'Diminuir MTBF significa quebrar mais vezes e subir MTTR significa demorar mais pra consertar! Disponibilidade sobe com **MTBF alto** e **MTTR baixo**.',
               },
             ],
           },
@@ -2447,61 +2461,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'q3',
         enunciado:
-          'Ao redigir uma Ordem de Serviço (OS) e um Relatório Técnico Fotográfico no CMMS após atender uma pane elétrica em uma condensadora, qual estrutura garante rastreabilidade técnica, valor percebido pelo cliente e blindagem jurídica?',
+          'Ao fechar uma Ordem de Serviço (OS) no CMMS depois de sanar uma pane elétrica numa condensadora, qual estrutura gera valor percebido real e blindagem jurídica?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Estruturar pela tríade Sintoma/Queixa → Causa-Raiz Diagnosticada (com grandezas medidas antes: V, A, Ω, µF, PSI, SH/SC) → Ação Executada e Validação Pós-Intervenção (leituras finais estabilizadas + fotos Antes/Depois com contexto e close-up dos instrumentos).',
-            correta: true,
+              'Registrar "Manutenção executada, equipamento operando normal" anexando foto geral do quadro fechado para agilizar o fechamento de mais chamados no dia.',
+            correta: false,
             feedback: [
               {
-                quem: 'marta',
-                emocao: 'aprovando',
+                quem: 'simon',
+                emocao: 'serio',
                 texto:
-                  'Relatório padrão ouro! Quando você documenta "Causa: contator com queda de 1,8 V CA no polo L2 e capacitor lendo 28 µF (nominal 45 µF)" com foto do multímetro e leituras finais, nenhum auditor contesta seu serviço.',
+                  'OS genérica sem medições não prova causa-raiz, não justifica o valor do contrato e te deixa sem defesa se a máquina parar na semana seguinte!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Escrever apenas "Manutenção realizada, funcionando OK" sem anotar nenhuma leitura elétrica ou termodinâmica.',
-            correta: false,
+              'Tríade Sintoma/Queixa → Causa-Raiz com grandezas medidas antes (V, A, Ω, µF, PSI, SH/SC) → Ação Executada e Validação Final estabilizada + fotos Antes/Depois com TAG e close-up dos instrumentos.',
+            correta: true,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'corrigindo',
+                quem: 'bia',
+                emocao: 'animado',
                 texto:
-                  '"Funcionando OK" não serve como histórico de tendência no CMMS nem defende o técnico se outra peça falhar na semana seguinte!',
+                  'Relatório que transforma técnico em consultor! **Antes medido → Causa-Raiz → Depois validado + foto do TAG e do instrumento** blinda o cliente e a sua empresa.',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Preencher uma planilha de PMOC antecipada para os próximos 12 meses com valores inventados de corrente e pressão exatamente iguais todos os meses.',
+              'Copiar os valores nominais de catálogo do mês anterior na planilha de PMOC quando o equipamento não apresentar ruído anormal.',
             correta: false,
             feedback: [
               {
-                quem: 'marta',
-                emocao: 'assustada',
+                quem: 'bia',
+                emocao: 'alerta',
                 texto:
-                  'Isso é fraude documental ("Pencil Whipping")! Em auditorias técnicas ou perícias judiciais, leituras idênticas em dias de temperaturas diferentes provam falsificação.',
+                  'Preencher planilha com dados copiados/inventados configura fraude documental, elimina a preditiva e responsabiliza o técnico em auditorias!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Tirar apenas uma foto borrada da fachada do prédio sem identificar o TAG do ativo.',
+              'Listar apenas as peças trocadas sem registrar grandezas elétricas ou termodinâmicas, para evitar confundir o gestor predial com dados técnicos.',
             correta: false,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'corrigindo',
+                quem: 'simon',
+                emocao: 'didatico',
                 texto:
-                  'Toda evidência fotográfica precisa vincular o TAG/placa de identificação do ativo, o defeito encontrado (Antes) e o reparo validado com instrumento (Depois).',
+                  'As grandezas registradas no CMMS criam o histórico preditivo da máquina e traduzem para o gestor exatamente POR QUE a intervenção evitou uma quebra maior!',
               },
             ],
           },
@@ -2510,61 +2524,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'q4',
         enunciado:
-          'Um equipamento Splitão de 10 TR tem 11 anos de uso (vida útil estimada pela ASHRAE para Rooftops/Splitões é de ~15 anos, ou seja, já cumpriu 73% da vida útil), opera com R-22 obsoleto e sofreu queima do compressor. O orçamento do reparo completo (compressor + limpeza de linha + carga de gás + mão de obra) fica em R$ 11.500,00, enquanto um equipamento novo Inverter de alta eficiência instalado custa R$ 20.000,00. Pela Regra dos 50% e pela análise de Custo Total de Propriedade (TCO), qual deve ser a recomendação consultiva ao cliente?',
+          'Um Splitão de 10 TR com 11 anos de uso (vida útil ASHRAE ~15 anos) e gás R-22 sofreu queima de compressor. O reparo custa R$ 11.500,00 frente a R$ 20.000,00 de um Inverter novo instalado. Pela Regra dos 50% e pelo TCO, qual a recomendação?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Recomendar a Substituição (Retrofit): o reparo custa 57,5% de um equipamento novo (> 50%), o índice Idade × Custo ultrapassa o teto de viabilidade, o fluido R-22 está em phase-out com custo proibitivo e a economia de energia de 30% a 40% do sistema Inverter novo paga a diferença de investimento (Payback curto no TCO).',
-            correta: true,
+              'Recomendar o reparo de R$ 11.500,00, pois ainda restam 4 anos de vida útil estimada e o preço de compra representa 85% do Custo Total de Propriedade (TCO).',
+            correta: false,
             feedback: [
               {
-                quem: 'simon',
-                emocao: 'aprovando',
+                quem: 'bia',
+                emocao: 'alerta',
                 texto:
-                  'Consultoria técnica de verdade! Apresentar duas opções claras (Opção A: Reparo emergencial com riscos de idade vs. Opção B: Retrofit com cálculo de Payback energético) transforma você em parceiro estratégico do cliente.',
+                  'No TCO de HVAC, o preço de compra é só a ponta do iceberg — a maior fatia (~70%–80%) é **energia elétrica** ao longo da vida útil! E R$ 11.500 já passa de 50%!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Obrigá-lo a gastar R$ 11.500,00 na máquina de 11 anos com R-22 e garantir que ela vai durar mais 25 anos sem gastar energia.',
+              'Trocar apenas o compressor mantendo o R-22 velho e, caso falte gás, completar com R-410A para reduzir o orçamento abaixo de 50%.',
             correta: false,
             feedback: [
               {
-                quem: 'marta',
-                emocao: 'cobrando',
+                quem: 'simon',
+                emocao: 'alerta',
                 texto:
-                  'Reformar uma máquina no fim da vida útil por quase 60% do valor de uma nova faz o cliente "casar" com um ativo obsoleto que logo dará vazamento na serpentina velha!',
+                  'Misturar R-410A em máquina R-22 é tecnicamente impossível e perigoso (pressão ~60% maior e óleo incompatível)!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Apenas jogar R-410A direto dentro do compressor R-22 sem trocar nada.',
+              'Aguardar o cliente decidir apenas pelo menor desembolso imediato, sem apresentar comparação de consumo elétrico nem risco do phase-out do R-22.',
             correta: false,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'assustada',
+                quem: 'simon',
+                emocao: 'didatico',
                 texto:
-                  'O R-410A opera com pressões ~60% maiores que o R-22 e óleo sintético incompatível; jamais pode sofrer drop-in em equipamentos R-22!',
+                  'Engenharia consultiva mostra o **TCO** na mesa! Sem mostrar o payback da economia de 30%–40% de energia, o cliente olha só o boleto de hoje e perde dinheiro nos próximos anos.',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'O Custo Total de Propriedade (TCO) de um sistema HVAC é composto 95% pelo preço de compra da máquina e apenas 5% pelo consumo de energia ao longo de 15 anos.',
-            correta: false,
+              'Recomendar Retrofit para Inverter: o reparo atinge 57,5% do novo (> 50%), o equipamento cumpriu 73% da vida útil em R-22 (phase-out), e a economia de 30%–40% de energia gera payback rápido no TCO.',
+            correta: true,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'corrigindo',
+                emocao: 'animado',
                 texto:
-                  'É exatamente o inverso! Ao longo de 15 anos de vida útil, o consumo de energia elétrica representa de 70% a 85% do TCO, enquanto a compra inicial (CAPEX) é apenas 10% a 15%.',
+                  'Consultoria de alto nível! **57,5% > 50%**, **R-22 em phase-out** e **30%–40%** de economia mensal pagando a diferença — decisão transparente que fideliza o cliente!',
               },
             ],
           },
@@ -2573,61 +2587,61 @@ export const DESAFIOS_MODULO = [
       {
         id: 'q5',
         enunciado:
-          'Durante uma preventiva rotineira, você encontra um terminal elétrico do compressor levemente carbonizado com queda de tensão de 0,9 V CA e um capacitor já com 9% de perda de capacitância, embora a máquina ainda esteja gelando. Qual é a postura ética e profissional correta perante o cliente?',
+          'Numa preventiva rotineira, a máquina ainda está gelando, mas você mede queda de 0,9 V CA num terminal levemente carbonizado e um capacitor com 9% de perda (tolerância ±5%). Qual a postura ética e profissional?',
         opcoes: [
           {
             id: 'a',
             texto:
-              'Aplicar o diagnóstico consultivo baseado em evidências: mostrar ao cliente a foto térmica/visual do terminal oxidado e a leitura no capacímetro comparada à tolerância nominal (±5%), explicando tecnicamente como a correção preventiva imediata evita a queima do compressor no pico de calor, sem inventar defeitos nem usar terrorismo sem provas.',
-            correta: true,
+              'Substituir as peças imediatamente sem avisar e incluir na fatura mensal, já que o valor é baixo e evita incomodar o gestor.',
+            correta: false,
             feedback: [
               {
-                quem: 'marta',
-                emocao: 'aprovando',
+                quem: 'bia',
+                emocao: 'alerta',
                 texto:
-                  'É assim que se constrói reputação inabalável no mercado! Transparência, instrumento na mão, número na tela e respeito ao cliente.',
+                  'Trocar peças sem aprovação prévia nem apresentação das medições destrói a confiança contratual, mesmo com boa intenção!',
               },
             ],
           },
           {
             id: 'b',
             texto:
-              'Ficar calado e deixar o terminal pegar fogo na semana seguinte para cobrar mais caro pela troca do compressor queimado.',
+              'Não comentar nada enquanto a máquina continua gelando, aguardando o terminal queimar para então apresentar um orçamento corretivo maior.',
             correta: false,
             feedback: [
               {
                 quem: 'simon',
-                emocao: 'cobrando',
+                emocao: 'serio',
                 texto:
-                  'Omitir falha incipiente detectada na preventiva fere a ética profissional e destrói a confiança do contrato!',
+                  'Omitir falha iminente já medida quebra a ética da preventiva e transforma um reparo simples em parada crítica do cliente no pico do calor!',
               },
             ],
           },
           {
             id: 'c',
             texto:
-              'Dizer ao cliente que o "gás venceu a validade" e cobrar uma recarga de fluido sem necessidade.',
-            correta: false,
+              'Mostrar ao cliente a foto do terminal + leitura de 0,9 V CA (> 0,5 V) e a leitura do capacímetro (-9% fora dos ±5%), explicando de forma clara como a troca preventiva agora evita queima no pico de calor.',
+            correta: true,
             feedback: [
               {
-                quem: 'bia',
-                emocao: 'cobrando',
+                quem: 'marta',
+                emocao: 'animado',
                 texto:
-                  'Fluido refrigerante em circuito hermético fechado NÃO vence nem é consumido! Se falta gás, existe vazamento que precisa ser localizado e reparado.',
+                  'É assim que se constrói carreira de 30 anos sem nunca precisar inventar "gás vencido"! Prova na mão, conversa sincera e confiança que ninguém compra com desconto!',
               },
             ],
           },
           {
             id: 'd',
             texto:
-              'Trocar as peças escondido sem autorização prévia e sem apresentar as peças substituídas ou as medições.',
+              'Dizer ao cliente que o gás refrigerante está perdendo validade e embutir o valor do terminal e do capacitor dentro de uma "recarga preventiva".',
             correta: false,
             feedback: [
               {
                 quem: 'marta',
-                emocao: 'corrigindo',
+                emocao: 'ironico',
                 texto:
-                  'Todo serviço adicional exige orçamento prévio aprovado, registro das medições e devolução/apresentação dos componentes substituídos ao cliente!',
+                  'Gás não tem data de validade na geladeira! Quem inventa defeito pra vender serviço acaba perdendo o cliente e o nome no mercado.',
               },
             ],
           },

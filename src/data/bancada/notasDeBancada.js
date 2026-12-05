@@ -252,7 +252,7 @@ export const NOTAS_CURSOS_CAD = {
  * técnico de uma aula, combinando pistas semânticas do título e do texto com o espírito
  * prático, bem-humorado, filosófico e sincero do Professor Simon.
  */
-export function gerarNotaBancadaParaNo(tituloNo, textoPlano, indiceNo, tituloAula) {
+export function gerarNotaBancadaParaNo(tituloNo, textoPlano, indiceNo) {
   const t = `${tituloNo} ${textoPlano}`.toLowerCase();
 
   // Regras semânticas por tema técnico real encontrado nas aulas
@@ -274,7 +274,7 @@ export function gerarNotaBancadaParaNo(tituloNo, textoPlano, indiceNo, tituloAul
         'Amador olha só pro ponteiro de pressão e chuta "tá bom de gás". Profissional de elite cruza pressão convertida em temperatura de saturação com o termômetro abraçado no tubo! Superaquecimento protege o compressor de beber líquido; Sub-resfriamento garante coluna cheia antes da válvula.',
       filosofia:
         'Pressão sozinha mente conforme a temperatura da rua; Superaquecimento e Sub-resfriamento contam a verdade nua e crua da carga.',
-      acaoPratica: 'Aople o termopar de contato a 15 cm da sucção, isole com elastômero e subtraia T_linha - T_saturação.',
+      acaoPratica: 'Acople o termopar de contato a 15 cm da sucção, isole com elastômero e subtraia T_linha - T_saturação.',
     };
   }
 

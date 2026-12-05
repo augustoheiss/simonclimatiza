@@ -37,7 +37,7 @@ function parseInlineTokens(linha, idxLinha) {
       return (
         <code
           key={key}
-          className="px-1.5 py-0.5 mx-0.5 rounded bg-slate-800/90 text-sky-300 font-mono text-[0.85em] border border-slate-700"
+          className="px-1.5 py-0.5 mx-0.5 rounded bg-slate-900 text-sky-200 font-mono text-[0.85em] border border-slate-700/80"
         >
           {parte.slice(1, -1)}
         </code>
@@ -46,7 +46,7 @@ function parseInlineTokens(linha, idxLinha) {
 
     if (parte.startsWith('**') && parte.endsWith('**') && parte.length > 4) {
       return (
-        <strong key={key} className="font-extrabold text-white">
+        <strong key={key} className="font-extrabold">
           {parte.slice(2, -2)}
         </strong>
       );

@@ -31,13 +31,15 @@ Este guia prático é a sua ponte para cruzar essa linha de transição. Atravé
 A manutenção preditiva e preventiva de AVAC não é uma despesa operacional descartável; ela é um investimento financeiro de alto retorno para o proprietário do edifício. Para demonstrar isso de forma indiscutível ao cliente, o profissional deve dominar a economia do ciclo de vida dos ativos.
 
 ```mermaid
-pie title Estrutura de Custos do Ciclo de Vida do AVAC (TCO)
-    "Consumo de Energia (Operação)" : 65
-    "Manutenção Preventiva / Corretiva" : 20
-    "Investimento Inicial (CapEx)" : 15
+pie title Estrutura de Custos do Ciclo de Vida do AVAC (TCO — SSOT 12% CapEx vs. 88% Operação)
+    "Consumo de Energia" : 32
+    "Mão de Obra de Manutenção" : 28
+    "Peças de Reposição" : 20
+    "Investimento Inicial (CapEx)" : 12
+    "Downtime (Inatividade)" : 8
 ```
 
-*   **A Divisão do TCO:** O custo de aquisição inicial do equipamento (CapEx) representa apenas cerca de **15% do custo total** que o proprietário gastará com o sistema ao longo de sua vida útil operacional. Os restantes **85% (OpEx)** correspondem a custos operacionais de energia elétrica e manutenção. [^1]
+*   **A Divisão do TCO:** O custo de aquisição inicial do equipamento (CapEx) representa apenas **12% do custo total** que o proprietário gastará com o sistema ao longo de 15 a 25 anos de vida útil operacional. Os restantes **88% (OpEx)** correspondem a energia (**32%**), mão de obra (**28%**), peças (**20%**) e inatividade/downtime (**8%**). [^1]
 *   **A Economia da Degradação:** Sem manutenção regular, os sistemas sofrem um desvio de desempenho severo devido ao acúmulo de sujeira nas serpentinas e filtros, gerando uma perda contínua de eficiência energética. O COP (Coeficiente de Desempenho) degrada de forma silenciosa, resultando em desperdícios elétricos que equivalem a faturas de eletricidade **5% a 30% maiores** comparadas a sistemas com manutenção ideal. [^14]
 *   **ROI da Manutenção:** Cada real investido em manutenção preventiva estruturada retorna ao cliente na forma de redução da demanda elétrica ativa (kW), aumento do tempo médio entre falhas (MTBF) e adiamento da substituição do compressor (CapEx) em até 5 a 8 anos. [^19]
 

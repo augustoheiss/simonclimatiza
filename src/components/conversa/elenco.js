@@ -1,4 +1,6 @@
 // src/components/conversa/elenco.js
+// Elenco oficial "Papo de Balcão" (Tríade Galileana + Dona Marta + Narrador)
+// Suporta tema claro ("Laudo de Campo") e tema escuro ("Oficina Noturna") com contraste WCAG AA.
 
 export const ELENCO = {
   simon: {
@@ -20,6 +22,17 @@ export const ELENCO = {
       avatarTexto: '#ffffff',
       destaque: '#38bdf8',
     },
+    coresClaro: {
+      badgeBg: '#e0f2fe',
+      badgeText: '#12303f',
+      badgeBorder: '#7dd3fc',
+      balaoBg: '#ffffff',
+      balaoBorder: '#bfd7e4',
+      balaoTexto: '#12303f',
+      avatarBg: '#176788',
+      avatarTexto: '#ffffff',
+      destaque: '#176788',
+    },
   },
   juninho: {
     id: 'juninho',
@@ -39,6 +52,17 @@ export const ELENCO = {
       avatarBg: '#b45309',
       avatarTexto: '#ffffff',
       destaque: '#fbbf24',
+    },
+    coresClaro: {
+      badgeBg: '#fef3c7',
+      badgeText: '#78350f',
+      badgeBorder: '#fcd34d',
+      balaoBg: '#fffbeb',
+      balaoBorder: '#f5d08a',
+      balaoTexto: '#1c1917',
+      avatarBg: '#b45309',
+      avatarTexto: '#ffffff',
+      destaque: '#b45309',
     },
   },
   bia: {
@@ -60,6 +84,17 @@ export const ELENCO = {
       avatarTexto: '#ffffff',
       destaque: '#34d399',
     },
+    coresClaro: {
+      badgeBg: '#d1fae5',
+      badgeText: '#064e3b',
+      badgeBorder: '#6ee7b7',
+      balaoBg: '#f0fdf7',
+      balaoBorder: '#a7e3c9',
+      balaoTexto: '#12303f',
+      avatarBg: '#047857',
+      avatarTexto: '#ffffff',
+      destaque: '#047857',
+    },
   },
   marta: {
     id: 'marta',
@@ -79,6 +114,17 @@ export const ELENCO = {
       avatarBg: '#6d28d9',
       avatarTexto: '#ffffff',
       destaque: '#a78bfa',
+    },
+    coresClaro: {
+      badgeBg: '#ede9fe',
+      badgeText: '#4c1d95',
+      badgeBorder: '#c4b5fd',
+      balaoBg: '#f8f5ff',
+      balaoBorder: '#d8cdf9',
+      balaoTexto: '#1e1b4b',
+      avatarBg: '#6d28d9',
+      avatarTexto: '#ffffff',
+      destaque: '#6d28d9',
     },
   },
   narrador: {
@@ -100,6 +146,17 @@ export const ELENCO = {
       avatarTexto: '#ffffff',
       destaque: '#94a3b8',
     },
+    coresClaro: {
+      badgeBg: '#e2e8f0',
+      badgeText: '#12303f',
+      badgeBorder: '#cbd5e1',
+      balaoBg: '#f2f6f8',
+      balaoBorder: '#d3dde3',
+      balaoTexto: '#334e5c',
+      avatarBg: '#556873',
+      avatarTexto: '#ffffff',
+      destaque: '#176788',
+    },
   },
 };
 
@@ -119,6 +176,11 @@ export const CENARIOS = {
     subtitulo: 'Revisão de projeto e manual de serviço antes do atendimento',
     emoji: '📐',
   },
+  'obra-forro': {
+    titulo: 'Em Campo no Forro · 09h20',
+    subtitulo: 'Escada armada, lanterna na testa e diagnóstico ao vivo acima do gesso',
+    emoji: '🪜',
+  },
   'resenha-pos-obra': {
     titulo: 'Balcão de Sexta · 18h30',
     subtitulo: 'Fim de expediente, ferramentas guardadas, água com gás e filosofia sincera de ofício',
@@ -135,4 +197,22 @@ export const EMOCOES_LABEL = {
   curioso: 'curioso',
   filosofico: 'sabedoria de ofício',
   'bem-humorado': 'bom humor',
+  aprovando: 'aprovando',
+  neutro: 'direto ao ponto',
+  didatico: 'na lousa',
+  confiante: 'confiante',
+  empolgado: 'empolgado',
+  irritado: 'bravo na obra',
+  surpreso: 'surpreso',
+  risada: 'rindo',
+  rindo: 'rindo',
+  assustado: 'no susto',
+  espantado: 'espantado',
+  duvida: 'em dúvida',
 };
+
+/** Retorna a paleta ativa (claro ou escuro) do personagem solicitado. */
+export function obterCoresPersonagem(quem, isLightMode = true) {
+  const personagem = ELENCO[quem] || ELENCO.simon;
+  return isLightMode ? personagem.coresClaro || personagem.cores : personagem.cores;
+}

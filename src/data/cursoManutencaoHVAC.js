@@ -2,10 +2,20 @@
 // ──────────────────────────────────────────────────────────────────────────────
 // REGRA DE OURO: 100% FIDELIDADE ao conteúdo original da pasta /treinamento/Manutencao
 // Cada módulo, aula e PDF foram transcritos fielmente do guia-pratico-treinamento-manutencao.md
-// e dos arquivos .md individuais de cada módulo.
+// e dos arquivos .md individuais de cada módulo
+// + Enriquecimento integral no Padrão Simon (humorado, sincero, prático, didático e filosófico).
 // ──────────────────────────────────────────────────────────────────────────────
 
-export const cursoManutencaoHVAC = {
+import { aplicarEnriquecimentoHtml } from './apostilas/enriquecerHtml.js';
+import { ENRIQUECIMENTO_MANUTENCAO_P1 } from './apostilas/enriquecimentoManutencao_p1.js';
+import { ENRIQUECIMENTO_MANUTENCAO_P2 } from './apostilas/enriquecimentoManutencao_p2.js';
+
+const MAPA_ENRIQUECIMENTO_MANUTENCAO = {
+  ...ENRIQUECIMENTO_MANUTENCAO_P1,
+  ...ENRIQUECIMENTO_MANUTENCAO_P2,
+};
+
+const cursoManutencaoHVACBase = {
   id: "manutencao-hvac",
   titulo: "Treinamento Avançado de Manutenção HVAC",
   subtitulo: "Padrão Simon Climatização",
@@ -18289,4 +18299,25 @@ export const cursoManutencaoHVAC = {
       ],
     },
   ],
+};
+
+export const cursoManutencaoHVAC = {
+  ...cursoManutencaoHVACBase,
+  apresentacao: {
+    ...cursoManutencaoHVACBase.apresentacao,
+    conteudo_html: aplicarEnriquecimentoHtml(
+      cursoManutencaoHVACBase.apresentacao.conteudo_html,
+      MAPA_ENRIQUECIMENTO_MANUTENCAO[cursoManutencaoHVACBase.apresentacao.id]
+    ),
+  },
+  modulos: cursoManutencaoHVACBase.modulos.map((mod) => ({
+    ...mod,
+    aulas: mod.aulas.map((aula) => ({
+      ...aula,
+      conteudo_html: aplicarEnriquecimentoHtml(
+        aula.conteudo_html,
+        MAPA_ENRIQUECIMENTO_MANUTENCAO[aula.id]
+      ),
+    })),
+  })),
 };

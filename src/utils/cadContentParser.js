@@ -6,8 +6,66 @@
 
 import { gerarNotaBancadaParaNo } from '../data/bancada/notasDeBancada.js';
 
-const REGEX_GRANDEZAS =
-  /(?:R\$\s*\d+(?:[.,]\d+)*|\b\d+(?:[.,]\d+)?(?:\s*(?:a|até|-|–)\s*\d+(?:[.,]\d+)?)?\s*(?:°C|°F|K|psig|PSI|PSIA|bar|kPa|MPa|mmHg|Vcc|Vca|V|A|mA|HP|kW|W|BTU\/lb|BTU\/h|BTU|TR|µm|mícrons|microns|%|mm²|mm|cm|m³\/h|m³|m\/s|CFM|FPM|SCFH|L\/min|ppm|UFC\/m³|MΩ|kΩ|Ω|Hz|kHz|RPM|N·m|ft·lbs|kgf·cm|cSt)\b)/gi;
+// Unidades case-sensitive (A, V, W, K) separadas das case-insensitive para impedir falsos positivos
+// como "3 a 5 anos", "1.1 A gestão..." ou "R-410A" virarem "Ampères".
+const NUM_FAIXA = String.raw`\d+(?:[.,]\d+)?(?:\s*(?:a|até|-|–)\s*\d+(?:[.,]\d+)?)?`;
+const UNIDADES_MULTI =
+  '°C|°F|psig|PSIG|PSI|psi|PSIA|psia|bar|BAR|kPa|KPA|MPa|MPA|mmHg|Vcc|VCC|Vca|VCA|VAC|VDC|mA|HP|hp|kW|KW|BTU\\/lb|BTU\\/h|Btu\\/h|BTU|TR|µm|μm|mícrons|microns|%|mm²|mm|cm|m³\\/h|m³|m\\/s|CFM|cfm|FPM|SCFH|L\\/min|ppm|PPM|UFC\\/m³|MΩ|kΩ|Ω|Hz|HZ|kHz|RPM|rpm|N·m|Nm|ft·lbs|kgf·cm|cSt';
+const UNIDADES_SINGLE_CASE = 'A|V|W|K';
+const REGEX_GRANDEZAS = new RegExp(
+  `(?:R\\$\\s*\\d+(?:[.,]\\d+)*|(?<![Rr]-?)(?:\\b${NUM_FAIXA}\\s*(?:${UNIDADES_MULTI})\\b|\\b${NUM_FAIXA}(?:${UNIDADES_SINGLE_CASE})\\b|\\b${NUM_FAIXA}\\s+(?:V|W|K)\\b|\\b${NUM_FAIXA}\\s+A\\b(?!\\s+[a-zà-ú]{2,})))`,
+  'g'
+);
+
+function limparContextoGrandeza(textoPlano, index, length) {
+  const inicio = Math.max(0, index - 42);
+  const fim = Math.min(textoPlano.length, index + length + 42);
+  let trecho = textoPlano.slice(inicio, fim).trim();
+  if (inicio > 0) {
+    const primeiroEspaco = trecho.indexOf(' ');
+    if (primeiroEspaco > 0 && primeiroEspaco < 14) trecho = trecho.slice(primeiroEspaco + 1);
+    trecho = `…${trecho}`;
+  }
+  if (fim < textoPlano.length) {
+    const ultimoEspaco = trecho.lastIndexOf(' ');
+    if (ultimoEspaco > trecho.length - 14 && ultimoEspaco > 10) trecho = trecho.slice(0, ultimoEspaco);
+    trecho = `${trecho}…`;
+  }
+  return trecho;
+}
+
+/**
+ * Extrai grandezas físicas únicas com contexto curto da frase original.
+ */
+export function extrairGrandezasDetalhadas(textoPlano, limite = 8) {
+  if (!textoPlano) return [];
+  const resultados = [];
+  const vistos = new Set();
+  REGEX_GRANDEZAS.lastIndex = 0;
+
+  let m;
+  while ((m = REGEX_GRANDEZAS.exec(textoPlano)) !== null) {
+    const bruto = m[0];
+    const limpo = bruto.replace(/\s+/g, ' ').trim();
+    // Bloqueia códigos de fluido refrigerante (ex.: "R-410A", "R410A", "R-32") caso algum prefixo escape
+    const antes = textoPlano.slice(Math.max(0, m.index - 4), m.index);
+    if (/\bR-?$/i.test(antes)) continue;
+    // Bloqueia numeração de tópico seguida de artigo/sigla isolada (ex.: "1.1 A" ou "2.3 V")
+    // e dígitos zero de código de modelo espaçado (ex.: "0 0 0 A A")
+    if (/^\d+\.\d+\s+[AVWK]$/.test(limpo) || /^0\s+[AVWK]$/.test(limpo)) continue;
+    // Evita porcentagem solta "0%" ou número de 1 dígito + letra solta quando parece índice
+    const chave = limpo.toLowerCase();
+    if (!vistos.has(chave) && limpo.length >= 2) {
+      vistos.add(chave);
+      resultados.push({
+        valor: limpo,
+        contexto: limparContextoGrandeza(textoPlano, m.index, bruto.length),
+      });
+      if (resultados.length >= limite) break;
+    }
+  }
+  return resultados;
+}
 
 /**
  * Remove tags HTML e decodifica entidades comuns para inspeção de texto plano e ancoragem.
@@ -36,20 +94,7 @@ export function extrairTextoPlano(html) {
  * Extrai grandezas físicas únicas (números + unidades técnicas) de um bloco de texto.
  */
 export function extrairGrandezasFisicas(textoPlano, limite = 8) {
-  if (!textoPlano) return [];
-  const encontrados = textoPlano.match(REGEX_GRANDEZAS) || [];
-  const unicos = [];
-  const vistos = new Set();
-  for (const item of encontrados) {
-    const limpo = item.replace(/\s+/g, ' ').trim();
-    const chave = limpo.toLowerCase();
-    if (!vistos.has(chave) && limpo.length >= 2) {
-      vistos.add(chave);
-      unicos.push(limpo);
-      if (unicos.length >= limite) break;
-    }
-  }
-  return unicos;
+  return extrairGrandezasDetalhadas(textoPlano, limite).map((g) => g.valor);
 }
 
 /**
@@ -94,13 +139,16 @@ function extrairDestaquesPraticos(html, textoPlano) {
 }
 
 /**
- * Divide um bloco HTML de seção `<h2>` em sub-nós clicáveis baseados em `<h3>` ou `<h4>`
- * para que o aluno navegue por botões internos sem precisar rolar um bloco longo.
+ * Divide um bloco HTML de seção em sub-nós clicáveis baseados em subtítulos (`<h3>`/`<h4>` ou só `<h4>`
+ * quando o bloco principal já é um `<h3>`), evitando criar sub-seções "fantasma" vazias (< 80 chars).
  */
-function extrairSubNosDeBloco(htmlBloco, tituloBloco) {
+function extrairSubNosDeBloco(htmlBloco, tituloBloco, nivelCabecalhoBloco = 2) {
   if (!htmlBloco) return [];
 
-  const regexSub = /<h([34])[^>]*>([\s\S]*?)<\/h\1>/gi;
+  const regexSub =
+    nivelCabecalhoBloco >= 3
+      ? /<h(4)[^>]*>([\s\S]*?)<\/h\1>/gi
+      : /<h([34])[^>]*>([\s\S]*?)<\/h\1>/gi;
   const matches = [...htmlBloco.matchAll(regexSub)];
 
   if (matches.length === 0) {
@@ -116,7 +164,9 @@ function extrairSubNosDeBloco(htmlBloco, tituloBloco) {
 
   const subNos = [];
   const preambulo = htmlBloco.slice(0, matches[0].index).trim();
-  if (extrairTextoPlano(preambulo).length > 20) {
+  // Remove o título principal (<h2> ou <h3>) antes de medir se existe texto introdutório real
+  const preambuloSemTitulo = preambulo.replace(/^<h[23][^>]*>[\s\S]*?<\/h[23]>/i, '').trim();
+  if (extrairTextoPlano(preambuloSemTitulo).length >= 80) {
     subNos.push({
       id: 'sub-intro',
       titulo: 'Fundamento & Visão Geral',
@@ -125,20 +175,48 @@ function extrairSubNosDeBloco(htmlBloco, tituloBloco) {
     });
   }
 
+  let htmlPendente = '';
   for (let i = 0; i < matches.length; i++) {
     const atual = matches[i];
     const proximo = matches[i + 1];
     const inicio = atual.index;
     const fim = proximo ? proximo.index : htmlBloco.length;
-    const fatiaHtml = htmlBloco.slice(inicio, fim).trim();
-    const tituloSub = extrairTextoPlano(atual[2]) || `Subtópico ${i + 1}`;
+    const fatiaBruta = htmlBloco.slice(inicio, fim).trim();
+    const corpoSemCabecalho = fatiaBruta.replace(/^<h[34][^>]*>[\s\S]*?<\/h[34]>/i, '').trim();
+    const lenCorpo = extrairTextoPlano(corpoSemCabecalho).length;
+    const lenTotalFatia = extrairTextoPlano(fatiaBruta).length;
+
+    // Se um <h3> está colado num <h4> sem texto real ou tem menos de 80 chars no total, anexa ao próximo sub-nó
+    if ((lenCorpo < 40 || lenTotalFatia < 80) && proximo) {
+      htmlPendente = htmlPendente ? `${htmlPendente}\n${fatiaBruta}` : fatiaBruta;
+      continue;
+    }
+
+    const fatiaHtml = htmlPendente ? `${htmlPendente}\n${fatiaBruta}` : fatiaBruta;
+    htmlPendente = '';
+    const tituloSub = extrairTextoPlano(atual[2]) || `Subtópico ${subNos.length + 1}`;
 
     subNos.push({
-      id: `sub-${i + 1}`,
+      id: `sub-${subNos.length + 1}`,
       titulo: tituloSub,
       html: fatiaHtml,
       grandezas: extrairGrandezasFisicas(extrairTextoPlano(fatiaHtml), 5),
     });
+  }
+
+  // Se sobrou algo pendente no final ou tudo colapsou em <= 1 sub-nó, devolve o bloco único limpo
+  if (htmlPendente && subNos.length > 0) {
+    subNos[subNos.length - 1].html = `${subNos[subNos.length - 1].html}\n${htmlPendente}`;
+  }
+  if (subNos.length <= 1) {
+    return [
+      {
+        id: 'sub-unico',
+        titulo: tituloBloco || 'Especificação Principal',
+        html: htmlBloco,
+        grandezas: extrairGrandezasFisicas(extrairTextoPlano(htmlBloco), 6),
+      },
+    ];
   }
 
   return subNos;
@@ -148,7 +226,7 @@ function extrairSubNosDeBloco(htmlBloco, tituloBloco) {
  * Converte descrições em texto puro (como nos cursos `sistemavrf` e `tvrpro`)
  * em blocos HTML estruturados com `<h2>` e listas, mantendo 100% do texto literal original.
  */
-function converterDescricaoParaHtmlEstruturado(descricao, tituloAula) {
+function converterDescricaoParaHtmlEstruturado(descricao) {
   if (!descricao || typeof descricao !== 'string') return '';
   const linhas = descricao
     .split(/\r?\n/)
@@ -435,6 +513,17 @@ export function vincularRoteiroAosNos(nos, pranchasTabela, cardsInfobox, roteiro
     });
   }
 
+  // Enriquece cada bloco com filosofia real do roteiro C.A.F.É. v2 quando disponível
+  for (const no of nosEnriquecidos) {
+    const filBloco = no.filosofiasNo[0];
+    if (filBloco?.principio && no.notaSimon) {
+      no.notaSimon = {
+        ...no.notaSimon,
+        filosofia: filBloco.principio,
+      };
+    }
+  }
+
   return {
     nosEnriquecidos,
     filosofiasAula,
@@ -454,6 +543,9 @@ export function parseAulaParaBancadaCad(aula, roteiro = null) {
       tabelas: [],
       infoboxes: [],
       grandezasGerais: [],
+      grandezasDetalhadas: [],
+      htmlAulaCompleta: '',
+      regraBancadaAula: null,
       filosofiasAula: [],
       causosAula: [],
       desafiosAula: [],
@@ -466,13 +558,21 @@ export function parseAulaParaBancadaCad(aula, roteiro = null) {
       ? aula.conteudo_html
       : converterDescricaoParaHtmlEstruturado(aula.descricao || '', aula.titulo);
 
-  // Separa por <h2> preservando 100% do conteúdo
+  // Separa por <h2> preservando 100% do conteúdo.
+  // Se a aula tiver 0 <h2> (ex.: m03-01..m07-03 de Manutenção) ou apenas 1 <h2> estrutural
+  // envolvendo vários <h3> (ex.: 02-02, 02-03, 03-01 de Instalação), promove os <h3> a blocos!
   const regexH2 = /<h2[^>]*>([\s\S]*?)<\/h2>/gi;
   const matchesH2 = [...fonteHtmlBruta.matchAll(regexH2)];
+  const regexH3 = /<h3[^>]*>([\s\S]*?)<\/h3>/gi;
+  const matchesH3 = [...fonteHtmlBruta.matchAll(regexH3)];
+
+  const usarH3ComoBloco = matchesH2.length === 0 || (matchesH2.length === 1 && matchesH3.length >= 2);
+  const matchesBloco = usarH3ComoBloco && matchesH3.length >= 2 ? matchesH3 : matchesH2;
+  const nivelBloco = usarH3ComoBloco && matchesH3.length >= 2 ? 3 : 2;
 
   const nosBrutos = [];
 
-  if (matchesH2.length === 0) {
+  if (matchesBloco.length === 0) {
     const textoPlano = extrairTextoPlano(fonteHtmlBruta);
     const tituloBase = aula.titulo || 'Fundamento Técnico & Bancada';
     nosBrutos.push({
@@ -485,34 +585,39 @@ export function parseAulaParaBancadaCad(aula, roteiro = null) {
       textoPlanoLower: textoPlano.toLowerCase(),
       grandezas: extrairGrandezasFisicas(textoPlano, 8),
       destaquesPraticos: extrairDestaquesPraticos(fonteHtmlBruta, textoPlano),
-      subNos: extrairSubNosDeBloco(fonteHtmlBruta, tituloBase),
+      subNos: extrairSubNosDeBloco(fonteHtmlBruta, tituloBase, 2),
       notaSimon: gerarNotaBancadaParaNo(tituloBase, textoPlano, 0, aula.titulo),
     });
   } else {
-    const preambulo = fonteHtmlBruta.slice(0, matchesH2[0].index).trim();
+    const preambulo = fonteHtmlBruta.slice(0, matchesBloco[0].index).trim();
+    const preambuloSemH2 = preambulo.replace(/^<h2[^>]*>[\s\S]*?<\/h2>/i, '').trim();
     const preambuloTexto = extrairTextoPlano(preambulo);
+    const preambuloCorpoLen = extrairTextoPlano(preambuloSemH2).length;
 
-    // Se houver conteúdo antes do primeiro <h2>, cria o Bloco 00 ou acopla para não perder 1 caractere
-    if (preambuloTexto.length > 40) {
+    // Se houver conteúdo real (> 120 chars de corpo) antes do primeiro bloco, cria o Bloco 00
+    if (preambuloCorpoLen > 120) {
+      const tituloPreambulo =
+        (matchesH2.length === 1 && usarH3ComoBloco && extrairTextoPlano(matchesH2[0][1])) ||
+        'Briefing Inicial & Contexto de Campo';
       nosBrutos.push({
         id: 'no-00',
         codigoCad: 'BLK-00',
         indice: 0,
-        titulo: 'Briefing Inicial & Contexto de Campo',
+        titulo: tituloPreambulo,
         htmlOriginal: preambulo,
         textoPlano: preambuloTexto,
         textoPlanoLower: preambuloTexto.toLowerCase(),
         grandezas: extrairGrandezasFisicas(preambuloTexto, 6),
         destaquesPraticos: extrairDestaquesPraticos(preambulo, preambuloTexto),
-        subNos: extrairSubNosDeBloco(preambulo, 'Briefing Inicial & Contexto de Campo'),
-        notaSimon: gerarNotaBancadaParaNo('Briefing Inicial', preambuloTexto, 0, aula.titulo),
+        subNos: extrairSubNosDeBloco(preambulo, tituloPreambulo, nivelBloco),
+        notaSimon: gerarNotaBancadaParaNo(tituloPreambulo, preambuloTexto, 0, aula.titulo),
       });
     }
 
-    for (let i = 0; i < matchesH2.length; i++) {
-      const atual = matchesH2[i];
-      const proximo = matchesH2[i + 1];
-      const inicio = i === 0 && preambuloTexto.length <= 40 ? 0 : atual.index;
+    for (let i = 0; i < matchesBloco.length; i++) {
+      const atual = matchesBloco[i];
+      const proximo = matchesBloco[i + 1];
+      const inicio = i === 0 && preambuloCorpoLen <= 120 ? 0 : atual.index;
       const fim = proximo ? proximo.index : fonteHtmlBruta.length;
       const htmlSecao = fonteHtmlBruta.slice(inicio, fim).trim();
       const tituloLimpo = extrairTextoPlano(atual[1]) || `Bloco Técnico ${i + 1}`;
@@ -529,7 +634,7 @@ export function parseAulaParaBancadaCad(aula, roteiro = null) {
         textoPlanoLower: textoPlano.toLowerCase(),
         grandezas: extrairGrandezasFisicas(textoPlano, 8),
         destaquesPraticos: extrairDestaquesPraticos(htmlSecao, textoPlano),
-        subNos: extrairSubNosDeBloco(htmlSecao, tituloLimpo),
+        subNos: extrairSubNosDeBloco(htmlSecao, tituloLimpo, nivelBloco),
         notaSimon: gerarNotaBancadaParaNo(tituloLimpo, textoPlano, i, aula.titulo),
       });
     }
@@ -545,7 +650,8 @@ export function parseAulaParaBancadaCad(aula, roteiro = null) {
     ' ' +
     extrairTextoPlano(aula.infobox_campo);
 
-  const grandezasGerais = extrairGrandezasFisicas(textoTotal, 12);
+  const grandezasDetalhadas = extrairGrandezasDetalhadas(textoTotal, 12);
+  const grandezasGerais = grandezasDetalhadas.map((g) => g.valor);
 
   const {
     nosEnriquecidos,
@@ -555,11 +661,19 @@ export function parseAulaParaBancadaCad(aula, roteiro = null) {
     saideiraAula,
   } = vincularRoteiroAosNos(nosBrutos, tabelas, infoboxes, roteiro);
 
+  const regraBancadaAula =
+    filosofiasAula[0]?.principio ||
+    nosEnriquecidos[0]?.notaSimon?.filosofia ||
+    'Nunca decore um número solto sem entender qual fenômeno físico o governa.';
+
   return {
     nos: nosEnriquecidos,
     tabelas,
     infoboxes,
     grandezasGerais,
+    grandezasDetalhadas,
+    htmlAulaCompleta: fonteHtmlBruta,
+    regraBancadaAula,
     filosofiasAula,
     causosAula,
     desafiosAula,

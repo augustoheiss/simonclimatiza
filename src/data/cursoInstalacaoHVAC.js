@@ -1,10 +1,20 @@
 // src/data/cursoInstalacaoHVAC.js
 // ──────────────────────────────────────────────────────────────────────────────
 // REGRA DE OURO: 100% FIDELIDADE ao conteúdo original da pasta /treinamento
-// Cada módulo, aula, link de vídeo e apresentação foram transcritos fielmente.
+// Cada módulo, aula, link de vídeo e apresentação foram transcritos fielmente
+// + Enriquecimento integral no Padrão Simon (detalhado, humorado, prático e filosófico).
 // ──────────────────────────────────────────────────────────────────────────────
 
-export const cursoInstalacaoHVAC = {
+import { aplicarEnriquecimentoHtml } from './apostilas/enriquecerHtml.js';
+import { ENRIQUECIMENTO_INSTALACAO_P1 } from './apostilas/enriquecimentoInstalacao_p1.js';
+import { ENRIQUECIMENTO_INSTALACAO_P2 } from './apostilas/enriquecimentoInstalacao_p2.js';
+
+const MAPA_ENRIQUECIMENTO_INSTALACAO = {
+  ...ENRIQUECIMENTO_INSTALACAO_P1,
+  ...ENRIQUECIMENTO_INSTALACAO_P2,
+};
+
+const cursoInstalacaoHVACBase = {
   id: "instalacao-hvac",
   titulo: "Treinamento Completo de Instalação HVAC",
   subtitulo: "Padrão Simon Climatização",
@@ -4029,4 +4039,25 @@ export const cursoInstalacaoHVAC = {
       ],
     },
   ],
+};
+
+export const cursoInstalacaoHVAC = {
+  ...cursoInstalacaoHVACBase,
+  apresentacao: {
+    ...cursoInstalacaoHVACBase.apresentacao,
+    conteudo_html: aplicarEnriquecimentoHtml(
+      cursoInstalacaoHVACBase.apresentacao.conteudo_html,
+      MAPA_ENRIQUECIMENTO_INSTALACAO[cursoInstalacaoHVACBase.apresentacao.id]
+    ),
+  },
+  modulos: cursoInstalacaoHVACBase.modulos.map((mod) => ({
+    ...mod,
+    aulas: mod.aulas.map((aula) => ({
+      ...aula,
+      conteudo_html: aplicarEnriquecimentoHtml(
+        aula.conteudo_html,
+        MAPA_ENRIQUECIMENTO_INSTALACAO[aula.id]
+      ),
+    })),
+  })),
 };

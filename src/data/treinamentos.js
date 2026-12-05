@@ -1,11 +1,42 @@
 // src/data/treinamentos.js
+import { APOSTILAS_SISTEMA_VRF } from './apostilas/apostilasSistemaVRF.js';
+import { APOSTILAS_TVR_PRO } from './apostilas/apostilasTVRPro.js';
+
+function formatarResumoVideoaulaHtml(descricao) {
+  if (!descricao || typeof descricao !== 'string') return '';
+  const paragrafos = descricao
+    .split(/\r?\n/)
+    .map((linha) => linha.trim())
+    .filter(Boolean)
+    .map((linha) => {
+      const segura = linha
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+      return `<p>${segura}</p>`;
+    })
+    .join('\n');
+  return `\n<h2>Resumo Oficial da Videoaula &amp; Escopo</h2>\n${paragrafos}\n`;
+}
+
+function anexarApostilas(aulas, mapaApostilas) {
+  return aulas.map((aula) => {
+    const extra = mapaApostilas[aula.id];
+    if (!extra) return aula;
+    return {
+      ...aula,
+      ...extra,
+      conteudo_html: `${extra.conteudo_html.trim()}\n${formatarResumoVideoaulaHtml(aula.descricao)}`,
+    };
+  });
+}
 
 export const cursoVRF = {
   id: "sistemavrf",
   titulo: "Dominando o Sistema VRF (TVR Ultra)",
   descricao: "Treinamento técnico operacional avançado. Aprenda desde o reconhecimento em campo até a matemática da modularidade de sistemas complexos de climatização.",
   imagemDestaque: "/images/home-servicos-03.webp",
-  aulas: [
+  aulas: anexarApostilas([
     {
       id: 1,
       titulo: "Aula 01 - Dominando o Trane TVR Ultra: Guia Visual de Identificação e Capacidades",
@@ -237,7 +268,7 @@ Aprenda a economizar tempo e dinheiro com diagnósticos exatos!`,
       linkVideo: "https://youtu.be/hwwU6cTYPAA",
       linkPodcast: "https://youtu.be/hVZ8-8vJIZs"
     }
-  ]
+  ], APOSTILAS_SISTEMA_VRF)
 };
 
 export const cursoTVRPro = {
@@ -245,7 +276,7 @@ export const cursoTVRPro = {
   titulo: "Instalação e Comissionamento TVR Pro DC Inverter",
   descricao: "Treinamento técnico detalhado sobre recebimento, instalação mecânica, tubulação, elétrica e comissionamento do sistema Trane TVR Pro DC Inverter.",
   imagemDestaque: "/images/home-servicos.webp", // Adicione uma imagem bonita para a capa desse curso depois
-  aulas: [
+  aulas: anexarApostilas([
     {
       id: 1,
       titulo: "Aula 01: Segurança, Recebimento e Manuseio do TVR Pro",
@@ -562,7 +593,7 @@ Seu trabalho é o que conecta o projeto ao funcionamento do sistema. Uma instala
       linkVideo: "https://youtu.be/jQtaP_sjBNo",
       linkPodcast: "https://youtu.be/gas5XzO4fHI"
     }
-  ]
+  ], APOSTILAS_TVR_PRO)
 };
 
 export const cursoInstalacaoCompleto = {

@@ -32,16 +32,17 @@ import BeatInspecaoVisual from '../conversa/beats/BeatInspecaoVisual';
 import BeatSaideira from '../conversa/beats/BeatSaideira';
 import { useHorizontalOverflow } from '../../hooks/useHorizontalOverflow';
 
-function SafeCadHTML({ html, isLightMode }) {
+function SafeCadHTML({ html, isLightMode, cursoId }) {
   if (!html) return null;
   const clean = DOMPurify.sanitize(html, {
     FORCE_BODY: true,
     ADD_TAGS: ['style', 'input', 'label'],
     ADD_ATTR: ['checked', 'name', 'id', 'for', 'class', 'style', 'type', 'disabled', 'value'],
   });
+  const classeCurso = cursoId === 'manutencao-hvac' ? 'prose-manut' : 'prose-custom';
   return (
     <div
-      className={`prose-custom max-w-none text-sm leading-relaxed ${
+      className={`${classeCurso} cad-apostila-prose max-w-none text-[15.5px] sm:text-base leading-[1.8] ${
         isLightMode ? 'text-[#12303f]' : 'cad-dark-prose text-slate-200'
       }`}
       dangerouslySetInnerHTML={{ __html: clean }}
@@ -65,6 +66,7 @@ export default function CadBenchView({
     tabelas = [],
     infoboxes = [],
     grandezasGerais = [],
+    htmlAulaCompleta = '',
     filosofiasAula = [],
     causosAula = [],
     desafiosAula = [],
@@ -72,7 +74,8 @@ export default function CadBenchView({
   } = dadosCad || {};
 
   const [noIdx, setNoIdx] = useState(0);
-  const [subNoIdx, setSubNoIdx] = useState(0);
+  // -1 = Bloco completo (padrão editorial confortável); -2 = Aula inteira corrida; >= 0 = Sub-seção filtrada
+  const [subNoIdx, setSubNoIdx] = useState(-1);
   const [lenteAtiva, setLenteAtiva] = useState(initialLens);
   const [desafioIdx, setDesafioIdx] = useState(0);
   const [respostasLocais, setRespostasLocais] = useState({});
@@ -83,7 +86,7 @@ export default function CadBenchView({
   if (aula?.id !== prevAulaId) {
     setPrevAulaId(aula?.id);
     setNoIdx(0);
-    setSubNoIdx(0);
+    setSubNoIdx(-1);
     setDesafioIdx(0);
   }
   if (initialLens !== prevInitialLens) {
@@ -93,7 +96,7 @@ export default function CadBenchView({
 
   const noAtivo = nos[noIdx] || nos[0] || null;
   const subNos = noAtivo?.subNos || [];
-  const subNoAtivo = subNos[subNoIdx] || subNos[0] || null;
+  const subNoAtivo = subNoIdx >= 0 ? subNos[subNoIdx] || null : null;
   const blocksStripRef = useRef(null);
   const { hasOverflowLeft, hasOverflowRight } = useHorizontalOverflow(
     blocksStripRef,
@@ -103,7 +106,7 @@ export default function CadBenchView({
   const handleSelectNo = (index) => {
     if (!nos[index]) return;
     setNoIdx(index);
-    setSubNoIdx(0);
+    setSubNoIdx(-1);
   };
 
   const togglePasso = (chave) => {
@@ -646,9 +649,22 @@ export default function CadBenchView({
         )}
 
         {/* LENTE 2: ESPECIFICAÇÃO TÉCNICA INTEGRAL */}
-        {lenteAtiva === 'detalhado' && (
-          <div className="space-y-4 max-w-4xl mx-auto">
-            {subNos.length > 1 && (
+        {lenteAtiva === 'detalhado' && (() => {
+          const emAulaInteira = subNoIdx === -2 && Boolean(htmlAulaCompleta);
+          const htmlExibido = emAulaInteira
+            ? htmlAulaCompleta
+            : subNoIdx >= 0 && subNoAtivo
+            ? subNoAtivo.html
+            : noAtivo.htmlOriginal;
+          const totalCharsLeitura = emAulaInteira
+            ? nos.reduce((acc, n) => acc + (n.textoPlano?.length || 0), 0)
+            : subNoIdx >= 0 && subNoAtivo
+            ? subNoAtivo.html.replace(/<[^>]+>/g, ' ').trim().length
+            : noAtivo.textoPlano?.length || 0;
+          const minutosLeitura = Math.max(1, Math.round(totalCharsLeitura / 1000));
+
+          return (
+            <div className="space-y-4 max-w-4xl mx-auto">
               <div
                 className={`rounded-xl border p-3 flex flex-wrap items-center gap-1.5 ${
                   isLightMode
@@ -657,87 +673,113 @@ export default function CadBenchView({
                 }`}
               >
                 <span
-                  className={`text-xs font-bold mr-2 ${
+                  className={`text-xs font-bold mr-1.5 ${
                     isLightMode ? 'text-[#176788]' : 'text-sky-300'
                   }`}
                 >
-                  Seções:
+                  Leitura:
                 </span>
-                {subNos.map((sub, sIdx) => {
-                  const ativo = subNoIdx === sIdx;
-                  return (
-                    <button
-                      key={sub.id}
-                      type="button"
-                      onClick={() => setSubNoIdx(sIdx)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
-                        ativo
-                          ? isLightMode
-                            ? 'bg-[#176788] text-white border-[#12303f]'
-                            : 'bg-sky-500 text-slate-950 border-sky-400'
-                          : isLightMode
-                          ? 'bg-white text-[#12303f] border-[#d3dde3] hover:bg-[#f2f6f8]'
-                          : 'bg-slate-950 text-slate-200 border-slate-800 hover:border-slate-700'
-                      }`}
-                    >
-                      {sIdx + 1}. {sub.titulo}
-                    </button>
-                  );
-                })}
                 <button
                   type="button"
                   onClick={() => setSubNoIdx(-1)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
                     subNoIdx === -1
-                      ? 'bg-emerald-800 text-white border-emerald-950'
+                      ? 'bg-[#176788] text-white border-[#12303f]'
                       : isLightMode
-                      ? 'bg-white text-[#556873] border-[#d3dde3] hover:bg-[#f2f6f8]'
-                      : 'bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-700'
+                      ? 'bg-white text-[#12303f] border-[#d3dde3] hover:bg-[#f2f6f8]'
+                      : 'bg-slate-950 text-slate-200 border-slate-800 hover:border-slate-700'
                   }`}
                 >
-                  Ver bloco completo
+                  Bloco completo ({noIdx + 1}/{nos.length})
                 </button>
+                {nos.length > 1 && htmlAulaCompleta && (
+                  <button
+                    type="button"
+                    onClick={() => setSubNoIdx(-2)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
+                      emAulaInteira
+                        ? 'bg-emerald-800 text-white border-emerald-950'
+                        : isLightMode
+                        ? 'bg-white text-[#12303f] border-[#d3dde3] hover:bg-[#f2f6f8]'
+                        : 'bg-slate-950 text-slate-200 border-slate-800 hover:border-slate-700'
+                    }`}
+                  >
+                    Aula inteira ({nos.length} blocos)
+                  </button>
+                )}
+                {subNos.length > 1 &&
+                  subNos.map((sub, sIdx) => {
+                    const ativo = subNoIdx === sIdx;
+                    return (
+                      <button
+                        key={sub.id}
+                        type="button"
+                        onClick={() => setSubNoIdx(sIdx)}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
+                          ativo
+                            ? isLightMode
+                              ? 'bg-[#12303f] text-white border-[#12303f]'
+                              : 'bg-sky-500 text-slate-950 border-sky-400'
+                            : isLightMode
+                            ? 'bg-white text-[#556873] border-[#d3dde3] hover:bg-[#f2f6f8] hover:text-[#12303f]'
+                            : 'bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-700'
+                        }`}
+                      >
+                        {sIdx + 1}. {sub.titulo}
+                      </button>
+                    );
+                  })}
               </div>
-            )}
 
-            <div
-              className={`rounded-xl border px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${
-                isLightMode
-                  ? 'bg-[#f2f6f8] border-[#d3dde3] text-[#12303f]'
-                  : 'bg-sky-950/30 border-sky-500/30 text-slate-200'
-              }`}
-            >
-              <div className="flex items-center gap-2 text-[13px]">
-                <Flame className="w-4 h-4 text-[#b8430a] flex-shrink-0" aria-hidden="true" />
-                <span>
-                  <strong>Na prática:</strong> {noAtivo.notaSimon?.acaoPratica}
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setLenteAtiva('pratica')}
-                className={`text-xs font-bold hover:underline flex-shrink-0 cursor-pointer ${
-                  isLightMode ? 'text-[#176788]' : 'text-emerald-300'
+              <div
+                className={`rounded-xl border px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${
+                  isLightMode
+                    ? 'bg-[#f2f6f8] border-[#d3dde3] text-[#12303f]'
+                    : 'bg-sky-950/30 border-sky-500/30 text-slate-200'
                 }`}
               >
-                ← Voltar ao checklist
-              </button>
-            </div>
+                <div className="flex items-start gap-2 text-[13.5px] leading-snug">
+                  <Flame className="w-4 h-4 text-[#b8430a] flex-shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>
+                    <strong>Na prática:</strong> {noAtivo.notaSimon?.acaoPratica}
+                  </span>
+                </div>
+                <div className="flex items-center gap-3 flex-shrink-0">
+                  <span
+                    className={`valor-medido text-xs font-semibold ${
+                      isLightMode ? 'text-[#556873]' : 'text-slate-400'
+                    }`}
+                  >
+                    ~{minutosLeitura} min
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setLenteAtiva('pratica')}
+                    className={`text-xs font-bold hover:underline cursor-pointer ${
+                      isLightMode ? 'text-[#176788]' : 'text-emerald-300'
+                    }`}
+                  >
+                    ← Voltar ao checklist
+                  </button>
+                </div>
+              </div>
 
-            <div
-              className={`rounded-2xl border p-5 md:p-7 ${
-                isLightMode
-                  ? 'bg-white border-[#d3dde3] text-[#12303f]'
-                  : 'bg-slate-900/95 border-slate-800 text-slate-100'
-              }`}
-            >
-              <SafeCadHTML
-                html={subNoIdx === -1 || !subNoAtivo ? noAtivo.htmlOriginal : subNoAtivo.html}
-                isLightMode={isLightMode}
-              />
+              <article
+                className={`rounded-2xl border p-6 sm:p-8 md:p-10 shadow-2xs ${
+                  isLightMode
+                    ? 'bg-white border-[#d3dde3] text-[#12303f]'
+                    : 'bg-slate-900/95 border-slate-800 text-slate-100'
+                }`}
+              >
+                <SafeCadHTML
+                  html={htmlExibido}
+                  isLightMode={isLightMode}
+                  cursoId={cursoId}
+                />
+              </article>
             </div>
-          </div>
-        )}
+          );
+        })()}
 
         {/* LENTE 3: SIMULADOR DE BANCADA, CAUSOS E FILOSOFIA (COM BUG P0 CORRIGIDO!) */}
         {lenteAtiva === 'desafios' && (

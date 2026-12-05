@@ -18,16 +18,17 @@ import {
   Wrench,
 } from 'lucide-react';
 
-function SafeTableHTML({ html, isLightMode }) {
+function SafeTableHTML({ html, isLightMode, cursoId }) {
   if (!html) return null;
   const clean = DOMPurify.sanitize(html, {
     FORCE_BODY: true,
     ADD_TAGS: ['style', 'input', 'label'],
     ADD_ATTR: ['checked', 'name', 'id', 'for', 'class', 'style', 'type', 'disabled', 'value'],
   });
+  const classeCurso = cursoId === 'manutencao-hvac' ? 'prose-manut' : 'prose-custom';
   return (
     <div
-      className={`prose-custom max-w-none text-xs md:text-sm overflow-x-auto ${
+      className={`${classeCurso} max-w-none text-[13.5px] md:text-[15px] leading-relaxed overflow-x-auto ${
         isLightMode ? 'text-[#12303f]' : 'cad-dark-prose text-slate-200'
       }`}
       dangerouslySetInnerHTML={{ __html: clean }}
@@ -44,7 +45,13 @@ export default function CadInspectorDock({
   isFullViewport = false,
   isLightMode = true,
 }) {
-  const { tabelas = [], infoboxes = [], grandezasGerais = [] } = dadosCad || {};
+  const {
+    tabelas = [],
+    infoboxes = [],
+    grandezasGerais = [],
+    grandezasDetalhadas = [],
+    regraBancadaAula = null,
+  } = dadosCad || {};
   const [indiceTabela, setIndiceTabela] = useState(0);
   const [indiceInfobox, setIndiceInfobox] = useState(0);
   const [expandido, setExpandido] = useState(false);
@@ -266,7 +273,7 @@ export default function CadInspectorDock({
                       </div>
                     )}
                   </div>
-                  <SafeTableHTML html={tabelaAtual.html} isLightMode={isLightMode} />
+                  <SafeTableHTML html={tabelaAtual.html} isLightMode={isLightMode} cursoId={aula?.cursoId} />
                 </div>
               </div>
             ) : (
@@ -334,7 +341,7 @@ export default function CadInspectorDock({
                       {infoboxAtual.codigo} &bull; Alerta e diretriz de campo
                     </span>
                   </div>
-                  <SafeTableHTML html={infoboxAtual.html} isLightMode={isLightMode} />
+                  <SafeTableHTML html={infoboxAtual.html} isLightMode={isLightMode} cursoId={aula?.cursoId} />
                 </div>
               </div>
             ) : (
@@ -379,30 +386,44 @@ export default function CadInspectorDock({
                 Valores nominais, faixas de pressão, temperatura, torque e elétrica extraídos diretamente da apostila:
               </p>
               {grandezasGerais.length > 0 ? (
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                  {grandezasGerais.map((g, i) => (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {(grandezasDetalhadas.length > 0
+                    ? grandezasDetalhadas
+                    : grandezasGerais.map((valor) => ({ valor, contexto: '' }))
+                  ).map((item, i) => (
                     <div
                       key={i}
-                      className={`p-2.5 rounded-lg border ${
+                      className={`p-3 rounded-lg border ${
                         isLightMode
                           ? 'bg-[#f2f6f8] border-[#d3dde3]'
                           : 'bg-slate-900 border-slate-800'
                       }`}
                     >
-                      <span
-                        className={`block text-xs font-semibold ${
-                          isLightMode ? 'text-[#556873]' : 'text-slate-400'
-                        }`}
-                      >
-                        Parâmetro #{String(i + 1).padStart(2, '0')}
-                      </span>
-                      <span
-                        className={`text-sm cad-valor-medido font-bold ${
-                          isLightMode ? 'text-[#12303f]' : 'text-emerald-300'
-                        }`}
-                      >
-                        {g}
-                      </span>
+                      <div className="flex items-center justify-between gap-2 mb-1">
+                        <span
+                          className={`text-xs font-semibold ${
+                            isLightMode ? 'text-[#556873]' : 'text-slate-400'
+                          }`}
+                        >
+                          Medida #{String(i + 1).padStart(2, '0')}
+                        </span>
+                        <span
+                          className={`text-sm cad-valor-medido font-bold ${
+                            isLightMode ? 'text-[#12303f]' : 'text-emerald-300'
+                          }`}
+                        >
+                          {item.valor}
+                        </span>
+                      </div>
+                      {item.contexto && (
+                        <p
+                          className={`text-xs leading-snug ${
+                            isLightMode ? 'text-[#556873]' : 'text-slate-300'
+                          }`}
+                        >
+                          {item.contexto}
+                        </p>
+                      )}
                     </div>
                   ))}
                 </div>
@@ -433,11 +454,12 @@ export default function CadInspectorDock({
                 </span>
               </div>
               <p
-                className={`text-[13px] leading-relaxed ${
-                  isLightMode ? 'text-[#556873]' : 'text-slate-200'
+                className={`text-[14px] leading-relaxed ${
+                  isLightMode ? 'text-[#12303f]' : 'text-slate-200'
                 }`}
               >
-                Nunca decore um número solto sem entender qual fenômeno físico o governa. Se a pressão mudou, pergunte primeiro o que aconteceu com a temperatura e com o fluxo de massa!
+                {regraBancadaAula ||
+                  'Nunca decore um número solto sem entender qual fenômeno físico o governa. Se a pressão mudou, pergunte primeiro o que aconteceu com a temperatura e com o fluxo de massa!'}
               </p>
             </div>
           </div>

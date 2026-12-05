@@ -121,6 +121,56 @@
   color: #7f1d1d !important;
   margin-bottom: 0 !important;
 }
+.prose-custom .infobox-danger,
+.prose-manut .infobox-danger {
+  background-color: #fef2f2 !important;
+  border: 1px solid #f87171 !important;
+  border-left: 5px solid #dc2626 !important;
+  border-radius: 16px !important;
+  padding: 1.35rem 1.5rem !important;
+  margin-bottom: 1.5rem !important;
+}
+.prose-custom .infobox-danger h3,
+.prose-custom .infobox-danger h4,
+.prose-manut .infobox-danger h3,
+.prose-manut .infobox-danger h4 {
+  color: #991b1b !important;
+  margin-top: 0 !important;
+  margin-bottom: 0.5rem !important;
+  border-left: none !important;
+  padding-left: 0 !important;
+}
+.prose-custom .infobox-danger p,
+.prose-custom .infobox-danger li,
+.prose-manut .infobox-danger p,
+.prose-manut .infobox-danger li {
+  color: #7f1d1d !important;
+}
+.prose-custom .infobox-info,
+.prose-manut .infobox-info {
+  background-color: #f0f9ff !important;
+  border: 1px solid #7dd3fc !important;
+  border-left: 5px solid #0284c7 !important;
+  border-radius: 16px !important;
+  padding: 1.35rem 1.5rem !important;
+  margin-bottom: 1.5rem !important;
+}
+.prose-custom .infobox-info h3,
+.prose-custom .infobox-info h4,
+.prose-manut .infobox-info h3,
+.prose-manut .infobox-info h4 {
+  color: #075985 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0.5rem !important;
+  border-left: none !important;
+  padding-left: 0 !important;
+}
+.prose-custom .infobox-info p,
+.prose-custom .infobox-info li,
+.prose-manut .infobox-info p,
+.prose-manut .infobox-info li {
+  color: #0c4a6e !important;
+}
 .prose-custom .infobox-tip {
   background-color: #f0f9ff !important;
   border: 1px solid #bae6fd !important;
@@ -142,6 +192,81 @@
 }
 .prose-custom .infobox-tip li {
   color: #0c4a6e !important;
+}
+.prose-custom .infobox-dor {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%) !important;
+  border: 1px solid #fbbf24 !important;
+  border-left: 5px solid #f59e0b !important;
+  border-radius: 16px !important;
+  padding: 1.5rem 1.5rem 1.5rem 1.75rem !important;
+  margin-top: 1.5rem !important;
+  margin-bottom: 1.75rem !important;
+  box-shadow: 0 2px 8px 0 rgba(245, 158, 11, 0.08) !important;
+}
+.prose-custom .infobox-dor h4,
+.prose-custom .infobox-dor h3 {
+  color: #92400e !important;
+  margin-top: 0 !important;
+  margin-bottom: 0.65rem !important;
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  border-left: none !important;
+  padding-left: 0 !important;
+}
+.prose-custom .infobox-dor p,
+.prose-custom .infobox-dor li {
+  color: #78350f !important;
+  margin-bottom: 0.5rem !important;
+}
+.prose-custom .infobox-dor p:last-child {
+  margin-bottom: 0 !important;
+}
+.prose-custom .infobox-cafe,
+.prose-manut .infobox-cafe {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%) !important;
+  border: 1px solid #7dd3fc !important;
+  border-left: 5px solid #176788 !important;
+  border-radius: 16px !important;
+  padding: 1.35rem 1.5rem !important;
+  margin: 1.5rem 0 !important;
+}
+.prose-custom .infobox-cafe h4,
+.prose-manut .infobox-cafe h4 {
+  color: #0c4a6e !important;
+  margin-top: 0 !important;
+  margin-bottom: 0.5rem !important;
+  font-size: 1.02rem !important;
+  font-weight: 700 !important;
+}
+.prose-custom .infobox-cafe p,
+.prose-manut .infobox-cafe p {
+  color: #12303f !important;
+  margin-bottom: 0.5rem !important;
+}
+.prose-custom .infobox-cafe p:last-child,
+.prose-manut .infobox-cafe p:last-child {
+  margin-bottom: 0 !important;
+}
+.prose-custom .formula {
+  background-color: #f0fdf4 !important;
+  border: 1px solid #a7f3d0 !important;
+  border-left: 4px solid #10b981 !important;
+  border-radius: 12px !important;
+  padding: 1rem 1.25rem !important;
+  margin: 1rem 0 1.5rem 0 !important;
+  font-family: 'Fira Code', 'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace !important;
+  font-size: 0.975rem !important;
+  color: #065f46 !important;
+  letter-spacing: 0.01em !important;
+  text-align: center !important;
+}
+.prose-custom .formula strong {
+  color: #065f46 !important;
+}
+.prose-custom hr {
+  border: none !important;
+  border-top: 1px solid #d3dde3 !important;
+  margin: 2.25rem 0 !important;
 }
 
 /* ── Base Typography & Tables: .prose-manut (Manutenção HVAC) ─────────────── */
@@ -700,6 +825,150 @@
 }
 .cad-dark-prose a {
   color: #38bdf8 !important;
+}
+.cad-dark-prose .infobox-tip {
+  background-color: rgba(14, 116, 144, 0.18) !important;
+  border-color: rgba(56, 189, 248, 0.35) !important;
+}
+.cad-dark-prose .infobox-tip h3,
+.cad-dark-prose .infobox-tip h4 {
+  color: #7dd3fc !important;
+}
+.cad-dark-prose .infobox-tip p,
+.cad-dark-prose .infobox-tip li {
+  color: #e0f2fe !important;
+}
+.cad-dark-prose .infobox-warning {
+  background-color: rgba(153, 27, 27, 0.22) !important;
+  border-color: rgba(248, 113, 113, 0.4) !important;
+}
+.cad-dark-prose .infobox-warning h3,
+.cad-dark-prose .infobox-warning h4 {
+  color: #fca5a5 !important;
+}
+.cad-dark-prose .infobox-warning p,
+.cad-dark-prose .infobox-warning li,
+.cad-dark-prose .infobox-danger p,
+.cad-dark-prose .infobox-danger li {
+  color: #fee2e2 !important;
+}
+.cad-dark-prose .infobox-danger {
+  background-color: rgba(153, 27, 27, 0.28) !important;
+  border-color: rgba(248, 113, 113, 0.45) !important;
+  border-left-color: #ef4444 !important;
+}
+.cad-dark-prose .infobox-danger h3,
+.cad-dark-prose .infobox-danger h4 {
+  color: #fca5a5 !important;
+}
+.cad-dark-prose .infobox-info {
+  background-color: rgba(14, 116, 144, 0.2) !important;
+  border-color: rgba(56, 189, 248, 0.35) !important;
+  border-left-color: #38bdf8 !important;
+}
+.cad-dark-prose .infobox-info h3,
+.cad-dark-prose .infobox-info h4 {
+  color: #7dd3fc !important;
+}
+.cad-dark-prose .infobox-info p,
+.cad-dark-prose .infobox-info li {
+  color: #e0f2fe !important;
+}
+.cad-dark-prose .infobox-dor {
+  background: rgba(146, 64, 14, 0.22) !important;
+  border-color: rgba(251, 191, 36, 0.4) !important;
+  border-left-color: #f59e0b !important;
+}
+.cad-dark-prose .infobox-dor h3,
+.cad-dark-prose .infobox-dor h4,
+.cad-dark-prose .infobox-dor em {
+  color: #fcd34d !important;
+}
+.cad-dark-prose .infobox-dor p,
+.cad-dark-prose .infobox-dor li,
+.cad-dark-prose .infobox-dor strong {
+  color: #fef3c7 !important;
+}
+.cad-dark-prose .infobox-cafe {
+  background: rgba(12, 74, 110, 0.28) !important;
+  border-color: rgba(56, 189, 248, 0.38) !important;
+  border-left-color: #38bdf8 !important;
+}
+.cad-dark-prose .infobox-cafe h4 {
+  color: #7dd3fc !important;
+}
+.cad-dark-prose .infobox-cafe p,
+.cad-dark-prose .infobox-cafe li {
+  color: #e0f2fe !important;
+}
+.cad-dark-prose .formula {
+  background-color: rgba(6, 78, 59, 0.28) !important;
+  border-color: rgba(52, 211, 153, 0.4) !important;
+  color: #a7f3d0 !important;
+}
+.cad-dark-prose .formula strong {
+  color: #6ee7b7 !important;
+}
+.cad-dark-prose hr {
+  border-top-color: rgba(148, 163, 184, 0.25) !important;
+}
+
+/* ── Leitura Editorial Confortável do Texto Integral da Apostila ────────── */
+.cad-apostila-prose {
+  font-size: 1rem;
+  line-height: 1.8;
+}
+.cad-apostila-prose > :first-child {
+  margin-top: 0 !important;
+}
+.cad-apostila-prose h2 {
+  font-size: 1.5rem;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #d3dde3;
+}
+.cad-dark-prose.cad-apostila-prose h2 {
+  border-bottom-color: rgba(148, 163, 184, 0.25);
+}
+.cad-apostila-prose h3 {
+  font-size: 1.225rem;
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+  padding-left: 0.75rem;
+  border-left: 3px solid #176788;
+}
+.cad-dark-prose.cad-apostila-prose h3 {
+  border-left-color: #38bdf8;
+}
+.cad-apostila-prose h4 {
+  font-size: 1.075rem;
+  margin-top: 1.35rem;
+  margin-bottom: 0.6rem;
+}
+.cad-apostila-prose p,
+.cad-apostila-prose li {
+  font-size: 1rem;
+  line-height: 1.8;
+}
+.cad-apostila-prose blockquote {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid #b8430a;
+  background-color: #fffbeb;
+  border-radius: 0 12px 12px 0;
+  font-style: italic;
+  color: #78350f;
+}
+.cad-dark-prose.cad-apostila-prose blockquote {
+  background-color: rgba(180, 83, 9, 0.16);
+  border-left-color: #fbbf24;
+  color: #fef3c7;
+}
+.cad-apostila-prose .cad-step-bullet {
+  padding-left: 1rem;
+  border-left: 2px solid #cbd5e1;
+  margin-bottom: 0.75rem;
 }
 
 /* ── Faixas roláveis da Bancada com barra discreta ──────────────────────── */

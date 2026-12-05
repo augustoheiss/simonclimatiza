@@ -247,118 +247,340 @@ export const NOTAS_CURSOS_CAD = {
   },
 };
 
-/**
- * Gera uma "Tradução Prática & Filosófica de Bancada do Simon" para qualquer seção/bloco
- * técnico de uma aula, combinando pistas semânticas do título e do texto com o espírito
- * prático, bem-humorado, filosófico e sincero do Professor Simon.
- */
-export function gerarNotaBancadaParaNo(tituloNo, textoPlano, indiceNo) {
-  const t = `${tituloNo} ${textoPlano}`.toLowerCase();
-
-  // Regras semânticas por tema técnico real encontrado nas aulas
-  if (t.includes('frio') || t.includes('termodinâmica') || t.includes('entalpia') || t.includes('calor')) {
-    return {
-      tag: 'FÍSICA NO MANIFOLD',
+const PERFIS_BANCADA_SIMON = [
+  {
+    id: 'refrigerantes_oleos',
+    regex:
+      /\b(?:r-?32|r-?454b|r-?410a|r-?22|r-?290|a2l|gwp|zeotrópic|azeotrópic|glide|poe|pve|poli[oó]l\s*éster|polivinil|hidr[oó]lise|higrosc[oó]pic|lubrifica[cç][aã]o|[oó]leo\s+sint[eé]tic|kigali|aim\s*act|inflam[aá]ve)\w*/gi,
+    nota: {
+      tag: 'QUÍMICA DE FLUIDOS & ÓLEOS',
       falaSimon:
-        'Esquece decoreba de faculdade! Quando você encosta a mão na linha de descarga quente lá fora, você está sentindo na pele o calor que tirou da sala somado ao trabalho elétrico do compressor. Frio não entra; é o calor que pega o elevador e sai!',
+        'Fluido refrigerante moderno e óleo sintético (POE/PVE) não aceitam improviso de oficina antiga! Mistura zeotrópica carregada na fase vapor desbalanceia a fórmula dentro do cilindro e da máquina, e óleo POE destampado bebe umidade do ar mais rápido que esponja seca.',
       filosofia:
-        'Quem enxerga o fluxo invisível de calor nunca troca peça no escuro — vai direto onde a esponja térmica parou de absorver.',
-      acaoPratica: 'Meça o salto térmico (ΔT) e lembre-se: calor só viaja do mais quente pro mais frio.',
-    };
-  }
-
-  if (t.includes('sobreaquecimento') || t.includes('superaquecimento') || t.includes('subarrefecimento') || t.includes('sub-resfriamento') || t.includes('sh') || t.includes('sc')) {
-    return {
-      tag: 'DIAGNÓSTICO DE PRECISÃO',
+        'Quem respeita a química do fluido e do óleo nunca fabrica ácido dentro do compressor que jurou proteger.',
+      acaoPratica:
+        'Carregue misturas zeotrópicas (R-410A, R-454B) sempre em fase líquida na balança e mantenha óleo/linhas selados contra umidade.',
+    },
+  },
+  {
+    id: 'sobreaquecimento_subresfriamento',
+    regex:
+      /\b(?:sobreaquecimento|superaquecimento|sub-?resfriamento|subarrefecimento|superheat|subcooling|sh|sc|satura[cç][aã]o|bulbo\s+sensor|v[aá]lvula\s+de\s+expans[aã]o|orif[ií]cio\s+fixo|pist[aã]o)\b/gi,
+    nota: {
+      tag: 'DIAGNÓSTICO DE PRECISÃO (SH & SC)',
       falaSimon:
         'Amador olha só pro ponteiro de pressão e chuta "tá bom de gás". Profissional de elite cruza pressão convertida em temperatura de saturação com o termômetro abraçado no tubo! Superaquecimento protege o compressor de beber líquido; Sub-resfriamento garante coluna cheia antes da válvula.',
       filosofia:
-        'Pressão sozinha mente conforme a temperatura da rua; Superaquecimento e Sub-resfriamento contam a verdade nua e crua da carga.',
-      acaoPratica: 'Acople o termopar de contato a 15 cm da sucção, isole com elastômero e subtraia T_linha - T_saturação.',
-    };
-  }
-
-  if (t.includes('cobre') || t.includes('escare') || t.includes('flange') || t.includes('torqu') || t.includes('curva')) {
-    return {
-      tag: 'ARTE NA BANCADA DE COBRE',
-      falaSimon:
-        'Quer ver se o cara é caprichoso? Olha ele cortando tubo! Se apertar o cortador tudo de uma vez, encrua o cobre e racha o flange. E escarear olhando pro teto é jogar limalha direto no coração do compressor!',
-      filosofia:
-        'A tubulação de cobre é a artéria coronária do sistema: trate cada flange no regime elástico com torquímetro e rosca seca.',
-      acaoPratica: 'Escareie com a boca do cano a 90° para o chão, use flangeador excêntrico de embreagem e aplique Double Wrenching.',
-    };
-  }
-
-  if (t.includes('brasagem') || t.includes('nitrogênio') || t.includes('oxidação') || t.includes('solda') || t.includes('scfh')) {
-    return {
+        'Pressão sozinha mente conforme o clima lá fora; Superaquecimento e Sub-resfriamento contam a verdade nua e crua da carga.',
+      acaoPratica:
+        'Acople o termopar a 15 cm da sucção/líquido, isole com elastômero e cruze T_tubo com T_saturação na régua P-T.',
+    },
+  },
+  {
+    id: 'brasagem_nitrogenio',
+    regex:
+      /\b(?:brasagem|nitrog[eê]nio|purga|[oó]xido\s+c[uú]pric|carepa|flux[oô]metro|scfh|foscoper|solda\s+prata|ma[cç]arico|oxiacetilen|oxida[cç][aã]o\s+interna)\w*/gi,
+    nota: {
       tag: 'MAÇARICO & PURGA N₂',
       falaSimon:
         'Soldar cobre sem passar um fiozinho de Nitrogênio por dentro é fabricar "caspa preta" (óxido cúprico) que o óleo POE vai varrer direto pros micro-orifícios da EEV! Economia de nitrogênio na instalação é a multa mais cara da climatização.',
       filosofia:
         'O que você esconde por dentro do cano hoje é o código de erro que vai te acordar no domingo que vem.',
-      acaoPratica: 'Regule o fluxômetro entre 2 e 5 SCFH (0,02 a 0,03 MPa) e mantenha a purga até o cobre esfriar.',
-    };
-  }
-
-  if (t.includes('vácuo') || t.includes('vacuômetro') || t.includes('mícrons') || t.includes('microns') || t.includes('umidade') || t.includes('desidrata')) {
-    return {
-      tag: 'FÍSICA DA DESIDRATAÇÃO',
+      acaoPratica:
+        'Regule o fluxômetro entre 2 e 5 SCFH (0,02 a 0,03 MPa) e mantenha a purga contínua até o cobre esfriar.',
+    },
+  },
+  {
+    id: 'vacuo_estanqueidade',
+    regex:
+      /\b(?:v[aá]cuo|vacu[oô]metro|m[ií]crons|microns|estagna[cç][aã]o|desidrata[cç][aã]o|pressuriza[cç][aã]o|estanqueidade|vazamento|detec[cç][aã]o\s+de\s+vazamento|extrator\s+de\s+n[uú]cleo|schrader|h[eé]lio|corros[aã]o\s+formic[aá]ria)\w*/gi,
+    nota: {
+      tag: 'FÍSICA DA ESTANQUEIDADE & VÁCUO',
       falaSimon:
-        'Vácuo não se mede no relógio analógico nem no relógio de pulso ("deixei 20 minutinhos")! Vácuo é baixar a pressão absoluta até a gota de água ferver a frio dentro do tubo e sair como vapor. Só quem manda aqui é o vacuômetro digital!',
+        'Vácuo não se mede no relógio analógico nem no relógio de pulso ("deixei 20 minutinhos")! Vácuo é baixar a pressão absoluta até a gota de água ferver a frio dentro do tubo e sair como vapor. E estanqueidade sem compensar temperatura ambiente engana até veterano!',
       filosofia:
-        'Bomba ligada faz barulho de trabalho; só o teste de estagnação com registro fechado prova que o sistema está seco e estanque.',
-      acaoPratica: 'Remova os núcleos Schrader com extrator sob carga, puxe abaixo de 500 mícrons e valide na estagnação.',
-    };
-  }
-
-  if (t.includes('elétric') || t.includes('tensão') || t.includes('disjuntor') || t.includes('terminal') || t.includes('rs-485') || t.includes('comunicação') || t.includes('ipm') || t.includes('pcb')) {
-    return {
-      tag: 'ELÉTRICA & ELETRÔNICA DE CAMPO',
+        'Bomba ligada faz barulho de trabalho; só o vacuômetro digital em teste de estagnação prova que o sistema está seco e estanque.',
+      acaoPratica:
+        'Remova os núcleos Schrader com extrator, puxe abaixo de 500 mícrons e valide a estabilidade com a bomba isolada.',
+    },
+  },
+  {
+    id: 'cobre_flange_tubulacao',
+    regex:
+      /\b(?:cobre|escarear|escareador|flange|flangeador|torqu[ií]metro|double\s+wrench|curvador|refnet|deriva[cç][aã]o|tubula[cç][aã]o|sif[aã]o\s+de\s+[oó]leo|desn[ií]vel|bitola\s+de\s+tubo|espessura\s+de\s+parede)\w*/gi,
+    nota: {
+      tag: 'ARTE NA BANCADA DE COBRE',
       falaSimon:
-        'Fio decapado enrolado no dedo e enfiado direto no borne não é ligação elétrica, é um aquecedor de efeito Joule esperando pra derreter a borneira! E passar cabo de comunicação colado em força 380V é pedir pra placa ficar biruta com ruído eletromagnético.',
+        'Quer ver se o cara é caprichoso? Olha ele cortando tubo! Se apertar o cortador tudo de uma vez, encrua o cobre e racha o flange. E escarear olhando pro teto é jogar limalha direto no coração do compressor!',
       filosofia:
-        'A placa inversora pensa em milissegundos e milivolts; dê a ela conexões prensadas firmes, aterramento limpo e sinal blindado.',
-      acaoPratica: 'Use terminais ilhós/forquilha crimpados, separe força de dados e meça tensão DC (< 36V) antes de tocar nos capacitores.',
-    };
-  }
-
-  if (t.includes('pmoc') || t.includes('tco') || t.includes('contrato') || t.includes('custo') || t.includes('cliente') || t.includes('relatório')) {
-    return {
-      tag: 'VISÃO DE NEGÓCIO & GESTÃO DE ATIVOS',
+        'A tubulação de cobre é a artéria coronária do sistema: trate cada flange no regime elástico com torquímetro e alinhamento perfeito.',
+      acaoPratica:
+        'Escareie com a boca do cano a 90° para o chão, use flangeador excêntrico de embreagem e aplique torque tabelado com duas chaves.',
+    },
+  },
+  {
+    id: 'isolamento_dreno',
+    regex:
+      /\b(?:isolamento\s+t[eé]rmic|elastom[eé]ric|espuma\s+elastom|ponto\s+de\s+orvalho|condensa[cç][aã]o\s+externa|dreno|drenagem|caimento|sif[aã]o\s+de\s+dreno|bomba\s+de\s+condensado|bandeja\s+de\s+condensado|gotejamento)\w*/gi,
+    nota: {
+      tag: 'ISOLAMENTO & DRENAGEM BLINDADA',
       falaSimon:
-        'Quando você tenta vender "limpeza de filtro" pro síndico ou pro diretor financeiro, ele te trata como despesa e escolhe o mais barato. Quando você mostra que 88% do custo da máquina está na operação e na conta de luz, você vira consultor indispensável!',
+        'De que adianta acertar vácuo de 300 mícrons se o isolamento rasgado ou o dreno sem caimento fizer chover dentro do gesso do cliente na primeira semana de verão? Água pingando no forro destrói a reputação mais rápido que compressor travado.',
       filosofia:
-        'Técnico comum vende hora suada de escada; engenheiro de bancada vende disponibilidade térmica, economia de kW e blindagem jurídica.',
-      acaoPratica: 'Documente cada leitura antes/depois e traduza desvios técnicos (ΔP, ΔT, corrente) em reais economizados para o cliente.',
-    };
-  }
-
-  if (t.includes('erro') || t.includes('alarme') || t.includes('troubleshoot') || t.includes('sensor') || t.includes('proteção')) {
-    return {
-      tag: 'DETETIVE DE BANCADA',
+        'Conforto invisível também inclui nunca deixar uma gota de água fora da bandeja nem um centímetro de cobre suando no forro.',
+      acaoPratica:
+        'Isole cada linha individualmente com emendas coladas sem frestas e teste o escoamento do dreno com água antes de fechar o forro.',
+    },
+  },
+  {
+    id: 'comunicacao_rs485',
+    regex:
+      /\b(?:rs-?485|daisy-?chain|ground\s+loop|p-?q-?e|hyperlink|endere[cç]amento|resistor\s+de\s+120|120\s*[ωΩ]|emi|interfer[eê]ncia\s+eletromagn|cabo\s+blindado|shield|rede\s+de\s+comunica[cç][aã]o|e0|e2)\w*/gi,
+    nota: {
+      tag: 'REDE RS-485 & BLINDAGEM EMI',
       falaSimon:
-        'Código de erro piscando no display não é sentença de morte da placa — é o grito de socorro de um sensor salvando o compressor! Antes de condenar componente caro, meça a resistência ôhmica e confira a tabela temperatura × kΩ.',
+        'Em VRF, 8 em cada 10 falhas de comunicação não são placa queimada — é topologia em estrela proibida, cabo de dados encostado na força 380V ou malha aterrada nas duas pontas criando ground loop!',
       filosofia:
-        'A máquina nunca mente no código de erro, mas você precisa saber separar quando o defeito é na física do fluido ou no mensageiro (sensor).',
-      acaoPratica: 'Desconecte o termistor da PCB, meça em kΩ com o multímetro e compare com a temperatura real do bulbo.',
-    };
+        'Comunicação serial não aceita "jeitinho de elétrica predial": ou respeita daisy-chain, impedância de ~60 Ω e blindagem em ponto único, ou vira fantasma intermitente.',
+      acaoPratica:
+        'Confirme topologia daisy-chain, meça ~60 Ω entre P e Q desenergizado e aterre a blindagem apenas na ODU master.',
+    },
+  },
+  {
+    id: 'eletronica_pcb_inverter',
+    regex:
+      /\b(?:pcb|ipm|igbt|retificador|ponte\s+retificadora|barramento\s+dc|dc\s+bus|capacitor|inversor|inverter|dip\s+switch|encoder|enc1|enc2|enc3|s6|s12|field\s+settings|modo\s+diodo|placa\s+principal)\w*/gi,
+    nota: {
+      tag: 'ELETRÔNICA INVERTER & PCB',
+      falaSimon:
+        'Trocar placa inverter no chute é rasgar dinheiro do cliente e passar vergonha quando a placa nova queima em 3 segundos! Meça barramento DC abaixo de 36V antes de encostar e faça o teste em modo diodo no retificador e no IPM.',
+      filosofia:
+        'A placa é quase sempre a vítima, não a culpada: nunca instale eletrônica nova antes de provar que compressor, ventilador e alimentação estão íntegros.',
+      acaoPratica:
+        'Aguarde o barramento DC cair abaixo de 36 Vcc, teste IPM/retificador em modo diodo e jamais altere ENC2 de fábrica.',
+    },
+  },
+  {
+    id: 'eletrica_terminais',
+    regex:
+      /\b(?:el[eé]tric|terminal\s+el[eé]tric|ilh[oó]s|forquilha|crimp|stranded|fio\s+flex[ií]vel|efeito\s+joule|disjuntor|aterramento|bitola|trif[aá]sic|380\s*v|desequil[ií]brio\s+de\s+tens[aã]o|borne|contatora|meg[oô]metro)\w*/gi,
+    nota: {
+      tag: 'ELÉTRICA DE POTÊNCIA & CONEXÕES',
+      falaSimon:
+        'Fio flexível decapado, torcido no dedo e esmagado direto no borne não é conexão — é um aquecedor de efeito Joule esperando pra derreter a borneira no pico do verão! Terminal crimpado custa centavos e salva placas de milhares de reais.',
+      filosofia:
+        'Elétrica bem-feita é silenciosa, fria no termovisor e previsível no multímetro — qualquer conexão frouxa vira incêndio em câmera lenta.',
+      acaoPratica:
+        'Use terminais ilhós/forquilha crimpados com alicate adequado, confira torque nos bornes e valide tensão/desequilíbrio entre fases.',
+    },
+  },
+  {
+    id: 'codigos_erro_sensores',
+    regex:
+      /\b(?:c[oó]digo\s+de\s+erro|alarmes?|troubleshoot|termistor|ntc|sensor\s+t\d|resist[eê]ncia\s+[oô]hmica|k[ωΩ]|prote[cç][aã]o\s+de\s+descarga|alta\s+press[aã]o|baixa\s+press[aã]o|diagn[oó]stico\s+de\s+falha)\w*/gi,
+    nota: {
+      tag: 'DETETIVE DE CÓDIGOS & SENSORES',
+      falaSimon:
+        'Código de erro piscando no display não é sentença de morte da placa — é o grito de socorro de um sensor salvando o compressor! Antes de condenar componente caro, separe defeito real na física do fluido de mentira do mensageiro (sensor).',
+      filosofia:
+        'Resetar disjuntor para apagar erro sem investigar a causa é tirar a pilha do alarme de incêndio com a cozinha pegando fogo.',
+      acaoPratica:
+        'Desconecte o termistor da PCB, meça em kΩ com o multímetro e cruze com a temperatura real do bulbo na tabela NTC.',
+    },
+  },
+  {
+    id: 'vrf_arquitetura_controle',
+    regex:
+      /\b(?:vrf|vrv|tvr|combina[cç][aã]o\s+de\s+m[oó]dulos|simultaneidade|fator\s+de\s+diversidade|mestre|escrav|retorno\s+de\s+[oó]leo|degelo|controle\s+especial|modo\s+vip|prioridade|unidade\s+externa|unidade\s+interna|odu|idu)\w*/gi,
+    nota: {
+      tag: 'ARQUITETURA & LÓGICA VRF',
+      falaSimon:
+        'VRF não é "um monte de splitão pendurado no mesmo cano" — é uma orquestra eletrônica de fluxo variável onde cada unidade interna negocia abertura de EEV e retorno de óleo em tempo real com a condensadora mestre.',
+      filosofia:
+        'No VRF, entender a hierarquia (mestre, escravas, módulos e prioridades) evita mexer na máquina errada quando a rede inteira se protege.',
+      acaoPratica:
+        'Valide a capacidade total combinada (índice de simultaneidade), os kits de derivação obrigatórios e a lógica mestre/escrava.',
+    },
+  },
+  {
+    id: 'icamento_recebimento_layout',
+    regex:
+      /\b(?:i[cç]amento|recebimento|manuseio|transporte|desembarque|espa[cç]o\s+de\s+servi[cç]o|recircula[cç][aã]o\s+de\s+ar|curto-?circuito\s+de\s+ar|base\s+civil|coxim|antivibra[cç][aã]o|posicionamento)\w*/gi,
+    nota: {
+      tag: 'LOGÍSTICA, IÇAMENTO & LAYOUT',
+      falaSimon:
+        'A instalação "Zero-Defeitos" começa antes de abrir a caixa: amassar aleta no içamento, sufocar a descarga da condensadora contra uma parede ou esquecer espaço de manutenção condena a máquina antes do primeiro clique no controle.',
+      filosofia:
+        'Espaço de serviço e fluxo de ar livre não são luxo estético — são o pulmão do condensador e o seguro de vida da garantia.',
+      acaoPratica:
+        'Conferir integridade na chegada, usar cintas com proteção nas quinas e respeitar rigorosamente os afastamentos mínimos do manual.',
+    },
+  },
+  {
+    id: 'pmoc_legislacao_qai',
+    regex:
+      /\b(?:pmoc|13\.589|anvisa|re\s*09|re-?09|qualidade\s+do\s+ar|qai|biofilme|fungos|bact[eé]rias|legionella|co2|laudo\s+t[eé]cnico|art|trt|vigil[aâ]ncia\s+sanit[aá]ria|60\.000\s*btu|5\s*tr)\w*/gi,
+    nota: {
+      tag: 'PMOC, LEGISLAÇÃO & SAÚDE (QAI)',
+      falaSimon:
+        'PMOC não é pasta bonita pra guardar na gaveta esperando fiscalização — é engenharia de saúde pública com responsabilidade técnica assinada! Acima de 60.000 BTU/h (5 TR) em ambiente de uso público/coletivo é lei federal obrigatória.',
+      filosofia:
+        'Quem limpa só a telinha e assina papel sem higienizar serpentina e bandeja não protege o cliente nem o próprio registro profissional.',
+      acaoPratica:
+        'Documente periodicidade, registros de higienização, medições ambientais e mantenha ART/TRT vinculada ao responsável técnico.',
+    },
+  },
+  {
+    id: 'tco_negocios_contratos',
+    regex:
+      /\b(?:tco|custo\s+total|capex|opex|contrato\s+de\s+manuten|s[ií]ndico|margem|or[cç]amento|roi|retorno\s+sobre|gest[aã]o\s+de\s+ativos|proposta\s+comercial|recorr[eê]ncia|faturamento|precifica[cç][aã]o)\w*/gi,
+    nota: {
+      tag: 'GESTÃO DE ATIVOS, TCO & NEGÓCIO',
+      falaSimon:
+        'Quando você tenta vender "limpeza de filtro" pro síndico ou pro diretor financeiro, ele te trata como despesa e escolhe o mais barato. Quando você prova no papel que ~88% do custo da máquina está na energia e na operação, você vira consultor estratégico!',
+      filosofia:
+        'Técnico comum vende hora suada de escada; especialista de bancada vende disponibilidade térmica, economia de kW e blindagem jurídica.',
+      acaoPratica:
+        'Registre leituras de antes/depois (corrente, ΔT, ΔP) e traduza cada desvio técnico em reais economizados na conta de luz.',
+    },
+  },
+  {
+    id: 'preditiva_vibracao_termografia',
+    regex:
+      /\b(?:vibra[cç][aã]o|fft|espectro|rolamento|termografia|termovisor|infravermelho|emissividade|ultrassom|an[aá]lise\s+de\s+[oó]leo|acidez\s+do\s+[oó]leo|preditiva|desalinhamento|desbalanceamento|isolamento\s+de\s+bobina)\w*/gi,
+    nota: {
+      tag: 'MANUTENÇÃO PREDITIVA & CONFIABILIDADE',
+      falaSimon:
+        'Esperar o rolamento roncar ou o compressor travar no feriado é manutenção por susto! Termografia, vibração FFT, ultrassom e teste de acidez do óleo te deixam ouvir o sussurro da falha semanas antes dela virar prejuízo.',
+      filosofia:
+        'Na preditiva, você não troca peça por calendário nem por desespero — você intervém na janela exata em que a física avisa.',
+      acaoPratica:
+        'Compare sempre contra a linha de base (baseline) da máquina saudável: tendência crescente vale mais que uma leitura isolada.',
+    },
+  },
+  {
+    id: 'fluxo_ar_psicrometria',
+    regex:
+      /\b(?:psicrometr|cfm|vaz[aã]o\s+de\s+ar|press[aã]o\s+est[aá]tica|duto|anem[oô]metro|serpentina\s+suja|bulbo\s+[uú]mido|umidade\s+relativa|balanceamento\s+de\s+ar|insuflamento|retorno\s+de\s+ar|filtragem)\w*/gi,
+    nota: {
+      tag: 'FLUXO DE AR & PSICROMETRIA',
+      falaSimon:
+        'Metade dos "defeitos de gás" em campo na verdade são falta de ar! Filtro entupido, turbina encardida ou duto estrangulado derrubam a troca térmica, congelam a evaporadora e fazem o técnico novato colocar gás onde faltava ar.',
+      filosofia:
+        'Antes de enfiar a mangueira do manifold na válvula de serviço, garanta que o ar está passando limpo e na vazão certa pela serpentina.',
+      acaoPratica:
+        'Meça o ΔT entre retorno e insuflamento e confira vazão/pressão estática e limpeza de filtros antes de julgar a carga térmica.',
+    },
+  },
+  {
+    id: 'seguranca_nr_epi',
+    regex:
+      /\b(?:epi|nr-?10|nr-?35|loto|bloqueio\s+e\s+etiquetagem|asfixia|cilindro|risco\s+fatal|choque\s+el[eé]trico|arco\s+el[eé]trico|seguran[cç]a\s+do\s+trabalho|escada|trabalho\s+em\s+altura)\w*/gi,
+    nota: {
+      tag: 'SEGURANÇA DE CAMPO (LOTO & EPI)',
+      falaSimon:
+        'Nenhuma pressa de cliente ou obra atrasada vale um choque em 380V, uma queimadura criogênica ou uma queda de escada. Profissional de verdade volta pra casa inteiro todo santo dia.',
+      filosofia:
+        'Coragem técnica não é trabalhar energizado sem EPI — é ter firmeza para parar a obra até a condição estar 100% segura.',
+      acaoPratica:
+        'Aplique bloqueio/etiquetagem (LOTO), teste ausência de tensão no multímetro e use EPI adequado antes de tocar em qualquer circuito.',
+    },
+  },
+  {
+    id: 'comissionamento_startup',
+    regex:
+      /\b(?:comissionamento|start-?up|handover|entrega\s+t[eé]cnica|aquecimento\s+de\s+c[aá]rter|resist[eê]ncia\s+de\s+c[aá]rter|12\s*h|partida\s+inicial|relat[oó]rio\s+de\s+entrega|checklist\s+final)\w*/gi,
+    nota: {
+      tag: 'COMISSIONAMENTO & START-UP',
+      falaSimon:
+        'Ligar o disjuntor e ver sair ventinho gelado não é comissionamento — é torcida organizada! Comissionar é aquecer o cárter pelo tempo do manual, registrar todas as pressões, temperaturas e correntes e entregar laudo assinado.',
+      filosofia:
+        'A foto da obra pronta vende o próximo cliente, mas o relatório de comissionamento é o que blinda sua garantia pelos próximos anos.',
+      acaoPratica:
+        'Respeite o pré-aquecimento de cárter, estabilize a máquina em regime e grave todas as medições reais no laudo de entrega.',
+    },
+  },
+  {
+    id: 'termodinamica_ciclo',
+    regex:
+      /\b(?:ciclo\s+de\s+refrigera[cç][aã]o|termodin[aâ]mic|entalpia|diagrama\s+p-?h|calor\s+sens[ií]vel|calor\s+latente|mudan[cç]a\s+de\s+fase|compress[aã]o\s+de\s+vapor|evapora[cç][aã]o|condensa[cç][aã]o)\w*/gi,
+    nota: {
+      tag: 'FÍSICA NO MANIFOLD',
+      falaSimon:
+        'Esquece decoreba de faculdade! Quando você encosta a mão na linha de descarga quente lá fora, está sentindo na pele o calor que tirou da sala somado ao trabalho elétrico do compressor. Frio não entra; é o calor que pega o elevador e sai!',
+      filosofia:
+        'Quem enxerga o fluxo invisível de calor nunca troca peça no escuro — vai direto onde a esponja térmica parou de absorver.',
+      acaoPratica:
+        'Acompanhe a mudança de estado em cada um dos 4 pilares (compressor, condensador, expansão, evaporador) e meça o salto térmico (ΔT).',
+    },
+  },
+];
+
+/**
+ * Gera uma "Tradução Prática & Filosófica de Bancada do Simon" para qualquer seção/bloco
+ * técnico de uma aula, pontuando palavras-chave com fronteira semântica (peso 4× no título
+ * e 1× no corpo) para evitar falsos positivos e repetição mecânica.
+ */
+export function gerarNotaBancadaParaNo(tituloNo = '', textoPlano = '', indiceNo = 0, tituloAula = '') {
+  const tituloNorm = String(tituloNo || '').toLowerCase();
+  const aulaNorm = String(tituloAula || '').toLowerCase();
+  const corpoNorm = String(textoPlano || '').toLowerCase();
+
+  let melhorPerfil = null;
+  let melhorPontuacao = 0;
+
+  for (const perfil of PERFIS_BANCADA_SIMON) {
+    const hitsTitulo = (tituloNorm.match(perfil.regex) || []).length;
+    const hitsAula = (aulaNorm.match(perfil.regex) || []).length;
+    const hitsCorpo = Math.min(8, (corpoNorm.match(perfil.regex) || []).length);
+    const pontuacao = hitsTitulo * 4 + hitsAula * 1.5 + hitsCorpo;
+
+    if (pontuacao > melhorPontuacao) {
+      melhorPontuacao = pontuacao;
+      melhorPerfil = perfil;
+    }
   }
 
-  // Fallback dinâmico de bancada
+  if (melhorPerfil && melhorPontuacao >= 2) {
+    return { ...melhorPerfil.nota, perfilId: melhorPerfil.id };
+  }
+
+  // Fallback dinâmico de bancada (4 variações temáticas)
+  const tituloCurto = String(tituloNo || 'esta etapa').trim();
   const frasesFallback = [
     {
       tag: 'BANCADA PRÁTICA DO SIMON',
-      falaSimon: `Neste bloco de "${tituloNo}", o segredo é não ler como livro de história: olhe cada parâmetro pensando em qual ferramenta da sua maleta vai medir e validar isso na obra.`,
-      filosofia: 'Excelência técnica não é fazer bonito só onde o cliente vê; é fazer perfeito dentro da tubulação onde só a física fiscaliza.',
-      acaoPratica: 'Inspecione os números-chave destacados abaixo e confira o passo a passo operacional deste módulo.',
+      falaSimon: `Neste bloco de "${tituloCurto}", não leia como livro de história: olhe cada número pensando em qual instrumento da sua maleta vai medir e validar isso na obra.`,
+      filosofia:
+        'Excelência técnica não é fazer bonito só onde o cliente vê; é fazer perfeito dentro da tubulação onde só a física fiscaliza.',
+      acaoPratica:
+        'Confira os valores de referência desta seção e transforme cada regra num item verificável antes de liberar a máquina.',
     },
     {
       tag: 'VISÃO SINCERA DE OFICINA',
-      falaSimon: `Muita gente pula este ponto de "${tituloNo}" na correria da obra e depois perde três dias voltando pra apagar incêndio. Dez minutos de precisão aqui economizam dez horas de retrabalho!`,
+      falaSimon: `Muita gente pula este ponto de "${tituloCurto}" na correria da obra e depois perde três dias voltando pra apagar incêndio. Dez minutos de precisão aqui economizam dez horas de retrabalho!`,
       filosofia: 'O atalho na instalação é sempre o caminho mais longo até o prejuízo.',
-      acaoPratica: 'Use os botões deste bloco para checar as regras de campo e os limites de tolerância.',
+      acaoPratica:
+        'Compare os limites de tolerância deste bloco com a condição real encontrada no campo antes de avançar para a próxima etapa.',
+    },
+    {
+      tag: 'MÉTODO ANTES DE FERRAMENTA',
+      falaSimon: `Em "${tituloCurto}", a diferença entre técnico caro e técnico barato não é a marca da maleta — é saber exatamente o porquê de cada passo antes de girar a primeira chave.`,
+      filosofia: 'Ferramenta na mão de quem não entende a causa só acelera o erro.',
+      acaoPratica:
+        'Leia o fundamento completo, anote as faixas críticas e use o checklist para garantir execução padronizada.',
+    },
+    {
+      tag: 'PADRÃO ZERO-RETRABALHO',
+      falaSimon: `Cada detalhe técnico de "${tituloCurto}" nasceu de alguma máquina que quebrou no passado e ensinou a engenharia na marra. Aprender no manual sai infinitamente mais barato do que aprender no bolso.`,
+      filosofia: 'Quem mede e documenta dorme tranquilo; quem chuta vive de retorno em garantia.',
+      acaoPratica:
+        'Valide os critérios críticos deste bloco em campo e registre os resultados no seu laudo de atendimento.',
     },
   ];
 
-  return frasesFallback[indiceNo % frasesFallback.length];
+  return {
+    ...frasesFallback[Math.abs(Number(indiceNo) || 0) % frasesFallback.length],
+    perfilId: 'fallback',
+  };
 }

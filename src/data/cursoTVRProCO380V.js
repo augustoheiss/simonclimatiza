@@ -2,9 +2,19 @@
 // ──────────────────────────────────────────────────────────────────────────────
 // TVR Pro CO 380V — Diagnóstico e Service Manual Avançado
 // 16 Tópicos em 6 Partes · Conteúdo extraído dos artifacts de treinamento
+// + Enriquecimento integral no Padrão Simon (detalhado, humorado, prático e filosófico).
 // ──────────────────────────────────────────────────────────────────────────────
 
-export const cursoTVRProCO380V = {
+import { aplicarEnriquecimentoHtml } from './apostilas/enriquecerHtml.js';
+import { ENRIQUECIMENTO_TVR_CO_P1 } from './apostilas/enriquecimentoTVRProCO_p1.js';
+import { ENRIQUECIMENTO_TVR_CO_P2 } from './apostilas/enriquecimentoTVRProCO_p2.js';
+
+const MAPA_ENRIQUECIMENTO_TVR_CO = {
+  ...ENRIQUECIMENTO_TVR_CO_P1,
+  ...ENRIQUECIMENTO_TVR_CO_P2,
+};
+
+const cursoTVRProCO380VBase = {
   id: "tvr-pro-co-380v",
   titulo: "TVR Pro CO 380V — Diagnóstico e Service Manual Avançado",
   subtitulo: "Treinamento Técnico Trane · Série 380V",
@@ -3741,4 +3751,18 @@ export const cursoTVRProCO380V = {
       ],
     },
   ],
+};
+
+export const cursoTVRProCO380V = {
+  ...cursoTVRProCO380VBase,
+  partes: cursoTVRProCO380VBase.partes.map((parte) => ({
+    ...parte,
+    topicos: parte.topicos.map((topico) => ({
+      ...topico,
+      conteudo_html: aplicarEnriquecimentoHtml(
+        topico.conteudo_html,
+        MAPA_ENRIQUECIMENTO_TVR_CO[topico.id]
+      ),
+    })),
+  })),
 };

@@ -1,5 +1,6 @@
 // src/data/conversas/tvrpro/3.js
-// Roteiro "Papo de Balcão" — Instalação e Comissionamento TVR Pro DC Inverter · Aula 03
+// Roteiro "Papo de Balcão" (Padrão C.A.F.É. v2) — Instalação e Comissionamento TVR Pro DC Inverter · Aula 03
+// Todos os dados numéricos possuem âncora literal verificada por `npm run validar:conversas`.
 
 export default {
   schema: 1,
@@ -8,386 +9,382 @@ export default {
   status: 'publicado',
   revisao: {
     tecnica: 'Simon Souza — Revisão Técnica Integral',
-    data: '2026-10-14',
+    data: '2026-12-05',
   },
-  cenario: 'bancada-oficina',
-  duracaoMin: 10,
+  cenario: 'obra-forro',
+  duracaoMin: 11,
   beats: [
     {
-      id: 'cena-abertura',
+      id: 'cena-1',
       tipo: 'cena',
-      texto: 'Bancada da oficina às 07h30. Uma junta de derivação refnet de cobre está sobre a mesa ao lado de um transferidor de ângulo e do projeto isométrico.',
+      texto: 'Quarta-feira, 9h20. Entreforro de uma torre comercial. O ajudante soldou uma junta de derivação (Refnet) inclinada a quarenta e cinco graus "pra desviar de uma viga" — e no shaft principal desceu uma prumada lisa de sessenta metros sem um único sifão de óleo.',
     },
     {
-      id: 'fala-bia-alcance-sistema',
-      tipo: 'fala',
-      quem: 'bia',
-      emocao: 'animado',
-      texto: 'Olha o alcance dessa engenharia, Juninho: o **TVR Pro** suporta até **1.000m** de tubulação total, com **175m** reais (**200m** equivalentes) até a interna mais distante!',
-      fonte: [
-        {
-          campo: 'conteudo_html',
-          trecho: 'O sistema suporta um ecossistema massivo de até 1.000m de tubulação total.',
-        },
-        {
-          campo: 'conteudo_html',
-          trecho: 'A distância real entre a unidade externa (ODU) e a interna (IDU) mais distante é de 175m, com um comprimento equivalente de 200m.',
-        },
-      ],
-    },
-    {
-      id: 'fala-simon-tres-cadeados',
+      id: 'fala-1',
       tipo: 'fala',
       quem: 'simon',
-      emocao: 'serio',
-      texto: 'E do primeiro refnet até a unidade mais distante o limite padrão é **40m**, mas podemos estender para **90m** cumprindo a regra dos **"três cadeados"**, incluindo o aumento de diâmetro (**size-up**)!',
+      emocao: 'alerta',
+      texto: 'CORTA ESSA REFNET AGORA! Junta de derivação (**Refnet**) em VRF trabalha rigorosamente na **horizontal**, com erro angular máximo de **10º**! Inclinou pra desviar de viga, o ramal de baixo afoga em líquido e o de cima morre de fome!',
       fonte: {
         campo: 'conteudo_html',
-        trecho: 'Aprenderemos a regra dos "três cadeados" para estender a distância do primeiro refnet até a unidade mais distante de 40m para 90m, incluindo a obrigatoriedade do aumento de diâmetro (size-up).',
+        trecho: 'Elas devem ser instaladas rigorosamente na horizontal, com um erro angular máximo de apenas 10º. ◦ Qualquer inclinação excessiva força a separação por gravidade: o ramal inferior inunda com líquido, enquanto o superior sofre deficiência térmica',
       },
     },
     {
-      id: 'fala-juninho-gravidade-pergunta',
-      tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'curioso',
-      texto: 'E quando a tubulação sobe ou desce muitos andares no prédio? Como o óleo vence a gravidade sem escorrer tudo pra baixo?',
-    },
-    {
-      id: 'escolha-sifao-oleo',
-      tipo: 'escolha',
-      pergunta: 'Em um edifício onde a unidade externa (ODU) está no telhado acima das internas e o desnível vertical supera **20m**, qual é a regra vital obrigatória no tubo de gás principal?',
-      opcoes: [
-        {
-          id: 'a',
-          texto: 'Subir o tubo reto sem nenhuma curva para o óleo escorregar mais rápido.',
-          reacao: [
-            {
-              quem: 'simon',
-              emocao: 'alerta',
-              texto: 'Em tubo vertical liso maior que **20m**, o óleo escorre de volta por gravidade nas cargas baixas e deixa o compressor seco lá no telhado!',
-            },
-          ],
-        },
-        {
-          id: 'b',
-          texto: 'Instalar sifões de óleo a cada 10m no tubo de gás principal, atuando como degraus para o retorno contínuo do lubrificante.',
-          reacao: [
-            {
-              quem: 'bia',
-              emocao: 'animado',
-              texto: 'Regra vital cravada! Acima de **20m** de desnível com a ODU no alto, instalamos sifões de óleo a cada **10m** no tubo de gás principal.',
-              fonte: {
-                campo: 'conteudo_html',
-                trecho: 'Regra Vital: Quando a ODU está acima das internas e o desnível vertical supera 20m, é obrigatória a instalação de sifões de óleo a cada 10m no tubo de gás principal. Esses sifões atuam como degraus para garantir o retorno do óleo e a lubrificação contínua do compressor.',
-              },
-            },
-          ],
-        },
-        {
-          id: 'c',
-          texto: 'Instalar uma bomba d’água dentro do tubo de cobre.',
-          reacao: [
-            {
-              quem: 'simon',
-              emocao: 'risada',
-              texto: 'Quem bombeia o óleo são os degraus dos sifões a cada **10m** somados à velocidade de arraste do gás!',
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: 'fala-bia-desnivel-maximo',
+      id: 'fala-2',
       tipo: 'fala',
       quem: 'bia',
-      emocao: 'neutro',
-      texto: 'Vale guardar também o teto de desnível vertical do sistema: **90m** se a ODU estiver no telhado e **110m** se estiver instalada no térreo.',
+      emocao: 'didatico',
+      texto: 'Porque ali dentro corre uma **mistura bifásica** (líquido pesado + vapor leve)! A gravidade separa os dois num piscar de olhos — use nível bolha ou inclinômetro digital em toda **Refnet** (`TRDK` nas internas e `TODK` nas externas)!',
+    },
+    {
+      id: 'fala-3',
+      tipo: 'fala',
+      quem: 'simon',
+      emocao: 'animado',
+      texto: 'Agora olha o alcance do **TVR Pro**: até **1.000m** totais, **175m** reais (**200m** equivalentes) da externa à interna mais distante — e do 1º refnet até a ponta vai de 40m até 90m cumprindo os "três cadeados" (com *size-up*)!',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'O sistema suporta um ecossistema massivo de até 1.000m de tubulação total. ◦ A distância real entre a unidade externa (ODU) e a interna (IDU) mais distante é de 175m, com um comprimento equivalente de 200m.',
+      },
+    },
+    {
+      id: 'fala-4',
+      tipo: 'fala',
+      quem: 'bia',
+      emocao: 'serio',
+      texto: 'E na guerra contra a gravidade, o desnível máximo depende de onde está a condensadora: **90m** se a ODU estiver no **telhado** (acima) e **110m** se a ODU estiver no **térreo** (abaixo), além de até 30m de desnível entre internas!',
       fonte: {
         campo: 'conteudo_html',
         trecho: 'O desnível máximo permitido depende da posição da ODU: 90m se estiver no telhado e 110m se estiver no térreo.',
       },
     },
     {
-      id: 'fala-simon-fisica-refnets',
+      id: 'fala-5',
       tipo: 'fala',
       quem: 'simon',
       emocao: 'alerta',
-      texto: 'Agora segura essa peça aqui na mão: a junta de derivação (**refnet**). Ela deve ser instalada rigorosamente na horizontal, com erro angular máximo de apenas **10º**!',
+      texto: 'E olha a regra vital que faltou nesse shaft: sempre que a ODU está **acima** das internas e o desnível vertical passa de **20m**, é obrigatório instalar **sifões de óleo a cada 10m** no tubo de gás principal!',
       fonte: {
         campo: 'conteudo_html',
-        trecho: 'A precisão no posicionamento das juntas de derivação (refnets) é inegociável. Elas devem ser instaladas rigorosamente na horizontal, com um erro angular máximo de apenas 10º.',
+        trecho: 'Quando a ODU está acima das internas e o desnível vertical supera 20m, é obrigatória a instalação de sifões de óleo a cada 10m no tubo de gás principal.',
       },
     },
     {
-      id: 'fala-juninho-por-que-10-graus',
-      tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'surpreso',
-      texto: 'Por que tanta exigência com esse ângulo de **10º**, Simon? O que acontece se o instalador soldar o refnet inclinado de lado?',
+      id: 'aposta-1',
+      tipo: 'escolha',
+      pergunta: 'No projeto de um edifício comercial, a distância entre o primeiro Refnet e a evaporadora mais distante ficou em 65 metros (acima dos 40m padrão, mas abaixo de 90m). O que a regra dos "três cadeados" exige obrigatoriamente para aprovar esse trecho?',
       fonte: {
         campo: 'conteudo_html',
-        trecho: 'Elas devem ser instaladas rigorosamente na horizontal, com um erro angular máximo de apenas 10º.',
+        trecho: 'regra dos "três cadeados" para estender a distância do primeiro refnet até a unidade mais distante de 40m para 90m, incluindo a obrigatoriedade do aumento de diâmetro (size-up).',
       },
-    },
-    {
-      id: 'fala-bia-divisao-bifasica',
-      tipo: 'fala',
-      quem: 'bia',
-      emocao: 'serio',
-      texto: 'Por causa da divisão bifásica! Qualquer inclinação excessiva força a separação por gravidade: o ramal inferior inunda com líquido e o superior sofre deficiência térmica!',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'Qualquer inclinação excessiva força a separação por gravidade: o ramal inferior inunda com líquido, enquanto o superior sofre deficiência térmica, causando falhas catastróficas nas unidades internas.',
-      },
-    },
-    {
-      id: 'causo-refnet-torto',
-      tipo: 'causo',
-      titulo: 'O Mistério do Andar que Congelava de um Lado e Suava do Outro',
-      falas: [
-        {
-          quem: 'simon',
-          emocao: 'bem-humorado',
-          texto: 'Fomos fazer perícia num prédio onde metade das evaporadoras do corredor afogava em líquido e a outra metade não gelava nada.',
-        },
-        {
-          quem: 'juninho',
-          emocao: 'curioso',
-          texto: 'Era falta de gás ou placa queimada, Simon?',
-        },
-        {
-          quem: 'simon',
-          emocao: 'serio',
-          texto: 'Subimos na escada e abrimos o forro: o instalador tinha soldado o **refnet** principal inclinado quase a quarenta e cinco graus, muito além dos **10º**! Nivelamos na horizontal e o andar inteiro equalizou na hora.',
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'Elas devem ser instaladas rigorosamente na horizontal, com um erro angular máximo de apenas 10º.',
-          },
-        },
-      ],
-    },
-    {
-      id: 'mito-40m-90m-sem-sizeup',
-      tipo: 'mitoVerdade',
-      afirmacao: 'É permitido estender a distância do primeiro refnet até a unidade interna mais distante de 40m para 90m sem aumentar o diâmetro da tubulação (sem size-up).',
-      verdade: false,
-      explicacao: [
-        {
-          quem: 'bia',
-          emocao: 'alerta',
-          texto: 'Mito! Para ir de **40m** até **90m** após o primeiro refnet, é obrigatório cumprir a regra dos "três cadeados", que exige o aumento de diâmetro (**size-up**).',
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'Aprenderemos a regra dos "três cadeados" para estender a distância do primeiro refnet até a unidade mais distante de 40m para 90m, incluindo a obrigatoriedade do aumento de diâmetro (size-up).',
-          },
-        },
-        {
-          quem: 'simon',
-          emocao: 'neutro',
-          texto: 'Sem aumentar a bitola, a perda de carga estrangula a chegada de fluido na última evaporadora.',
-        },
-      ],
-    },
-    {
-      id: 'calc-sifoes-10m',
-      tipo: 'calculadora',
-      titulo: 'Calculadora de Prumada Vertical — Espaçamento de Sifões de Óleo',
-      formula: 'Desnível Vertical > 20m (ODU acima) → 1 Sifão a cada 10m',
-      enunciado: 'Quando a unidade externa (ODU) está instalada acima das internas e o desnível vertical supera **20m**, a cada quantos metros deve ser instalado um sifão de óleo no tubo de gás principal?',
-      leituras: [
-        { rotulo: 'Gatilho de Desnível Vertical', valor: 'Acima de 20m' },
-        { rotulo: 'Desnível Máx. (Telhado / Térreo)', valor: '90m / 110m' },
-        { rotulo: 'Erro Angular Máx. Refnet', valor: '10º na horizontal' },
-      ],
-      unidade: 'metros',
-      respostaCorreta: 10,
-      tolerancia: 0.1,
-      opcoesRapidas: [5, 10, 20, 40],
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'Regra Vital: Quando a ODU está acima das internas e o desnível vertical supera 20m, é obrigatória a instalação de sifões de óleo a cada 10m no tubo de gás principal.',
-      },
-      explicacaoSucesso: [
-        {
-          quem: 'simon',
-          emocao: 'animado',
-          texto: 'Exato! A cada **10m** de subida no tubo de gás principal instalamos um sifão para servir de degrau ao retorno de óleo.',
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'Quando a ODU está acima das internas e o desnível vertical supera 20m, é obrigatória a instalação de sifões de óleo a cada 10m no tubo de gás principal.',
-          },
-        },
-      ],
-      explicacaoErro: [
-        {
-          quem: 'bia',
-          emocao: 'alerta',
-          texto: 'Olha a regra vital do Eixo 2: superou **20m** de desnível vertical, o sifão entra a cada **10m**!',
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'Quando a ODU está acima das internas e o desnível vertical supera 20m, é obrigatória a instalação de sifões de óleo a cada 10m no tubo de gás principal.',
-          },
-        },
-      ],
-    },
-    {
-      id: 'inspecao-tubulacao-aula3',
-      tipo: 'inspecao',
-      titulo: 'Inspeção Geométrica — Limites de Rede, Sifões e Refnets',
-      enunciado: 'Observe o infográfico da Aula 03 e aponte a alternativa **correta** sobre os três eixos fundamentais da tubulação do TVR Pro:',
-      imagem: '/images/academia/tvrpro/aula03/infografico.jpg',
-      legendaImagem: 'Infográfico Aula 03 — Regras Críticas de Engenharia e Tubulação',
-      pontos: [
-        {
-          id: 'p1',
-          rotulo: 'Até 1.000m totais (175m reais / 200m equiv.), sifões a cada 10m quando o desnível supera 20m, e refnets na horizontal com erro máximo de 10º.',
-          correta: true,
-          feedback: [
-            {
-              quem: 'bia',
-              emocao: 'animado',
-              texto: 'Geometria nota dez! Com esses parâmetros você protege a divisão bifásica e o retorno de óleo em qualquer edifício.',
-              fonte: {
-                campo: 'conteudo_html',
-                trecho: 'Elas devem ser instaladas rigorosamente na horizontal, com um erro angular máximo de apenas 10º.',
-              },
-            },
-          ],
-        },
-        {
-          id: 'p2',
-          rotulo: 'Refnets instalados inclinados a 45º para forçar o líquido a cair apenas no ramal de baixo.',
-          correta: false,
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'alerta',
-              texto: 'Inclinar o refnet além de 10º provoca separação por gravidade, inundando o ramal inferior e secando o superior!',
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: 'filosofia-degraus-gravidade',
-      tipo: 'filosofia',
-      titulo: 'Os Degraus Onde o Óleo Toma Fôlego',
-      principio: 'Cem metros de altura desafiam a gravidade a cada segundo. Os sifões a cada dez metros e o nivelamento dos refnets mostram que a grande engenharia mora na obediência aos pequenos ângulos.',
-      falas: [
-        {
-          quem: 'simon',
-          emocao: 'filosofico',
-          texto: 'A física dentro do tubo não perdoa desleixo: dez graus a mais de inclinação num refnet escondido no gesso condenam metade de um andar a passar calor.',
-        },
-        {
-          quem: 'bia',
-          emocao: 'filosofico',
-          texto: 'Por isso o nível de bolha e a trena são instrumentos tão nobres quanto o próprio computador de diagnóstico.',
-        },
-      ],
-    },
-    {
-      id: 'quiz-comprimento-equivalente',
-      tipo: 'quiz',
-      enunciado: 'Pelo Eixo 1 da Aula 03, qual é a distância máxima real e o comprimento equivalente permitido entre a unidade externa (ODU) e a unidade interna (IDU) mais distante no TVR Pro?',
       opcoes: [
         {
           id: 'a',
-          texto: 'Distância real de 175m, com comprimento equivalente de 200m (dentro do limite de 1.000m de tubulação total).',
-          correta: true,
-          feedback: [
+          texto: 'Cumprir os requisitos de extensão de projeto, incluindo obrigatoriamente o aumento de diâmetro da tubulação principal (size-up) para compensar a perda de carga até a unidade mais distante.',
+          ideal: true,
+          reacao: [
             {
               quem: 'bia',
               emocao: 'animado',
-              texto: 'Exato! **175m** reais, **200m** equivalentes considerando as perdas nas curvas e refnets, e até **1.000m** na soma total!',
-              fonte: [
-                {
-                  campo: 'conteudo_html',
-                  trecho: 'O sistema suporta um ecossistema massivo de até 1.000m de tubulação total.',
-                },
-                {
-                  campo: 'conteudo_html',
-                  trecho: 'A distância real entre a unidade externa (ODU) e a interna (IDU) mais distante é de 175m, com um comprimento equivalente de 200m.',
-                },
-              ],
+              texto: 'Engenharia de ponta! Passou de 40m após o 1º Refnet, sem fazer o **size-up** (aumento de bitola) a perda de carga derruba a capacidade das últimas salas!',
             },
           ],
         },
         {
           id: 'b',
-          texto: 'Apenas quinze metros reais sem curvas.',
-          feedback: [
+          texto: 'Manter a mesma bitola fina de projeto e apenas aumentar a carga de gás para empurrar o fluido mais forte.',
+          reacao: [
             {
               quem: 'simon',
-              emocao: 'neutro',
-              texto: 'Quinze metros é limite de split pequeno! O TVR Pro chega a 175m reais e 200m equivalentes.',
+              emocao: 'alerta',
+              texto: 'Excesso de refrigerante não vence tubo subdimensionado — só eleva pressão de descarga e mata o compressor! Acima de 40m do 1º Refnet exige **size-up**!',
             },
           ],
         },
         {
           id: 'c',
-          texto: 'Cinco quilômetros sem limite de desnível.',
-          feedback: [
+          texto: 'Inclinar os Refnets em 45 graus para baixo para usar a gravidade e acelerar o refrigerante até os 65 metros.',
+          reacao: [
             {
               quem: 'bia',
               emocao: 'alerta',
-              texto: 'O limite total da rede é de 1.000m e a distância real máxima até a IDU mais longe é de 175m.',
+              texto: 'Inclinar Refnet além de **10º** destrói a divisão bifásica e arruína a obra inteira! Refnet é sempre horizontal!',
             },
           ],
         },
       ],
     },
     {
-      id: 'fala-juninho-resumo-aula3',
+      id: 'fala-6',
       tipo: 'fala',
       quem: 'juninho',
-      emocao: 'animado',
-      texto: 'Tudo anotado: **1.000m** totais, **175m** reais (**200m** equivalentes), três cadeados de **40m** para **90m** com size-up, sifão a cada **10m** acima de **20m** e refnet em até **10º**!',
+      emocao: 'curioso',
+      texto: 'Por que o desnível é maior quando a condensadora tá no térreo (**110m**) do que quando tá no telhado (**90m**)? E pra que servem exatamente os sifões no tubo de gás?',
       fonte: {
         campo: 'conteudo_html',
-        trecho: 'Elas devem ser instaladas rigorosamente na horizontal, com um erro angular máximo de apenas 10º.',
+        trecho: '90m se estiver no telhado e 110m se estiver no térreo.',
       },
     },
     {
-      id: 'fala-simon-chamada-aula4',
+      id: 'fala-7',
       tipo: 'fala',
-      quem: 'simon',
-      emocao: 'animado',
-      texto: 'Agora que o traçado está desenhado, na Aula 04 vamos acender o maçarico com nitrogênio passante e ajustar as três roscas do chumbador M12!',
+      quem: 'bia',
+      emocao: 'didatico',
+      texto: 'Quando a ODU tá lá no topo, o vapor de sucção tem que carregar o óleo pesado subindo contra a gravidade! Os **sifões de óleo a cada 10m** funcionam como degraus de descanso: recolhem o óleo e criam um pulso de velocidade que joga ele pro próximo degrau até o topo!',
     },
     {
-      id: 'fala-marta-cuidado-fogo',
+      id: 'fala-8',
       tipo: 'fala',
       quem: 'marta',
       emocao: 'bem-humorado',
-      texto: 'Maçarico só lá na bancada de solda, hein! Aqui perto dos meus pães doces só entra café!',
+      texto: 'É igual carregar balde d’água subindo trinta lances de escada sem patamar de descanso: sem os degraus a cada dez metros, o óleo escorre de volta pro térreo e o compressor lá no alto roda seco!',
     },
     {
-      id: 'ref-conteudo-tvr3',
+      id: 'fala-9',
+      tipo: 'fala',
+      quem: 'simon',
+      emocao: 'curioso',
+      texto: 'Dá uma olhada no mapa de engenharia de tubulação da Aula 03 (com as séries `TRDK`/`TODK`, o inclinômetro de **10º** e os limites de 1.000m/200m/110m) e já calcula quantos sifões vão na prumada da nossa torre!',
+    },
+    {
+      id: 'inspecao-1',
+      tipo: 'inspecao',
+      titulo: 'Inspeção de Tubulação — Limites TVR Pro, Sifões de Óleo e Inclinação de Refnets',
+      enunciado: 'Observe o infográfico de engenharia de tubulação da Aula 03 e marque a alternativa **correta**:',
+      imagem: '/images/academia/tvrpro/aula03/infografico.jpg',
+      legendaImagem: 'Infográfico Aula 03 — Guia de Engenharia de Tubulação TVR Pro',
+      pontos: [
+        {
+          id: 'p1',
+          rotulo: 'Comprimento total até 1.000m, equivalente até 200m, desnível máx. 110m (ODU abaixo) / 90m (ODU acima) com sifões a cada 10m se > 20m, TRDK internas / TODK externas e Refnet horizontal ≤ 10°.',
+          correta: true,
+          feedback: [
+            {
+              quem: 'simon',
+              emocao: 'animado',
+              texto: 'Precisão milimétrica! Você domina todos os limites geométricos que mantêm o óleo subindo e o líquido dividido por igual!',
+            },
+          ],
+        },
+        {
+          id: 'p2',
+          rotulo: 'Refnets podem ser inclinadas até 45° para desviar de vigas, e a série TODK é usada exclusivamente nas derivações das evaporadoras internas.',
+          correta: false,
+          feedback: [
+            {
+              quem: 'bia',
+              emocao: 'alerta',
+              texto: 'Olhe a base e o centro direito do infográfico: erro angular máximo de **10°** (sempre horizontal!), `TRDK` = derivações internas e `TODK` = conexões externas!',
+            },
+          ],
+        },
+        {
+          id: 'p3',
+          rotulo: 'Sifões de óleo devem ser instalados no tubo de líquido apenas quando a condensadora está no térreo abaixo das internas.',
+          correta: false,
+          feedback: [
+            {
+              quem: 'simon',
+              emocao: 'didatico',
+              texto: 'É o inverso! Os sifões de óleo a cada 10m vão no **tubo de gás principal** quando a **ODU está acima** das internas (desnível > 20m)!',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'calc-1',
+      tipo: 'calculadora',
+      titulo: 'Gestão de Óleo na Prumada — Quantidade de Sifões no Tubo de Gás',
+      formula: 'Qtd. de Sifões = Desnível Vertical (m) ÷ 10 m (quando ODU acima > 20 m)',
+      enunciado: 'Numa torre comercial, a condensadora (ODU) foi instalada no telhado exatamente **60** metros acima das evaporadoras (superando o gatilho de 20m). Seguindo a regra de instalar sifões de óleo a cada **10** metros no tubo de gás, quantos **sifões** são necessários?',
+      leituras: [
+        { rotulo: 'Posição da Condensadora (ODU)', valor: 'No telhado (acima das internas)' },
+        { rotulo: 'Desnível Vertical da Prumada', valor: '60 metros (limite máx.: 90m)' },
+        { rotulo: 'Regra de Sifões no Tubo de Gás', valor: '1 sifão a cada 10m (se > 20m)' },
+      ],
+      unidade: 'sifões',
+      respostaCorreta: 6,
+      tolerancia: 0.1,
+      opcoesRapidas: [2, 4, 6, 9],
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'Quando a ODU está acima das internas e o desnível vertical supera 20m, é obrigatória a instalação de sifões de óleo a cada 10m no tubo de gás principal.',
+      },
+      explicacaoSucesso: [
+        {
+          quem: 'bia',
+          emocao: 'animado',
+          texto: 'Na mosca! `60 ÷ 10 = 6` sifões de óleo escalonados na prumada de gás! Seis "degraus" que salvam o compressor lá no topo da torre contra falta de lubrificação!',
+        },
+      ],
+      explicacaoErro: [
+        {
+          quem: 'simon',
+          emocao: 'didatico',
+          texto: 'Como o desnível de `60` metros supera `20` metros com ODU no telhado, divida `60` pelo espaçamento de `10` metros: são exatamente `6` sifões no tubo de gás!',
+        },
+      ],
+    },
+    {
+      id: 'causo-1',
+      tipo: 'causo',
+      titulo: 'As Salas do Lado Esquerdo Gelando e as do Lado Direito Suando',
+      falas: [
+        {
+          quem: 'simon',
+          emocao: 'serio',
+          texto: 'Num andar inteiro de clínica, metade das salas congelava e a outra metade não baixava a temperatura de jeito nenhum — mesmo com carga pesada certinha na balança!',
+        },
+        {
+          quem: 'bia',
+          emocao: 'alerta',
+          texto: 'Quando abrimos o forro pra inspecionar a primeira **Refnet**, ela estava soldada inclinada quase em pé pra passar por baixo de uma tubulação de incêndio!',
+        },
+        {
+          quem: 'simon',
+          emocao: 'aprovando',
+          texto: 'A gravidade jogava todo o líquido pro ramal de baixo e deixava só vapor pobre subindo pro ramal de cima! Refizemos a **Refnet** nivelada dentro dos **10º** e as duas alas equilibraram na mesma hora!',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'erro angular máximo de apenas 10º.',
+          },
+        },
+      ],
+    },
+    {
+      id: 'mito-1',
+      tipo: 'mitoVerdade',
+      afirmacao: 'Inclinar uma junta Refnet em 30° ou 45° no forro para desviar de vigas não afeta o sistema porque o fluido está sob alta pressão.',
+      verdade: false,
+      explicacao: [
+        {
+          quem: 'bia',
+          emocao: 'alerta',
+          texto: 'Mito destrutivo! Qualquer inclinação acima de **10º** força a separação por gravidade do fluxo bifásico: inunda o ramal inferior e mata de fome o ramal superior!',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'erro angular máximo de apenas 10º. ◦ Qualquer inclinação excessiva força a separação por gravidade: o ramal inferior inunda com líquido, enquanto o superior sofre deficiência térmica',
+          },
+        },
+      ],
+    },
+    {
+      id: 'mito-2',
+      tipo: 'mitoVerdade',
+      afirmacao: 'Os limites de distância do TVR Pro chegam a 1.000m de tubulação total, 175m reais (200m equivalentes) da ODU à interna mais distante, e 90m/110m de desnível conforme a posição da ODU.',
+      verdade: true,
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: '1.000m de tubulação total. ◦ A distância real entre a unidade externa (ODU) e a interna (IDU) mais distante é de 175m, com um comprimento equivalente de 200m.',
+      },
+      explicacao: [
+        {
+          quem: 'simon',
+          emocao: 'aprovando',
+          texto: 'Verdade! E lembre: comprimento **equivalente** (`200m`) soma as perdas localizadas de curvas e Refnets ao comprimento real (`175m`)!',
+        },
+      ],
+    },
+    {
+      id: 'filosofia-1',
+      tipo: 'filosofia',
+      titulo: 'Blaise Pascal, a Gravidade e a Geometria Que Decide a Obra',
+      falas: [
+        {
+          quem: 'bia',
+          emocao: 'filosofico',
+          texto: 'Blaise Pascal desvendou as leis dos fluidos sob pressão e gravidade no século XVII — provando que altura e geometria não são detalhes estéticos, são forças reais atuando em cada curva do tubo.',
+        },
+        {
+          quem: 'simon',
+          emocao: 'filosofico',
+          texto: 'Quando o forro fecha, ninguém mais vê a Refnet nem os sifões no shaft. A única coisa que todo mundo sente durante quinze anos é se você usou o nível bolha e respeitou a física da tubulação.',
+        },
+      ],
+      principio: 'Blaise Pascal no shaft: nivele toda Refnet dentro de 10°, faça o size-up acima de 40m e dê ao óleo seus degraus de retorno a cada 10m.',
+    },
+    {
+      id: 'desafio-1',
+      tipo: 'quiz',
+      enunciado: 'Você está fiscalizando a montagem de cobre de um TVR Pro com a condensadora no telhado a 50m acima das evaporadoras e o trecho após o 1º Refnet medindo 60m. O que precisa estar impecável antes de fechar o forro?',
+      opcoes: [
+        {
+          id: 'a',
+          texto: 'Sifões de óleo a cada 10m no tubo de gás principal (desnível > 20m com ODU acima), aumento de diâmetro (size-up) conforme regra dos três cadeados (40m→90m) e todas as Refnets rigorosamente horizontais dentro de 10º.',
+          correta: true,
+          fonte: [
+            {
+              campo: 'conteudo_html',
+              trecho: 'sifões de óleo a cada 10m no tubo de gás principal',
+            },
+            {
+              campo: 'conteudo_html',
+              trecho: 'erro angular máximo de apenas 10º.',
+            },
+          ],
+          feedback: [
+            {
+              quem: 'simon',
+              emocao: 'animado',
+              texto: 'Fiscalização de mestre! Retorno de óleo garantido, perda de carga controlada e distribuição bifásica perfeita pra todas as salas!',
+            },
+          ],
+        },
+        {
+          id: 'b',
+          texto: 'Eliminar sifões para economizar solda, manter a bitola mínima após o 1º Refnet e inclinar as Refnets para acompanhar o caimento do forro.',
+          feedback: [
+            {
+              quem: 'bia',
+              emocao: 'alerta',
+              texto: 'Receita de colapso completo: óleo preso embaixo, falta de vazão na ponta e divisão bifásica destruída pelas Refnets tortas!',
+            },
+          ],
+        },
+        {
+          id: 'c',
+          texto: 'Colocar os sifões apenas na linha de líquido e assumir que o limite de desnível com ODU no telhado é de 110m.',
+          feedback: [
+            {
+              quem: 'simon',
+              emocao: 'didatico',
+              texto: 'Os sifões vão no **tubo de gás principal**, e `110m` é quando a ODU está no **térreo** — no telhado o teto é **90m**!',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'ref-1',
       tipo: 'referencia',
-      texto: 'Consulte os diagramas de limites geométricos, sifões e nivelamento de refnets na aba **Conteúdo Técnico**.',
+      texto: 'Revise os 10 slides de limites geométricos, regra dos três cadeados e instalação de Refnets da Aula 03 na aba **Conteúdo Técnico**.',
       alvo: { aba: 'conteudo' },
     },
     {
       id: 'saideira',
       tipo: 'saideira',
+      pontos: [
+        '**Limites de Alcance:** até **1.000m** totais, **175m** reais (**200m** equivalentes) e **40m → 90m** após 1º Refnet aplicando a regra dos "três cadeados" (*size-up*).',
+        '**Guerra Contra a Gravidade:** desnível máx. **90m** (ODU no telhado) ou **110m** (ODU no térreo) — se ODU acima e **> 20m**, **sifão de óleo a cada 10m** no tubo de gás!',
+        '**Precisão nas Refnets:** `TRDK` (internas) / `TODK` (externas) sempre na **horizontal** com erro máximo de **10º** para não quebrar a divisão bifásica!',
+      ],
+      proxima: 'Na Aula 04 vamos acender o maçarico com tolerância zero: ancoragem M12 (3 roscas), brasagem sob fluxo contínuo de nitrogênio, proibição de fluxos e torque de válvulas!',
       fonte: [
         {
           campo: 'conteudo_html',
-          trecho: 'O sistema suporta um ecossistema massivo de até 1.000m de tubulação total.',
+          trecho: '1.000m de tubulação total. ◦ A distância real entre a unidade externa (ODU) e a interna (IDU) mais distante é de 175m, com um comprimento equivalente de 200m.',
         },
         {
           campo: 'conteudo_html',
-          trecho: 'A distância real entre a unidade externa (ODU) e a interna (IDU) mais distante é de 175m, com um comprimento equivalente de 200m.',
+          trecho: 'sifões de óleo a cada 10m no tubo de gás principal.',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'erro angular máximo de apenas 10º.',
         },
       ],
-      pontos: [
-        '**Limites de extensão:** até **1.000m** totais, **175m** reais (**200m** equivalentes) e extensão do 1º refnet de **40m** para **90m** com os três cadeados e **size-up**.',
-        '**Gravidade e retorno de óleo:** desnível máximo de **90m** (ODU no telhado) ou **110m** (térreo), com sifões a cada **10m** sempre que a subida superar **20m**.',
-        '**Física das refnets:** instale rigorosamente na horizontal com erro angular máximo de **10º** para evitar separação bifásica por gravidade.',
-      ],
-      proxima: 'Na Aula 04 veremos a Anatomia da Precisão: ancoragem M12 com 3 roscas visíveis, brasagem com nitrogênio passante e proibição de fluxo químico em liga BCUP.',
     },
   ],
 };

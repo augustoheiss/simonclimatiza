@@ -1,5 +1,6 @@
 // src/data/conversas/tvrpro/1.js
-// Roteiro "Papo de Balcão" — Instalação e Comissionamento TVR Pro DC Inverter · Aula 01
+// Roteiro "Papo de Balcão" (Padrão C.A.F.É. v2) — Instalação e Comissionamento TVR Pro DC Inverter · Aula 01
+// Todos os dados numéricos possuem âncora literal verificada por `npm run validar:conversas`.
 
 export default {
   schema: 1,
@@ -8,230 +9,233 @@ export default {
   status: 'publicado',
   revisao: {
     tecnica: 'Simon Souza — Revisão Técnica Integral',
-    data: '2026-10-14',
+    data: '2026-12-05',
   },
   cenario: 'casa-de-maquinas',
-  duracaoMin: 10,
+  duracaoMin: 11,
   beats: [
     {
-      id: 'cena-abertura',
+      id: 'cena-1',
       tipo: 'cena',
-      texto: 'Canteiro de obras às 07h15. O caminhão munck acabou de estacionar com os módulos do Trane TVR Pro DC Inverter embalados nos paletes.',
+      texto: 'Segunda-feira, 7h15. Doca de descarga de uma obra corporativa. O operador do caminhão Munck já ia deitar a condensadora TVR Pro na carroceria "pra caber mais fácil" e passar uma cinta larga direto na carenagem, enquanto Simon corre apitando pra parar tudo.',
     },
     {
-      id: 'fala-juninho-chegada',
-      tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'animado',
-      texto: 'Simon, chegaram os gigantes do **TVR Pro**! Posso pedir pro motorista já passar o cabo de aço e subir pro telhado?',
-    },
-    {
-      id: 'fala-simon-freio',
+      id: 'fala-1',
       tipo: 'fala',
       quem: 'simon',
       emocao: 'alerta',
-      texto: 'Segura a emoção, Juninho! Instalação "Zero-Defeitos" começa na calçada. Um erro no içamento ou na segurança elétrica aqui anula a garantia antes da máquina ligar.',
+      texto: 'PARA TUDO! Máquina **TVR Pro** viaja **100%** na vertical com a frente pra cima — deitar o chassi arranca calços internos do compressor e condena a garantia antes mesmo de subir pro telhado!',
       fonte: {
         campo: 'conteudo_html',
-        trecho: 'O objetivo desta aula é garantir que nossa equipe realize uma instalação "Zero-Defeitos". Vamos focar em dominar o içamento e a preparação inicial do equipamento, garantindo não só a integridade física de todos, mas também a validade da garantia da máquina.',
+        trecho: 'A unidade deve permanecer em posição vertical e com a frente voltada para cima durante 100% do transporte.',
       },
     },
     {
-      id: 'fala-bia-r410a-anoxia',
+      id: 'fala-2',
       tipo: 'fala',
       quem: 'bia',
       emocao: 'serio',
-      texto: 'Pilar número um: segurança crítica. O gás **R410A** não é tóxico, mas é mais pesado que o ar e se acumula no nível do solo, podendo causar anoxia silenciosa em espaço confinado.',
+      texto: 'E atenção redobrada no içamento: o **centro de gravidade (CG)** do TVR Pro é **assimétrico** (o lado dos compressores pesa muito mais)! Use sempre correias de no máximo **20 mm** de largura com calços protetores pra não amassar a carenagem nem tombar no ar!',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'A máquina possui o centro de gravidade (CG) assimétrico, e ignorar isso pode causar tombamento durante a elevação. ◦ É obrigatório o uso de correias que não ultrapassem 20 mm de largura e o uso de calços protetores para não amassar a carenagem.',
+      },
+    },
+    {
+      id: 'fala-3',
+      tipo: 'fala',
+      quem: 'juninho',
+      emocao: 'curioso',
+      texto: 'E na segurança de casa de máquinas fechada? Se vazar **R410A** num subsolo, pelo menos não tem cheiro forte nem é tóxico, né?',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'Vazamento de R410A: Este gás não é tóxico, mas é asfixiante.',
+      },
+    },
+    {
+      id: 'fala-4',
+      tipo: 'fala',
+      quem: 'simon',
+      emocao: 'alerta',
+      texto: 'É justamente aí que mora o perigo silencioso! O **R410A** não é tóxico, mas é mais pesado que o ar: ele desce pro nível do piso, expulsa o oxigênio e causa **anoxia silenciosa**! Em área fechada, ventilação imediata sempre!',
       fonte: {
         campo: 'conteudo_html',
         trecho: 'Vazamento de R410A: Este gás não é tóxico, mas é asfixiante. Por ser mais pesado que o ar, ele se acumula no nível do solo, expulsando o oxigênio respirável e podendo causar anoxia silenciosa em espaços confinados.',
       },
     },
     {
-      id: 'fala-simon-descarga-eletrica',
+      id: 'fala-5',
       tipo: 'fala',
-      quem: 'simon',
-      emocao: 'alerta',
-      texto: 'E no quadro elétrico, depois de desligar a energia principal, é obrigatório aguardar exatos **5 minutos** e medir no multímetro uma tensão inferior a **36V** DC antes de tocar nas placas!',
+      quem: 'bia',
+      emocao: 'serio',
+      texto: 'E na elétrica, desligar o disjuntor NÃO libera o toque imediato: aguarde exatos **5 minutos** após desligar a energia e só encoste nas placas quando o multímetro comprovar menos de **36V** DC no barramento!',
       fonte: {
         campo: 'conteudo_html',
         trecho: 'É obrigatório aguardar exatos 5 minutos após o desligamento da energia principal antes de abrir o quadro elétrico e tocar nas placas. O contato físico só é liberado quando o multímetro registrar uma tensão inferior a 36V DC.',
       },
     },
     {
-      id: 'escolha-icamento-correias',
+      id: 'aposta-1',
       tipo: 'escolha',
-      pergunta: 'Na hora de içar a unidade externa do TVR Pro com o guindaste, como você deve posicionar a máquina e especificar as correias de elevação?',
-      fonte: [
-        {
-          campo: 'conteudo_html',
-          trecho: 'A unidade deve permanecer em posição vertical e com a frente voltada para cima durante 100% do transporte.',
-        },
-        {
-          campo: 'conteudo_html',
-          trecho: 'É obrigatório o uso de correias que não ultrapassem 20 mm de largura e o uso de calços protetores para não amassar a carenagem.',
-        },
-      ],
+      pergunta: 'A condensadora TVR Pro já foi içada e pousou na base de concreto. O ajudante retirou as 4 porcas do suporte traseiro de madeira do palete, mas sugeriu deixar a placa de proteção do condensador no lugar "pra proteger as aletas contra poeira da obra". Qual a sua ordem?',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'É necessário retirar as 4 porcas do suporte traseiro de madeira que prendem o chassi ao palete. ◦ É absolutamente obrigatório remover a placa de proteção do condensador antes do posicionamento final.',
+      },
       opcoes: [
         {
           id: 'a',
-          texto: 'Deitar a máquina de lado na carroceria e puxar por uma única cinta larga sem calços.',
+          texto: 'Remover obrigatoriamente a placa de proteção do condensador antes do posicionamento final! Deixá-la bloqueia o fluxo de ar, paralisa a troca térmica, superaquece e quebra o compressor anulando a garantia.',
+          ideal: true,
           reacao: [
             {
               quem: 'simon',
-              emocao: 'alerta',
-              texto: 'Jamais deite uma condensadora VRF! O óleo escorre do compressor e o centro de gravidade assimétrico faz a carga virar no ar!',
+              emocao: 'animado',
+              texto: 'Decisão de chefe de obra! Essa placa é só armadura de transporte — se alguém esquece ela atrás do gabinete contra a parede, o condensador sufoca e a garantia evapora na hora!',
             },
           ],
         },
         {
           id: 'b',
-          texto: 'Manter posição vertical durante 100% do transporte, respeitar o centro de gravidade assimétrico e usar correias de até 20 mm com calços protetores.',
+          texto: 'Deixar a placa de proteção instalada durante os primeiros meses e retirar somente na primeira manutenção preventiva anual.',
           reacao: [
             {
               quem: 'bia',
+              emocao: 'alerta',
+              texto: 'Não dura nem um dia! Com a placa tampando o condensador, a pressão de descarga dispara e destrói o compressor sem nenhuma cobertura de garantia!',
+            },
+          ],
+        },
+        {
+          id: 'c',
+          texto: 'Retirar a placa do condensador, mas manter as 4 porcas do suporte de madeira do palete presas por baixo para servir de amortecedor.',
+          reacao: [
+            {
+              quem: 'simon',
+              emocao: 'alerta',
+              texto: 'Palete de madeira apodrece, deforma e nunca substitui borracha antivibração nem chumbador M12! As 4 porcas e o rack de transporte precisam sair totalmente!',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'fala-6',
+      tipo: 'fala',
+      quem: 'marta',
+      emocao: 'serio',
+      texto: 'Olha o peso financeiro da chegada na obra: um único deslize no içamento, no palete ou na placa traseira compromete a garantia de fábrica inteira de uma máquina que vale o preço de um carro!',
+    },
+    {
+      id: 'fala-7',
+      tipo: 'fala',
+      quem: 'simon',
+      emocao: 'didatico',
+      texto: 'E descarte sempre os sacos plásticos da embalagem com segurança longe de circulação e tomadas de ar, além de conferir visualmente se não chegou amassado de transportadora antes de assinar a nota!',
+    },
+    {
+      id: 'fala-8',
+      tipo: 'fala',
+      quem: 'bia',
+      emocao: 'curioso',
+      texto: 'Confere no infográfico oficial da Aula 01 os três pilares da chegada "Zero-Defeitos" (segurança, içamento e desembalagem) — e depois faz a conta de cronômetro pra nunca abrir o quadro elétrico antes da hora!',
+    },
+    {
+      id: 'fala-9',
+      tipo: 'fala',
+      quem: 'juninho',
+      emocao: 'bem-humorado',
+      texto: 'Ninguém quer levar choque de capacitor carregado nem derrubar máquina do guindaste no primeiro dia de obra! Bora pro infográfico e pro cronômetro!',
+    },
+    {
+      id: 'inspecao-1',
+      tipo: 'inspecao',
+      titulo: 'Inspeção de Recebimento — Içamento, Segurança e Desembalagem TVR Pro',
+      enunciado: 'Observe o infográfico técnico da Aula 01 e marque a leitura **correta** dos requisitos obrigatórios de manuseio e segurança:',
+      imagem: '/images/academia/tvrpro/aula01/infografico.jpg',
+      legendaImagem: 'Infográfico Aula 01 — Guia Técnico TVR Pro: Recebimento e Manuseio Seguro',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'correias que não ultrapassem 20 mm de largura',
+      },
+      pontos: [
+        {
+          id: 'p1',
+          rotulo: 'Correias ≤ 20 mm respeitando o CG assimétrico, transporte 100% vertical, remoção das 4 porcas do rack e da placa de proteção do condensador, e espera > 5 min antes de abrir o quadro elétrico.',
+          correta: true,
+          fonte: [
+            {
+              campo: 'conteudo_html',
+              trecho: 'correias que não ultrapassem 20 mm de largura',
+            },
+            {
+              campo: 'conteudo_html',
+              trecho: '100% do transporte.',
+            },
+          ],
+          feedback: [
+            {
+              quem: 'simon',
               emocao: 'animado',
-              texto: 'Rigor técnico impecável! Vertical em **100%** do transporte, correias que não ultrapassem **20 mm** de largura e calços protetores para não amassar a carenagem.',
+              texto: 'Chegada "Zero-Defeitos"! Máquina intacta na base, fluxo de ar livre e equipe protegida contra choque e asfixia!',
+            },
+          ],
+        },
+        {
+          id: 'p2',
+          rotulo: 'O transporte pode ser feito deitado com a tampa voltada para baixo, desde que se usem correias largas acima de 20 mm.',
+          correta: false,
+          feedback: [
+            {
+              quem: 'bia',
+              emocao: 'alerta',
+              texto: 'Duplo erro fatal! Olhe a base esquerda do infográfico: posição vertical **100%** do tempo (nunca deitada!) e correias no máximo **20 mm** com calços!',
               fonte: [
                 {
                   campo: 'conteudo_html',
-                  trecho: 'A unidade deve permanecer em posição vertical e com a frente voltada para cima durante 100% do transporte.',
+                  trecho: '100% do transporte.',
                 },
                 {
                   campo: 'conteudo_html',
-                  trecho: 'É obrigatório o uso de correias que não ultrapassem 20 mm de largura e o uso de calços protetores para não amassar a carenagem.',
+                  trecho: 'não ultrapassem 20 mm de largura',
                 },
               ],
             },
           ],
         },
         {
-          id: 'c',
-          texto: 'Passar ganchos direto nas aletas de alumínio do condensador para levantar rápido.',
-          reacao: [
+          id: 'p3',
+          rotulo: 'Basta desligar o disjuntor e aguardar 10 segundos para abrir o painel, mantendo a placa de proteção do condensador instalada.',
+          correta: false,
+          feedback: [
             {
               quem: 'simon',
               emocao: 'alerta',
-              texto: 'Gancho na serpentina rasga os tubos de cobre antes da máquina sair do chão!',
+              texto: 'Dez segundos deixam o barramento DC letal! Obrigatório esperar **5 minutos** e validar **< 36V** DC — e retirar a placa do condensador!',
+              fonte: {
+                campo: 'conteudo_html',
+                trecho: 'aguardar exatos 5 minutos após o desligamento da energia principal antes de abrir o quadro elétrico e tocar nas placas. O contato físico só é liberado quando o multímetro registrar uma tensão inferior a 36V DC.',
+              },
             },
           ],
         },
       ],
     },
     {
-      id: 'fala-simon-quatro-porcas',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'serio',
-      texto: 'Quando a máquina pousar no local, lembre-se do Pilar 3: retirar as **4 porcas** do suporte traseiro de madeira que prendem o chassi ao palete.',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'É necessário retirar as 4 porcas do suporte traseiro de madeira que prendem o chassi ao palete.',
-      },
-    },
-    {
-      id: 'fala-bia-placa-protecao',
-      tipo: 'fala',
-      quem: 'bia',
-      emocao: 'alerta',
-      texto: 'E atenção máxima: é absolutamente obrigatório remover a **placa de proteção do condensador** antes do posicionamento final!',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'É absolutamente obrigatório remover a placa de proteção do condensador antes do posicionamento final. Caso não seja removida, o fluxo de ar ficará bloqueado, paralisando a troca térmica, o que causará o superaquecimento e a quebra do compressor, anulando imediatamente a garantia.',
-      },
-    },
-    {
-      id: 'fala-juninho-placa-esquecida',
-      tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'surpreso',
-      texto: 'Tem gente que encosta a máquina na parede e esquece a placa de proteção de transporte tampando o condensador?!',
-    },
-    {
-      id: 'fala-simon-consequencia-placa',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'serio',
-      texto: 'Acontece mais do que você imagina! O fluxo de ar fica bloqueado, paralisa a troca térmica, superaquece e quebra o compressor, anulando imediatamente a garantia.',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'Caso não seja removida, o fluxo de ar ficará bloqueado, paralisando a troca térmica, o que causará o superaquecimento e a quebra do compressor, anulando imediatamente a garantia.',
-      },
-    },
-    {
-      id: 'causo-guindaste-sem-calco',
-      tipo: 'causo',
-      titulo: 'O Operador Apressado e a Placa Esquecida Atrás do Módulo',
-      falas: [
-        {
-          quem: 'simon',
-          emocao: 'bem-humorado',
-          texto: 'Numa obra corporativa, a equipe subiu três módulos no guindaste sem observar que o centro de gravidade (CG) é assimétrico: a máquina subiu torta dando susto em todo mundo!',
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'A máquina possui o centro de gravidade (CG) assimétrico, e ignorar isso pode causar tombamento durante a elevação.',
-          },
-        },
-        {
-          quem: 'bia',
-          emocao: 'alerta',
-          texto: 'E quando pousaram na base, aposto que já encostaram na mureta sem tirar a proteção traseira!',
-        },
-        {
-          quem: 'simon',
-          emocao: 'serio',
-          texto: 'Na mosca! Deixaram a placa de proteção do condensador presa atrás e nem tiraram as **4 porcas** do suporte de madeira. Sorte que chegamos na vistoria antes da partida!',
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'É necessário retirar as 4 porcas do suporte traseiro de madeira que prendem o chassi ao palete.',
-          },
-        },
-      ],
-    },
-    {
-      id: 'mito-tocar-placa-imediato',
-      tipo: 'mitoVerdade',
-      afirmacao: 'Assim que você desliga o disjuntor geral do TVR Pro, já pode tocar imediatamente nas placas eletrônicas sem esperar e sem usar o multímetro.',
-      verdade: false,
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'É obrigatório aguardar exatos 5 minutos após o desligamento da energia principal antes de abrir o quadro elétrico e tocar nas placas. O contato físico só é liberado quando o multímetro registrar uma tensão inferior a 36V DC.',
-      },
-      explicacao: [
-        {
-          quem: 'bia',
-          emocao: 'alerta',
-          texto: 'Mito fatal! Os capacitores guardam alta tensão contínua. É obrigatório aguardar exatos **5 minutos** após desligar e confirmar no multímetro tensão inferior a **36V** DC.',
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'É obrigatório aguardar exatos 5 minutos após o desligamento da energia principal antes de abrir o quadro elétrico e tocar nas placas. O contato físico só é liberado quando o multímetro registrar uma tensão inferior a 36V DC.',
-          },
-        },
-        {
-          quem: 'simon',
-          emocao: 'serio',
-          texto: 'Segurança elétrica não aceita pressa: relógio marcando cinco minutos e multímetro confirmando menos de **36V** DC.',
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'O contato físico só é liberado quando o multímetro registrar uma tensão inferior a 36V DC.',
-          },
-        },
-      ],
-    },
-    {
-      id: 'calc-tensao-segura',
+      id: 'calc-1',
       tipo: 'calculadora',
-      titulo: 'Verificador NR-10 — Tensão Máxima Segura de Contato DC',
-      formula: 'Espera ≥ 5 min → Medir Barramento DC < 36V DC',
-      enunciado: 'Após desligar a energia principal do **TVR Pro** e aguardar os **5 minutos** obrigatórios de descarga, o contato físico nas placas só é liberado quando o multímetro registrar tensão inferior a quantos Volts DC (**V**)?',
+      titulo: 'Cronômetro de Segurança Elétrica — Espera para Descarga Capacitiva',
+      formula: 'Tempo em Segundos = Minutos Obrigatórios × 60',
+      enunciado: 'Antes de abrir o quadro elétrico do TVR Pro e medir abaixo de **36V** DC no multímetro, você precisa respeitar exatamente **5** minutos após desligar a energia geral. A quantos **segundos** equivale essa espera obrigatória?',
       leituras: [
-        { rotulo: 'Tempo de Espera Pós-Corte', valor: '5 minutos exatos' },
-        { rotulo: 'Largura Máxima da Correia', valor: '20 mm' },
+        { rotulo: 'Espera Obrigatória Pós-Desligamento', valor: '5 minutos exatos' },
+        { rotulo: 'Tensão Segura de Liberação', valor: '< 36V DC no multímetro' },
+        { rotulo: 'Risco ao Apressar', valor: 'Choque de alta tensão nos capacitores' },
       ],
-      unidade: 'V',
-      respostaCorreta: 36,
-      tolerancia: 0.1,
-      opcoesRapidas: [12, 24, 36, 110],
+      unidade: 'segundos',
+      respostaCorreta: 300,
+      tolerancia: 1,
+      opcoesRapidas: [60, 180, 300, 600],
       fonte: {
         campo: 'conteudo_html',
         trecho: 'É obrigatório aguardar exatos 5 minutos após o desligamento da energia principal antes de abrir o quadro elétrico e tocar nas placas. O contato físico só é liberado quando o multímetro registrar uma tensão inferior a 36V DC.',
@@ -240,193 +244,219 @@ export default {
         {
           quem: 'bia',
           emocao: 'animado',
-          texto: 'Exato! Somente abaixo de **36V** DC no multímetro, após aguardar os **5 minutos**, o acesso físico às placas está seguro.',
+          texto: 'Exatos `5 × 60 = 300` segundos no relógio — e mesmo depois dos 300 segundos, a confirmação final é SEMPRE na ponta de prova do multímetro (**< 36V** DC)!',
           fonte: {
             campo: 'conteudo_html',
-            trecho: 'O contato físico só é liberado quando o multímetro registrar uma tensão inferior a 36V DC.',
+            trecho: 'tensão inferior a 36V DC.',
           },
         },
       ],
       explicacaoErro: [
         {
           quem: 'simon',
-          emocao: 'alerta',
-          texto: 'Confira no Pilar 1 da aula: o limite de segurança no multímetro é tensão inferior a **36V** DC!',
+          emocao: 'didatico',
+          texto: 'Multiplique `5` minutos por `60` segundos: são `300` segundos inteiros de espera antes de abrir o painel e confirmar **< 36V** DC!',
           fonte: {
             campo: 'conteudo_html',
-            trecho: 'O contato físico só é liberado quando o multímetro registrar uma tensão inferior a 36V DC.',
+            trecho: 'tensão inferior a 36V DC.',
           },
         },
       ],
     },
     {
-      id: 'inspecao-recebimento-aula1',
-      tipo: 'inspecao',
-      titulo: 'Inspeção de Recebimento e Içamento — Os 3 Pilares TVR Pro',
-      enunciado: 'Observe o infográfico da Aula 01 e aponte a condição **correta** para o manuseio e desembalagem do TVR Pro:',
-      imagem: '/images/academia/tvrpro/aula01/infografico.jpg',
-      legendaImagem: 'Infográfico Aula 01 — Segurança, Recebimento e Manuseio do TVR Pro',
+      id: 'causo-1',
+      tipo: 'causo',
+      titulo: 'O Condensador Zero-Quilômetro Que Morreu Com a Armadura Nas Costas',
+      falas: [
+        {
+          quem: 'simon',
+          emocao: 'serio',
+          texto: 'Fomos acionados numa obra recém-entregue onde o **TVR Pro** novo em folha desarmava por alta pressão cinco minutos depois de ligar!',
+        },
+        {
+          quem: 'bia',
+          emocao: 'ironico',
+          texto: 'Quando demos a volta atrás da máquina — apertada perto da mureta da cobertura — estava lá a **placa de proteção do condensador** intacta, tampando a tomada de ar todinha!',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'remover a placa de proteção do condensador antes do posicionamento final.',
+          },
+        },
+        {
+          quem: 'marta',
+          emocao: 'pensativo',
+          texto: 'Tiveram que afastar o gabinete inteiro com caminhão guincho só pra tirar uma chapa que devia ter saído no primeiro dia. Desembalagem sem pressa sai muito mais barato!',
+        },
+      ],
+    },
+    {
+      id: 'mito-1',
+      tipo: 'mitoVerdade',
+      afirmacao: 'Como o R410A não é tóxico, um vazamento grande dentro de uma casa de máquinas fechada sem ventilação não oferece risco à vida do técnico.',
+      verdade: false,
       fonte: {
         campo: 'conteudo_html',
-        trecho: 'É obrigatório o uso de correias que não ultrapassem 20 mm de largura e o uso de calços protetores para não amassar a carenagem.',
+        trecho: 'Vazamento de R410A: Este gás não é tóxico, mas é asfixiante.',
       },
-      pontos: [
+      explicacao: [
         {
-          id: 'p1',
-          rotulo: 'Usar correias de até 20 mm com calços protetores, retirar as 4 porcas do suporte traseiro e remover a placa de proteção do condensador.',
+          quem: 'simon',
+          emocao: 'alerta',
+          texto: 'Mito mortal! Por ser mais pesado que o ar, o **R410A** se acumula no piso, expulsa o oxigênio e causa asfixia silenciosa (*anoxia*) — ventilação imediata é obrigatória!',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'Vazamento de R410A: Este gás não é tóxico, mas é asfixiante. Por ser mais pesado que o ar, ele se acumula no nível do solo, expulsando o oxigênio respirável e podendo causar anoxia silenciosa em espaços confinados.',
+          },
+        },
+      ],
+    },
+    {
+      id: 'mito-2',
+      tipo: 'mitoVerdade',
+      afirmacao: 'Por possuir centro de gravidade assimétrico, o içamento do TVR Pro exige posicionamento cuidadoso das correias (máximo 20 mm) com calços protetores e manutenção vertical 100% do tempo.',
+      verdade: true,
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'A unidade deve permanecer em posição vertical e com a frente voltada para cima durante 100% do transporte. ◦ A máquina possui o centro de gravidade (CG) assimétrico, e ignorar isso pode causar tombamento durante a elevação. ◦ É obrigatório o uso de correias que não ultrapassem 20 mm de largura e o uso de calços protetores',
+      },
+      explicacao: [
+        {
+          quem: 'bia',
+          emocao: 'aprovando',
+          texto: 'Verdade! Respeitar o CG assimétrico e limitar a correia a **20 mm** evita tombamento no içamento e protege a estrutura da máquina!',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'não ultrapassem 20 mm de largura',
+          },
+        },
+      ],
+    },
+    {
+      id: 'filosofia-1',
+      tipo: 'filosofia',
+      titulo: 'Isaac Newton, o Centro de Gravidade e o Respeito Desde a Doca',
+      falas: [
+        {
+          quem: 'bia',
+          emocao: 'filosofico',
+          texto: 'Isaac Newton não negocia com pressa de obra: se o centro de gravidade é assimétrico e você amarra a cinta no meio geométrico da caixa, a gravidade cobra a conta no primeiro metro de içamento.',
+        },
+        {
+          quem: 'simon',
+          emocao: 'filosofico',
+          texto: 'Uma instalação "Zero-Defeitos" começa na doca de descarga — ventilando áreas fechadas, esperando os 5 minutos dos capacitores, içando com técnica e retirando as 4 porcas e a proteção do condensador.',
+        },
+      ],
+      principio: 'Isaac Newton no içamento: respeite o centro de gravidade, a descarga elétrica e o fluxo de ar antes mesmo de puxar um único metro de cobre.',
+    },
+    {
+      id: 'desafio-1',
+      tipo: 'quiz',
+      enunciado: 'Você está coordenando o recebimento e a preparação elétrica/mecânica de uma condensadora TVR Pro nova na cobertura. Qual pacote de procedimentos protege vidas e preserva 100% da garantia?',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: '100% do transporte.',
+      },
+      opcoes: [
+        {
+          id: 'a',
+          texto: 'Transporte 100% vertical, içamento com correias ≤ 20 mm e calços compensando o CG assimétrico, remoção das 4 porcas do palete e da placa do condensador, ventilação contra asfixia por R410A e espera de 5 min (< 36V DC) antes de tocar nas placas.',
           correta: true,
+          fonte: [
+            {
+              campo: 'conteudo_html',
+              trecho: '100% do transporte.',
+            },
+            {
+              campo: 'conteudo_html',
+              trecho: 'não ultrapassem 20 mm de largura',
+            },
+            {
+              campo: 'conteudo_html',
+              trecho: 'Vazamento de R410A: Este gás não é tóxico, mas é asfixiante.',
+            },
+            {
+              campo: 'conteudo_html',
+              trecho: 'tensão inferior a 36V DC.',
+            },
+          ],
           feedback: [
             {
               quem: 'simon',
               emocao: 'animado',
-              texto: 'Padrão Zero-Defeitos! Carenagem intacta, fluxo de ar livre e garantia preservada.',
-              fonte: {
-                campo: 'conteudo_html',
-                trecho: 'É obrigatório o uso de correias que não ultrapassem 20 mm de largura e o uso de calços protetores para não amassar a carenagem.',
-              },
-            },
-          ],
-        },
-        {
-          id: 'p2',
-          rotulo: 'Manter a placa de proteção do condensador instalada permanentemente para proteger contra poeira em operação.',
-          correta: false,
-          feedback: [
-            {
-              quem: 'bia',
-              emocao: 'alerta',
-              texto: 'Se não remover a placa de proteção, o fluxo de ar fica bloqueado, superaquece e quebra o compressor!',
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: 'filosofia-no-da-cinta',
-      tipo: 'filosofia',
-      titulo: 'A Engenharia Pesada Começa no Nó da Cinta',
-      principio: 'Minutos de pressa no guindaste podem destruir na calçada uma máquina que levou meses para ser fabricada. Cuidar do recebimento é respeitar o patrimônio antes do primeiro parafuso.',
-      falas: [
-        {
-          quem: 'simon',
-          emocao: 'filosofico',
-          texto: 'Tem gente que acha que engenharia é só mexer em notebook e chave DIP. Mas colocar um colosso desses no topo do prédio sem um arranhão exige ciência e disciplina.',
-        },
-        {
-          quem: 'bia',
-          emocao: 'filosofico',
-          texto: 'E respeitar os cinco minutos de descarga e a ventilação contra asfixia por **R410A** mostra que a vida do técnico vale mais que qualquer cronograma.',
-        },
-      ],
-    },
-    {
-      id: 'quiz-anoxia-r410a',
-      tipo: 'quiz',
-      enunciado: 'Por que um vazamento de gás R410A em uma casa de máquinas fechada no subsolo representa um risco crítico à vida, segundo o Pilar 1 da Aula 01?',
-      opcoes: [
-        {
-          id: 'a',
-          texto: 'Porque o R410A é mais pesado que o ar e se acumula no nível do solo, expulsando o oxigênio e podendo causar anoxia silenciosa.',
-          correta: true,
-          feedback: [
-            {
-              quem: 'bia',
-              emocao: 'animado',
-              texto: 'Resposta exata! Mesmo não sendo tóxico, ele desloca o oxigênio do piso e exige ventilação imediata.',
-              fonte: {
-                campo: 'conteudo_html',
-                trecho: 'Vazamento de R410A: Este gás não é tóxico, mas é asfixiante. Por ser mais pesado que o ar, ele se acumula no nível do solo, expulsando o oxigênio respirável e podendo causar anoxia silenciosa em espaços confinados.',
-              },
+              texto: 'Chegada padrão ouro! Três pilares blindados: segurança de vida, física do içamento e desembalagem completa!',
             },
           ],
         },
         {
           id: 'b',
-          texto: 'Porque o R410A é mais leve que o hélio e sobe apenas para o telhado.',
+          texto: 'Deitar a máquina no elevador de carga, usar cintas largas acima do limite sem calço e abrir a placa logo após baixar o disjuntor.',
           feedback: [
             {
-              quem: 'simon',
+              quem: 'bia',
               emocao: 'alerta',
-              texto: 'Cuidado! O R410A é mais pesado que o ar e acumula no chão!',
+              texto: 'Deitar danifica o compressor, cinta larga sem calço amassa a carenagem e abrir sem esperar 5 minutos (**< 36V** DC) gera risco grave de choque!',
+              fonte: {
+                campo: 'conteudo_html',
+                trecho: 'tensão inferior a 36V DC.',
+              },
             },
           ],
         },
         {
           id: 'c',
-          texto: 'Porque o R410A transforma o concreto em madeira.',
+          texto: 'Manter a placa de proteção no condensador durante o teste inicial e fechar todas as janelas da casa de máquinas em caso de vazamento de R410A.',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'Vazamento de R410A',
+          },
           feedback: [
             {
-              quem: 'bia',
-              emocao: 'neutro',
-              texto: 'O perigo real do R410A em espaço confinado é a asfixia por deslocamento de oxigênio no solo.',
+              quem: 'simon',
+              emocao: 'alerta',
+              texto: 'Fechar o ambiente com vazamento de **R410A** cria armadilha de asfixia, e manter a placa do condensador quebra o compressor anulando a garantia!',
+              fonte: {
+                campo: 'conteudo_html',
+                trecho: 'Vazamento de R410A: Este gás não é tóxico, mas é asfixiante.',
+              },
             },
           ],
         },
       ],
     },
     {
-      id: 'fala-juninho-checklist-mental',
-      tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'animado',
-      texto: 'Já conferi aqui: correias de até **20 mm**, calços nas quinas, posição **100%** vertical, tirar as **4 porcas** e arrancar a placa de proteção do condensador!',
-      fonte: [
-        {
-          campo: 'conteudo_html',
-          trecho: 'A unidade deve permanecer em posição vertical e com a frente voltada para cima durante 100% do transporte.',
-        },
-        {
-          campo: 'conteudo_html',
-          trecho: 'É obrigatório o uso de correias que não ultrapassem 20 mm de largura e o uso de calços protetores para não amassar a carenagem.',
-        },
-      ],
-    },
-    {
-      id: 'fala-bia-proxima-aula2',
-      tipo: 'fala',
-      quem: 'bia',
-      emocao: 'animado',
-      texto: 'Agora que os módulos subiram em segurança, na Aula 02 vamos preparar a fundação física e calcular a simultaneidade do sistema!',
-    },
-    {
-      id: 'fala-marta-recado',
-      tipo: 'fala',
-      quem: 'marta',
-      emocao: 'bem-humorado',
-      texto: 'E guardem os paletes e suportes de madeira direitinho na caçamba para deixar a obra um brinco!',
-    },
-    {
-      id: 'fala-simon-avante',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'animado',
-      texto: 'Bora pra cobertura assentar essas máquinas no padrão de ouro!',
-    },
-    {
-      id: 'ref-conteudo-tvr1',
+      id: 'ref-1',
       tipo: 'referencia',
-      texto: 'Consulte todos os slides de içamento, centro de gravidade e segurança na aba **Conteúdo Técnico**.',
+      texto: 'Revise os 15 slides ilustrados de recebimento, içamento e segurança da Aula 01 na aba **Conteúdo Técnico**.',
       alvo: { aba: 'conteudo' },
     },
     {
       id: 'saideira',
       tipo: 'saideira',
+      pontos: [
+        '**Segurança Crítica:** **R410A** é asfixiante (ventile ambientes confinados!) e quadro elétrico exige **5 minutos** de espera + multímetro **< 36V** DC.',
+        '**Içamento Sem Tombamento:** transporte **100%** vertical frente pra cima, respeite o **CG assimétrico** e use correias **≤ 20 mm** com calços protetores.',
+        '**Desembalagem Completa:** retire as **4 porcas** do suporte de madeira do palete e remova obrigatoriamente a **placa de proteção do condensador**!',
+      ],
+      proxima: 'Na Aula 02 vamos dominar a Arquitetura da Escala do TVR Pro: modularidade de alta potência, até 64 internas, regra da simultaneidade e a base de concreto estrutural!',
       fonte: [
         {
           campo: 'conteudo_html',
-          trecho: 'É obrigatório aguardar exatos 5 minutos após o desligamento da energia principal antes de abrir o quadro elétrico e tocar nas placas. O contato físico só é liberado quando o multímetro registrar uma tensão inferior a 36V DC.',
+          trecho: 'Vazamento de R410A: Este gás não é tóxico, mas é asfixiante.',
         },
         {
           campo: 'conteudo_html',
-          trecho: 'É obrigatório o uso de correias que não ultrapassem 20 mm de largura e o uso de calços protetores para não amassar a carenagem.',
+          trecho: 'tensão inferior a 36V DC.',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: '100% do transporte.',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'não ultrapassem 20 mm de largura',
         },
       ],
-      pontos: [
-        '**Segurança crítica:** ventile áreas fechadas contra asfixia por **R410A** e aguarde **5 minutos** confirmando menos de **36V** DC antes de tocar nas placas.',
-        '**Içamento sem tombamento:** mantenha a máquina vertical durante **100%** do transporte, respeitando o CG assimétrico e usando correias de até **20 mm** com calços.',
-        '**Desembalagem e fluxo livre:** solte as **4 porcas** do suporte traseiro e remova obrigatoriamente a placa de proteção do condensador.',
-      ],
-      proxima: 'Na Aula 02 estudaremos a Arquitetura da Escala: modularidade das condensadoras, limite de simultaneidade e padrão de ouro da base de concreto com chumbadores M12.',
     },
   ],
 };

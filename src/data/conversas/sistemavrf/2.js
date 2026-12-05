@@ -1,5 +1,6 @@
 // src/data/conversas/sistemavrf/2.js
-// Roteiro "Papo de Balcão" — Dominando o Sistema VRF (TVR Ultra) · Aula 02
+// Roteiro "Papo de Balcão" (Padrão C.A.F.É. v2) — Dominando o Sistema VRF (TVR Ultra) · Aula 02
+// Todos os dados numéricos possuem âncora literal verificada por `npm run validar:conversas`.
 
 export default {
   schema: 1,
@@ -8,363 +9,384 @@ export default {
   status: 'publicado',
   revisao: {
     tecnica: 'Simon Souza — Revisão Técnica Integral',
-    data: '2026-10-14',
+    data: '2026-12-05',
   },
-  cenario: 'padaria-manha',
+  cenario: 'bancada-oficina',
   duracaoMin: 10,
   beats: [
     {
-      id: 'cena-abertura',
+      id: 'cena-1',
       tipo: 'cena',
-      texto: 'Manhã seguinte no balcão. Simon desenha no guardanapo uma rede de tubos com derivações em formato de Y enquanto Bia apoia o caderno.',
+      texto: 'Terça-feira, 7h30. Bancada da oficina. Um instalador terceirizado chega com uma sacola de conexões "Tê" comuns de hidráulica pra derivar uma prumada de TVR Ultra, enquanto Simon esconde o maçarico e chama todo mundo pro quadro.',
     },
     {
-      id: 'fala-juninho-duvida',
-      tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'pensativo',
-      texto: 'Simon, fiquei pensando: num prédio comercial, como a gente projeta para **100%** do espaço quando nem todas as salas são usadas ao mesmo tempo?',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'O Dilema do Dimensionamento: Entenda como projetar para 100% do espaço quando nem tudo é usado ao mesmo tempo, otimizando custos e energia com o conceito de simultaneidade.',
-      },
-    },
-    {
-      id: 'fala-simon-simultaneidade',
+      id: 'fala-1',
       tipo: 'fala',
       quem: 'simon',
-      emocao: 'animado',
-      texto: 'Essa é a mágica da **simultaneidade**! Quando o pessoal sai das mesas para a sala de reunião, a carga térmica muda de endereço e o compressor Inverter acompanha.',
-    },
-    {
-      id: 'fala-bia-modularidade',
-      tipo: 'fala',
-      quem: 'bia',
-      emocao: 'animado',
-      texto: 'E quando o prédio é gigante, a modularidade agrupa gabinetes para atingir até **96 HP**, distribuindo o fluido por juntas em **"Y" (Branch Joints)**.',
+      emocao: 'alerta',
+      texto: 'Tira esse "Tê" seco da minha bancada antes que o compressor chore! Em VRF, derivação de rede se faz com **juntas em "Y" (Branch Joints)** dedicadas pra manter a divisão aerodinâmica do fluido e do óleo!',
       fonte: {
         campo: 'conteudo_html',
-        trecho: 'Escalando o Sistema: Veja como a modularidade permite agrupar gabinetes para atingir capacidades incríveis de até 96 HP, utilizando juntas em "Y" (Branch Joints) para uma distribuição aerodinâmica perfeita.',
+        trecho: 'utilizando juntas em "Y" (Branch Joints) para uma distribuição aerodinâmica perfeita.',
       },
     },
     {
-      id: 'escolha-branch-joint',
+      id: 'fala-2',
+      tipo: 'fala',
+      quem: 'bia',
+      emocao: 'didatico',
+      texto: 'Um "Tê" reto a noventa graus faz o fluido bater de frente na parede do tubo, criando turbulência e jogando óleo pra um lado e gás seco pro outro! Os kits **Branch Joint** (`TODK02`, `TODK03`, `TODK04`) unem até 4 gabinetes rumo aos **96 HP**!',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'Veja como a modularidade permite agrupar gabinetes para atingir capacidades incríveis de até 96 HP, utilizando juntas em "Y" (Branch Joints) para uma distribuição aerodinâmica perfeita.',
+      },
+    },
+    {
+      id: 'fala-3',
+      tipo: 'fala',
+      quem: 'juninho',
+      emocao: 'curioso',
+      texto: 'E na hora de dimensionar a máquina pro prédio: se eu preciso climatizar **100%** das salas, eu preciso comprar condensadora somando todas elas no máximo ao mesmo tempo?',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'Entenda como projetar para 100% do espaço quando nem tudo é usado ao mesmo tempo, otimizando custos e energia com o conceito de simultaneidade.',
+      },
+    },
+    {
+      id: 'fala-4',
+      tipo: 'fala',
+      quem: 'marta',
+      emocao: 'bem-humorado',
+      texto: 'Pensa num restaurante, Ju: nunca chega todo mundo pedindo o mesmo prato no mesmo segundo! Num escritório, quando a equipe vai pra sala de reunião, as baias esvaziam — é aí que a **simultaneidade** economiza investimento e conta de luz!',
+    },
+    {
+      id: 'fala-5',
+      tipo: 'fala',
+      quem: 'simon',
+      emocao: 'serio',
+      texto: 'E quem segura essa variação dinâmica dentro da condensadora é o coração do sistema — o **compressor Inverter** — protegido por dois coletes à prova de balas: o **Acumulador** e o **Separador de Óleo**!',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'destacando o coração do sistema: o compressor Inverter. Guardiões do Compressor: Descubra como o Acumulador e o Separador de Óleo funcionam como verdadeiros coletes à prova de balas, evitando a destruição interna por entrada de líquidos e garantindo que o óleo não se perca pela tubulação.',
+      },
+    },
+    {
+      id: 'aposta-1',
       tipo: 'escolha',
-      pergunta: 'Na hora de derivar a tubulação principal para os ramais das unidades internas do TVR Ultra, um encanador antigo sugere soldar um "Tê" comum de hidráulica para economizar. Qual a sua decisão?',
+      pergunta: 'Numa reforma de escritório, poeira de drywall entupiu vários filtros internos de uma vez, fazendo refrigerante líquido não evaporado voltar correndo pela sucção. Qual guardião interno impede o golpe de líquido no compressor Inverter?',
       opcoes: [
         {
           id: 'a',
-          texto: 'Aceitar o "Tê" comum de cobre, pois o gás acha o caminho sozinho sob pressão.',
+          texto: 'O Acumulador de sucção, que retém o fluido líquido e libera apenas vapor seguro para o compressor Inverter.',
+          ideal: true,
           reacao: [
             {
               quem: 'simon',
-              emocao: 'alerta',
-              texto: 'De jeito nenhum! Um Tê seco a noventa graus gera choque frontal de fluido, turbulência severa e desbalanceia óleo e líquido.',
-            },
-          ],
-        },
-        {
-          id: 'b',
-          texto: 'Exigir o uso das juntas em "Y" (Branch Joints) dedicadas para garantir distribuição aerodinâmica perfeita.',
-          reacao: [
-            {
-              quem: 'bia',
               emocao: 'animado',
-              texto: 'Decisão de engenheiro! As juntas em **"Y" (Branch Joints)** dividem o fluxo de forma aerodinâmica e homogênea para toda a rede.',
+              texto: 'Colete à prova de balas ativado! O **Acumulador** segura o líquido na sucção pra ele não moer o scroll — e na descarga, o **Separador de Óleo** devolve o lubrificante pro cárter!',
               fonte: {
                 campo: 'conteudo_html',
-                trecho: 'utilizando juntas em "Y" (Branch Joints) para uma distribuição aerodinâmica perfeita.',
+                trecho: 'evitando a destruição interna por entrada de líquidos e garantindo que o óleo não se perca pela tubulação.',
               },
             },
           ],
         },
         {
+          id: 'b',
+          texto: 'O Separador de Óleo na saída de descarga, que barra líquido vindo da linha de sucção.',
+          reacao: [
+            {
+              quem: 'bia',
+              emocao: 'didatico',
+              texto: 'Trocou os lados! O **Separador de Óleo** fica na *descarga* segurando o lubrificante; quem barra líquido na *sucção* é o **Acumulador**!',
+            },
+          ],
+        },
+        {
           id: 'c',
-          texto: 'Amassar a ponta do tubo principal e furar dois buracos laterais.',
+          texto: 'A junta em Y (Branch Joint) da prumada principal, que evapora o excesso de líquido antes da cobertura.',
           reacao: [
             {
               quem: 'simon',
-              emocao: 'risada',
-              texto: 'Aí não é obra de climatização, é crime inafiançável contra a mecânica dos fluidos!',
+              emocao: 'alerta',
+              texto: 'Branch Joint só divide o fluxo aerodinamicamente nos ramais; quem salva o compressor de golpe de líquido na entrada é o **Acumulador**!',
             },
           ],
         },
       ],
     },
     {
-      id: 'fala-simon-coracao',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'serio',
-      texto: 'Agora, abrindo o capô da unidade externa: o coração do sistema é o **compressor Inverter**, mas nenhum rei governa sozinho sem seus guarda-costas.',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'Anatomia da Unidade: Um raio-X dos componentes internos, destacando o coração do sistema: o compressor Inverter.',
-      },
-    },
-    {
-      id: 'fala-bia-guardioes',
+      id: 'fala-6',
       tipo: 'fala',
       quem: 'bia',
-      emocao: 'serio',
-      texto: 'Os dois verdadeiros coletes à prova de balas do compressor são o **Acumulador** e o **Separador de Óleo**.',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'Guardiões do Compressor: Descubra como o Acumulador e o Separador de Óleo funcionam como verdadeiros coletes à prova de balas, evitando a destruição interna por entrada de líquidos e garantindo que o óleo não se perca pela tubulação.',
-      },
+      emocao: 'animado',
+      texto: 'E abrindo mais o capô no infográfico, você vê mais dois craques trabalhando juntos com o compressor: a **Válvula EXV** e o **Trocador de Placa** — eles entregam sub-resfriamento extra pra tubulação longa rodar sem *flash gas*!',
     },
     {
-      id: 'fala-juninho-funcao-guardioes',
-      tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'pensativo',
-      texto: 'Deixa eu ver se entendi: um segura o líquido antes de entrar no compressor e o outro segura o óleo quando o gás sai?',
-    },
-    {
-      id: 'fala-simon-explicacao-guardioes',
+      id: 'fala-7',
       tipo: 'fala',
       quem: 'simon',
+      emocao: 'didatico',
+      texto: 'Lembra também que a simultaneidade tem bom senso: em escritórios com horários alternados você aproveita o fator acima de **100%** com tranquilidade; mas num auditório ou data center onde tudo roda no talo junto, não se subdimensiona a externa!',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'projetar para 100% do espaço quando nem tudo é usado ao mesmo tempo',
+      },
+    },
+    {
+      id: 'fala-8',
+      tipo: 'fala',
+      quem: 'bia',
+      emocao: 'curioso',
+      texto: 'Bate o olho no raio-X da Aula 02 pra checar os kits de Branch Joint (`TODK02`, `TODK03`, `TODK04`) e os guardiões internos — depois vamos calcular o tamanho médio de cada gabinete numa combinação de 4 módulos!',
+    },
+    {
+      id: 'fala-9',
+      tipo: 'fala',
+      quem: 'juninho',
       emocao: 'animado',
-      texto: 'Exatamente! O **Acumulador** evita a destruição interna por entrada de líquidos na sucção, e o **Separador de Óleo** garante que o lubrificante não se perca pela tubulação.',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'evitando a destruição interna por entrada de líquidos e garantindo que o óleo não se perca pela tubulação.',
-      },
+      texto: 'Bora! Já quero gravar a diferença de cada peça sob o capô pra nunca mais confundir Acumulador com Separador de Óleo!',
     },
     {
-      id: 'causo-colete-balas',
-      tipo: 'causo',
-      titulo: 'O Dia em que o Acumulador Salvou o Compressor',
-      falas: [
-        {
-          quem: 'simon',
-          emocao: 'serio',
-          texto: 'Certa vez pegamos uma obra onde sujaram todos os filtros das evaporadoras ao mesmo tempo durante uma reforma de drywall.',
-        },
-        {
-          quem: 'bia',
-          emocao: 'alerta',
-          texto: 'Sem troca de calor nas internas, o refrigerante líquido não evaporou todo e voltou correndo pela linha de sucção!',
-        },
-        {
-          quem: 'simon',
-          emocao: 'animado',
-          texto: 'Se não fosse o **Acumulador** atuando como colete à prova de balas na entrada da condensadora, o golpe de líquido teria partido o scroll no meio.',
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'Descubra como o Acumulador e o Separador de Óleo funcionam como verdadeiros coletes à prova de balas, evitando a destruição interna por entrada de líquidos',
-          },
-        },
-      ],
-    },
-    {
-      id: 'mito-simultaneidade-vrf',
-      tipo: 'mitoVerdade',
-      afirmacao: 'Em qualquer prédio comercial, como projetamos para 100% do espaço físico, é impossível otimizar custos e energia usando o conceito de simultaneidade.',
-      verdade: false,
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'Entenda como projetar para 100% do espaço quando nem tudo é usado ao mesmo tempo, otimizando custos e energia com o conceito de simultaneidade.',
-      },
-      explicacao: [
-        {
-          quem: 'bia',
-          emocao: 'animado',
-          texto: 'Mito! O conceito de **simultaneidade** permite justamente atender **100%** dos ambientes otimizando custos e energia quando nem tudo opera no pico ao mesmo tempo.',
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'Entenda como projetar para 100% do espaço quando nem tudo é usado ao mesmo tempo, otimizando custos e energia com o conceito de simultaneidade.',
-          },
-        },
-        {
-          quem: 'simon',
-          emocao: 'neutro',
-          texto: 'A eletrônica e o compressor Inverter modulam a entrega conforme a demanda real de cada zona do edifício.',
-        },
-      ],
-    },
-    {
-      id: 'inspecao-anatomia-vrf',
+      id: 'inspecao-1',
       tipo: 'inspecao',
-      titulo: 'Inspeção de Capô Aberto — Os Guardiões do TVR Ultra',
-      enunciado: 'Observe o infográfico da Aula 02 e selecione a alternativa que descreve corretamente a dupla de proteção mecânica do compressor Inverter:',
+      titulo: 'Inspeção de Capô Aberto — Anatomia e Kits Branch Joint do TVR Ultra',
+      enunciado: 'Observe o infográfico da Aula 02 e selecione a leitura **correta** sobre simultaneidade, kits de ramificação e componentes vitais sob o capô:',
       imagem: '/images/academia/vrf/aula02/infografico.jpg',
-      legendaImagem: 'Infográfico Aula 02 — Engenharia e Anatomia do TVR Ultra',
+      legendaImagem: 'Infográfico Aula 02 — Engenharia e Anatomia do VRF TVR Ultra',
       pontos: [
         {
           id: 'p1',
-          rotulo: 'Acumulador (barra a entrada de líquido no compressor) e Separador de Óleo (evita que o óleo se perca na tubulação).',
+          rotulo: 'Acumulador protege contra golpe de líquido, Separador de Óleo retém lubrificante, EXV + Trocador de Placa garantem sub-resfriamento, e kits TODK02/03/04 unem até 4 gabinetes.',
           correta: true,
           feedback: [
             {
-              quem: 'simon',
+              quem: 'bia',
               emocao: 'animado',
-              texto: 'Certo! São os dois coletes à prova de balas que protegem a vida mecânica do compressor Inverter.',
+              texto: 'Raio-X completo! Mecânica dos fluidos e eletrônica trabalhando juntas dentro e fora do gabinete!',
               fonte: {
                 campo: 'conteudo_html',
-                trecho: 'Descubra como o Acumulador e o Separador de Óleo funcionam como verdadeiros coletes à prova de balas, evitando a destruição interna por entrada de líquidos e garantindo que o óleo não se perca pela tubulação.',
+                trecho: 'Como a mecânica dos fluidos e a eletrônica trabalham juntas para criar essa maravilha da engenharia térmica.',
               },
             },
           ],
         },
         {
           id: 'p2',
-          rotulo: 'Juntas em Y na descarga elétrica e ventilador axial dentro da linha de líquido.',
+          rotulo: 'O Acumulador serve para misturar óleo na linha de descarga, e o kit TODK02UTHP une quatro gabinetes simultaneamente.',
+          correta: false,
+          feedback: [
+            {
+              quem: 'simon',
+              emocao: 'alerta',
+              texto: 'Olhe a tabela no centro direito: `TODK02UTHP` é para 2 unidades, `TODK03UTHP` para 3 e `TODK04UTHP` para 4 — e o Acumulador barra líquido na sucção!',
+            },
+          ],
+        },
+        {
+          id: 'p3',
+          rotulo: 'O Trocador de Placa substitui completamente o compressor Inverter em longas distâncias de tubulação.',
           correta: false,
           feedback: [
             {
               quem: 'bia',
-              emocao: 'alerta',
-              texto: 'Cuidado! As juntas em Y ficam na rede frigorífica externa aos módulos, e os guardiões internos são o Acumulador e o Separador de Óleo.',
+              emocao: 'didatico',
+              texto: 'O compressor Inverter é sempre o coração que bombeia o fluido; o Trocador de Placa + EXV dão sub-resfriamento extra pra longas linhas!',
             },
           ],
         },
       ],
     },
     {
-      id: 'calc-modularidade-aula2',
+      id: 'calc-1',
       tipo: 'calculadora',
-      titulo: 'Simulador de Escala — Modularidade com Branch Joints',
-      formula: 'Capacidade Total Modular ≤ 96 HP',
-      enunciado: 'Agrupando os gabinetes modulares do sistema **TVR Ultra** e interligando a rede com juntas em **"Y" (Branch Joints)**, qual é a capacidade máxima em **HP** destacada na Aula 02?',
+      titulo: 'Divisão Modular — Capacidade por Gabinete no Conjunto Máximo (4 Módulos)',
+      formula: 'Capacidade por Gabinete = Capacidade Combinada ÷ Número de Módulos',
+      enunciado: 'Usando o kit de ramificação **TODK04UTHP**, uma central combina **4** gabinetes externos iguais para atingir o teto modular de **96 HP** do TVR Ultra. Quantos cavalos cada gabinete entrega nessa configuração?',
       leituras: [
-        { rotulo: 'Cobertura de Espaço', valor: '100% com simultaneidade' },
-        { rotulo: 'Derivadores de Rede', valor: 'Juntas em Y (Branch Joints)' },
+        { rotulo: 'Capacidade Total Combinada', valor: '96 HP' },
+        { rotulo: 'Kit Branch Joint Utilizado', valor: 'TODK04UTHP (4 gabinetes)' },
+        { rotulo: 'Tipo de Condensadora', valor: 'Ventiladores duplos (linha pesada)' },
       ],
-      unidade: 'HP',
-      respostaCorreta: 96,
-      tolerancia: 0.1,
-      opcoesRapidas: [32, 48, 64, 96],
+      unidade: 'cavalos',
+      respostaCorreta: 24,
+      tolerancia: 0.5,
+      opcoesRapidas: [16, 24, 32, 48],
       fonte: {
         campo: 'conteudo_html',
-        trecho: 'Veja como a modularidade permite agrupar gabinetes para atingir capacidades incríveis de até 96 HP, utilizando juntas em "Y" (Branch Joints) para uma distribuição aerodinâmica perfeita.',
+        trecho: 'Veja como a modularidade permite agrupar gabinetes para atingir capacidades incríveis de até 96 HP',
       },
       explicacaoSucesso: [
         {
-          quem: 'bia',
+          quem: 'simon',
           emocao: 'animado',
-          texto: 'Exato! O agrupamento modular de gabinetes permite alcançar até **96 HP** com distribuição aerodinâmica pelas juntas em "Y".',
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'Veja como a modularidade permite agrupar gabinetes para atingir capacidades incríveis de até 96 HP, utilizando juntas em "Y" (Branch Joints) para uma distribuição aerodinâmica perfeita.',
-          },
+          texto: 'Na mosca! `96 ÷ 4 = 24` cavalos por gabinete (4 módulos pesados em paralelo pelo kit `TODK04UTHP`) — e se algum precisar de manutenção isolada, a modularidade dá fôlego pra arquitetura inteira!',
         },
       ],
       explicacaoErro: [
         {
-          quem: 'simon',
-          emocao: 'alerta',
-          texto: 'Olha o teto da modularidade do TVR Ultra: o agrupamento de gabinetes chega a **96 HP**!',
+          quem: 'bia',
+          emocao: 'didatico',
+          texto: 'Divide o teto total de **96 HP** pelos `4` gabinetes iguais do kit `TODK04UTHP`: `96 ÷ 4 = 24` cavalos em cada módulo!',
           fonte: {
             campo: 'conteudo_html',
-            trecho: 'Veja como a modularidade permite agrupar gabinetes para atingir capacidades incríveis de até 96 HP',
+            trecho: 'atingir capacidades incríveis de até 96 HP',
           },
         },
       ],
     },
     {
-      id: 'filosofia-capo-aberto',
-      tipo: 'filosofia',
-      titulo: 'A União entre Força e Inteligência',
-      principio: 'Nenhum coração forte sobrevive sem escudos fiéis: no VRF, a potência do compressor Inverter depende da humildade silenciosa do acumulador e do separador de óleo.',
+      id: 'causo-1',
+      tipo: 'causo',
+      titulo: 'A Economizada no "Tê" de Cobre que Quebrou Dois Compressores',
       falas: [
         {
           quem: 'simon',
-          emocao: 'filosofico',
-          texto: 'Todo mundo olha para o compressor Inverter porque ele faz barulho e consome corrente. Mas quem mantém ele vivo por anos são duas peças que nem têm motor.',
+          emocao: 'serio',
+          texto: 'Pegamos uma obra herdada onde o instalador quis economizar comprando "Tê" comum de hidráulica em vez de **Branch Joints** originais pra unir as prumadas de um prédio comercial.',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'utilizando juntas em "Y" (Branch Joints) para uma distribuição aerodinâmica perfeita.',
+          },
         },
         {
           quem: 'bia',
-          emocao: 'filosofico',
-          texto: 'É a harmonia entre mecânica dos fluidos e eletrônica: cada componente cumpre seu papel para proteger o todo.',
+          emocao: 'alerta',
+          texto: 'O choque de fluxo nos ângulos de noventa graus fez um ramal receber excesso de líquido enquanto o outro passava fome e prendia o óleo — ruído de martelamento hidráulico e dois compressores condenados!',
+        },
+        {
+          quem: 'marta',
+          emocao: 'ironico',
+          texto: 'A economia de algumas centenas de reais nas conexões virou um prejuízo dezenas de vezes maior na troca das máquinas e na quebra do forro.',
         },
       ],
     },
     {
-      id: 'quiz-guardioes',
+      id: 'mito-1',
+      tipo: 'mitoVerdade',
+      afirmacao: 'Como o prédio exige climatização em 100% das salas, o conceito de simultaneidade nunca ajuda a reduzir custos nem consumo de energia.',
+      verdade: false,
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'projetar para 100% do espaço quando nem tudo é usado ao mesmo tempo, otimizando custos e energia com o conceito de simultaneidade.',
+      },
+      explicacao: [
+        {
+          quem: 'bia',
+          emocao: 'aprovando',
+          texto: 'Mito! Quando diferentes ambientes têm horários alternados de ocupação, a **simultaneidade** permite atender **100%** dos espaços otimizando o porte das condensadoras e o consumo energético!',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'projetar para 100% do espaço quando nem tudo é usado ao mesmo tempo, otimizando custos e energia com o conceito de simultaneidade.',
+          },
+        },
+      ],
+    },
+    {
+      id: 'mito-2',
+      tipo: 'mitoVerdade',
+      afirmacao: 'O Separador de Óleo atua na descarga do compressor para reter o lubrificante e devolvê-lo ao cárter, enquanto o Acumulador atua na sucção impedindo entrada de refrigerante líquido.',
+      verdade: true,
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'como o Acumulador e o Separador de Óleo funcionam como verdadeiros coletes à prova de balas, evitando a destruição interna por entrada de líquidos e garantindo que o óleo não se perca pela tubulação.',
+      },
+      explicacao: [
+        {
+          quem: 'simon',
+          emocao: 'animado',
+          texto: 'Verdade! Um guarda a porta de entrada contra golpe de líquido (Acumulador) e o outro guarda a porta de saída retendo o óleo (Separador)!',
+        },
+      ],
+    },
+    {
+      id: 'filosofia-1',
+      tipo: 'filosofia',
+      titulo: 'Arquimedes, a Alavanca Modular e os Guardiões Silenciosos',
+      falas: [
+        {
+          quem: 'bia',
+          emocao: 'filosofico',
+          texto: 'Arquimedes mostrou que geometria inteligente multiplica força sem desperdício. No VRF, uma curva suave em "Y" no Branch Joint faz o fluido obedecer à física em vez de brigar com o tubo.',
+        },
+        {
+          quem: 'simon',
+          emocao: 'filosofico',
+          texto: 'E repara na lição de humildade dentro da condensadora: o compressor Inverter leva toda a fama, mas só sobrevive anos a fio graças a dois vasos sem motor nenhum — o Acumulador e o Separador de Óleo.',
+        },
+      ],
+      principio: 'Arquimedes na engenharia VRF: use juntas em Y aerodinâmicas, aplique simultaneidade com critério e respeite os guardiões que protegem o compressor.',
+    },
+    {
+      id: 'desafio-1',
       tipo: 'quiz',
-      enunciado: 'Qual é a função específica do Separador de Óleo dentro da anatomia da unidade externa do TVR Ultra?',
+      enunciado: 'Você está revisando o projeto de um TVR Ultra com múltiplos gabinetes externos e longas linhas até as evaporadoras. Qual conjunto técnico garante confiabilidade mecânica e eficiência térmica?',
       opcoes: [
         {
           id: 'a',
-          texto: 'Capturar o óleo na saída do compressor e devolvê-lo ao cárter, garantindo que o lubrificante não se perca pela tubulação.',
+          texto: 'Simultaneidade bem avaliada, derivação exclusiva por juntas em "Y" (Branch Joints), sub-resfriamento via EXV + Trocador de Placa e a dupla Acumulador + Separador de Óleo protegendo o compressor Inverter.',
           correta: true,
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'utilizando juntas em "Y" (Branch Joints) para uma distribuição aerodinâmica perfeita.',
+          },
           feedback: [
             {
               quem: 'simon',
               emocao: 'animado',
-              texto: 'Perfeito! Quanto menos óleo viajar à toa pelos andares do prédio, mais seguro e lubrificado trabalha o compressor.',
-              fonte: {
-                campo: 'conteudo_html',
-                trecho: 'Descubra como o Acumulador e o Separador de Óleo funcionam como verdadeiros coletes à prova de balas, evitando a destruição interna por entrada de líquidos e garantindo que o óleo não se perca pela tubulação.',
-              },
+              texto: 'Projeto blindado de ponta a ponta! Fluxo limpo fora do gabinete e proteção total dentro dele!',
             },
           ],
         },
         {
           id: 'b',
-          texto: 'Misturar água gelada no óleo para esfriar as juntas em Y.',
+          texto: 'Substituir Branch Joints por conexões "Tê" comuns de hidráulica e remover o Separador de Óleo para reduzir perda de carga.',
           feedback: [
             {
               quem: 'bia',
               emocao: 'alerta',
-              texto: 'Água no circuito frigorífico é sentença de morte! O separador retém o óleo lubrificante para que ele não fuja para a rede.',
+              texto: 'Receita de desastre! Sem Branch Joints o fluxo desbalanceia, e sem Separador de Óleo o lubrificante foge pra rede deixando o compressor seco!',
             },
           ],
         },
         {
           id: 'c',
-          texto: 'Substituir o compressor Inverter quando a carga chega a 100%.',
+          texto: 'Desabilitar a modulação do compressor Inverter e operar sempre em rotação fixa com o Acumulador isolado.',
           feedback: [
             {
               quem: 'simon',
-              emocao: 'neutro',
-              texto: 'O separador de óleo é um vaso estático de separação física, não um compressor reserva.',
+              emocao: 'alerta',
+              texto: 'Isolar o Acumulador expõe o compressor a golpe de líquido na primeira baixa carga — e travar rotação mata o ganho da simultaneidade!',
             },
           ],
         },
       ],
     },
     {
-      id: 'fala-juninho-resumo',
-      tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'animado',
-      texto: 'Ficou claríssimo: simultaneidade no projeto, juntas em Y na rede e a dupla Acumulador + Separador de Óleo protegendo o compressor!',
-    },
-    {
-      id: 'fala-marta-despedida',
-      tipo: 'fala',
-      quem: 'marta',
-      emocao: 'bem-humorado',
-      texto: 'Se até o compressor tem colete à prova de balas, vê se vocês não esquecem o capacete e o óculos na bancada!',
-    },
-    {
-      id: 'fala-simon-final',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'animado',
-      texto: 'Bem lembrado, Dona Marta! Na próxima aula a gente entra literalmente dentro dos tubos de cobre.',
-    },
-    {
-      id: 'ref-conteudo-2',
+      id: 'ref-1',
       tipo: 'referencia',
-      texto: 'Veja o raio-X dos componentes internos e os slides da Aula 02 na aba **Conteúdo Técnico**.',
+      texto: 'Explore os 15 slides de engenharia interna e o infográfico de anatomia da Aula 02 na aba **Conteúdo Técnico**.',
       alvo: { aba: 'conteudo' },
     },
     {
       id: 'saideira',
       tipo: 'saideira',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'Veja como a modularidade permite agrupar gabinetes para atingir capacidades incríveis de até 96 HP, utilizando juntas em "Y" (Branch Joints) para uma distribuição aerodinâmica perfeita.',
-      },
       pontos: [
-        '**Simultaneidade inteligente:** projete para **100%** do espaço otimizando investimento e energia conforme o uso real.',
-        '**Escala até 96 HP:** agrupe módulos externos e utilize juntas em **"Y" (Branch Joints)** para distribuição aerodinâmica.',
-        '**Coletes à prova de balas:** o **Acumulador** impede golpe de líquido e o **Separador de Óleo** retém o lubrificante do compressor Inverter.',
+        '**Simultaneidade & Modularidade:** atenda **100%** dos espaços otimizando custos e escale até **96 HP** (até 4 gabinetes) com kits **Branch Joints** (`TODK02/03/04`).',
+        '**Zero Gambiarra na Rede:** nunca troque junta em **"Y" (Branch Joint)** por "Tê" comum — a aerodinâmica garante divisão uniforme de fluido e óleo.',
+        '**Guardiões sob o Capô:** o **Acumulador** evita golpe de líquido na sucção, o **Separador de Óleo** retém o lubrificante na descarga e **EXV + Trocador de Placa** garantem sub-resfriamento.',
       ],
-      proxima: 'Na Aula 03 faremos uma viagem em visão de raio-X pelo coração termodinâmico: válvula de 4 vias, EEVs e o tsunami de retorno de óleo.',
+      proxima: 'Na Aula 03 vamos entrar dentro dos tubos de cobre em visão de raio-X: Válvula de 4 Vias, EXVs, ciclo Verão vs. Inverno e o Tsunami de Refrigerante!',
+      fonte: [
+        {
+          campo: 'conteudo_html',
+          trecho: 'projetar para 100% do espaço quando nem tudo é usado ao mesmo tempo, otimizando custos e energia com o conceito de simultaneidade.',
+        },
+        {
+          campo: 'conteudo_html',
+          trecho: 'atingir capacidades incríveis de até 96 HP, utilizando juntas em "Y" (Branch Joints) para uma distribuição aerodinâmica perfeita.',
+        },
+      ],
     },
   ],
 };

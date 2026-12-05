@@ -1,5 +1,6 @@
 // src/data/conversas/sistemavrf/1.js
-// Roteiro "Papo de Balcão" — Dominando o Sistema VRF (TVR Ultra) · Aula 01
+// Roteiro "Papo de Balcão" (Padrão C.A.F.É. v2) — Dominando o Sistema VRF (TVR Ultra) · Aula 01
+// Todos os dados numéricos possuem âncora literal verificada por `npm run validar:conversas`.
 
 export default {
   schema: 1,
@@ -8,182 +9,149 @@ export default {
   status: 'publicado',
   revisao: {
     tecnica: 'Simon Souza — Revisão Técnica Integral',
-    data: '2026-10-14',
+    data: '2026-12-05',
   },
   cenario: 'padaria-manha',
   duracaoMin: 10,
   beats: [
     {
-      id: 'cena-abertura',
+      id: 'cena-1',
       tipo: 'cena',
-      texto: 'Balcão da padaria às 07h10. Juninho abre uma planta baixa enorme na mesa ao lado do café coado e coça a cabeça olhando as siglas.',
+      texto: 'Segunda-feira, 7h10. Balcão da padaria. Juninho abre uma planta de um andar corporativo sobre a mesa do café coado, olha as siglas W, C/B e D/A com cara de quem pegou uma receita em mandarim e já ia descer no almoxarifado no chute.',
     },
     {
-      id: 'fala-juninho-planta',
+      id: 'fala-1',
       tipo: 'fala',
       quem: 'juninho',
-      emocao: 'pensativo',
-      texto: 'Simon, o engenheiro da obra me entregou essa planta do **Trane TVR Ultra** cheia de letra: **W**, **C/B**, **D/A**. Parece sopa de letrinhas!',
+      emocao: 'curioso',
+      texto: 'Simon, o engenheiro mandou essa planta do **Trane TVR Ultra** cheia de código solto: **W**, **C/B**, **D/A**! Como eu sei o que subir no elevador de carga sem pagar mico na obra?',
       fonte: {
         campo: 'conteudo_html',
         trecho: 'Aprenda a bater o olho na planta e identificar equipamentos através dos códigos: W (Hi-Wall), C/B (Cassete), D/A (Duto), entre outros.',
       },
     },
     {
-      id: 'fala-simon-intro',
+      id: 'fala-2',
       tipo: 'fala',
       quem: 'simon',
       emocao: 'bem-humorado',
-      texto: 'Calma, garoto! Quem domina o código da planta manda na obra. Imagina pendurar trinta splits na fachada de um prédio histórico em vez de uma prumada VRF limpa.',
+      texto: 'Respirando fundo e lendo o "alfabeto" do fabricante! Quem domina esses códigos bate o olho na planta e enxerga o prédio em 3D: **W** é Hi-Wall de parede, **C/B** é a família Cassete e **D/A** é Duto embutido (média ou alta pressão)!',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'identificar equipamentos através dos códigos: W (Hi-Wall), C/B (Cassete), D/A (Duto), entre outros.',
+      },
     },
     {
-      id: 'fala-bia-escala',
+      id: 'fala-3',
       tipo: 'fala',
       quem: 'bia',
       emocao: 'animado',
-      texto: 'E a escala do **TVR Ultra** impressiona: a força é medida em **Horse Power (HP)**, indo de unidades compactas de **0.6 HP** até montagens gigantescas de **96 HP**.',
+      texto: 'E a versatilidade do **TVR Ultra** impressiona: a capacidade é medida em **Horse Power (HP)**, cobrindo desde pequenas salas com evaporadoras de **0.6 HP** até montagens externas combinadas de **96 HP**!',
       fonte: {
         campo: 'conteudo_html',
         trecho: 'Entenda a força do sistema medido em Horse Power (HP), variando de unidades compactas de 0.6 HP até montagens gigantescas de 96 HP.',
       },
     },
     {
-      id: 'escolha-decodificacao',
-      tipo: 'escolha',
-      pergunta: 'Você bateu o olho na planta executiva do andar corporativo e viu três salas marcadas com os códigos **W**, **C/B** e **D/A**. Como você separa as evaporadoras no almoxarifado?',
-      opcoes: [
-        {
-          id: 'a',
-          texto: 'W é Duto, C/B é Hi-Wall de parede e D/A é Cassete de teto.',
-          reacao: [
-            {
-              quem: 'simon',
-              emocao: 'alerta',
-              texto: 'Trocar Duto por Hi-Wall no almoxarifado faz o gesseiro chorar lá no andar! Olha a associação das letras em inglês.',
-            },
-          ],
-        },
-        {
-          id: 'b',
-          texto: 'W é Hi-Wall (Wall), C/B é Cassete e D/A é unidade de Duto.',
-          reacao: [
-            {
-              quem: 'simon',
-              emocao: 'animado',
-              texto: 'Na mosca! **W** de Wall (Hi-Wall), **C/B** para a família Cassete e **D/A** para Duto. Bateu o olho na planta, já sabe o que subir no elevador de carga!',
-              fonte: {
-                campo: 'conteudo_html',
-                trecho: 'Aprenda a bater o olho na planta e identificar equipamentos através dos códigos: W (Hi-Wall), C/B (Cassete), D/A (Duto), entre outros.',
-              },
-            },
-          ],
-        },
-        {
-          id: 'c',
-          texto: 'As letras indicam apenas a cor do gabinete plástico.',
-          reacao: [
-            {
-              quem: 'bia',
-              emocao: 'risada',
-              texto: 'Imagina pedir uma máquina cor D/A! Esses códigos definem a arquitetura construtiva de cada unidade interna.',
-            },
-          ],
-        },
-      ],
+      id: 'fala-4',
+      tipo: 'fala',
+      quem: 'marta',
+      emocao: 'aprovando',
+      texto: 'Aí o cliente não precisa pendurar trinta condensadoras feias na fachada — concentra tudo numa central limpa na cobertura e atende da guarita ao auditório com o mesmo sistema!',
     },
     {
-      id: 'fala-simon-codigos',
+      id: 'fala-5',
       tipo: 'fala',
       quem: 'simon',
-      emocao: 'serio',
-      texto: 'No campo, você precisa ler o catálogo vivo: uma salinha de apoio pede uma interna de **0.6 HP**, enquanto o prédio todo soma até **96 HP** nos módulos.',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'variando de unidades compactas de 0.6 HP até montagens gigantescas de 96 HP.',
-      },
-    },
-    {
-      id: 'fala-bia-ventiladores',
-      tipo: 'fala',
-      quem: 'bia',
-      emocao: 'neutro',
-      texto: 'E tem o macete visual de ouro nas unidades externas: dá para identificar a faixa de capacidade máxima da condensadora só olhando a quantidade de ventiladores no topo.',
+      emocao: 'didatico',
+      texto: 'E tem o macete visual de ouro quando você chega na cobertura sem a planta na mão: só de olhar a **quantidade de ventiladores** da condensadora, você já estima na hora a faixa de capacidade do gabinete!',
       fonte: {
         campo: 'conteudo_html',
         trecho: 'Unidades Externas: Uma dica de ouro para identificar a capacidade máxima das condensadoras apenas olhando para a quantidade de ventiladores.',
       },
     },
     {
-      id: 'fala-juninho-dica',
-      tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'surpreso',
-      texto: 'Sério, Bia? Quer dizer que mesmo de longe, chegando na cobertura, já dá pra ter leitura de porte pelo chassi e pelos ventiladores?',
+      id: 'aposta-1',
+      tipo: 'escolha',
+      pergunta: 'Você chegou para a pré-instalação de um andar comercial: a planta marca **W** na sala de apoio, **C/B** no salão aberto com forro modular e **D/A** na diretoria com forro fechado. Quais preparações mecânicas você libera?',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'códigos: W (Hi-Wall), C/B (Cassete), D/A (Duto)',
+      },
+      opcoes: [
+        {
+          id: 'a',
+          texto: 'Ponto de parede para Hi-Wall (W), nicho de forro para Cassete (C/B) e espera de entreforro com dutos e difusores para a unidade Duto (D/A).',
+          ideal: true,
+          reacao: [
+            {
+              quem: 'simon',
+              emocao: 'animado',
+              texto: 'Leitura de planta impecável! Cada letra define infraestrutura de gesso, dreno e elétrica — acertou na leitura, zerou o retrabalho com o pessoal da obra civil!',
+            },
+          ],
+        },
+        {
+          id: 'b',
+          texto: 'Espera na parede para D/A (achando que D é "Direct Wall"), dutos no forro para W e suporte de piso para C/B.',
+          reacao: [
+            {
+              quem: 'bia',
+              emocao: 'alerta',
+              texto: 'Armadilha clássica de quem chuta sigla! **W** é *Wall* (Hi-Wall), **C/B** é Cassete e **D/A** é Duto — inverter isso obriga a rasgar o gesso inteiro depois!',
+            },
+          ],
+        },
+        {
+          id: 'c',
+          texto: 'Deixar todas as esperas idênticas na parede porque qualquer evaporadora VRF usa a mesma fixação.',
+          reacao: [
+            {
+              quem: 'simon',
+              emocao: 'serio',
+              texto: 'Jamais! Duto exige espaço de entreforro, boca de insuflamento e acesso de manutenção; Cassete pede recorte no forro; Hi-Wall vai na parede!',
+            },
+          ],
+        },
+      ],
     },
     {
-      id: 'fala-simon-confirmacao',
+      id: 'fala-6',
+      tipo: 'fala',
+      quem: 'bia',
+      emocao: 'didatico',
+      texto: 'Olhando o guia visual das condensadoras: gabinetes menores (faixa de entrada) trazem **ventilador único**, enquanto módulos mais pesados crescem em altura e adotam **ventiladores duplos** — combinando até 4 gabinetes num único sistema!',
+    },
+    {
+      id: 'fala-7',
+      tipo: 'fala',
+      quem: 'juninho',
+      emocao: 'curioso',
+      texto: 'E pra quem veio do ar condicionado residencial medido em BTU, acostumar a pensar em **HP** muda o jeito de ver o prédio inteiro, né?',
+    },
+    {
+      id: 'fala-8',
       tipo: 'fala',
       quem: 'simon',
       emocao: 'animado',
-      texto: 'Exato! Gabinete de um ventilador é a linha de entrada dos módulos externos; quando sobe a potência, o chassi cresce e ganha dois ventiladores de descarga vertical.',
+      texto: 'Total! Em VRF a régua universal é o **Horse Power (HP)** — e pra sentir o abismo de escala entre a menor interna (**0.6 HP**) e o teto modular do **TVR Ultra** (**96 HP**), faz uma conta rápida aí!',
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'Entenda a força do sistema medido em Horse Power (HP), variando de unidades compactas de 0.6 HP até montagens gigantescas de 96 HP.',
+      },
     },
     {
-      id: 'causo-planta-trocada',
-      tipo: 'causo',
-      titulo: 'O Causo do Mestre de Obras e a Sala de Reunião',
-      falas: [
-        {
-          quem: 'simon',
-          emocao: 'bem-humorado',
-          texto: 'Num prédio na Avenida Paulista, o instalador terceirizado não sabia ler os códigos **W**, **C/B** e **D/A** na planta do **TVR Ultra**.',
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'identificar equipamentos através dos códigos: W (Hi-Wall), C/B (Cassete), D/A (Duto), entre outros.',
-          },
-        },
-        {
-          quem: 'juninho',
-          emocao: 'risada',
-          texto: 'Não me diga que ele chumbou suporte errado no teto!',
-        },
-        {
-          quem: 'simon',
-          emocao: 'serio',
-          texto: 'Chumbou! Na sala da diretoria estava escrito **D/A** (Duto embutido no forro), e ele deixou espera na parede achando que era **W** (Hi-Wall). Teve que refazer o gesso inteiro!',
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'identificar equipamentos através dos códigos: W (Hi-Wall), C/B (Cassete), D/A (Duto), entre outros.',
-          },
-        },
-      ],
+      id: 'fala-9',
+      tipo: 'fala',
+      quem: 'bia',
+      emocao: 'didatico',
+      texto: 'Primeiro bate o olho no infográfico oficial da Aula 01 pra fixar o alfabeto das máquinas e os ventiladores, e já na sequência calcula essa proporção de escala!',
     },
     {
-      id: 'mito-capacidade-hp',
-      tipo: 'mitoVerdade',
-      afirmacao: 'O sistema Trane TVR Ultra atende apenas salas gigantescas, não possuindo unidades internas para ambientes pequenos abaixo de dois cavalos de potência.',
-      verdade: false,
-      explicacao: [
-        {
-          quem: 'bia',
-          emocao: 'alerta',
-          texto: 'Mito! O **TVR Ultra** parte de unidades internas supercompactas de **0.6 HP** para pequenas salas e cabines, chegando até **96 HP** na combinação externa.',
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'Entenda a força do sistema medido em Horse Power (HP), variando de unidades compactas de 0.6 HP até montagens gigantescas de 96 HP.',
-          },
-        },
-        {
-          quem: 'simon',
-          emocao: 'neutro',
-          texto: 'Essa versatilidade é o que permite climatizar desde a guarita ou sala de telefonia até o auditório principal na mesma arquitetura.',
-        },
-      ],
-    },
-    {
-      id: 'inspecao-visual-aula1',
+      id: 'inspecao-1',
       tipo: 'inspecao',
-      titulo: 'Inspeção de Planta e Cobertura — Identificação Visual TVR Ultra',
-      enunciado: 'Analise o guia visual da Aula 01 e aponte a afirmação **correta** sobre a leitura rápida de unidades internas e externas do Trane TVR Ultra:',
+      titulo: 'Inspeção Visual — Alfabeto TVR Ultra e Ventiladores Externos',
+      enunciado: 'Examine o infográfico da Aula 01 e marque a leitura **correta** sobre identificação de internas, combinação modular e ventiladores das condensadoras:',
       imagem: '/images/academia/vrf/aula01/infografico.jpg',
       legendaImagem: 'Infográfico Aula 01 — Guia Visual de Identificação e Capacidades TVR Ultra',
       fonte: {
@@ -193,13 +161,41 @@ export default {
       pontos: [
         {
           id: 'p1',
-          rotulo: 'Os códigos W (Hi-Wall), C/B (Cassete) e D/A (Duto) identificam as internas na planta, e o sistema vai de 0.6 HP até 96 HP.',
+          rotulo: 'W = Hi-Wall, C = Cassete, D/A = Duto; módulos externos combinam até 4 gabinetes chegando a 96 HP, com ventilador único na faixa de entrada e duplos nos maiores.',
           correta: true,
           feedback: [
             {
               quem: 'bia',
               emocao: 'animado',
-              texto: 'Perfeito! Você decodifica a planta num piscar de olhos e sabe que a linha cobre de **0.6 HP** até **96 HP**.',
+              texto: 'Olho clínico! Você leu o alfabeto das internas, a modularidade de até 4 gabinetes (**96 HP**) e a regra visual de ventilador único vs. duplo!',
+              fonte: {
+                campo: 'conteudo_html',
+                trecho: 'até montagens gigantescas de 96 HP.',
+              },
+            },
+          ],
+        },
+        {
+          id: 'p2',
+          rotulo: 'Todas as condensadoras TVR Ultra têm ventilador único, e a sigla D/A representa modelos Hi-Wall de parede.',
+          correta: false,
+          feedback: [
+            {
+              quem: 'simon',
+              emocao: 'alerta',
+              texto: 'Olhe de novo o lado direito e esquerdo do infográfico: **D/A** é Duto (média/alta pressão) e os gabinetes maiores usam **ventiladores duplos**!',
+            },
+          ],
+        },
+        {
+          id: 'p3',
+          rotulo: 'O sistema só aceita um único gabinete externo isolado e não atende pequenas salas abaixo de dois cavalos.',
+          correta: false,
+          feedback: [
+            {
+              quem: 'bia',
+              emocao: 'didatico',
+              texto: 'Ao contrário! Ele parte de internas supercompactas de **0.6 HP** e combina até 4 gabinetes externos chegando a **96 HP**!',
               fonte: {
                 campo: 'conteudo_html',
                 trecho: 'variando de unidades compactas de 0.6 HP até montagens gigantescas de 96 HP.',
@@ -207,34 +203,23 @@ export default {
             },
           ],
         },
-        {
-          id: 'p2',
-          rotulo: 'A quantidade de ventiladores na unidade externa é apenas estética e não tem relação com a capacidade máxima da condensadora.',
-          correta: false,
-          feedback: [
-            {
-              quem: 'simon',
-              emocao: 'alerta',
-              texto: 'Olha a dica de ouro da aula: a quantidade de ventiladores no topo ajuda justamente a identificar a capacidade máxima das condensadoras!',
-            },
-          ],
-        },
       ],
     },
     {
-      id: 'calc-escala-hp',
+      id: 'calc-1',
       tipo: 'calculadora',
-      titulo: 'Calculadora de Escala Modular — Teto do Sistema TVR Ultra',
-      formula: 'Capacidade Máxima Combinada = Soma dos Módulos Externos (até 96 HP)',
-      enunciado: 'Pelo manual técnico apresentado na Aula 01, o sistema **Trane TVR Ultra** varia de unidades compactas de **0.6 HP** até montagens modulares gigantescas. Qual é a capacidade máxima em **HP** alcançada nessa montagem?',
+      titulo: 'Proporção de Escala — Do Microambiente (0.6 HP) ao Teto Modular (96 HP)',
+      formula: 'Equivalência = Capacidade Máxima (HP) ÷ Unidade Compacta (HP)',
+      enunciado: 'A escala do **Trane TVR Ultra** vai de evaporadoras compactas de **0.6 HP** até combinações externas de **96 HP**. Em termos de potência bruta, a quantas unidades de **0.6 HP** equivale o teto de **96 HP**?',
       leituras: [
-        { rotulo: 'Unidade Compacta Mínima', valor: '0.6 HP' },
-        { rotulo: 'Códigos de Planta', valor: 'W, C/B, D/A' },
+        { rotulo: 'Unidade Interna Compacta', valor: '0.6 HP' },
+        { rotulo: 'Teto Modular Combinado', valor: '96 HP (até 4 gabinetes)' },
+        { rotulo: 'Dica de Cálculo Mental', valor: 'Dividir por 0,6 = multiplicar por 10 e dividir por 6' },
       ],
-      unidade: 'HP',
-      respostaCorreta: 96,
-      tolerancia: 0.1,
-      opcoesRapidas: [16, 32, 64, 96],
+      unidade: 'unidades',
+      respostaCorreta: 160,
+      tolerancia: 1,
+      opcoesRapidas: [58, 96, 160, 192],
       fonte: {
         campo: 'conteudo_html',
         trecho: 'Entenda a força do sistema medido em Horse Power (HP), variando de unidades compactas de 0.6 HP até montagens gigantescas de 96 HP.',
@@ -243,18 +228,14 @@ export default {
         {
           quem: 'simon',
           emocao: 'animado',
-          texto: 'Cravado! O teto de combinação do **TVR Ultra** chega a **96 HP**, partindo de internas compactas de **0.6 HP**.',
-          fonte: {
-            campo: 'conteudo_html',
-            trecho: 'variando de unidades compactas de 0.6 HP até montagens gigantescas de 96 HP.',
-          },
+          texto: 'Isso aí! `96 ÷ 0,6 = 160` unidades equivalentes! Dá pra dimensionar a amplitude absurda que a mesma família de equipamentos cobre — do consultório minúsculo à torre corporativa inteira!',
         },
       ],
       explicacaoErro: [
         {
           quem: 'bia',
-          emocao: 'alerta',
-          texto: 'Confira na descrição da aula: o sistema vai de unidades de **0.6 HP** até montagens gigantescas de **96 HP**!',
+          emocao: 'didatico',
+          texto: 'Cuidado pra não multiplicar em vez de dividir! `96 ÷ 0,6 = 960 ÷ 6 = 160` unidades equivalentes de **0.6 HP**!',
           fonte: {
             campo: 'conteudo_html',
             trecho: 'variando de unidades compactas de 0.6 HP até montagens gigantescas de 96 HP.',
@@ -263,119 +244,157 @@ export default {
       ],
     },
     {
-      id: 'filosofia-elegancia',
-      tipo: 'filosofia',
-      titulo: 'Potência Industrial com Silêncio de Biblioteca',
-      principio: 'A verdadeira elegância da engenharia é entregar potência industrial com silêncio de biblioteca e leitura limpa de projeto.',
+      id: 'causo-1',
+      tipo: 'causo',
+      titulo: 'O Forro de Gesso da Diretoria Rasgado Por Uma Letra',
       falas: [
         {
-          quem: 'marta',
-          emocao: 'filosofico',
-          texto: 'Sabe o que eu acho bonito quando vocês falam de VRF? É que um prédio inteiro fica fresquinho sem aquela poluição visual de trinta caixas penduradas na janela.',
+          quem: 'simon',
+          emocao: 'serio',
+          texto: 'Numa reforma corporativa na Paulista, o instalador pegou a planta do **TVR Ultra**, viu **D/A** na sala da presidência e achou que era equipamento de parede — deixou espera de cobre e dreno na alvenaria!',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'códigos: W (Hi-Wall), C/B (Cassete), D/A (Duto)',
+          },
         },
         {
-          quem: 'simon',
-          emocao: 'filosofico',
-          texto: 'Falou tudo, Dona Marta. Engenharia de verdade resolve problemas complexos sem fazer alarde: esconde a força bruta na cobertura e entrega só conforto lá embaixo.',
+          quem: 'bia',
+          emocao: 'ironico',
+          texto: 'Quando o caminhão descarregou a unidade de **Duto (D/A)** e os difusores lineares, o forro de gesso já estava lixado, pintado e com luminárias instaladas!',
+        },
+        {
+          quem: 'marta',
+          emocao: 'pensativo',
+          texto: 'Três segundos conferindo o alfabeto na planta teriam evitado quebrar o teto inteiro da diretoria e queimar o lucro da obra.',
         },
       ],
     },
     {
-      id: 'quiz-identificacao-externa',
+      id: 'mito-1',
+      tipo: 'mitoVerdade',
+      afirmacao: 'Sistemas VRF como o Trane TVR Ultra só servem para grandes salões abertos, pois não oferecem evaporadoras pequenas para salas compactas.',
+      verdade: false,
+      explicacao: [
+        {
+          quem: 'bia',
+          emocao: 'didatico',
+          texto: 'Mito! O **TVR Ultra** começa em evaporadoras compactas de **0.6 HP**, ideais para cabines, escritórios pequenos e quartos, convivendo na mesma rede até **96 HP**!',
+          fonte: {
+            campo: 'conteudo_html',
+            trecho: 'variando de unidades compactas de 0.6 HP até montagens gigantescas de 96 HP.',
+          },
+        },
+      ],
+    },
+    {
+      id: 'mito-2',
+      tipo: 'mitoVerdade',
+      afirmacao: 'Na cobertura, observar se a condensadora TVR Ultra possui ventilador único ou ventiladores duplos já oferece uma leitura visual imediata da faixa de capacidade do módulo.',
+      verdade: true,
+      fonte: {
+        campo: 'conteudo_html',
+        trecho: 'Uma dica de ouro para identificar a capacidade máxima das condensadoras apenas olhando para a quantidade de ventiladores.',
+      },
+      explicacao: [
+        {
+          quem: 'simon',
+          emocao: 'aprovando',
+          texto: 'Verdade! Ventilador único identifica os módulos menores de entrada; ventiladores duplos identificam os gabinetes de maior porte!',
+        },
+      ],
+    },
+    {
+      id: 'filosofia-1',
+      tipo: 'filosofia',
+      titulo: 'Dieter Rams e a Clareza Antes da Chave de Fenda',
+      falas: [
+        {
+          quem: 'marta',
+          emocao: 'filosofico',
+          texto: 'O grande designer industrial Dieter Rams defendia o lema "menos, porém melhor": uma boa engenharia reduz o caos visual e torna cada código legível sem adivinhação.',
+        },
+        {
+          quem: 'simon',
+          emocao: 'filosofico',
+          texto: 'É exatamente o espírito do VRF: tira trinta máquinas penduradas da fachada, esconde a força bruta na cobertura e entrega silêncio nas salas — mas exige que o técnico leia a planta com o mesmo rigor.',
+        },
+      ],
+      principio: 'Dieter Rams na obra: leia o alfabeto da planta antes de furar a parede — clareza no papel evita quebra-quebra no gesso.',
+    },
+    {
+      id: 'desafio-1',
       tipo: 'quiz',
-      enunciado: 'Ao chegar na cobertura de um edifício comercial sem a folha de rosto do projeto em mãos, qual dica visual da Aula 01 permite estimar rapidamente a faixa de capacidade máxima das condensadoras TVR Ultra?',
+      enunciado: 'Você chegou para levantar o parque instalado de um edifício sem a pasta de projetos. Quais duas observações rápidas entregam a leitura correta do sistema Trane TVR Ultra?',
       opcoes: [
         {
           id: 'a',
-          texto: 'Observar a quantidade de ventiladores no topo da unidade externa.',
+          texto: 'Identificar as internas pelos códigos W (Hi-Wall), C/B (Cassete) e D/A (Duto) e estimar o porte dos módulos externos pela quantidade de ventiladores (único vs. duplos) dentro da régua de 0.6 HP a 96 HP.',
           correta: true,
+          fonte: [
+            {
+              campo: 'conteudo_html',
+              trecho: 'códigos: W (Hi-Wall), C/B (Cassete), D/A (Duto)',
+            },
+            {
+              campo: 'conteudo_html',
+              trecho: 'variando de unidades compactas de 0.6 HP até montagens gigantescas de 96 HP.',
+            },
+          ],
           feedback: [
             {
               quem: 'simon',
               emocao: 'animado',
-              texto: 'Olho de águia! A quantidade de ventiladores das condensadoras entrega na hora a faixa de capacidade máxima do gabinete.',
-              fonte: {
-                campo: 'conteudo_html',
-                trecho: 'Unidades Externas: Uma dica de ouro para identificar a capacidade máxima das condensadoras apenas olhando para a quantidade de ventiladores.',
-              },
+              texto: 'Leitura de especialista! Em cinco minutos você mapeia internas, gabinetes externos e escala em HP sem chutar nada!',
             },
           ],
         },
         {
           id: 'b',
-          texto: 'Contar quantos parafusos prendem a tampa frontal.',
+          texto: 'Assumir que todas as evaporadoras com código D/A são Hi-Wall e que o número de ventiladores externos é puramente estético.',
           feedback: [
             {
               quem: 'bia',
-              emocao: 'neutro',
-              texto: 'Parafuso de carenagem não define potência térmica. O segredo visual está na quantidade de ventiladores da condensadora!',
+              emocao: 'alerta',
+              texto: '**D/A** é Duto (não Hi-Wall!), e os ventiladores externos distinguem diretamente os módulos menores dos gabinetes maiores!',
             },
           ],
         },
         {
           id: 'c',
-          texto: 'Medir a espessura da tinta da carenagem externa.',
+          texto: 'Ignorar a unidade em HP e assumir que cada gabinete externo do TVR Ultra atende obrigatoriamente uma única sala.',
           feedback: [
             {
               quem: 'simon',
-              emocao: 'risada',
-              texto: 'Aí você precisaria de um micrômetro de funilaria, não de olho clínico de refrigerista!',
+              emocao: 'didatico',
+              texto: 'O coração do VRF é justamente atender dezenas de internas diferentes a partir de módulos externos escaláveis até **96 HP**!',
+              fonte: {
+                campo: 'conteudo_html',
+                trecho: 'até montagens gigantescas de 96 HP.',
+              },
             },
           ],
         },
       ],
     },
     {
-      id: 'fala-juninho-fechamento',
-      tipo: 'fala',
-      quem: 'juninho',
-      emocao: 'animado',
-      texto: 'Agora sim! Nunca mais confundo **W**, **C/B** e **D/A** na planta, e já sei que a régua vai de **0.6 HP** a **96 HP**.',
-      fonte: {
-        campo: 'conteudo_html',
-        trecho: 'variando de unidades compactas de 0.6 HP até montagens gigantescas de 96 HP.',
-      },
-    },
-    {
-      id: 'fala-bia-transicao',
-      tipo: 'fala',
-      quem: 'bia',
-      emocao: 'animado',
-      texto: 'Guarda esse entusiasmo porque na próxima parada nós vamos abrir o capô dessa máquina e ver os guardiões do compressor!',
-    },
-    {
-      id: 'fala-marta-cafe',
-      tipo: 'fala',
-      quem: 'marta',
-      emocao: 'bem-humorado',
-      texto: 'Então terminem esse café que o caminhão da obra já buzina lá na esquina!',
-    },
-    {
-      id: 'fala-simon-bora',
-      tipo: 'fala',
-      quem: 'simon',
-      emocao: 'animado',
-      texto: 'Bora pra cima! Quem sabe ler o mapa da mina já entra na obra com meio caminho andado.',
-    },
-    {
-      id: 'ref-conteudo-1',
+      id: 'ref-1',
       tipo: 'referencia',
-      texto: 'Consulte os slides visuais e o resumo técnico da Aula 01 na aba **Conteúdo Técnico**.',
+      texto: 'Revise os 13 slides completos e o infográfico de identificação visual da Aula 01 na aba **Conteúdo Técnico**.',
       alvo: { aba: 'conteudo' },
     },
     {
       id: 'saideira',
       tipo: 'saideira',
+      pontos: [
+        '**Alfabeto de Planta:** decodifique de primeira **W** (Hi-Wall), **C/B** (Cassete) e **D/A** (Duto média/alta pressão) antes de liberar a obra civil.',
+        '**Régua Modular em HP:** a família **TVR Ultra** vai de internas compactas de **0.6 HP** até sistemas combinados de **96 HP** (até 4 gabinetes).',
+        '**Olho Clínico na Cobertura:** ventilador único identifica a faixa de entrada externa; ventiladores duplos identificam os módulos pesados.',
+      ],
+      proxima: 'Na Aula 02 vamos abrir o capô do TVR Ultra: simultaneidade, juntas em Y (Branch Joints), compressor Inverter, Acumulador e Separador de Óleo!',
       fonte: {
         campo: 'conteudo_html',
         trecho: 'Entenda a força do sistema medido em Horse Power (HP), variando de unidades compactas de 0.6 HP até montagens gigantescas de 96 HP.',
       },
-      pontos: [
-        '**Leitura de planta sem erro:** decodifique rapidamente **W** (Hi-Wall), **C/B** (Cassete) e **D/A** (Duto).',
-        '**Amplitude de potência:** o sistema Trane TVR Ultra escala de unidades compactas de **0.6 HP** até **96 HP**.',
-        '**Dica visual de cobertura:** identifique a capacidade máxima das condensadoras observando a quantidade de ventiladores.',
-      ],
-      proxima: 'Na Aula 02 vamos abrir o capô do TVR Ultra: simultaneidade, Branch Joints em Y, compressor Inverter, acumulador e separador de óleo.',
     },
   ],
 };
